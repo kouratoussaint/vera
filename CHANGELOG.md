@@ -4,6 +4,25 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.11.0] — Véhicule
+
+Contenu de la v1.1 « Véhicule » du cahier des charges.
+
+### Ajouté
+
+- Fiche du véhicule (F15, F16) : remplie toute seule au premier branchement du boîtier OBD (VIN, protocole, carburant, capteurs disponibles), VIN décodé sans internet (constructeur, pays, année modèle). Écran « Fiche du véhicule » depuis Moteur ou Réglages, avec le temps de lecture.
+- Export de la fiche par fichier ou QR code, import depuis un fichier (F20).
+- Kilométrage dicté : « Vera, le compteur affiche cent quarante-huit mille trois cent vingt » (F17).
+- Kilométrage lu par l'OBD sur les voitures qui le fournissent ; sinon, compteur GPS recalé au plein ou à la voix (F18).
+- Charge du moteur et consommation instantanée sur l'écran Moteur (F21).
+- Alerte batterie sous 12 V moteur arrêté ou 13,2 V moteur tournant (F24).
+- Vitesse lue par l'OBD quand le GPS ne capte pas, avec la même alerte de vitesse (F25).
+- Bilan de fin de trajet avec le carburant consommé et son coût en F CFA (F26).
+- Mode conduite : écran simplifié au-dessus de 10 km/h, désactivable dans Réglages (F27).
+- Variante de jour de chaque thème, automatique entre le lever et le coucher du soleil calculés sans internet, ou toujours jour, ou toujours nuit (F28).
+- Assistant de compatibilité au premier lancement et dans Réglages : son, micro, GPS, Bluetooth, touche vocale du volant (avec le code des touches reçues) et fiche du véhicule (F34).
+- ADR 0011.
+
 ## [0.10.0] — Retours de l'autoradio
 
 ### Ajouté
