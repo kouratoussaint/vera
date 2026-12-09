@@ -17,6 +17,7 @@ import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.databinding.ActivityAudioSettingsBinding
 import com.fasosoft.vera.databinding.ItemAudioChannelBinding
+import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraService
@@ -27,7 +28,8 @@ import com.fasosoft.vera.ui.SystemScreens
 import kotlinx.coroutines.launch
 
 /**
- * « Son de Vera » : choix du canal audio de la voix, test, volume et moteur vocal.
+ * « Son de Vera » : choix du canal audio de la voix, test, volume, moteur vocal et sensibilité du
+ * mot de réveil.
  *
  * Sert à trouver le canal que l'autoradio fait vraiment entendre.
  */
@@ -47,6 +49,9 @@ class AudioSettingsActivity : ComponentActivity() {
         binding.test.setOnClickListener { VeraService.testVoice(this) }
         binding.volumeDown.setOnClickListener { changeVolume(AudioManager.ADJUST_LOWER) }
         binding.volumeUp.setOnClickListener { changeVolume(AudioManager.ADJUST_RAISE) }
+        sensitivityButtons().forEach { (level, button) ->
+            button.setOnClickListener { VeraState.updateWakeSensitivity(level) }
+        }
         binding.ttsSettings.setOnClickListener { SystemScreens.open(this, Intent(SystemScreens.TTS_SETTINGS)) }
 
         lifecycleScope.launch {
@@ -54,6 +59,11 @@ class AudioSettingsActivity : ComponentActivity() {
                 launch { VeraState.audioChannel.collect(::showChannel) }
                 launch { VeraState.voiceEngine.collect(::showEngine) }
                 launch { VeraState.voice.collect(::showVoiceStatus) }
+                launch {
+                    VeraState.wakeSensitivity.collect { current ->
+                        sensitivityButtons().forEach { (level, button) -> button.isActivated = level == current }
+                    }
+                }
             }
         }
     }
@@ -122,6 +132,12 @@ class AudioSettingsActivity : ComponentActivity() {
         val color = if (status == VoiceStatus.READY) R.color.vera_cyan else R.color.vera_amber
         binding.voiceStatus.setTextColor(ContextCompat.getColor(this, color))
     }
+
+    private fun sensitivityButtons() = listOf(
+        WakeSensitivity.LOW to binding.sensitivityLow,
+        WakeSensitivity.NORMAL to binding.sensitivityNormal,
+        WakeSensitivity.HIGH to binding.sensitivityHigh,
+    )
 
     private fun texts(channel: AudioChannel): Pair<Int, Int> = when (channel) {
         AudioChannel.NAVIGATION -> R.string.audio_channel_navigation to R.string.audio_channel_navigation_desc

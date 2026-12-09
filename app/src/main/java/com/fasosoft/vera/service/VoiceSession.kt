@@ -107,7 +107,10 @@ class VoiceSession(context: Context, private val onWake: () -> Unit, private val
                 stopWake()
                 return@prepare
             }
-            input.listenForKeyword(WakeWord.grammar, { WakeWord.detectedIn(it) }, ::onWakeWord) {
+            val isWakeWord = { result: String ->
+                WakeWord.detectedIn(result, VeraState.wakeSensitivity.value.minConfidence)
+            }
+            input.listenForKeyword(WakeWord.grammar, isWakeWord, ::onWakeWord) {
                 // Micro occupé par une autre appli (appel, navigation…) : on réessaie un peu plus tard
                 mode = Mode.IDLE
                 VeraState.updateWakeWordActive(false)

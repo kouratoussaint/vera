@@ -22,14 +22,28 @@ class WakeWordTest {
     }
 
     @Test
-    fun `mots qui sonnent pareil ignores`() {
+    fun `vera ou vera avec accent, entendu verra, en debut de phrase`() {
+        assertTrue(WakeWord.detectedIn(result("verra" to 0.8)))
+        assertTrue(WakeWord.detectedIn(result("hé" to 0.9, "verra" to 0.7, "[unk]" to 0.9)))
+        assertTrue(WakeWord.detectedIn(result("vera" to 0.7, "[unk]" to 1.0)))
+    }
+
+    @Test
+    fun `verra apres un autre mot ignore`() {
         assertFalse(WakeWord.detectedIn(result("on" to 1.0, "verra" to 0.95)))
+        assertFalse(WakeWord.detectedIn(result("dis" to 0.6, "verra" to 0.95)))
+        assertFalse(WakeWord.detectedIn(result("[unk]" to 0.9, "vera" to 0.9)))
         assertFalse(WakeWord.detectedIn(result("vrai" to 0.88)))
     }
 
     @Test
-    fun `vera au milieu d'autres mots`() {
-        assertTrue(WakeWord.detectedIn(result("vers" to 0.5, "vera" to 0.8)))
+    fun `sensibilite`() {
+        val heard = result("vera" to 0.5)
+        assertTrue(WakeWord.detectedIn(heard, WakeSensitivity.HIGH.minConfidence))
+        assertFalse(WakeWord.detectedIn(heard, WakeSensitivity.NORMAL.minConfidence))
+        assertFalse(WakeWord.detectedIn(heard, WakeSensitivity.LOW.minConfidence))
+        assertEquals(WakeSensitivity.HIGH, WakeSensitivity.fromName("HIGH"))
+        assertEquals(WakeSensitivity.NORMAL, WakeSensitivity.fromName(null))
     }
 
     @Test
@@ -41,8 +55,8 @@ class WakeWordTest {
 
     @Test
     fun `grammaire avec le mot et ses leurres`() {
-        assertEquals("vera", WakeWord.grammar.first())
-        assertTrue("verra" in WakeWord.grammar)
+        assertEquals(listOf("vera", "verra"), WakeWord.grammar.take(2))
+        assertTrue("on" in WakeWord.grammar)
     }
 
     private fun listen(

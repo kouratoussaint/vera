@@ -67,6 +67,21 @@
       "phrases": ["liquide de refroidissement changé", "j'ai changé le liquide de refroidissement"]
     },
     {
+      "intention": "FUEL",
+      "argument": "consommation",
+      "phrases": ["ma consommation", "combien je consomme", "consommation", "litres aux cent", "combien de litres aux cent"]
+    },
+    {
+      "intention": "FUEL",
+      "argument": "dernier",
+      "phrases": ["dernier plein", "mon dernier plein", "quand j'ai fait le plein"]
+    },
+    {
+      "intention": "FUEL",
+      "argument": "depenses",
+      "phrases": ["combien j'ai dépensé", "dépenses de carburant", "dépenses du mois", "combien de carburant ce mois", "combien d'essence ce mois"]
+    },
+    {
       "intention": "REPEAT",
       "phrases": ["répète", "tu peux répéter", "répéter", "redis", "pardon"]
     },

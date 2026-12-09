@@ -24,6 +24,13 @@ class FollowUpIntentsTest {
         "vera pneus changés" to (Intent.MAINTENANCE_DONE to "pneus"),
         "courroie de distribution changée" to (Intent.MAINTENANCE_DONE to "courroie"),
         "j'ai changé le liquide de refroidissement" to (Intent.MAINTENANCE_DONE to "refroidissement"),
+        "vera ma consommation" to (Intent.FUEL to "consommation"),
+        "combien je consomme" to (Intent.FUEL to "consommation"),
+        "combien de litres aux cent" to (Intent.FUEL to "consommation"),
+        "c'est quand mon dernier plein" to (Intent.FUEL to "dernier"),
+        "quand j'ai fait le plein" to (Intent.FUEL to "dernier"),
+        "combien j'ai dépensé ce mois" to (Intent.FUEL to "depenses"),
+        "véra dépenses de carburant" to (Intent.FUEL to "depenses"),
     )
 
     @Test

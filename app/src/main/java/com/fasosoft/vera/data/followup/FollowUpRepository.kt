@@ -4,6 +4,7 @@ import android.content.Context
 import com.fasosoft.vera.feature.followup.Deadline
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpCatalog
+import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.MaintenanceTask
 import com.fasosoft.vera.feature.followup.Odometer
 import java.time.LocalDate
@@ -25,7 +26,9 @@ data class LogEntry(val taskName: String, val km: Int?, val date: LocalDate)
 /** Accès au suivi de la voiture : catalogue par défaut, base Room et compteur estimé. */
 class FollowUpRepository(context: Context, private val scope: CoroutineScope) {
     private val catalog = FollowUpCatalog.loadFrench()
-    private val dao = FollowUpDatabase.open(context).dao()
+    private val database = FollowUpDatabase.open(context)
+    private val dao = database.dao()
+    private val fuelDao = database.fuelDao()
     private val odometerStore = OdometerStore(context)
     private val odometer = MutableStateFlow(odometerStore.load())
 
@@ -34,10 +37,11 @@ class FollowUpRepository(context: Context, private val scope: CoroutineScope) {
 
     /** `null` tant que la base n'est pas lue. */
     val snapshot: StateFlow<FollowUpSnapshot?> =
-        combine(dao.tasks(), dao.deadlines(), odometerKm) { tasks, deadlines, odo ->
-            catalog.merge(tasks, deadlines, odo)
-        }
-            .stateIn(scope, SharingStarted.Eagerly, null)
+        combine(dao.tasks(), dao.deadlines(), fuelDao.fuel(), odometerKm) { tasks, deadlines, fuel, odo ->
+            catalog.merge(tasks, deadlines, odo).let { snapshot ->
+                snapshot.copy(followUp = snapshot.followUp.copy(fuel = fuel.map { it.toFill() }))
+            }
+        }.stateIn(scope, SharingStarted.Eagerly, null)
 
     val log: StateFlow<List<LogEntry>> = dao.log(LOG_SIZE)
         .map { rows -> rows.map { LogEntry(catalog.taskName(it.taskId), it.km, LocalDate.ofEpochDay(it.day)) } }
@@ -55,6 +59,14 @@ class FollowUpRepository(context: Context, private val scope: CoroutineScope) {
             TaskRow(task.id, task.intervalKm, task.intervalMonths, task.lastKm, task.lastDate?.toEpochDay(), reminded),
         )
     }
+
+    /** Nouveau plein ; s'il est daté d'aujourd'hui, son kilométrage corrige aussi le compteur. */
+    fun addFuel(fill: FuelFill) = scope.launch {
+        fuelDao.insert(FuelRow(0, fill.date.toEpochDay(), fill.km, fill.liters, fill.amount, fill.full))
+        if (fill.date == LocalDate.now()) setOdometer(fill.km, fill.date)
+    }
+
+    fun deleteFuel(id: Long) = scope.launch { fuelDao.deleteFuel(id) }
 
     fun setDeadline(id: String, date: LocalDate?) = scope.launch {
         dao.upsert(DeadlineRow(id, date?.toEpochDay(), dao.deadline(id)?.remindedDay))
@@ -125,3 +137,5 @@ private fun FollowUpCatalog.defaultRow(taskId: String): TaskRow? = entretiens.fi
     ?.let { TaskRow(it.id, it.intervalleKm, it.intervalleMois, null, null, null) }
 
 private fun FollowUpCatalog.taskName(id: String) = entretiens.firstOrNull { it.id == id }?.nom ?: id
+
+private fun FuelRow.toFill() = FuelFill(id, LocalDate.ofEpochDay(day), km, liters, amount, full)

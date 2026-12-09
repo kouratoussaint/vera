@@ -4,20 +4,43 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Mot de réveil « Vera » (F07), repéré par la reconnaissance vocale hors ligne.
+ * Sensibilité du mot de réveil : plus haute = moins de « Vera » manqués, plus de faux réveils.
+ * Les seuils sont la confiance minimale du mot reconnu (ADR 0005).
+ */
+@Suppress("MagicNumber")
+enum class WakeSensitivity(val minConfidence: Double) {
+    LOW(0.7),
+    NORMAL(0.55),
+    HIGH(0.45),
+    ;
+
+    companion object {
+        val DEFAULT = NORMAL
+
+        fun fromName(name: String?): WakeSensitivity = entries.firstOrNull { it.name == name } ?: DEFAULT
+    }
+}
+
+/**
+ * Mot de réveil « Vera » ou « Véra » (F07), repéré par la reconnaissance vocale hors ligne (ADR 0005).
  *
- * La grammaire contient aussi des mots qui sonnent pareil (« verra », « verre »…) : ils absorbent
- * ces sons, ce qui évite de prendre « on verra » pour un appel à Vera.
+ * Pour le petit modèle français, « Véra » se prononce comme « verra » : les deux comptent, mais
+ * seulement s'ils ouvrent la phrase (après « hé » au plus). « On verra », « il verra » ou « tu
+ * verras » commencent par un autre mot et ne réveillent pas Vera. La grammaire contient ces mots
+ * d'amorce et d'autres mots proches (« verre », « vrai »…) pour absorber ces sons.
  */
 object WakeWord {
-    const val KEYWORD = "vera"
+    /** Mots qui réveillent Vera : « vera » et son homophone « verra » (« Véra »). */
+    val keywords = setOf("vera", "verra")
 
-    /** Confiance minimale du mot reconnu ; plus haute = moins de faux réveils, plus de « Vera » manqués. */
-    const val MIN_CONFIDENCE = 0.6
+    private val prefixes = setOf("hé", "eh")
 
-    private val decoys = listOf("verra", "verre", "vers", "vrai", "très")
+    private val absorbers = listOf(
+        "on", "il", "elle", "tu", "je", "nous", "bon", "ça", "dis",
+        "verre", "vers", "vrai", "très", "voilà", "bravo",
+    )
 
-    val grammar: List<String> = listOf(KEYWORD) + decoys
+    val grammar: List<String> = keywords.toList() + prefixes + absorbers
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -28,12 +51,13 @@ object WakeWord {
     private data class Result(val result: List<Word> = emptyList())
 
     /**
-     * Vrai si le résultat JSON de la reconnaissance (avec le détail des mots) contient « vera »
-     * avec une confiance suffisante.
+     * Vrai si le résultat JSON de la reconnaissance (avec le détail des mots) commence par « vera »
+     * ou « verra », après « hé » au plus, avec une confiance d'au moins [minConfidence].
      */
-    fun detectedIn(resultJson: String?, minConfidence: Double = MIN_CONFIDENCE): Boolean {
+    fun detectedIn(resultJson: String?, minConfidence: Double = WakeSensitivity.DEFAULT.minConfidence): Boolean {
         val result = runCatching { json.decodeFromString(Result.serializer(), resultJson.orEmpty()) }.getOrNull()
-        return result?.result.orEmpty().any { it.word == KEYWORD && it.conf >= minConfidence }
+        val first = result?.result.orEmpty().firstOrNull { it.word !in prefixes } ?: return false
+        return first.word in keywords && first.conf >= minConfidence
     }
 }
 

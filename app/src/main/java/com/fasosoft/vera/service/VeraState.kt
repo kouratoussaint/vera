@@ -6,6 +6,7 @@ import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.SpeedSettingsStore
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.data.followup.FollowUpRepository
+import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import kotlinx.coroutines.CoroutineScope
@@ -51,6 +52,7 @@ object VeraState {
     private val engine = MutableStateFlow<String?>(null)
     private lateinit var preferences: VeraPreferences
     private lateinit var channel: MutableStateFlow<AudioChannel>
+    private lateinit var sensitivity: MutableStateFlow<WakeSensitivity>
 
     /** Suivi de la voiture : entretiens, échéances, compteur (v0.5). */
     lateinit var followUp: FollowUpRepository
@@ -69,6 +71,9 @@ object VeraState {
     /** Canal audio de la voix de Vera. */
     val audioChannel: StateFlow<AudioChannel> get() = channel.asStateFlow()
 
+    /** Sensibilité du mot de réveil. */
+    val wakeSensitivity: StateFlow<WakeSensitivity> get() = sensitivity.asStateFlow()
+
     /** Paquet du moteur de synthèse vocale utilisé, une fois démarré. */
     val voiceEngine: StateFlow<String?> = engine.asStateFlow()
 
@@ -77,6 +82,7 @@ object VeraState {
         store = SpeedSettingsStore(context)
         preferences = VeraPreferences(context)
         channel = MutableStateFlow(preferences.audioChannel)
+        sensitivity = MutableStateFlow(preferences.wakeSensitivity)
         followUp = FollowUpRepository(context, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
         settings = MutableStateFlow(store.load(SpeedPhrases.loadFrench()))
     }
@@ -93,6 +99,11 @@ object VeraState {
     fun updateAudioChannel(value: AudioChannel) {
         preferences.audioChannel = value
         channel.value = value
+    }
+
+    fun updateWakeSensitivity(value: WakeSensitivity) {
+        preferences.wakeSensitivity = value
+        sensitivity.value = value
     }
 
     internal fun updateVoiceEngine(value: String?) {
