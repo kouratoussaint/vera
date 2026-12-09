@@ -46,7 +46,7 @@ class UpdateActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityUpdateBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.HOME)
+        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
         binding.installed.text = getString(R.string.update_installed, BuildConfig.VERSION_NAME)
         binding.choose.setOnClickListener { pickApk.launch(arrayOf("application/vnd.android.package-archive", "*/*")) }
         binding.install.setOnClickListener { install() }

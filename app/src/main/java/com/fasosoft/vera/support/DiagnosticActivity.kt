@@ -46,7 +46,7 @@ class DiagnosticActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDiagnosticBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.HOME)
+        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
         binding.info.text = DiagnosticInfo.collect(this).joinToString("\n") { (key, value) -> "$key : $value" }
         binding.save.setOnClickListener { save() }
         binding.share.setOnClickListener { share() }

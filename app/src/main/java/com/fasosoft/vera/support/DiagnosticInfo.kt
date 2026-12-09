@@ -14,6 +14,9 @@ object DiagnosticInfo {
         return listOf(
             "Version de Vera" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             "Appareil" to "${Build.MANUFACTURER} ${Build.MODEL}",
+            "Écran" to context.resources.displayMetrics.let {
+                "${it.widthPixels} × ${it.heightPixels}, ${it.densityDpi} dpi"
+            },
             "Android" to "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), build ${Build.DISPLAY}",
             "Moteur vocal" to (VeraState.voiceEngine.value ?: "inconnu"),
             "Voix" to VeraState.voice.value.name,
