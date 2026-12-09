@@ -39,6 +39,9 @@ class FollowUpIntentsTest {
         "présente-toi" to (Intent.SMALL_TALK to "qui"),
         "je suis fatiguée" to (Intent.SMALL_TALK to "fatigue"),
         "encourage-moi" to (Intent.SMALL_TALK to "encourage"),
+        "vera thème carbone" to (Intent.THEME to "carbone"),
+        "mets le thème harmattan" to (Intent.THEME to "harmattan"),
+        "véra change de thème" to (Intent.THEME to "suivant"),
     )
 
     @Test

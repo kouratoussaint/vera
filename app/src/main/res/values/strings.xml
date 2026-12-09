@@ -278,6 +278,7 @@
 
     <!-- Apparence (thèmes, ADR 0008) -->
     <string name="theme_title">Apparence</string>
+    <string name="theme_spoken">Thème %1$s.</string>
     <string name="theme_subtitle">Choisis le style de Vera. Il s\'applique tout de suite à tous les écrans.</string>
     <string name="theme_aurore">Aurore</string>
     <string name="theme_aurore_description">Verre et lumière, cyan et violet sur fond de nuit.</string>

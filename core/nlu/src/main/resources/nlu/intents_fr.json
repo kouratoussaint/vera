@@ -117,6 +117,26 @@
       "phrases": ["encourage moi", "motive moi", "dis-moi quelque chose de gentil"]
     },
     {
+      "intention": "THEME",
+      "argument": "aurore",
+      "phrases": ["thème aurore", "mets le thème aurore"]
+    },
+    {
+      "intention": "THEME",
+      "argument": "carbone",
+      "phrases": ["thème carbone", "mets le thème carbone"]
+    },
+    {
+      "intention": "THEME",
+      "argument": "harmattan",
+      "phrases": ["thème harmattan", "mets le thème harmattan"]
+    },
+    {
+      "intention": "THEME",
+      "argument": "suivant",
+      "phrases": ["change de thème", "change d'apparence", "thème suivant", "autre thème"]
+    },
+    {
       "intention": "REPEAT",
       "phrases": ["répète", "tu peux répéter", "répéter", "redis", "pardon"]
     },

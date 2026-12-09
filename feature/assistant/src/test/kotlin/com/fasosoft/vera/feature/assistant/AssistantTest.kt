@@ -124,4 +124,10 @@ class AssistantTest {
         assertEquals(true, reply("je suis fatigué", ctx).text?.contains("pause"))
         assertEquals(true, reply("ça va Vera", ctx).text?.isNotBlank())
     }
+
+    @Test
+    fun `changement de theme`() {
+        assertEquals(AssistantReply(null, AssistantReply.Action.SetTheme("carbone")), reply("Vera, thème carbone"))
+        assertEquals(AssistantReply(null, AssistantReply.Action.SetTheme("suivant")), reply("change de thème"))
+    }
 }
