@@ -130,4 +130,22 @@ class AssistantTest {
         assertEquals(AssistantReply(null, AssistantReply.Action.SetTheme("carbone")), reply("Vera, thème carbone"))
         assertEquals(AssistantReply(null, AssistantReply.Action.SetTheme("suivant")), reply("change de thème"))
     }
+
+    @Test
+    fun `kilometrage dicte`() {
+        assertEquals(
+            AssistantReply(
+                "C'est noté : le compteur affiche 148320 kilomètres.",
+                AssistantReply.Action.SetOdometer(148_320),
+            ),
+            reply("Vera, le compteur affiche cent quarante huit mille trois cent vingt"),
+        )
+        assertEquals(
+            AssistantReply.Action.SetOdometer(97_000),
+            reply("le compteur est à quatre vingt dix sept mille").action,
+        )
+        val noNumber = reply("le compteur affiche")
+        assertEquals(AssistantReply.Action.None, noNumber.action)
+        assertEquals(true, noNumber.text?.startsWith("Je n'ai pas compris le kilométrage"))
+    }
 }

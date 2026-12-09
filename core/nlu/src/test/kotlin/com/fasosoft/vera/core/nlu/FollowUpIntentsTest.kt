@@ -31,6 +31,8 @@ class FollowUpIntentsTest {
         "quand j'ai fait le plein" to (Intent.FUEL to "dernier"),
         "combien j'ai dépensé ce mois" to (Intent.FUEL to "depenses"),
         "véra dépenses de carburant" to (Intent.FUEL to "depenses"),
+        "vera le compteur affiche cent quarante huit mille" to (Intent.ODOMETER_SET to null),
+        "le compteur indique douze mille" to (Intent.ODOMETER_SET to null),
         "vera codes défaut" to (Intent.OBD to "codes"),
         "pourquoi le voyant moteur est allumé" to (Intent.OBD to "codes"),
         "quelle est la température du moteur" to (Intent.OBD to "temperature"),

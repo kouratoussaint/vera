@@ -1,12 +1,14 @@
 package com.fasosoft.vera.feature.assistant
 
 import com.fasosoft.vera.core.nlu.Command
+import com.fasosoft.vera.core.nlu.FrenchNumbers
 import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.core.nlu.IntentMatcher
 import com.fasosoft.vera.feature.assistant.trip.TalkSpeech
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpSpeech
 import com.fasosoft.vera.feature.followup.FuelSpeech
+import com.fasosoft.vera.feature.followup.odometerSet
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.obd.ObdSnapshot
@@ -44,6 +46,9 @@ data class AssistantReply(val text: String?, val action: Action = Action.None) {
         data class SetSpeedProfile(val profileId: String) : Action
 
         /** Noter un entretien fait le [date], au kilométrage estimé [km] s'il est connu. */
+        /** Nouveau relevé du compteur dicté par le conducteur (F17). */
+        data class SetOdometer(val km: Int) : Action
+
         /** Changer de thème (F14) : [themeId] « aurore », « carbone », « harmattan » ou « suivant ». */
         data class SetTheme(val themeId: String) : Action
 
@@ -74,7 +79,8 @@ class Assistant(
             Intent.DATE -> say(phrases.date.replace("{date}", greetings.dateWords(context.now.toLocalDate())))
             Intent.SPEED -> say(speedText(context))
             Intent.PROFILE -> profile(command.argument, context.speedSettings)
-            Intent.FOLLOW_UP, Intent.ODOMETER, Intent.MAINTENANCE_DONE, Intent.FUEL -> followUpReply(command, context)
+            Intent.FOLLOW_UP, Intent.ODOMETER, Intent.ODOMETER_SET, Intent.MAINTENANCE_DONE, Intent.FUEL ->
+                followUpReply(command, context)
             Intent.OBD, Intent.SMALL_TALK, Intent.THEME -> companion(command, context)
             Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
@@ -103,9 +109,22 @@ class Assistant(
     /** F08, F09 : suivi de la voiture. */
     private fun followUpReply(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
         Intent.FOLLOW_UP -> say(followUp.summary(context.followUp, context.now.toLocalDate()))
-        Intent.ODOMETER -> say(followUp.odometer(context.followUp.odometer))
+        Intent.ODOMETER, Intent.ODOMETER_SET -> odometer(command, context)
         Intent.FUEL -> say(fuelText(command.argument, context))
         else -> maintenanceDone(command.argument, context)
+    }
+
+    /**
+     * F17 : « le compteur affiche cent quarante-huit mille » enregistre le kilométrage ; une
+     * question sans nombre (« quel est le kilométrage ») donne le compteur estimé.
+     */
+    private fun odometer(command: Command, context: AssistantContext): AssistantReply {
+        val km = FrenchNumbers.parse(command.heard)?.takeIf { it in 1..MAX_ODOMETER_KM }?.toInt()
+        return when {
+            km != null -> AssistantReply(followUp.odometerSet(km), AssistantReply.Action.SetOdometer(km))
+            command.intent == Intent.ODOMETER_SET -> say(followUp.odometerSet(null))
+            else -> say(followUp.odometer(context.followUp.odometer))
+        }
     }
 
     /** F10 : consommation, dernier plein, dépenses du mois. */
@@ -145,6 +164,8 @@ class Assistant(
     }
 
     companion object {
+        private const val MAX_ODOMETER_KM = 2_000_000L
+
         /** Assemble l'assistant français avec toutes ses phrases. */
         fun french() = Assistant(
             IntentMatcher.loadFrench(),

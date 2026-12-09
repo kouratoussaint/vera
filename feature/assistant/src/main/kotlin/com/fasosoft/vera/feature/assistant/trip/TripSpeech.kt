@@ -1,5 +1,7 @@
 package com.fasosoft.vera.feature.assistant.trip
 
+import com.fasosoft.vera.feature.followup.FuelSpeech
+import com.fasosoft.vera.feature.followup.TripFuel
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -14,6 +16,8 @@ data class TalkPhrases(
     val heure: String,
     val heures: String,
     val causerie: Map<String, List<String>>,
+    val trajetCarburant: String,
+    val trajetCarburantCout: String,
 ) {
     companion object {
         private const val FRENCH_RESOURCE = "/assistant/causerie_fr.json"
@@ -29,14 +33,24 @@ data class TalkPhrases(
 
 /** Ce que Vera dit en fin de trajet, pour proposer une pause, et en petite conversation (F12). */
 class TalkSpeech(private val phrases: TalkPhrases) {
-    fun event(event: TripCompanion.Event, firstName: String): String = when (event) {
+    /** [fuel] : carburant du trajet, ajouté au bilan de fin de trajet quand il est connu (F26). */
+    fun event(event: TripCompanion.Event, firstName: String, fuel: TripFuel? = null): String = when (event) {
         is TripCompanion.Event.Break -> phrases.pause.replace("{duree}", duration(event.drivingMinutes))
         is TripCompanion.Event.Arrived -> {
             val template = if (firstName.isBlank()) phrases.finTrajet else phrases.finTrajetPrenom
-            template.replace("{prenom}", firstName.trim())
+            val summary = template.replace("{prenom}", firstName.trim())
                 .replace("{km}", event.km.toString())
                 .replace("{duree}", duration(event.minutes))
+            listOfNotNull(summary, fuel?.let(::fuelSentence)).joinToString(" ")
         }
+    }
+
+    private fun fuelSentence(fuel: TripFuel): String {
+        val liters = FuelSpeech.decimal(fuel.liters)
+        return fuel.amount?.let {
+            phrases.trajetCarburantCout.replace("{litres}", liters).replace("{montant}", it.toString())
+        }
+            ?: phrases.trajetCarburant.replace("{litres}", liters)
     }
 
     /** Une réplique du sujet [topic] ; [pick] choisit parmi les variantes (l'heure, par exemple). */
