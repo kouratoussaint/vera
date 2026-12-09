@@ -32,12 +32,14 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.ui.DrivingScreen
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.ThemeSettingsActivity
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
 import java.time.LocalDateTime
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -45,6 +47,7 @@ import kotlinx.coroutines.launch
 class MainActivity : VeraActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var preferences: VeraPreferences
+    private lateinit var driving: DrivingScreen
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private val speedPhrases by lazy { SpeedPhrases.loadFrench() }
 
@@ -68,6 +71,7 @@ class MainActivity : VeraActivity() {
         binding.firstName.setText(preferences.firstName)
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.talk.setOnClickListener { ListeningActivity.open(this) }
+        driving = DrivingScreen(binding.driving) { ListeningActivity.open(this) }
         binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
         binding.themeButton.text = getString(R.string.theme_card_button, getString(preferences.theme.label))
         binding.themeButton.setOnClickListener { startActivity(Intent(this, ThemeSettingsActivity::class.java)) }
@@ -106,7 +110,15 @@ class MainActivity : VeraActivity() {
                 launch {
                     combine(VeraState.speed, VeraState.speedSettings, ::Pair).collect { (live, settings) ->
                         showSpeed(live, settings)
+                        driving.render(live, settings, preferences.drivingMode)
                         showAlert(live, settings)
+                    }
+                }
+                // Sans nouvelle vitesse (GPS perdu), l'écran de conduite doit pouvoir se refermer
+                launch {
+                    while (true) {
+                        delay(DRIVING_CHECK_MS)
+                        driving.render(VeraState.speed.value, VeraState.speedSettings.value, preferences.drivingMode)
                     }
                 }
             }
@@ -228,6 +240,7 @@ class MainActivity : VeraActivity() {
     }
 
     private companion object {
+        const val DRIVING_CHECK_MS = 5_000L
         const val PERCENT = 100
     }
 }

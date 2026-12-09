@@ -315,6 +315,8 @@
     <string name="vehicle_imported">Fiche importée</string>
     <string name="vehicle_file_error">Fichier illisible ou impossible à écrire</string>
     <string name="cd_vehicle_qr">QR code de la fiche du véhicule</string>
+    <string name="driving_unit">km/h</string>
+    <string name="driving_hint">Écran de conduite : il disparaît quand la voiture est à l\'arrêt.</string>
     <string name="speed_from_obd">Vitesse lue par l\'OBD, le GPS ne capte pas</string>
 
     <plurals name="follow_up_days">
@@ -332,6 +334,11 @@
     <!-- Apparence (thèmes, ADR 0008) -->
     <string name="theme_title">Apparence</string>
     <string name="theme_spoken">Thème %1$s.</string>
+    <string name="day_night_title">Jour et nuit</string>
+    <string name="day_night_auto">Automatique</string>
+    <string name="day_night_night">Toujours nuit</string>
+    <string name="day_night_day">Toujours jour</string>
+    <string name="day_night_hint">Automatique : version claire du thème entre le lever et le coucher du soleil, calculés sans internet.</string>
     <string name="theme_subtitle">Choisis le style de Vera. Il s\'applique tout de suite à tous les écrans.</string>
     <string name="theme_aurore">Aurore</string>
     <string name="theme_aurore_description">Verre et lumière, cyan et violet sur fond de nuit.</string>

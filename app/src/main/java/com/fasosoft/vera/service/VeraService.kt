@@ -31,6 +31,7 @@ import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
 import java.time.LocalDate
@@ -179,10 +180,12 @@ class VeraService : Service() {
         }
     }
 
-    /** F12 : propose une pause après deux heures de route et salue la fin du trajet. */
+    /** F12 : propose une pause après deux heures de route et salue la fin du trajet ; F28 : jour et nuit. */
     private fun startTripCompanion() = scope.launch {
         while (true) {
             delay(TRIP_TICK_MS)
+            // F28 : passage au thème de jour ou de nuit au lever et au coucher du soleil
+            DayNight.refresh(this@VeraService)
             val speed = VeraState.speed.value.speedKmh?.toDouble()
             trip.onTick(SystemClock.elapsedRealtime(), speed)?.let {
                 voice.speak(talk.event(it, preferences.firstName))

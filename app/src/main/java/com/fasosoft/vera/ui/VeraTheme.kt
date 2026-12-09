@@ -6,19 +6,22 @@ import androidx.annotation.StyleRes
 import com.fasosoft.vera.R
 
 /**
- * Les trois apparences de Vera (ADR 0008). [AURORE] est le thème par défaut.
+ * Les trois apparences de Vera (ADR 0008), chacune en variante de nuit ([style]) et de jour
+ * ([dayStyle], F28). [AURORE] est le thème par défaut.
  *
  * Les couleurs d'aperçu servent seulement à l'écran « Apparence », qui montre chaque thème
  * avant de le choisir ; les écrans, eux, lisent les attributs du thème actif.
  */
 enum class VeraTheme(
     @StyleRes val style: Int,
+    @StyleRes val dayStyle: Int,
     @StringRes val label: Int,
     @StringRes val description: Int,
     val preview: Preview,
 ) {
     AURORE(
         R.style.Theme_Vera_Aurore,
+        R.style.Theme_Vera_Aurore_Jour,
         R.string.theme_aurore,
         R.string.theme_aurore_description,
         Preview(
@@ -31,6 +34,7 @@ enum class VeraTheme(
     ),
     CARBONE(
         R.style.Theme_Vera_Carbone,
+        R.style.Theme_Vera_Carbone_Jour,
         R.string.theme_carbone,
         R.string.theme_carbone_description,
         Preview(
@@ -43,6 +47,7 @@ enum class VeraTheme(
     ),
     HARMATTAN(
         R.style.Theme_Vera_Harmattan,
+        R.style.Theme_Vera_Harmattan_Jour,
         R.string.theme_harmattan,
         R.string.theme_harmattan_description,
         Preview(

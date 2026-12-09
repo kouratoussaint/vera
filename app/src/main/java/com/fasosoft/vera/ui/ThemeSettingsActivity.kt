@@ -34,6 +34,24 @@ class ThemeSettingsActivity : VeraActivity() {
             bind(card, theme, selected = theme == current)
             binding.choices.addView(card.root)
         }
+        showDayNight()
+    }
+
+    /** F28 : thème clair en journée, sombre la nuit, ou toujours l'un des deux. */
+    private fun showDayNight() {
+        val buttons = mapOf(
+            DayNightMode.AUTO to binding.dayNightAuto,
+            DayNightMode.NIGHT to binding.dayNightNight,
+            DayNightMode.DAY to binding.dayNightDay,
+        )
+        buttons.forEach { (mode, button) ->
+            button.isActivated = mode == preferences.dayNight
+            button.setOnClickListener {
+                preferences.dayNight = mode
+                buttons.forEach { (other, view) -> view.isActivated = other == mode }
+                DayNight.refresh(this)
+            }
+        }
     }
 
     private fun bind(card: ItemThemeChoiceBinding, theme: VeraTheme, selected: Boolean) {

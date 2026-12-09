@@ -359,6 +359,10 @@
     </LinearLayout>
 
     <include
+        android:id="@+id/driving"
+        layout="@layout/layout_driving" />
+
+    <include
         android:id="@+id/alert"
         layout="@layout/layout_speed_alert" />
 </FrameLayout>

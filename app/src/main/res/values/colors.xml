@@ -58,4 +58,51 @@
     <!-- Communes -->
     <color name="vera_ripple_dark">#33000000</color>
     <color name="vera_ripple_light">#33FFFFFF</color>
+
+    <!-- Variantes de jour (F28) : fonds clairs, mêmes rôles de couleur, contrastes pour le plein soleil -->
+    <color name="aurore_day_background">#EEF3FA</color>
+    <color name="aurore_day_surface">#FFFFFF</color>
+    <color name="aurore_day_track">#DCE4F0</color>
+    <color name="aurore_day_outline">#B8C4D8</color>
+    <color name="aurore_day_accent">#0E7490</color>
+    <color name="aurore_day_accent_soft">#240E7490</color>
+    <color name="aurore_day_accent_faint">#0D0E7490</color>
+    <color name="aurore_day_accent_ring">#590E7490</color>
+    <color name="aurore_day_on_accent">#FFFFFF</color>
+    <color name="aurore_day_text">#0B1220</color>
+    <color name="aurore_day_text_secondary">#4A5675</color>
+    <color name="aurore_day_positive">#0E7490</color>
+    <color name="aurore_day_warning">#B45309</color>
+    <color name="aurore_day_danger">#DC2626</color>
+    <color name="aurore_day_danger_soft">#14DC2626</color>
+    <color name="carbone_day_background">#F4F4F2</color>
+    <color name="carbone_day_surface">#FFFFFF</color>
+    <color name="carbone_day_track">#E4E4E1</color>
+    <color name="carbone_day_outline">#C9C9C4</color>
+    <color name="carbone_day_accent">#B45309</color>
+    <color name="carbone_day_accent_soft">#26B45309</color>
+    <color name="carbone_day_accent_faint">#0DB45309</color>
+    <color name="carbone_day_accent_ring">#59B45309</color>
+    <color name="carbone_day_on_accent">#FFFFFF</color>
+    <color name="carbone_day_text">#0A0A0A</color>
+    <color name="carbone_day_text_secondary">#52525B</color>
+    <color name="carbone_day_positive">#15803D</color>
+    <color name="carbone_day_warning">#A16207</color>
+    <color name="carbone_day_danger">#DC2626</color>
+    <color name="carbone_day_danger_soft">#14DC2626</color>
+    <color name="harmattan_day_background">#F6EDDF</color>
+    <color name="harmattan_day_surface">#FFF9F0</color>
+    <color name="harmattan_day_track">#EADBC4</color>
+    <color name="harmattan_day_outline">#D3BC9A</color>
+    <color name="harmattan_day_accent">#B4492A</color>
+    <color name="harmattan_day_accent_soft">#29B4492A</color>
+    <color name="harmattan_day_accent_faint">#0DB4492A</color>
+    <color name="harmattan_day_accent_ring">#59B4492A</color>
+    <color name="harmattan_day_on_accent">#FFFFFF</color>
+    <color name="harmattan_day_text">#2A1C12</color>
+    <color name="harmattan_day_text_secondary">#6B5440</color>
+    <color name="harmattan_day_positive">#2F7D4A</color>
+    <color name="harmattan_day_warning">#A86F12</color>
+    <color name="harmattan_day_danger">#C8322A</color>
+    <color name="harmattan_day_danger_soft">#14C8322A</color>
 </resources>

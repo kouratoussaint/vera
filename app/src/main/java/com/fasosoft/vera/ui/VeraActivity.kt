@@ -7,23 +7,30 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.service.VeraState
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
- * Base des écrans de Vera : applique le thème choisi avant de dessiner l'écran, et redessine
- * l'écran quand le thème change, que ce soit depuis « Apparence », à la voix, ou pendant qu'il
- * était en arrière-plan.
+ * Base des écrans de Vera : applique le thème choisi, dans sa variante de jour ou de nuit (F28),
+ * avant de dessiner l'écran, et redessine l'écran dès que l'un ou l'autre change, y compris
+ * pendant qu'il était en arrière-plan.
  */
 abstract class VeraActivity : ComponentActivity() {
     private var appliedTheme: VeraTheme = VeraTheme.DEFAULT
+    private var appliedDay = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        DayNight.refresh(this)
         appliedTheme = VeraPreferences(this).theme
-        setTheme(appliedTheme.style)
+        appliedDay = DayNight.isDay.value
+        setTheme(if (appliedDay) appliedTheme.dayStyle else appliedTheme.style)
         super.onCreate(savedInstanceState)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                VeraState.theme.collect { if (it != appliedTheme) recreate() }
+                DayNight.refresh(this@VeraActivity)
+                combine(VeraState.theme, DayNight.isDay, ::Pair).collect { (theme, day) ->
+                    if (theme != appliedTheme || day != appliedDay) recreate()
+                }
             }
         }
     }
