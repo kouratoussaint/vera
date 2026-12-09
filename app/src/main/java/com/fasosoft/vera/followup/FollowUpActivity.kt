@@ -1,0 +1,111 @@
+package com.fasosoft.vera.followup
+
+import android.os.Bundle
+import android.view.KeyEvent
+import androidx.activity.ComponentActivity
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.fasosoft.vera.R
+import com.fasosoft.vera.data.followup.FollowUpSnapshot
+import com.fasosoft.vera.databinding.ActivityFollowUpBinding
+import com.fasosoft.vera.databinding.ItemDeadlineBinding
+import com.fasosoft.vera.databinding.ItemFollowUpTaskBinding
+import com.fasosoft.vera.feature.followup.FollowUpPlanner
+import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.listening.VoiceKeys
+import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.ui.NavRail
+import java.time.LocalDate
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
+
+/**
+ * Suivi de la voiture (F08, F09) : compteur estimé, échéances, entretiens et carnet.
+ * Tout se règle ici à l'arrêt ; en roulant, Vera rappelle et note à la voix.
+ */
+class FollowUpActivity : ComponentActivity() {
+    private lateinit var binding: ActivityFollowUpBinding
+    private val texts by lazy { FollowUpTexts(this) }
+    private val dialogs by lazy { FollowUpDialogs(this, texts) }
+    private val repository get() = VeraState.followUp
+    private val taskRows = mutableMapOf<String, ItemFollowUpTaskBinding>()
+    private val deadlineRows = mutableMapOf<String, ItemDeadlineBinding>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityFollowUpBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        NavRail.bind(this, binding.rail, NavRail.Destination.FOLLOW_UP)
+        binding.odometerEdit.setOnClickListener {
+            dialogs.odometer(repository.snapshot.value?.followUp?.odometer?.estimateKm) { km ->
+                repository.setOdometer(km, LocalDate.now())
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { repository.snapshot.filterNotNull().collect(::render) }
+                launch { repository.log.collect { binding.log.text = texts.log(it) } }
+            }
+        }
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (VoiceKeys.isVoiceKey(keyCode)) {
+            ListeningActivity.open(this)
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    private fun render(snapshot: FollowUpSnapshot) {
+        val followUp = snapshot.followUp
+        val today = LocalDate.now()
+        binding.odometer.text = texts.odometer(followUp.odometer)
+        binding.odometerDetail.text = texts.odometerDetail(followUp.odometer)
+
+        FollowUpPlanner.deadlines(followUp, today).forEach { status ->
+            val row = deadlineRows.getOrPut(status.deadline.id) { deadlineRow(status.deadline.name) }
+            row.name.text = status.deadline.name
+            texts.deadline(status).let { (text, color) ->
+                row.status.text = text
+                row.status.setTextColor(ContextCompat.getColor(this, color))
+            }
+            row.date.setOnClickListener {
+                dialogs.date(status.deadline.dueDate) { repository.setDeadline(status.deadline.id, it) }
+            }
+        }
+
+        FollowUpPlanner.tasks(followUp, today).forEach { status ->
+            val task = status.task
+            val row = taskRows.getOrPut(task.id) { taskRow(task.name) }
+            row.name.text = task.name
+            row.interval.text = texts.interval(task)
+            texts.task(status).let { (text, color) ->
+                row.status.text = text
+                row.status.setTextColor(ContextCompat.getColor(this, color))
+            }
+            row.done.setOnClickListener {
+                val km = followUp.odometer.estimateKm
+                dialogs.confirmDone(task, km) { repository.recordDone(task.id, km, LocalDate.now()) }
+            }
+            row.edit.setOnClickListener { dialogs.task(task, repository::updateTask) }
+        }
+    }
+
+    private fun taskRow(name: String): ItemFollowUpTaskBinding {
+        val row = ItemFollowUpTaskBinding.inflate(layoutInflater, binding.tasks, false)
+        row.done.contentDescription = getString(R.string.cd_task_done, name)
+        row.edit.contentDescription = getString(R.string.cd_task_edit, name)
+        binding.tasks.addView(row.root)
+        return row
+    }
+
+    private fun deadlineRow(name: String): ItemDeadlineBinding {
+        val row = ItemDeadlineBinding.inflate(layoutInflater, binding.deadlines, false)
+        row.date.contentDescription = getString(R.string.cd_deadline_date, name)
+        binding.deadlines.addView(row.root)
+        return row
+    }
+}

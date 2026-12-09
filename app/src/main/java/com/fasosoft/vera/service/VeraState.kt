@@ -5,8 +5,12 @@ import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.SpeedSettingsStore
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.data.followup.FollowUpRepository
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,6 +51,10 @@ object VeraState {
     private val engine = MutableStateFlow<String?>(null)
     private lateinit var preferences: VeraPreferences
     private lateinit var channel: MutableStateFlow<AudioChannel>
+
+    /** Suivi de la voiture : entretiens, échéances, compteur (v0.5). */
+    lateinit var followUp: FollowUpRepository
+        private set
     private lateinit var store: SpeedSettingsStore
     private lateinit var settings: MutableStateFlow<SpeedSettings>
 
@@ -69,6 +77,7 @@ object VeraState {
         store = SpeedSettingsStore(context)
         preferences = VeraPreferences(context)
         channel = MutableStateFlow(preferences.audioChannel)
+        followUp = FollowUpRepository(context, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
         settings = MutableStateFlow(store.load(SpeedPhrases.loadFrench()))
     }
 

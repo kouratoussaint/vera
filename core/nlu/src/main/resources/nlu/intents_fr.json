@@ -29,6 +29,44 @@
       "phrases": ["mode autoroute", "profil autoroute", "passe en mode autoroute", "sur l'autoroute"]
     },
     {
+      "intention": "FOLLOW_UP",
+      "phrases": ["prochain entretien", "mes entretiens", "mes échéances", "mes rappels", "quoi faire sur la voiture", "qu'est-ce qu'il faut faire sur la voiture", "suivi de la voiture", "entretien de la voiture"]
+    },
+    {
+      "intention": "ODOMETER",
+      "phrases": ["kilométrage", "mon kilométrage", "combien de kilomètres", "le compteur", "quel est le kilométrage"]
+    },
+    {
+      "intention": "MAINTENANCE_DONE",
+      "argument": "vidange",
+      "phrases": ["vidange faite", "vidange fait", "j'ai fait la vidange", "la vidange est faite"]
+    },
+    {
+      "intention": "MAINTENANCE_DONE",
+      "argument": "filtre-air",
+      "phrases": ["filtre à air changé", "j'ai changé le filtre à air"]
+    },
+    {
+      "intention": "MAINTENANCE_DONE",
+      "argument": "plaquettes",
+      "phrases": ["plaquettes changées", "plaquettes de frein changées", "j'ai changé les plaquettes"]
+    },
+    {
+      "intention": "MAINTENANCE_DONE",
+      "argument": "pneus",
+      "phrases": ["pneus changés", "j'ai changé les pneus"]
+    },
+    {
+      "intention": "MAINTENANCE_DONE",
+      "argument": "courroie",
+      "phrases": ["courroie changée", "courroie de distribution changée", "j'ai changé la courroie"]
+    },
+    {
+      "intention": "MAINTENANCE_DONE",
+      "argument": "refroidissement",
+      "phrases": ["liquide de refroidissement changé", "j'ai changé le liquide de refroidissement"]
+    },
+    {
       "intention": "REPEAT",
       "phrases": ["répète", "tu peux répéter", "répéter", "redis", "pardon"]
     },

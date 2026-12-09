@@ -6,6 +6,7 @@ import java.util.zip.ZipInputStream
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
 }
 
 val veraVersionName = providers.gradleProperty("vera.versionName").get()
@@ -79,12 +80,21 @@ android {
     }
 }
 
+// Schémas de la base Room versionnés : base des migrations futures
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(project(":core:nlu"))
     implementation(project(":core:voice"))
     implementation(project(":feature:greeting"))
     implementation(project(":feature:speed"))
     implementation(project(":feature:assistant"))
+    implementation(project(":feature:followup"))
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

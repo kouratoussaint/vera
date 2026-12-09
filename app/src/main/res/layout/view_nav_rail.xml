@@ -32,4 +32,13 @@
         android:layout_marginTop="8dp"
         android:drawableTop="@drawable/ic_nav_speed"
         android:text="@string/nav_speed" />
+
+    <Button
+        android:id="@+id/navFollowUp"
+        style="@style/Widget.Vera.NavItem"
+        android:layout_width="96dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:drawableTop="@drawable/ic_nav_follow_up"
+        android:text="@string/nav_follow_up" />
 </LinearLayout>

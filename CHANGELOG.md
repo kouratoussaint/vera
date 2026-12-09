@@ -4,6 +4,19 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.5.0] — Suivi
+
+### Ajouté
+
+- Écran « Suivi » (F08, F09), dans la barre latérale : compteur, échéances, entretiens et carnet.
+- Compteur estimé : le conducteur saisit le kilométrage du tableau de bord, Vera le fait avancer avec la distance mesurée par le GPS (arrêts, sauts et pertes de signal ignorés). Aucune position n'est gardée.
+- Entretiens par défaut, intervalles modifiables : vidange (5 000 km ou 6 mois), filtre à air, plaquettes de frein, pneus, courroie de distribution, liquide de refroidissement. « Régler » indique les intervalles et la dernière fois ; « Fait » note l'entretien au carnet.
+- Échéances : assurance et visite technique, avec leur date limite.
+- Rappels au démarrage, après la salutation : au plus deux, chacun au plus une fois par jour, à 500 km ou 15 jours de l'échéance, puis tant qu'elle est dépassée.
+- Commandes vocales : « prochain entretien », « mes échéances », « kilométrage », « vidange faite », « plaquettes changées », « pneus changés »…
+- Base locale Room (ADR 0006), avec son schéma versionné dans `app/schemas`.
+- Scénario de test de trois semaines : rappels au bon kilométrage et à la bonne date (critère de la v0.5).
+
 ## [0.4.1] — Son
 
 ### Corrigé

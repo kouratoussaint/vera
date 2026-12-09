@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_name" translatable="false">Vera</string>
     <string name="version_label">Version %1$s</string>
 
     <!-- Navigation -->
     <string name="nav_home">Accueil</string>
     <string name="nav_speed">Vitesse</string>
+    <string name="nav_follow_up">Suivi</string>
 
     <!-- Voix -->
     <string name="voice_title">Voix de Vera</string>
@@ -105,4 +106,64 @@
     <string name="cd_activate_profile">Activer le profil %1$s</string>
 
     <string name="notification_channel">Vera active</string>
+
+    <!-- Suivi de la voiture -->
+    <string name="follow_up_title">Suivi de la voiture</string>
+    <string name="follow_up_odometer">Compteur</string>
+    <string name="follow_up_odometer_unknown">Non renseigné</string>
+    <string name="follow_up_odometer_value">%1$s km</string>
+    <string name="follow_up_odometer_detail">Relevé du %1$s : %2$s km, puis %3$s km mesurés par le GPS.</string>
+    <string name="follow_up_odometer_hint">Indique le kilométrage du tableau de bord : Vera le fera avancer avec le GPS.</string>
+    <string name="follow_up_odometer_edit">Corriger le compteur</string>
+    <string name="follow_up_odometer_dialog">Kilométrage au tableau de bord</string>
+    <string name="follow_up_odometer_example">Par exemple 45000</string>
+    <string name="follow_up_deadlines">Échéances</string>
+    <string name="follow_up_maintenance">Entretien</string>
+    <string name="follow_up_log">Carnet</string>
+    <string name="follow_up_log_empty">Aucun entretien noté pour l\'instant.</string>
+    <string name="follow_up_log_line">%1$s · %2$s · %3$s</string>
+    <string name="follow_up_km_unknown">km inconnu</string>
+    <string name="follow_up_done">Fait</string>
+    <string name="follow_up_edit">Régler</string>
+    <string name="follow_up_set_date">Date</string>
+    <string name="follow_up_every_km_months">Tous les %1$s km ou %2$s</string>
+    <string name="follow_up_every_km">Tous les %1$s km</string>
+    <string name="follow_up_every_months">Tous les %1$s</string>
+    <string name="follow_up_every_none">Intervalle non réglé</string>
+    <string name="follow_up_task_unknown">Touche « Régler » pour indiquer la dernière fois.</string>
+    <string name="follow_up_task_next">Prochain %1$s</string>
+    <string name="follow_up_task_due">À faire maintenant : prévu %1$s</string>
+    <string name="follow_up_at_km">à %1$s km</string>
+    <string name="follow_up_on_date">le %1$s</string>
+    <string name="follow_up_or">ou</string>
+    <string name="follow_up_deadline_unknown">Date non renseignée</string>
+    <string name="follow_up_deadline_ok">Expire le %1$s</string>
+    <string name="follow_up_deadline_soon">Expire le %1$s, dans %2$s</string>
+    <string name="follow_up_deadline_today">Expire aujourd\'hui</string>
+    <string name="follow_up_deadline_expired">Expirée depuis le %1$s</string>
+    <string name="follow_up_done_confirm_km">Noter « %1$s » fait aujourd\'hui, à %2$s km ?</string>
+    <string name="follow_up_done_confirm">Noter « %1$s » fait aujourd\'hui ?</string>
+    <string name="follow_up_record">Noter</string>
+    <string name="follow_up_save">Enregistrer</string>
+    <string name="follow_up_cancel">Annuler</string>
+    <string name="follow_up_interval_km">Tous les … km</string>
+    <string name="follow_up_interval_months">Tous les … mois</string>
+    <string name="follow_up_last_km">Dernière fois à … km</string>
+    <string name="follow_up_last_date">Dernière fois le %1$s</string>
+    <string name="follow_up_last_date_unknown">Dernière fois : choisir la date</string>
+    <string name="cd_task_done">%1$s : noter comme fait</string>
+    <string name="cd_task_edit">%1$s : régler</string>
+    <string name="cd_deadline_date">%1$s : choisir la date</string>
+
+    <plurals name="follow_up_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="many">%d jours</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+
+    <plurals name="follow_up_months">
+        <item quantity="one">%d mois</item>
+        <item quantity="many">%d mois</item>
+        <item quantity="other">%d mois</item>
+    </plurals>
 </resources>
