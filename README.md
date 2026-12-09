@@ -14,7 +14,7 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
 
-> **Statut : v0.0, squelette du projet.** L'application s'installe et affiche son identité visuelle ; les fonctions arrivent version par version.
+> **Statut : v0.1, accueil.** Vera démarre avec l'appareil et salue le conducteur à voix haute selon l'heure. Les fonctions suivantes arrivent version par version.
 
 ## Feuille de route
 
@@ -43,7 +43,9 @@ cd vera
 ./gradlew installDebug                  # installation sur l'appareil branché en USB
 ```
 
-Le développement se fait sur téléphone (en paysage) ; chaque version est validée sur autoradio avant sa sortie. Pour tester l'alerte de vitesse sans rouler, utilise une application de position fictive (options pour les développeurs).
+Le développement se fait sur téléphone (en paysage) ; chaque version est validée sur autoradio avant sa sortie.
+
+Vera parle avec le moteur de synthèse vocale de l'appareil : installe une voix française hors ligne (par exemple « Services vocaux Google », puis télécharger la voix française) si l'écran d'accueil affiche « Voix française absente ». Pour tester l'alerte de vitesse sans rouler, utilise une application de position fictive (options pour les développeurs).
 
 Avant chaque pull request, lance les mêmes vérifications que la CI :
 
@@ -60,11 +62,12 @@ vera/
 ├── app/            application Android (écrans, service, ressources)
 ├── core/nlu/       compréhension des phrases (Kotlin pur, testé)
 ├── core/voice/     voix : synthèse, reconnaissance, mot de réveil
+├── feature/greeting/ salutation selon l'heure (Kotlin pur, testé)
 ├── config/detekt/  règles d'analyse statique
 └── docs/           cahier des charges, décisions (adr/), identité visuelle (brand/)
 ```
 
-Les modules `core:data` et `feature:*` sont ajoutés quand leur version arrive.
+Les autres modules (`core:data`, `feature:speed`…) sont ajoutés quand leur version arrive.
 
 ## Contribuer
 

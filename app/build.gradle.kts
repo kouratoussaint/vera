@@ -70,5 +70,9 @@ android {
 dependencies {
     implementation(project(":core:nlu"))
     implementation(project(":core:voice"))
+    implementation(project(":feature:greeting"))
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.kotlinx.coroutines.android)
 }

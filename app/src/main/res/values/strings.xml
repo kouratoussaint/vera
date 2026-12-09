@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Vera</string>
-    <string name="version_label">Version %1$s · squelette du projet</string>
+    <string name="version_label">Version %1$s</string>
+
+    <string name="voice_title">Voix de Vera</string>
+    <string name="voice_starting">Démarrage de la voix…</string>
+    <string name="voice_ready">Prête à parler</string>
+    <string name="voice_missing_french">Voix française absente</string>
+    <string name="voice_no_engine">Aucun moteur vocal sur l\'appareil</string>
+    <string name="voice_settings">Réglages de la voix</string>
+    <string name="voice_install">Installer la voix française</string>
+
+    <string name="first_name_title">Ton prénom</string>
+    <string name="first_name_hint">Ex. : Awa</string>
+    <string name="first_name_save">Enregistrer</string>
+    <string name="first_name_saved">Prénom enregistré</string>
+
+    <string name="greet_now">Écouter la salutation</string>
+
+    <string name="notification_channel">Vera active</string>
 </resources>
