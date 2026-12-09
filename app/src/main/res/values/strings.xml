@@ -3,6 +3,11 @@
     <string name="app_name" translatable="false">Vera</string>
     <string name="version_label">Version %1$s</string>
 
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_speed">Vitesse</string>
+
+    <!-- Voix -->
     <string name="voice_title">Voix de Vera</string>
     <string name="voice_starting">Démarrage de la voix…</string>
     <string name="voice_ready">Prête à parler</string>
@@ -11,12 +16,50 @@
     <string name="voice_settings">Réglages de la voix</string>
     <string name="voice_install">Installer la voix française</string>
 
+    <!-- Prénom -->
     <string name="first_name_title">Ton prénom</string>
     <string name="first_name_hint">Ex. : Awa</string>
     <string name="first_name_save">Enregistrer</string>
     <string name="first_name_saved">Prénom enregistré</string>
 
     <string name="greet_now">Écouter la salutation</string>
+
+    <!-- Vitesse sur l'accueil -->
+    <string name="speed_title">Vitesse</string>
+    <string name="speed_unit">km/h</string>
+    <string name="speed_no_value" translatable="false">—</string>
+    <string name="speed_limit">Limite %1$d km/h</string>
+    <string name="speed_profile_chip">Profil %1$s · %2$d</string>
+    <string name="speed_searching">Recherche du GPS…</string>
+    <string name="speed_gps_disabled">GPS désactivé</string>
+    <string name="speed_no_permission">Localisation non autorisée</string>
+    <string name="speed_alerts_off">Alertes de vitesse désactivées</string>
+    <string name="speed_allow_location">Autoriser la localisation</string>
+    <string name="speed_allow_background">Autoriser « Toujours » (démarrage auto)</string>
+    <string name="speed_enable_gps">Activer le GPS</string>
+
+    <!-- Alerte -->
+    <string name="alert_slow_down">Ralentis</string>
+    <string name="alert_limit">Limite %1$d km/h · profil %2$s</string>
+    <string name="alert_quote">Vera : « %1$s »</string>
+    <string name="alert_change_profile">Changer de profil</string>
+
+    <!-- Réglages de vitesse -->
+    <string name="settings_title">Alertes de vitesse</string>
+    <string name="settings_enabled">Activées</string>
+    <string name="settings_profiles">Profils · touche une carte pour l\'activer</string>
+    <string name="settings_trigger">Déclenchement de l\'alerte</string>
+    <string name="settings_active">ACTIF</string>
+    <string name="settings_tolerance">Tolérance</string>
+    <string name="settings_delay">Délai avant alerte</string>
+    <string name="settings_reminder">Rappel</string>
+    <string name="value_tolerance">+%1$d km/h</string>
+    <string name="value_seconds">%1$d s</string>
+    <string name="stepper_minus" translatable="false">−</string>
+    <string name="stepper_plus" translatable="false">+</string>
+    <string name="cd_minus">Diminuer : %1$s</string>
+    <string name="cd_plus">Augmenter : %1$s</string>
+    <string name="cd_activate_profile">Activer le profil %1$s</string>
 
     <string name="notification_channel">Vera active</string>
 </resources>

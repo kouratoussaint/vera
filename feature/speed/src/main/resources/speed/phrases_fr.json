@@ -1,0 +1,10 @@
+{
+  "alerte": "Attention, {vitesse} pour une limite de {limite}.",
+  "changementProfil": "Mode {profil} : limite à {limite}.",
+  "profilsParDefaut": [
+    { "id": "ville", "name": "Ville", "limitKmh": 50 },
+    { "id": "route", "name": "Route", "limitKmh": 90 },
+    { "id": "autoroute", "name": "Autoroute", "limitKmh": 110 }
+  ],
+  "profilActifParDefaut": "route"
+}

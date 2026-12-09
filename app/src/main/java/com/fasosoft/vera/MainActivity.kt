@@ -1,13 +1,13 @@
 package com.fasosoft.vera
 
 import android.Manifest
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
+import android.view.View
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -20,45 +20,73 @@ import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityMainBinding
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
+import com.fasosoft.vera.feature.speed.SpeedPhrases
+import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.service.GpsStatus
+import com.fasosoft.vera.service.LiveSpeed
+import com.fasosoft.vera.service.LocationPermissions
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
+import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.SystemScreens
 import java.time.LocalDateTime
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
-/** Écran d'accueil de la v0.1 : salutation, heure, état de la voix et prénom. */
+/** Écran d'accueil : salutation, heure, vitesse en direct, état de la voix, prénom et alerte. */
 class MainActivity : ComponentActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var preferences: VeraPreferences
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
+    private val speedPhrases by lazy { SpeedPhrases.loadFrench() }
 
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    private val locationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { VeraService.start(this) }
+    private val backgroundLocationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { VeraService.start(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         preferences = VeraPreferences(this)
+        NavRail.bind(this, binding.rail, NavRail.Destination.HOME)
 
         binding.firstName.setText(preferences.firstName)
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.greetNow.setOnClickListener { VeraService.start(this, greetNow = true) }
+        binding.speedProfile.setOnClickListener { nextProfile() }
+        binding.alert.alertChangeProfile.setOnClickListener { nextProfile() }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
 
-        askNotificationPermission()
+        SystemScreens.askNotifications(this, notificationPermission)
+        if (!LocationPermissions.hasPrecise(this)) locationPermission.launch(LocationPermissions.FOREGROUND)
         VeraService.start(this)
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                VeraState.voice.collect(::showVoiceStatus)
-            }
-        }
+        observeState()
     }
 
     override fun onResume() {
         super.onResume()
         refreshHeader()
     }
+
+    private fun observeState() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { VeraState.voice.collect(::showVoiceStatus) }
+                launch {
+                    combine(VeraState.speed, VeraState.speedSettings, ::Pair).collect { (live, settings) ->
+                        showSpeed(live, settings)
+                        showAlert(live, settings)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun nextProfile() = VeraState.updateSpeedSettings(SpeedSettings::withNextProfile)
 
     private fun refreshHeader() {
         val now = LocalDateTime.now()
@@ -72,40 +100,84 @@ class MainActivity : ComponentActivity() {
         Toast.makeText(this, R.string.first_name_saved, Toast.LENGTH_SHORT).show()
     }
 
+    // --- Vitesse ---
+
+    private fun showSpeed(live: LiveSpeed, settings: SpeedSettings) {
+        val profile = settings.activeProfile
+        binding.speedProfile.text = getString(R.string.speed_profile_chip, profile.name, profile.limitKmh)
+        binding.speedLimit.text = getString(R.string.speed_limit, profile.limitKmh)
+        binding.speedValue.text = live.speedKmh?.toString() ?: getString(R.string.speed_no_value)
+
+        val speed = live.speedKmh ?: 0
+        binding.speedBar.progress = (speed * PERCENT / profile.limitKmh).coerceAtMost(PERCENT)
+        val barColor = when {
+            speed > profile.limitKmh + settings.toleranceKmh -> R.color.vera_red
+            speed > profile.limitKmh -> R.color.vera_amber
+            else -> R.color.vera_cyan
+        }
+        binding.speedBar.progressTintList = ColorStateList.valueOf(ContextCompat.getColor(this, barColor))
+
+        val status = when {
+            live.gps == GpsStatus.NO_PERMISSION -> R.string.speed_no_permission
+            live.gps == GpsStatus.DISABLED -> R.string.speed_gps_disabled
+            live.gps == GpsStatus.SEARCHING -> R.string.speed_searching
+            !settings.enabled -> R.string.speed_alerts_off
+            else -> null
+        }
+        binding.speedStatus.visibility = if (status == null) View.GONE else View.VISIBLE
+        status?.let(binding.speedStatus::setText)
+        showSpeedAction(live.gps)
+    }
+
+    private fun showSpeedAction(gps: GpsStatus) {
+        val action: Pair<Int, () -> Unit>? = when {
+            gps == GpsStatus.NO_PERMISSION ->
+                R.string.speed_allow_location to { locationPermission.launch(LocationPermissions.FOREGROUND) }
+            gps == GpsStatus.DISABLED ->
+                R.string.speed_enable_gps to
+                    { SystemScreens.open(this, Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }
+            !LocationPermissions.hasBackground(this) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ->
+                R.string.speed_allow_background to {
+                    backgroundLocationPermission.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+                }
+            else -> null
+        }
+        binding.speedAction.visibility = if (action == null) View.GONE else View.VISIBLE
+        action?.let { (label, onClick) ->
+            binding.speedAction.setText(label)
+            binding.speedAction.setOnClickListener { onClick() }
+        }
+    }
+
+    private fun showAlert(live: LiveSpeed, settings: SpeedSettings) {
+        val speed = live.speedKmh
+        val visible = live.alerting && settings.enabled && speed != null
+        binding.alert.root.visibility = if (visible) View.VISIBLE else View.GONE
+        if (!visible || speed == null) return
+        val profile = settings.activeProfile
+        binding.alert.alertSpeed.text = speed.toString()
+        binding.alert.alertLimit.text = getString(R.string.alert_limit, profile.limitKmh, profile.name)
+        binding.alert.alertQuote.text = getString(R.string.alert_quote, speedPhrases.alert(speed, profile.limitKmh))
+    }
+
+    // --- Voix ---
+
     private fun showVoiceStatus(status: VoiceStatus) {
         binding.voiceStatus.setText(status.label())
         val color = if (status == VoiceStatus.READY) R.color.vera_cyan else R.color.vera_amber
         binding.voiceStatus.setTextColor(ContextCompat.getColor(this, color))
-        when (status) {
-            VoiceStatus.MISSING_FRENCH_VOICE -> {
-                binding.voiceAction.setText(R.string.voice_install)
-                binding.voiceAction.setOnClickListener { open(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)) }
+        if (status == VoiceStatus.MISSING_FRENCH_VOICE) {
+            binding.voiceAction.setText(R.string.voice_install)
+            binding.voiceAction.setOnClickListener {
+                SystemScreens.open(this, Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
             }
-            else -> {
-                binding.voiceAction.setText(R.string.voice_settings)
-                binding.voiceAction.setOnClickListener { open(Intent(TTS_SETTINGS)) }
-            }
-        }
-    }
-
-    private fun open(intent: Intent) {
-        try {
-            startActivity(intent)
-        } catch (_: ActivityNotFoundException) {
-            startActivity(Intent(Settings.ACTION_SETTINGS))
-        }
-    }
-
-    private fun askNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            binding.voiceAction.setText(R.string.voice_settings)
+            binding.voiceAction.setOnClickListener { SystemScreens.open(this, Intent(SystemScreens.TTS_SETTINGS)) }
         }
     }
 
     private companion object {
-        const val TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
+        const val PERCENT = 100
     }
 }
