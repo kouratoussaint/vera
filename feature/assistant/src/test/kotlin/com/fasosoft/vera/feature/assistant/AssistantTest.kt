@@ -68,6 +68,17 @@ class AssistantTest {
     }
 
     @Test
+    fun `fin de la conversation`() {
+        listOf("c'est terminé", "Vera, c'est fini", "merci c'est tout", "au revoir").forEach { heard ->
+            val end = reply(heard)
+            assertEquals(heard, AssistantReply.Action.EndConversation, end.action)
+            assertEquals("D'accord. Dis « Vera » si tu as besoin de moi.", end.text)
+        }
+        // « merci » seul reste un remerciement : la conversation continue
+        assertEquals(AssistantReply.Action.None, reply("merci").action)
+    }
+
+    @Test
     fun `politesse, aide et phrase inconnue`() {
         assertEquals("Bonsoir Awa !", reply("bonsoir Vera").text)
         assertEquals("Avec plaisir.", reply("merci").text)

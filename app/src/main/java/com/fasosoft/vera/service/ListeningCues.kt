@@ -34,6 +34,14 @@ class ListeningCues(context: Context) {
         handler.postDelayed({ tone.release() }, BEEP_MS * 2L)
     }
 
+    /** Tour suivant d'une conversation : un signal plus court et plus doux que l'ouverture. */
+    fun turn() {
+        audio.requestAudioFocus(focusRequest)
+        val tone = ToneGenerator(VeraState.audioChannel.value.stream, TURN_VOLUME)
+        tone.startTone(ToneGenerator.TONE_PROP_BEEP, TURN_MS)
+        handler.postDelayed({ tone.release() }, TURN_MS * 2L)
+    }
+
     fun end() {
         audio.abandonAudioFocusRequest(focusRequest)
     }
@@ -41,5 +49,7 @@ class ListeningCues(context: Context) {
     private companion object {
         const val BEEP_VOLUME = 80
         const val BEEP_MS = 120
+        const val TURN_VOLUME = 45
+        const val TURN_MS = 70
     }
 }

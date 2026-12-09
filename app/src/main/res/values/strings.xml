@@ -768,4 +768,10 @@
     <string name="settings_hub_launcher">Écran d\'accueil de l\'autoradio</string>
     <string name="settings_hub_launcher_on">Vera est l\'écran d\'accueil. Touche pour le personnaliser.</string>
     <string name="settings_hub_launcher_off">Le lanceur d\'origine reste en place. Touche pour utiliser Vera.</string>
+    <!-- Conversation à la voix (v0.15) -->
+    <string name="conversation_asleep">Je me mets en veille. Dis « Vera » si tu as besoin de moi.</string>
+    <string name="conversation_end">Terminer</string>
+    <string name="conversation_answering">Vera répond…</string>
+    <string name="conversation_hint">Parle quand tu veux. Dis « c\'est terminé » pour finir.</string>
+    <string name="conversation_reply">Vera : %1$s</string>
 </resources>

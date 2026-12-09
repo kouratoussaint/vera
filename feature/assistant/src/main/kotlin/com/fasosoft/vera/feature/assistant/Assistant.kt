@@ -54,8 +54,11 @@ data class AssistantReply(val text: String?, val action: Action = Action.None) {
     sealed interface Action {
         data object None : Action
 
-        /** Couper immédiatement la parole (« Vera, tais-toi »). */
+        /** Couper immédiatement la parole (« Vera, tais-toi ») ; la conversation continue. */
         data object Stop : Action
+
+        /** Fin de la conversation (« c'est terminé ») : [text] prend congé, puis Vera arrête d'écouter. */
+        data object EndConversation : Action
 
         /** Activer un profil de vitesse ; [text] confirme la nouvelle limite. */
         data class SetSpeedProfile(val profileId: String) : Action
@@ -106,6 +109,7 @@ class Assistant(
             Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
             Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
+            Intent.END -> AssistantReply(phrases.fin, AssistantReply.Action.EndConversation)
             Intent.HELP -> say(phrases.aide)
             Intent.UNKNOWN -> say(phrases.inconnu)
         }
@@ -230,6 +234,7 @@ data class AssistantPhrases(
     val salutation: String,
     val merci: String,
     val inconnu: String,
+    val fin: String,
 ) {
     companion object {
         private const val FRENCH_RESOURCE = "/assistant/phrases_fr.json"

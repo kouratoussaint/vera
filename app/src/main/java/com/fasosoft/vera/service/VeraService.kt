@@ -7,7 +7,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -103,7 +105,12 @@ class VeraService : Service() {
             VeraNotifications.update(this, status)
         }
         voice = RememberingSpeech(tts)
-        voiceSession = VoiceSession(this, onWake = ::openListeningScreen, onCommand = ::handleCommand)
+        voiceSession = VoiceSession(
+            this,
+            onWake = ::openListeningScreen,
+            onCommand = ::handleCommand,
+            onAsleep = { voice.speak(getString(R.string.conversation_asleep)) },
+        )
         tts.speakingListener = voiceSession::onSpeakingChanged
         cues = ListeningCues(this)
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
@@ -154,7 +161,7 @@ class VeraService : Service() {
                 voice.stop()
                 voiceSession.startCommand()
             }
-            ACTION_CANCEL_LISTENING -> voiceSession.cancelCommand()
+            ACTION_CANCEL_LISTENING -> voiceSession.endConversation()
             ACTION_TEST_VOICE -> testVoice()
             ACTION_SAY -> intent.getStringExtra(EXTRA_TEXT)?.let(voice::speak)
             ACTION_OBD -> intent.getStringExtra(EXTRA_REQUEST)
@@ -263,8 +270,14 @@ class VeraService : Service() {
     }
 
     private fun perform(reply: AssistantReply) {
+        ConversationState.replied(reply.text)
         when (val action = reply.action) {
             AssistantReply.Action.Stop -> voice.stop()
+            // Après l'écoute en cours : Vera prend congé, puis le micro se ferme
+            AssistantReply.Action.EndConversation -> {
+                Handler(Looper.getMainLooper()).post { voiceSession.endConversation() }
+                reply.text?.let(voice::speak)
+            }
             // Un nouveau profil est confirmé à voix haute par SpeedAlertController
             is AssistantReply.Action.SetSpeedProfile ->
                 if (VeraState.speedSettings.value.activeProfileId != action.profileId) {

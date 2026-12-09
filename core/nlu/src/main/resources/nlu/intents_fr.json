@@ -187,6 +187,13 @@
     {
       "intention": "THANKS",
       "phrases": ["merci", "merci beaucoup"]
+    },
+    {
+      "intention": "END",
+      "phrases": [
+        "c'est terminé", "terminé", "c'est fini", "fin de la conversation", "on a terminé",
+        "au revoir", "à plus tard", "merci c'est tout", "c'est tout", "ce sera tout", "bonne route"
+      ]
     }
   ]
 }

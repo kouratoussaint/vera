@@ -3,9 +3,10 @@
   "date": "Nous sommes {date}.",
   "vitesse": "Tu roules à {vitesse} kilomètres heure. La limite est de {limite}.",
   "vitesseInconnue": "Je n'ai pas encore de signal GPS.",
-  "aide": "Tu peux me demander l'heure, la date, ta vitesse, ton kilométrage, ta consommation, le prochain entretien, les codes défaut ou la température du moteur, la santé de la voiture, comment tu conduis, qui conduit, me dire mode ville, mode route ou mode autoroute, change de conducteur, thème carbone, vidange faite, ou tais-toi.",
+  "aide": "Tu peux me demander l'heure, la date, ta vitesse, ton kilométrage, ta consommation, le prochain entretien, les codes défaut ou la température du moteur, la santé de la voiture, comment tu conduis, qui conduit, me dire mode ville, mode route ou mode autoroute, change de conducteur, thème carbone, vidange faite, tais-toi, ou c'est terminé pour finir la conversation.",
   "rienARepeter": "Je n'ai encore rien dit.",
   "salutation": "{titre} !",
   "merci": "Avec plaisir.",
-  "inconnu": "Je n'ai pas compris. Dis « aide » pour connaître mes commandes."
+  "inconnu": "Je n'ai pas compris. Dis « aide » pour connaître mes commandes.",
+  "fin": "D'accord. Dis « Vera » si tu as besoin de moi."
 }

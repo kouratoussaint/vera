@@ -122,6 +122,7 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 | F32 | Journal de diagnostic exportable pour les tickets GitHub | Local | Must | v1.0 |
 | F33 | Mise à jour par clé USB, signature vérifiée | Local | Could | v1.0 |
 | F34 | Assistant de compatibilité au premier lancement : micro, son, GPS, Bluetooth, commande au volant | Local | Should | v1.1 |
+| F35 | Mode conversation : écoute relancée après chaque réponse jusqu'à « c'est terminé » ou au bouton Terminer, veille après 5 min de silence | Local | Should | v0.15 |
 
 ## Identité
 
