@@ -93,4 +93,33 @@
         <enum name="bar" value="1" />
         <enum name="pills" value="2" />
     </attr>
+
+    <!-- Lanceur (ADR 0014) : mise en page de l'accueil et de ses raccourcis, propre à chaque thème -->
+    <attr name="veraLauncherLayout" format="reference" />
+    <attr name="veraShortcutLayout" format="reference" />
+    <!-- Pochette par défaut du bloc média : dégradé (Aurore), case (Carbone), tissage (Harmattan) -->
+    <attr name="veraMediaArt" format="reference" />
+    <!-- Raccourcis : icône et fond par famille (1 musique, 2 radio, 3 navigation et téléphone, 4 autres) -->
+    <attr name="veraShortcutIcon1" format="color" />
+    <attr name="veraShortcutIcon2" format="color" />
+    <attr name="veraShortcutIcon3" format="color" />
+    <attr name="veraShortcutIcon4" format="color" />
+    <attr name="veraShortcutTint1" format="color" />
+    <attr name="veraShortcutTint2" format="color" />
+    <attr name="veraShortcutTint3" format="color" />
+    <attr name="veraShortcutTint4" format="color" />
+    <attr name="veraShortcutAllIcon" format="color" />
+    <attr name="veraShortcutAllTint" format="color" />
+    <!-- Toutes les applis : icône et fond par famille (conduite, médias et voiture, outils) -->
+    <attr name="veraAppIcon1" format="color" />
+    <attr name="veraAppIcon2" format="color" />
+    <attr name="veraAppIcon3" format="color" />
+    <attr name="veraAppTint1" format="color" />
+    <attr name="veraAppTint2" format="color" />
+    <attr name="veraAppTint3" format="color" />
+
+    <!-- Orbe compact du lanceur (maquette LanceurAurore : 120 dp, 5 barres) -->
+    <declare-styleable name="OrbView">
+        <attr name="orbCompact" format="boolean" />
+    </declare-styleable>
 </resources>

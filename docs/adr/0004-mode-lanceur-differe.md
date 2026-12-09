@@ -1,6 +1,6 @@
 # 0004 — Mode lanceur en déclinaison séparée
 
-- **Statut** : Acceptée
+- **Statut** : Remplacée par l'[ADR 0014](0014-lanceur-integre.md)
 - **Date** : 2026-12-09
 
 ## Contexte

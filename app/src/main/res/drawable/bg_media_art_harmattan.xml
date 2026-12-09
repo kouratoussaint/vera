@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pochette par défaut du bloc média d'Harmattan : rayures tissées répétées (44 dp), coins arrondis par la vue -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/harmattan_media_tile"
+    android:tileMode="repeat" />

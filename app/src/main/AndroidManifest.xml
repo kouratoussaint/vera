@@ -46,10 +46,29 @@
         android:name="android.hardware.location.gps"
         android:required="false" />
 
-    <!-- Nécessaire pour trouver le moteur de synthèse vocale (Android 11 et plus) -->
+    <!-- Nécessaire pour trouver le moteur de synthèse vocale (Android 11 et plus) et, pour le
+         lanceur (ADR 0014), les applis qu'on peut ouvrir et celles qui remplissent un rôle standard -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
         </intent>
     </queries>
 
@@ -117,6 +136,59 @@
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
+
+        <!-- Lanceur (ADR 0014) : l'écran d'accueil de Vera. L'entrée HOME est un alias désactivé
+             par défaut ; « Utiliser Vera comme écran d'accueil » l'active, « Revenir au lanceur
+             d'origine » la désactive. -->
+        <activity
+            android:name=".launcher.LauncherActivity"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="sensorLandscape"
+            android:stateNotNeeded="true"
+            android:taskAffinity=""
+            tools:ignore="DiscouragedApi" />
+
+        <activity-alias
+            android:name=".launcher.HomeAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".launcher.LauncherActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".launcher.LauncherAppsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustNothing"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".launcher.LauncherSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <!-- Bloc média du lanceur : Android ne montre les sessions média qu'à un service d'écoute
+             des notifications, accordé par le conducteur. Vera ne lit aucune notification. -->
+        <service
+            android:name=".launcher.MediaListener"
+            android:exported="true"
+            android:label="@string/launcher_media_listener"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
 
         <activity
             android:name=".vehicle.GarageActivity"

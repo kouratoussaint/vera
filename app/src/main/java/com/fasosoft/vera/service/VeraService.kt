@@ -35,6 +35,7 @@ import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.greeting.GreetingPolicy
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.launcher.LauncherReturn
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.support.Backups
 import com.fasosoft.vera.support.DiagnosticLog
@@ -126,6 +127,8 @@ class VeraService : Service() {
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         scope.launch { VeraState.audioChannel.collect { tts.channel = it } }
+        // Lanceur (ADR 0014) : retour à l'accueil après 30 s d'arrêt sur une autre appli, si demandé
+        scope.launch { LauncherReturn.watch(this@VeraService) }
         scope.launch {
             var previous: SpeedSettings? = null
             VeraState.speedSettings.collect { settings ->

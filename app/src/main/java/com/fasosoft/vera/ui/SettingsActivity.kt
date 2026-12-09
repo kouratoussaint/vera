@@ -10,6 +10,8 @@ import com.fasosoft.vera.audio.AudioSettingsActivity
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
+import com.fasosoft.vera.launcher.LauncherMode
+import com.fasosoft.vera.launcher.LauncherSettingsActivity
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.support.BackupActivity
@@ -105,6 +107,20 @@ class SettingsActivity : VeraActivity() {
 
     /** Colonne de droite : l'appli elle-même. */
     private fun appEntries(): List<SettingsEntry> = listOf(
+        screen(
+            R.string.settings_hub_launcher,
+            getString(
+                if (LauncherMode.enabled(
+                        this,
+                    )
+                ) {
+                    R.string.settings_hub_launcher_on
+                } else {
+                    R.string.settings_hub_launcher_off
+                },
+            ),
+            LauncherSettingsActivity::class.java,
+        ),
         screen(R.string.backup_title, backupValue(), BackupActivity::class.java),
         screen(
             R.string.settings_hub_theme,

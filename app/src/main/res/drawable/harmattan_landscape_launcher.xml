@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paysage au baobab du lanceur Harmattan (640 × 372, maquette LanceurHarmattan), converti depuis ses tracés SVG -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="640dp"
+    android:height="372dp"
+    android:viewportWidth="640"
+    android:viewportHeight="372">
+    <path android:pathData="M0,0h640v372h-640z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#5A3220"
+                android:endX="0"
+                android:endY="372"
+                android:startColor="#2A1C12"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillAlpha="0.9"
+        android:fillColor="#E9B44C"
+        android:pathData="M450,214a70,70 0,1 0,140 0a70,70 0,1 0,-140 0z" />
+    <path
+        android:fillAlpha="0.12"
+        android:fillColor="#E9B44C"
+        android:pathData="M420,214a100,100 0,1 0,200 0a100,100 0,1 0,-200 0z" />
+    <path
+        android:fillColor="#3A2416"
+        android:pathData="M0 284 C120 256 240 276 340 262 C450 248 540 232 640 244 L640 372 L0 372 Z" />
+    <path
+        android:fillColor="#1F150E"
+        android:pathData="M0 316 C150 296 280 316 420 302 C520 292 590 296 640 292 L640 372 L0 372 Z" />
+    <path
+        android:fillColor="#120C08"
+        android:pathData="M494 306 C498 258 492 236 504 206 L528 206 C540 236 534 258 540 306 Z" />
+    <path
+        android:pathData="M508 212 C490 188 472 182 454 178 M514 208 C510 182 502 168 494 156 M524 208 C532 182 546 170 562 162 M528 214 C548 200 568 198 586 194"
+        android:strokeWidth="8"
+        android:strokeColor="#120C08"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#120C08"
+        android:pathData="M440,174a12,12 0,1 0,24 0a12,12 0,1 0,-24 0z M479,152a13,13 0,1 0,26 0a13,13 0,1 0,-26 0z M551,158a13,13 0,1 0,26 0a13,13 0,1 0,-26 0z M577,192a11,11 0,1 0,22 0a11,11 0,1 0,-22 0z" />
+</vector>

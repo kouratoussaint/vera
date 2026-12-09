@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Styles du lanceur (ADR 0014), mesures des maquettes LanceurAurore, LanceurCarbone et LanceurHarmattan -->
+<resources>
+
+    <!-- En-tête : état du téléphone, du GPS et de l'OBD -->
+    <style name="Vera.L.Status" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Vera.L.StatusText" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:letterSpacing">0.07</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Vera.L.StatusChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:background">@drawable/bg_l_chip_16</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">?attr/veraTextSoft</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Bloc de droite d'Aurore : tuiles Navigation et Véhicule -->
+    <style name="Vera.L.SideTile" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_l_glass_24</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">20dp</item>
+    </style>
+
+    <style name="Vera.L.SideTitle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontStrong</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="Vera.L.SideDetail" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Données moteur de Carbone -->
+    <style name="Vera.L.LiveRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_m_rule_bottom</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+    </style>
+
+    <style name="Vera.L.LiveKey" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:letterSpacing">0.167</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Vera.L.LiveValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">-2dp</item>
+        <item name="android:layout_marginBottom">-3dp</item>
+        <item name="android:fontFamily">?attr/veraFontNumbersRegular</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">34sp</item>
+    </style>
+
+    <!-- Commandes du bloc média -->
+    <style name="Vera.L.MediaCarbone" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="Vera.L.MediaHarmattan" parent="">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:padding">20dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <!-- Barre du lanceur : icône de 24 dp et nom, centrés par le code -->
+    <style name="Vera.L.Dock" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:fontFamily">?attr/veraFontMedium</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Vera.L.DockAurore" parent="Vera.L.Dock">
+        <item name="android:layout_height">56dp</item>
+        <item name="android:textColor">?attr/veraTextSoft</item>
+    </style>
+
+    <style name="Vera.L.DockCarbone" parent="Vera.L.Dock">
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+    </style>
+
+    <style name="Vera.L.DockHarmattan" parent="Vera.L.Dock">
+        <item name="android:background">@drawable/bg_l_pill_38</item>
+        <item name="android:textColor">?attr/veraTextSoft</item>
+    </style>
+
+    <!-- Personnaliser l'accueil -->
+    <style name="Vera.L.SectionTitle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontStrong</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>
