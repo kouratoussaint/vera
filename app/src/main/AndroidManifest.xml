@@ -101,6 +101,12 @@
             tools:ignore="DiscouragedApi" />
 
         <activity
+            android:name=".vehicle.VehicleActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
             android:name=".ui.SettingsActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"

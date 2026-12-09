@@ -4,15 +4,17 @@ import android.content.Context
 import android.os.SystemClock
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.SpeechOutput
-import com.fasosoft.vera.feature.obd.CoolantMonitor
-import com.fasosoft.vera.feature.obd.EngineReadings
+import com.fasosoft.vera.feature.obd.EngineWatch
 import com.fasosoft.vera.feature.obd.ObdClient
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.obd.BluetoothAccess
 import com.fasosoft.vera.obd.ElmLink
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.vehicle.VehicleReader
+import com.fasosoft.vera.vehicle.VehicleState
 import java.io.IOException
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -39,12 +41,13 @@ class ObdMonitor(
     private val scope: CoroutineScope,
     private val speech: ObdSpeech,
     private val voice: SpeechOutput,
+    private val onSpeed: (Int) -> Unit,
 ) {
-    enum class Request { READ_CODES, CLEAR_CODES }
+    enum class Request { READ_CODES, CLEAR_CODES, READ_VEHICLE }
 
     private val appContext = context.applicationContext
     private val requests = Channel<Request>(Channel.UNLIMITED)
-    private val coolant = CoolantMonitor()
+    private val watch = EngineWatch()
     private val announced = mutableSetOf<String>()
     private var job: Job? = null
     private var current: ObdTarget? = null
@@ -74,6 +77,9 @@ class ObdMonitor(
         job = null
     }
 
+    /** Litres consommés depuis le dernier bilan de trajet, mesurés par l'OBD (F26). */
+    fun takeTripLiters(): Double? = watch.takeLiters()
+
     private suspend fun run(target: ObdTarget) {
         while (scope.isActive) {
             VeraState.updateObd { ObdUiState(ObdStatus.CONNECTING) }
@@ -91,6 +97,7 @@ class ObdMonitor(
                     DiagnosticLog.warn(Area.OBD, "Liaison perdue : ${error.message}")
                 } finally {
                     link.close()
+                    watch.pause()
                 }
             }
             VeraState.updateObd { ObdUiState(if (link == null) ObdStatus.UNREACHABLE else ObdStatus.NO_CAR) }
@@ -104,28 +111,44 @@ class ObdMonitor(
             return
         }
         VeraState.updateObd { ObdUiState(ObdStatus.CONNECTED) }
-        readCodes(client)
+        // Premier branchement : la fiche du véhicule se remplit toute seule (F15)
+        val supported = if (VehicleState.vehicle.value == null) VehicleReader.read(client) else client.supportedPids()
+        readCodes(client, supported)
         var lastCodesAt = SystemClock.elapsedRealtime()
         var silentPolls = 0
         while (scope.isActive && silentPolls < MAX_SILENT_POLLS) {
-            val readings = client.readings()
+            val readings = client.readings(supported)
             silentPolls = if (readings.coolantC == null && readings.rpm == null) silentPolls + 1 else 0
             VeraState.updateObd { it.copy(snapshot = it.snapshot.copy(connected = true, readings = readings)) }
-            checkCoolant(readings)
+            readings.speedKmh?.let { withContext(Dispatchers.Main) { onSpeed(it) } }
+            watch.onReadings(readings, SystemClock.elapsedRealtime()).forEach { alert -> say(alert) }
             var request = requests.tryReceive().getOrNull()
             if (request == null && SystemClock.elapsedRealtime() - lastCodesAt >= CODES_EVERY_MS) {
                 request = Request.READ_CODES
             }
-            request?.let {
-                if (it == Request.CLEAR_CODES) client.clearCodes()
-                readCodes(client)
-                lastCodesAt = SystemClock.elapsedRealtime()
-            }
+            if (request != null && handle(request, client, supported)) lastCodesAt = SystemClock.elapsedRealtime()
             delay(POLL_MS)
         }
     }
 
-    private suspend fun readCodes(client: ObdClient) {
+    /** Traite une demande de l'écran ; renvoie `true` si les codes ont été relus. */
+    private suspend fun handle(request: Request, client: ObdClient, supported: Set<Int>): Boolean {
+        if (request == Request.READ_VEHICLE) {
+            VehicleReader.read(client)
+            return false
+        }
+        if (request == Request.CLEAR_CODES) client.clearCodes()
+        readCodes(client, supported)
+        return true
+    }
+
+    /** Codes défaut, et compteur de la voiture quand elle le fournit (F18). */
+    private suspend fun readCodes(client: ObdClient, supported: Set<Int>) {
+        if (PID_ODOMETER in supported) {
+            client.odometerKm()?.let { km ->
+                withContext(Dispatchers.Main) { VeraState.followUp.setOdometer(km, LocalDate.now()) }
+            }
+        }
         val stored = client.storedCodes()
         val pending = client.pendingCodes()
         val status = client.status()
@@ -143,10 +166,12 @@ class ObdMonitor(
         if (stored?.isEmpty() == true) announced.clear()
     }
 
-    private suspend fun checkCoolant(readings: EngineReadings) {
-        val temperature = readings.coolantC ?: return
-        val event = coolant.onTemperature(temperature, SystemClock.elapsedRealtime())
-        if (event is CoolantMonitor.Event.Hot) say(speech.overheating(event.temperatureC), SpeechOutput.Priority.URGENT)
+    private suspend fun say(alert: EngineWatch.Alert) = when (alert) {
+        is EngineWatch.Alert.Overheating -> say(speech.overheating(alert.temperatureC), SpeechOutput.Priority.URGENT)
+        is EngineWatch.Alert.Battery -> say(
+            speech.battery(alert.volts, alert.rpm, connected = true),
+            SpeechOutput.Priority.NORMAL,
+        )
     }
 
     private suspend fun say(text: String, priority: SpeechOutput.Priority) =
@@ -157,5 +182,6 @@ class ObdMonitor(
         const val CODES_EVERY_MS = 5 * 60_000L
         const val RETRY_MS = 30_000L
         const val MAX_SILENT_POLLS = 3
+        const val PID_ODOMETER = 0xA6
     }
 }

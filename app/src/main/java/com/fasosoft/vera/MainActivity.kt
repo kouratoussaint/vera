@@ -147,6 +147,7 @@ class MainActivity : VeraActivity() {
         val status = when {
             live.gps == GpsStatus.NO_PERMISSION -> R.string.speed_no_permission
             live.gps == GpsStatus.DISABLED -> R.string.speed_gps_disabled
+            live.fromObd -> R.string.speed_from_obd
             live.gps == GpsStatus.SEARCHING -> R.string.speed_searching
             !settings.enabled -> R.string.speed_alerts_off
             else -> null

@@ -237,6 +237,11 @@
     <string name="obd_value_rpm">%1$s tr/min</string>
     <string name="obd_value_voltage">%1$s V</string>
     <string name="obd_value_unknown">—</string>
+    <string name="obd_load">Charge</string>
+    <string name="obd_instant">Consommation</string>
+    <string name="obd_value_load">%1$d %%</string>
+    <string name="obd_value_instant">%1$s L/100</string>
+    <string name="obd_value_rate">%1$s L/h</string>
     <string name="obd_codes">Codes défaut</string>
     <string name="obd_codes_unknown">Pas encore lus.</string>
     <string name="obd_codes_none">Aucun code défaut enregistré.</string>
@@ -285,6 +290,32 @@
     <string name="update_safety">Vera n\'installe que Vera, signée par la même clé que la version installée, et plus récente. Rien n\'est téléchargé.</string>
     <string name="update_channel">Mises à jour</string>
     <string name="update_found_title">Mise à jour de Vera trouvée sur la clé</string>
+
+    <!-- Fiche du véhicule (v1.1) -->
+    <string name="vehicle_open">Fiche du véhicule</string>
+    <string name="vehicle_title">Fiche du véhicule</string>
+    <string name="vehicle_empty">Fiche vide</string>
+    <string name="vehicle_empty_hint">Connecte le boîtier OBD dans l\'écran Moteur : la fiche se remplit toute seule au premier branchement. Tu peux aussi importer un fichier.</string>
+    <string name="vehicle_unknown">inconnu</string>
+    <string name="vehicle_vin">VIN : %1$s</string>
+    <string name="vehicle_country">Pays de fabrication : %1$s</string>
+    <string name="vehicle_fuel">Carburant : %1$s</string>
+    <string name="vehicle_protocol">Protocole OBD : %1$s</string>
+    <string name="vehicle_sensors">Capteurs disponibles : %1$d</string>
+    <string name="vehicle_odometer_obd">Kilométrage : lu par l\'OBD</string>
+    <string name="vehicle_odometer_gps">Kilométrage : estimé par le GPS, recalé à chaque plein ou à la voix</string>
+    <string name="vehicle_read">Lire par l\'OBD</string>
+    <string name="vehicle_reading">Lecture en cours…</string>
+    <string name="vehicle_read_in">Fiche lue en %1$d s</string>
+    <string name="vehicle_need_obd">Connecte d\'abord le boîtier OBD (écran Moteur).</string>
+    <string name="vehicle_share">Partager la fiche</string>
+    <string name="vehicle_export">Enregistrer dans un fichier</string>
+    <string name="vehicle_import">Importer un fichier</string>
+    <string name="vehicle_exported">Fiche enregistrée</string>
+    <string name="vehicle_imported">Fiche importée</string>
+    <string name="vehicle_file_error">Fichier illisible ou impossible à écrire</string>
+    <string name="cd_vehicle_qr">QR code de la fiche du véhicule</string>
+    <string name="speed_from_obd">Vitesse lue par l\'OBD, le GPS ne capte pas</string>
 
     <plurals name="follow_up_days">
         <item quantity="one">%d jour</item>

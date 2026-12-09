@@ -100,6 +100,8 @@ dependencies {
     implementation(project(":feature:assistant"))
     implementation(project(":feature:followup"))
     implementation(libs.androidx.room.runtime)
+    // QR code de la fiche du véhicule, dessiné hors ligne (Apache 2.0)
+    implementation(libs.zxing.core)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.core.ktx)

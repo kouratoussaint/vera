@@ -26,6 +26,7 @@ data class ObdUiState(
     val status: ObdStatus = ObdStatus.OFF,
     val snapshot: ObdSnapshot = ObdSnapshot(),
     val pendingCodes: List<String>? = null,
+    val readingVehicle: Boolean = false,
 )
 
 /** État du GPS tel qu'il s'affiche sur l'accueil. */
@@ -36,6 +37,8 @@ data class LiveSpeed(
     val gps: GpsStatus = GpsStatus.SEARCHING,
     val speedKmh: Int? = null,
     val alerting: Boolean = false,
+    /** Vitesse lue par l'OBD quand le GPS ne capte pas (F25). */
+    val fromObd: Boolean = false,
 )
 
 /** Étapes d'une écoute de commande, affichées par l'écran « Vera écoute ». */

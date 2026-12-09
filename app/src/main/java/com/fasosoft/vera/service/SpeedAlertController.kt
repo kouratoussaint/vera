@@ -29,6 +29,20 @@ class SpeedAlertController(private val speech: SpeechOutput, private val setting
         VeraState.updateSpeed(LiveSpeed(GpsStatus.OK, kmh.roundToInt(), monitor.isAlerting))
     }
 
+    /**
+     * Vitesse lue par l'OBD (F25) : prend le relais seulement quand le GPS ne capte pas (ville,
+     * tunnel, démarrage), avec la même règle d'alerte.
+     */
+    fun onObdSpeed(kmh: Int, elapsedMillis: Long) {
+        val current = VeraState.speed.value
+        if (current.gps == GpsStatus.OK && !current.fromObd) return
+        val event = monitor.onSpeed(kmh.toDouble(), elapsedMillis, settings())
+        if (event is SpeedAlertMonitor.Event.Alert) {
+            speech.speak(phrases.alert(event.speedKmh, event.limitKmh), SpeechOutput.Priority.URGENT)
+        }
+        VeraState.updateSpeed(current.copy(speedKmh = kmh, alerting = monitor.isAlerting, fromObd = true))
+    }
+
     override fun onSignalLost(providerEnabled: Boolean) {
         estimator.reset()
         monitor.reset()
