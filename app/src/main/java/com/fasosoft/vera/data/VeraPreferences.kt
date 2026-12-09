@@ -78,6 +78,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_DRIVING_MODE, true)
         set(value) = prefs.edit { putBoolean(KEY_DRIVING_MODE, value) }
 
+    /** Écran de veille horloge (F31) : à l'arrêt, après deux minutes sans toucher l'écran. Activé par défaut. */
+    var screenSaver: Boolean
+        get() = prefs.getBoolean(KEY_SCREEN_SAVER, true)
+        set(value) = prefs.edit { putBoolean(KEY_SCREEN_SAVER, value) }
+
     /** Variante de jour des thèmes (F28) : automatique par défaut. */
     var dayNight: DayNightMode
         get() = DayNightMode.entries.firstOrNull { it.name == prefs.getString(KEY_DAY_NIGHT, null) }
@@ -118,6 +123,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_DAY_NIGHT = "day_night"
         private const val KEY_COMPATIBILITY = "compatibility_done"
         private const val KEY_HEALTH_DAY = "health_day"
+        private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val NEVER = -1L
     }
 }

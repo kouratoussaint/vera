@@ -19,10 +19,11 @@ class DrivingScreen(private val binding: LayoutDrivingBinding, onTalk: () -> Uni
         binding.drivingTalk.setOnClickListener { onTalk() }
     }
 
-    fun render(live: LiveSpeed, settings: SpeedSettings, enabled: Boolean) {
+    /** Affiche ou referme l'écran de conduite ; renvoie vrai s'il est affiché. */
+    fun render(live: LiveSpeed, settings: SpeedSettings, enabled: Boolean): Boolean {
         val driving = enabled && mode.onSpeed(live.speedKmh, SystemClock.elapsedRealtime())
         binding.root.visibility = if (driving) View.VISIBLE else View.GONE
-        if (!driving) return
+        if (!driving) return false
         val context = binding.root.context
         val profile = settings.activeProfile
         binding.drivingSpeed.text = live.speedKmh?.toString() ?: context.getString(R.string.speed_no_value)
@@ -34,5 +35,6 @@ class DrivingScreen(private val binding: LayoutDrivingBinding, onTalk: () -> Uni
             else -> R.attr.veraText
         }
         binding.drivingSpeed.setTextColor(context.themeColor(color))
+        return true
     }
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran de veille horloge (F31) : noir quel que soit le thème, pour ménager l'écran la nuit.
+     Il couvre l'accueil placé dessous : c'est voulu (Overdraw). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:clickable="true"
+    android:contentDescription="@string/clock_description"
+    android:focusable="true"
+    android:visibility="gone"
+    tools:ignore="Overdraw,UselessParent">
+
+    <LinearLayout
+        android:id="@+id/clockBlock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/clockTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-thin"
+            android:includeFontPadding="false"
+            android:textColor="#B3FFFFFF"
+            android:textSize="160sp" />
+
+        <TextView
+            android:id="@+id/clockDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#80FFFFFF"
+            android:textSize="30sp" />
+    </LinearLayout>
+</FrameLayout>

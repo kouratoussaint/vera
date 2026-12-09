@@ -33,6 +33,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.ui.ClockScreen
 import com.fasosoft.vera.ui.CompatibilityActivity
 import com.fasosoft.vera.ui.DrivingScreen
 import com.fasosoft.vera.ui.NavRail
@@ -53,6 +54,7 @@ class MainActivity : VeraActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var preferences: VeraPreferences
     private lateinit var driving: DrivingScreen
+    private lateinit var clock: ClockScreen
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private val speedPhrases by lazy { SpeedPhrases.loadFrench() }
 
@@ -77,6 +79,7 @@ class MainActivity : VeraActivity() {
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.talk.setOnClickListener { ListeningActivity.open(this) }
         driving = DrivingScreen(binding.driving) { ListeningActivity.open(this) }
+        clock = ClockScreen(binding.clock, greetings)
         binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
         binding.themeButton.text = getString(R.string.theme_card_button, getString(preferences.theme.label))
         binding.themeButton.setOnClickListener { startActivity(Intent(this, ThemeSettingsActivity::class.java)) }
@@ -96,6 +99,11 @@ class MainActivity : VeraActivity() {
         if (!preferences.compatibilityDone && savedInstanceState == null) {
             startActivity(Intent(this, CompatibilityActivity::class.java))
         }
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        clock.touched()
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
@@ -126,15 +134,19 @@ class MainActivity : VeraActivity() {
                 launch {
                     combine(VeraState.speed, VeraState.speedSettings, ::Pair).collect { (live, settings) ->
                         showSpeed(live, settings)
-                        driving.render(live, settings, preferences.drivingMode)
+                        val shown = driving.render(live, settings, preferences.drivingMode)
+                        clock.render(preferences.screenSaver, live.speedKmh, shown)
                         showAlert(live, settings)
                     }
                 }
-                // Sans nouvelle vitesse (GPS perdu), l'écran de conduite doit pouvoir se refermer
+                // Sans nouvelle vitesse (GPS perdu), l'écran de conduite doit pouvoir se refermer ;
+                // l'écran de veille (F31) s'ouvre et son heure avance
                 launch {
                     while (true) {
                         delay(DRIVING_CHECK_MS)
-                        driving.render(VeraState.speed.value, VeraState.speedSettings.value, preferences.drivingMode)
+                        val live = VeraState.speed.value
+                        val shown = driving.render(live, VeraState.speedSettings.value, preferences.drivingMode)
+                        clock.render(preferences.screenSaver, live.speedKmh, shown)
                     }
                 }
             }

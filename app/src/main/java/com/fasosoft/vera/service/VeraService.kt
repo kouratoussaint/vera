@@ -36,6 +36,7 @@ import com.fasosoft.vera.feature.greeting.GreetingPolicy
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.support.Backups
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.ui.VeraTheme
@@ -111,6 +112,13 @@ class VeraService : Service() {
             eco.onRpm(readings.rpm)
         }
         startTripCompanion()
+        // F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les heures
+        scope.launch {
+            while (true) {
+                Backups.autoIfDue(this@VeraService)
+                delay(BACKUP_CHECK_MS)
+            }
+        }
         ContextCompat.registerReceiver(
             this,
             screenOnReceiver,
@@ -305,6 +313,7 @@ class VeraService : Service() {
         private const val ACTION_OBD = "com.fasosoft.vera.action.OBD"
         private const val EXTRA_REQUEST = "request"
         private const val TRIP_TICK_MS = 15_000L
+        private const val BACKUP_CHECK_MS = 60 * 60_000L
         private const val EXTRA_FROM_SCREEN = "from_screen"
         private const val EXTRA_ENABLED = "enabled"
 

@@ -394,6 +394,7 @@
     <string name="garage_add_vehicle">Ajouter un véhicule</string>
     <string name="garage_add_driver">Ajouter un conducteur</string>
     <string name="garage_rename">Renommer</string>
+    <string name="garage_name_hint">Nom</string>
     <string name="garage_remove">Retirer</string>
     <string name="garage_rename_vehicle">Nom du véhicule</string>
     <string name="garage_rename_driver">Prénom du conducteur</string>
@@ -418,4 +419,48 @@
     <string name="report_save_pdf">Enregistrer en PDF</string>
     <string name="report_saved">Rapport enregistré.</string>
     <string name="settings_hub_report_value">Carnet, échéances, codes défaut et kilométrage, en PDF ou QR code.</string>
+
+    <!-- F30 : sauvegarde chiffrée -->
+    <string name="backup_title">Sauvegarde</string>
+    <string name="backup_intro">Carnets, pleins, compteurs, fiches, conducteurs et réglages sont sauvegardés chiffrés sur la clé USB ou la carte SD branchée, une fois par jour, sans rien demander. Sans le mot de passe, personne ne peut les lire, pas même Vera : note-le bien.</string>
+    <string name="backup_status_off">Sauvegarde automatique arrêtée : choisis un mot de passe pour l\'activer.</string>
+    <string name="backup_status_on">Sauvegarde automatique activée.</string>
+    <string name="backup_status_last">Dernière sauvegarde : %1$s, sur %2$s.</string>
+    <string name="backup_status_never">Aucune sauvegarde pour l\'instant.</string>
+    <string name="backup_status_storage">Clé USB ou carte SD branchée : %1$s.</string>
+    <string name="backup_status_no_storage">Aucune clé USB ni carte SD détectée.</string>
+    <string name="backup_set_password">Choisir le mot de passe</string>
+    <string name="backup_change_password">Changer le mot de passe</string>
+    <string name="backup_now">Sauvegarder maintenant</string>
+    <string name="backup_elsewhere">Enregistrer ailleurs…</string>
+    <string name="backup_restore">Restaurer une sauvegarde</string>
+    <string name="backup_stop">Arrêter les sauvegardes</string>
+    <string name="backup_password_hint">Mot de passe (6 caractères au moins)</string>
+    <string name="backup_password_confirm">Le même, une seconde fois</string>
+    <string name="backup_password_short">Il faut au moins 6 caractères.</string>
+    <string name="backup_password_mismatch">Les deux mots de passe sont différents.</string>
+    <string name="backup_password_saved">Mot de passe enregistré. Les sauvegardes partent toutes seules.</string>
+    <string name="backup_done">Sauvegarde terminée.</string>
+    <string name="backup_no_password">Choisis d\'abord un mot de passe.</string>
+    <string name="backup_no_storage">Branche une clé USB ou une carte SD, ou choisis « Enregistrer ailleurs ».</string>
+    <string name="backup_failed">La sauvegarde a échoué. Le journal de diagnostic en dit plus.</string>
+    <string name="backup_working">Un instant…</string>
+    <string name="backup_choose">Quelle sauvegarde restaurer ?</string>
+    <string name="backup_other_file">Autre fichier…</string>
+    <string name="backup_restore_password">Mot de passe de cette sauvegarde</string>
+    <string name="backup_not_a_backup">Ce fichier n\'est pas une sauvegarde de Vera.</string>
+    <string name="backup_wrong_password">Mot de passe incorrect, ou fichier abîmé.</string>
+    <string name="backup_unsafe">Ce fichier contient des éléments inattendus : il est refusé.</string>
+    <string name="backup_restore_confirm">Remplacer toutes les données de Vera par cette sauvegarde (%1$d fichiers) ? Vera va redémarrer. Si elle ne se rouvre pas toute seule, ouvre-la.</string>
+    <string name="backup_restore_go">Restaurer</string>
+    <string name="backup_stop_confirm">Arrêter les sauvegardes automatiques ? Les fichiers déjà écrits restent sur la clé.</string>
+    <string name="settings_hub_backup_on">Automatique sur clé USB ou carte SD. Dernière : %1$s.</string>
+    <string name="settings_hub_backup_off">Arrêtée. Touche pour choisir un mot de passe.</string>
+    <string name="settings_hub_backup_never">jamais</string>
+
+    <!-- F31 : écran de veille horloge -->
+    <string name="clock_description">Écran de veille : touche pour revenir à l\'accueil</string>
+    <string name="settings_hub_clock">Écran de veille horloge</string>
+    <string name="settings_hub_clock_on">Activé : grande horloge à l\'arrêt après deux minutes sans toucher l\'écran. Touche pour le désactiver.</string>
+    <string name="settings_hub_clock_off">Désactivé. Touche pour l\'activer.</string>
 </resources>

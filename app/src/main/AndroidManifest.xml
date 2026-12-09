@@ -119,6 +119,12 @@
             tools:ignore="DiscouragedApi" />
 
         <activity
+            android:name=".support.BackupActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
             android:name=".ui.CompatibilityActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"

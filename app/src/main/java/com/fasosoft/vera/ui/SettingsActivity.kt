@@ -12,12 +12,18 @@ import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
+import com.fasosoft.vera.support.BackupActivity
+import com.fasosoft.vera.support.BackupKeys
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.VehicleActivity
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
 /** Une carte de l'écran Réglages : titre, état actuel et action au toucher. */
 private class SettingsEntry(val title: Int, val value: String, val onClick: () -> Unit)
@@ -61,6 +67,10 @@ class SettingsActivity : VeraActivity() {
             true -> R.string.settings_hub_driving_on
             false -> R.string.settings_hub_driving_off
         }
+        val clock = when (preferences.screenSaver) {
+            true -> R.string.settings_hub_clock_on
+            false -> R.string.settings_hub_clock_off
+        }
         return listOf(
             screen(
                 R.string.garage_title,
@@ -77,11 +87,19 @@ class SettingsActivity : VeraActivity() {
                 preferences.drivingMode = !preferences.drivingMode
                 render()
             },
+            SettingsEntry(
+                R.string.settings_hub_clock,
+                getString(clock),
+            ) {
+                preferences.screenSaver = !preferences.screenSaver
+                render()
+            },
         )
     }
 
     /** Colonne de droite : l'appli elle-même. */
     private fun appEntries(): List<SettingsEntry> = listOf(
+        screen(R.string.backup_title, backupValue(), BackupActivity::class.java),
         screen(
             R.string.settings_hub_theme,
             getString(R.string.settings_hub_theme_value, getString(preferences.theme.label)),
@@ -100,6 +118,15 @@ class SettingsActivity : VeraActivity() {
         ),
         screen(R.string.compat_title, getString(R.string.settings_hub_compat_value), CompatibilityActivity::class.java),
     )
+
+    private fun backupValue(): String {
+        if (!BackupKeys.isSet(this)) return getString(R.string.settings_hub_backup_off)
+        val last = BackupKeys.last(this)?.first?.atZone(ZoneId.systemDefault())?.toLocalDate()
+        return getString(
+            R.string.settings_hub_backup_on,
+            last?.format(DATE) ?: getString(R.string.settings_hub_backup_never),
+        )
+    }
 
     private fun screen(title: Int, value: String, target: Class<*>) =
         SettingsEntry(title, value) { startActivity(Intent(this, target)) }
