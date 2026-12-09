@@ -4,6 +4,19 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.10.0] — Retours de l'autoradio
+
+### Ajouté
+
+- Boîtier OBD-II en Wi-Fi (ADR 0010) : choix Bluetooth ou Wi-Fi sur l'écran Moteur. En Wi-Fi, adresse et port au choix, ou automatique (192.168.0.10:35000 puis les autres adresses courantes). Seules les adresses de réseau local sont acceptées ; l'autorisation réseau d'Android ne sert qu'à joindre le boîtier.
+- Écran « Réglages » dans la barre latérale : Apparence, Son et mot de réveil, Journal de diagnostic, Mise à jour par clé USB.
+- Taille et densité de l'écran dans le rapport de diagnostic.
+
+### Corrigé
+
+- Voix muette quand la voix française n'est pas téléchargée : Vera choisit une voix française installée et utilisable sans internet ; sinon l'accueil affiche « Voix française absente » avec le bouton d'installation.
+- La barre latérale défile sur les écrans trop bas pour tous ses boutons.
+
 ## [0.9.0] — Candidate à la 1.0
 
 ### Ajouté

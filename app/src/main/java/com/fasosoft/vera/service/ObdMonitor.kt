@@ -8,6 +8,7 @@ import com.fasosoft.vera.feature.obd.CoolantMonitor
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.ObdClient
 import com.fasosoft.vera.feature.obd.ObdSpeech
+import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.obd.BluetoothAccess
 import com.fasosoft.vera.obd.ElmLink
 import com.fasosoft.vera.support.DiagnosticLog
@@ -20,6 +21,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+/** Boîtier choisi : Bluetooth (adresse de l'appareil associé) ou Wi-Fi (adresses à essayer). */
+sealed interface ObdTarget {
+    data class Bluetooth(val address: String) : ObdTarget
+
+    data class Wifi(val candidates: List<WifiAddress>) : ObdTarget
+}
 
 /**
  * Lit le moteur par le boîtier OBD-II (F11) : température, régime, batterie toutes les
@@ -39,20 +47,21 @@ class ObdMonitor(
     private val coolant = CoolantMonitor()
     private val announced = mutableSetOf<String>()
     private var job: Job? = null
-    private var address: String? = null
+    private var current: ObdTarget? = null
 
     /** Applique les réglages ; relance la liaison seulement si le boîtier a changé. */
-    fun configure(enabled: Boolean, deviceAddress: String?) {
-        val target = deviceAddress?.takeIf { enabled }
-        if (target == address && job?.isActive == true) return
+    fun configure(enabled: Boolean, target: ObdTarget?) {
+        val wanted = target?.takeIf { enabled }
+        if (wanted == current && job?.isActive == true) return
         job?.cancel()
-        address = target
+        current = wanted
         job = null
         when {
             !enabled -> VeraState.updateObd { ObdUiState(ObdStatus.OFF) }
-            target == null -> VeraState.updateObd { ObdUiState(ObdStatus.NOT_CONFIGURED) }
-            !BluetoothAccess.granted(appContext) -> VeraState.updateObd { ObdUiState(ObdStatus.NO_PERMISSION) }
-            else -> job = scope.launch(Dispatchers.IO) { run(target) }
+            wanted == null -> VeraState.updateObd { ObdUiState(ObdStatus.NOT_CONFIGURED) }
+            wanted is ObdTarget.Bluetooth && !BluetoothAccess.granted(appContext) ->
+                VeraState.updateObd { ObdUiState(ObdStatus.NO_PERMISSION) }
+            else -> job = scope.launch(Dispatchers.IO) { run(wanted) }
         }
     }
 
@@ -65,10 +74,15 @@ class ObdMonitor(
         job = null
     }
 
-    private suspend fun run(target: String) {
+    private suspend fun run(target: ObdTarget) {
         while (scope.isActive) {
             VeraState.updateObd { ObdUiState(ObdStatus.CONNECTING) }
-            val link = runCatching { ElmLink.connect(appContext, target) }.getOrNull()
+            val link = runCatching {
+                when (target) {
+                    is ObdTarget.Bluetooth -> ElmLink.connectBluetooth(appContext, target.address)
+                    is ObdTarget.Wifi -> ElmLink.connectWifi(appContext, target.candidates)
+                }
+            }.getOrNull()
             if (link != null) {
                 try {
                     session(ObdClient(link::send))

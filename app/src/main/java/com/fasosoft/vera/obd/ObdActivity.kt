@@ -9,6 +9,7 @@ import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.view.KeyEvent
 import android.view.View
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.text.inSpans
 import androidx.lifecycle.Lifecycle
@@ -18,6 +19,7 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityObdBinding
 import com.fasosoft.vera.feature.obd.DtcCatalog
+import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.ObdMonitor
@@ -65,6 +67,14 @@ class ObdActivity : VeraActivity() {
             }
         }
         binding.bluetooth.setOnClickListener { SystemScreens.open(this, Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+        binding.transportBluetooth.setOnClickListener { selectTransport(VeraPreferences.TRANSPORT_BLUETOOTH) }
+        binding.transportWifi.setOnClickListener { selectTransport(VeraPreferences.TRANSPORT_WIFI) }
+        binding.wifiSettings.setOnClickListener { SystemScreens.open(this, Intent(Settings.ACTION_WIFI_SETTINGS)) }
+        binding.wifiSave.setOnClickListener { saveWifi() }
+        preferences.obdWifi?.let {
+            binding.wifiHost.setText(it.host)
+            binding.wifiPort.setText(it.port.toString())
+        }
         binding.readCodes.setOnClickListener { VeraService.obdRequest(this, ObdMonitor.Request.READ_CODES) }
         binding.clearCodes.setOnClickListener { confirmClear() }
         showDevice()
@@ -82,7 +92,12 @@ class ObdActivity : VeraActivity() {
     }
 
     private fun render(state: ObdUiState) {
-        val (text, color) = state.status.display()
+        val wifi = preferences.obdTransport == VeraPreferences.TRANSPORT_WIFI
+        val (text, color) = if (wifi && state.status == ObdStatus.UNREACHABLE) {
+            R.string.obd_status_unreachable_wifi to R.attr.veraWarning
+        } else {
+            state.status.display()
+        }
         binding.status.setText(text)
         binding.status.setTextColor(themeColor(color))
 
@@ -158,8 +173,41 @@ class ObdActivity : VeraActivity() {
     }
 
     private fun showDevice() {
-        binding.device.text = preferences.obdName?.let { getString(R.string.obd_device, it) }
-            ?: getString(R.string.obd_no_device)
+        val wifi = preferences.obdTransport == VeraPreferences.TRANSPORT_WIFI
+        binding.transportBluetooth.isActivated = !wifi
+        binding.transportWifi.isActivated = wifi
+        binding.bluetoothGroup.visibility = if (wifi) View.GONE else View.VISIBLE
+        binding.wifiGroup.visibility = if (wifi) View.VISIBLE else View.GONE
+        binding.wifiButtons.visibility = binding.wifiGroup.visibility
+        binding.hint.setText(if (wifi) R.string.obd_hint_wifi else R.string.obd_hint)
+        binding.device.text = when {
+            wifi -> preferences.obdWifi?.let { getString(R.string.obd_device_wifi, it.toString()) }
+                ?: getString(R.string.obd_wifi_auto)
+            else -> preferences.obdName?.let { getString(R.string.obd_device, it) } ?: getString(R.string.obd_no_device)
+        }
+    }
+
+    private fun selectTransport(transport: String) {
+        preferences.obdTransport = transport
+        showDevice()
+        VeraService.start(this)
+    }
+
+    /** Adresse vide : adresses courantes ; sinon une adresse du réseau local, vérifiée. */
+    private fun saveWifi() {
+        val host = binding.wifiHost.text.toString().trim()
+        val port = binding.wifiPort.text.toString().trim().ifEmpty { WifiAddress.DEFAULT_PORT.toString() }
+        val address = WifiAddress.parse(host, port)
+        if (host.isNotEmpty() && address == null) {
+            Toast.makeText(this, R.string.obd_wifi_invalid, Toast.LENGTH_LONG).show()
+            return
+        }
+        preferences.obdWifi = address
+        preferences.obdEnabled = true
+        binding.enabled.isChecked = true
+        showDevice()
+        Toast.makeText(this, R.string.obd_wifi_saved, Toast.LENGTH_SHORT).show()
+        VeraService.start(this)
     }
 }
 

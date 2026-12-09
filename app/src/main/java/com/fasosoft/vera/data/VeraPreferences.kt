@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.core.content.edit
 import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
+import com.fasosoft.vera.feature.obd.WifiAddress
+import com.fasosoft.vera.service.ObdTarget
 import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
 
@@ -48,21 +50,47 @@ class VeraPreferences(context: Context) {
         get() = prefs.getString(KEY_OBD_NAME, null)
         set(value) = prefs.edit { putString(KEY_OBD_NAME, value) }
 
+    /** Liaison avec le boîtier : `BLUETOOTH` ou `WIFI` (v0.10). */
+    var obdTransport: String
+        get() = prefs.getString(KEY_OBD_TRANSPORT, TRANSPORT_BLUETOOTH) ?: TRANSPORT_BLUETOOTH
+        set(value) = prefs.edit { putString(KEY_OBD_TRANSPORT, value) }
+
+    /** Adresse du boîtier Wi-Fi choisie par le conducteur ; `null` : essayer les adresses courantes. */
+    var obdWifi: WifiAddress?
+        get() = WifiAddress.parse(prefs.getString(KEY_OBD_HOST, "").orEmpty(), prefs.getInt(KEY_OBD_PORT, 0).toString())
+        set(value) = prefs.edit {
+            putString(KEY_OBD_HOST, value?.host)
+            putInt(KEY_OBD_PORT, value?.port ?: 0)
+        }
+
+    /** Boîtier à joindre selon les réglages, ou `null` si aucun n'est choisi. */
+    val obdTarget: ObdTarget?
+        get() = if (obdTransport == TRANSPORT_WIFI) {
+            ObdTarget.Wifi(WifiAddress.candidates(obdWifi))
+        } else {
+            obdAddress?.let(ObdTarget::Bluetooth)
+        }
+
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
 
-    private companion object {
-        const val FILE = "vera"
-        const val KEY_FIRST_NAME = "first_name"
-        const val KEY_LAST_GREETING = "last_greeting"
-        const val KEY_WAKE_WORD = "wake_word"
-        const val KEY_AUDIO_CHANNEL = "audio_channel"
-        const val KEY_WAKE_SENSITIVITY = "wake_sensitivity"
-        const val KEY_OBD_ENABLED = "obd_enabled"
-        const val KEY_OBD_ADDRESS = "obd_address"
-        const val KEY_OBD_NAME = "obd_name"
-        const val KEY_THEME = "theme"
-        const val NEVER = -1L
+    companion object {
+        const val TRANSPORT_BLUETOOTH = "BLUETOOTH"
+        const val TRANSPORT_WIFI = "WIFI"
+        private const val FILE = "vera"
+        private const val KEY_FIRST_NAME = "first_name"
+        private const val KEY_LAST_GREETING = "last_greeting"
+        private const val KEY_WAKE_WORD = "wake_word"
+        private const val KEY_AUDIO_CHANNEL = "audio_channel"
+        private const val KEY_WAKE_SENSITIVITY = "wake_sensitivity"
+        private const val KEY_OBD_ENABLED = "obd_enabled"
+        private const val KEY_OBD_ADDRESS = "obd_address"
+        private const val KEY_OBD_NAME = "obd_name"
+        private const val KEY_OBD_TRANSPORT = "obd_transport"
+        private const val KEY_OBD_HOST = "obd_host"
+        private const val KEY_OBD_PORT = "obd_port"
+        private const val KEY_THEME = "theme"
+        private const val NEVER = -1L
     }
 }
