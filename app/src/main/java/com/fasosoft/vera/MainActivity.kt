@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.fasosoft.vera.audio.AudioSettingsActivity
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityMainBinding
@@ -65,6 +66,7 @@ class MainActivity : ComponentActivity() {
         binding.firstName.setText(preferences.firstName)
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.talk.setOnClickListener { ListeningActivity.open(this) }
+        binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
         binding.speedProfile.setOnClickListener { nextProfile() }
         binding.alert.alertChangeProfile.setOnClickListener { nextProfile() }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
