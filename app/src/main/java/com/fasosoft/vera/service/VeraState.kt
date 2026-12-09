@@ -107,7 +107,9 @@ object VeraState {
     private val wakeListening = MutableStateFlow(false)
     private val engine = MutableStateFlow<String?>(null)
     private val obdState = MutableStateFlow(ObdUiState())
-    private val tripState = MutableStateFlow<TripState?>(null)
+
+    /** Écrit par le service à chaque pas du compagnon de route. */
+    internal val tripState = MutableStateFlow<TripState?>(null)
     private lateinit var preferences: VeraPreferences
     private lateinit var channel: MutableStateFlow<AudioChannel>
     private lateinit var sensitivity: MutableStateFlow<WakeSensitivity>
@@ -217,10 +219,6 @@ object VeraState {
     internal fun updateListening(value: ListeningState) {
         if (value != listeningState.value) StateLog.listening(value)
         listeningState.value = value
-    }
-
-    internal fun updateTrip(value: TripState?) {
-        tripState.value = value
     }
 
     internal fun updateWakeWordActive(value: Boolean) {

@@ -66,6 +66,21 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Les tests de capture d'écran lisent les vraies ressources (thèmes, polices, mises en page)
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.systemProperty("roborazzi.test.record", "true")
+                it.systemProperty(
+                    "roborazzi.record.filePathStrategy",
+                    "relativePathFromRoborazziContextOutputDirectory",
+                )
+                it.maxHeapSize = "2g"
+            }
+        }
+    }
+
     lint {
         abortOnError = true
         checkDependencies = true
@@ -110,6 +125,11 @@ dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.kotlinx.coroutines.android)
+
+    // Captures d'écran des maquettes (Robolectric, graphismes natifs, Roborazzi)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
 }
 
 /**

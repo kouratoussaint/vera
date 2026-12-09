@@ -25,10 +25,13 @@ import kotlin.math.sin
  */
 class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
     private val halo = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val glass = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(GLASS_ALPHA, 255, 255, 255) }
+    private val glass = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color =
+            ColorUtils.setAlphaComponent(Color.WHITE, GLASS_ALPHA)
+    }
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = Color.argb(RING_ALPHA, 255, 255, 255)
+        color = ColorUtils.setAlphaComponent(Color.WHITE, RING_ALPHA)
     }
     private val bar = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()

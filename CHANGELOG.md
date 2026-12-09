@@ -4,6 +4,24 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.13.0] — Maquettes du Labo
+
+### Ajouté
+
+- Accueil propre à chaque thème, reproduit d'après les maquettes du Labo Vera : orbe et panneaux de verre (Aurore), compteur 270° et tuiles de capteurs (Carbone), paysage baobab, soleil et pilule « Parler à Vera » (Harmattan). Une seule logique derrière ; un bloc sans donnée (pas de boîtier OBD, pas de température extérieure) disparaît sans laisser de trou.
+- Écran **Moteur** : six capteurs au choix avec leur courbe, code défaut expliqué (à lire à voix haute, à effacer à l'arrêt), tests antipollution prêts ou en cours.
+- **Fiche du véhicule** refaite : « Ce que Vera a trouvé », avec l'origine de chaque ligne (OBD, VIN, à confirmer), voiture vue de dessus.
+- Écran **Santé du véhicule** : score sur 100 en anneau, points de contrôle sur la voiture, papiers et échéances, fiche technique.
+- Lecture OBD du niveau du réservoir, de la température extérieure et de l'air d'admission, quand la voiture les fournit.
+- Polices embarquées sous licence OFL : Sora et Inter, Barlow Condensed et Inter, Space Grotesk et DM Sans (voir `NOTICE`).
+- Captures d'écran automatiques des écrans (Roborazzi), publiées par la CI. ADR 0013.
+
+### Changé
+
+- La barre de navigation passe en bas de l'écran, dans le style du thème : Parler, Accueil, Vitesse, Suivi, Carburant, Moteur, Réglages.
+- L'écran suit les dimensions des maquettes : 1 px = 1 dp sur 1280 × 800, plein écran. Petits libellés de 14 à 16 sp sur les écrans consultés à l'arrêt (cahier des charges et ADR 0008 mis à jour).
+- Le mot de réveil s'active dans **Réglages › Son et mot de réveil**.
+
 ## [0.12.0] — Pro
 
 Contenu de la v1.2 « Pro » du cahier des charges.

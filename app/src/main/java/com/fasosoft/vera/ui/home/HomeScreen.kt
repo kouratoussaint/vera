@@ -40,7 +40,12 @@ class HomeViews(val root: View, val greetings: GreetingBuilder) {
  * par `?attr/veraHomeLayout`. Chaque bloc est rempli s'il existe dans la mise en page du thème ;
  * un bloc sans donnée est caché, sans laisser de trou.
  */
-class HomeScreen(root: View, greetings: GreetingBuilder, onTalk: () -> Unit, private val onNotice: (HomeNotice) -> Unit) {
+class HomeScreen(
+    root: View,
+    greetings: GreetingBuilder,
+    onTalk: () -> Unit,
+    private val onNotice: (HomeNotice) -> Unit,
+) {
     private val views = HomeViews(root, greetings)
 
     init {
@@ -78,7 +83,11 @@ internal fun HomeViews.header(ui: HomeUi, onNotice: (HomeNotice) -> Unit) {
         // Carbone : « 16:51 · MER. 9 DÉC. », le point en gris
         val short = ui.now.format(SHORT_DATE).uppercase(Locale.FRENCH)
         timeView?.text = SpannableStringBuilder(time).append(" ")
-            .append("·", ForegroundColorSpan(context.themeColor(R.attr.veraTextMuted)), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            .append(
+                "·",
+                ForegroundColorSpan(context.themeColor(R.attr.veraTextMuted)),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+            )
             .append(" ").append(short)
     }
     text(R.id.homeGreeting, context.getString(R.string.home_greeting, greetings.title(ui.firstName, ui.now)))
@@ -96,9 +105,17 @@ private fun HomeViews.calmMessage(ui: HomeUi): String {
     return when {
         outside != null && outside >= HOT_C -> context.getString(R.string.home_hot, outside)
         task != null && task.urgency == Urgency.DUE ->
-            context.getString(R.string.home_maintenance_late, task.task.name, remaining(task.remainingKm, task.remainingDays))
+            context.getString(
+                R.string.home_maintenance_late,
+                task.task.name,
+                remaining(task.remainingKm, task.remainingDays),
+            )
         task != null && task.urgency == Urgency.SOON ->
-            context.getString(R.string.home_maintenance_message, task.task.name, remaining(task.remainingKm, task.remainingDays))
+            context.getString(
+                R.string.home_maintenance_message,
+                task.task.name,
+                remaining(task.remainingKm, task.remainingDays),
+            )
         ui.wakeWord -> context.getString(R.string.home_ready_wake)
         else -> context.getString(R.string.home_ready_touch)
     }
@@ -109,7 +126,8 @@ private val SHORT_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d M
 private const val HOT_C = 30
 
 /** Police, taille (px) et couleur appliquées d'un coup à une partie de texte. */
-internal class SpanSet(private val font: Typeface, private val sizePx: Int, private val color: Int? = null) :
+/** Police (et taille si donnée) sur une partie du texte ; TypefaceSpan(Typeface) n'existe qu'à partir d'Android 9. */
+internal class SpanSet(private val font: Typeface, private val sizePx: Int? = null, private val color: Int? = null) :
     MetricAffectingSpan() {
     override fun updateMeasureState(paint: TextPaint) = apply(paint)
 
@@ -120,7 +138,7 @@ internal class SpanSet(private val font: Typeface, private val sizePx: Int, priv
 
     private fun apply(paint: TextPaint) {
         paint.typeface = font
-        paint.textSize = sizePx.toFloat()
+        sizePx?.let { paint.textSize = it.toFloat() }
     }
 }
 
@@ -141,9 +159,18 @@ private fun auroraBackground(context: Context): android.graphics.drawable.Drawab
     return GlowDrawable(
         context.themeColor(R.attr.veraBackground),
         listOf(
-            Glow(0.5f, 0.42f, context.dp(700f), context.dp(420f), glow1),
-            Glow(0.85f, 1f, context.dp(500f), context.dp(300f), glow2),
+            Glow(CENTER_X, CENTER_Y, context.dp(CENTER_RX), context.dp(CENTER_RY), glow1),
+            Glow(CORNER_X, CORNER_Y, context.dp(CORNER_RX), context.dp(CORNER_RY), glow2),
         ),
     )
 }
 
+/** Halos de la maquette Aurore : ellipse 700 × 420 à 50 % 42 %, ellipse 500 × 300 à 85 % 100 %. */
+private const val CENTER_X = 0.5f
+private const val CENTER_Y = 0.42f
+private const val CENTER_RX = 700f
+private const val CENTER_RY = 420f
+private const val CORNER_X = 0.85f
+private const val CORNER_Y = 1f
+private const val CORNER_RX = 500f
+private const val CORNER_RY = 300f

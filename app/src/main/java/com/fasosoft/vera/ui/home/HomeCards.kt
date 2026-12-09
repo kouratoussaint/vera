@@ -1,32 +1,14 @@
 package com.fasosoft.vera.ui.home
 
-import android.content.res.ColorStateList
-import android.graphics.Typeface
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.text.style.TypefaceSpan
-import android.view.Gravity
 import android.view.View
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.annotation.AttrRes
-import androidx.annotation.DrawableRes
-import androidx.annotation.IdRes
-import androidx.core.graphics.ColorUtils
 import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.followup.Urgency
-import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.service.GpsStatus
-import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.Formats
-import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.panel
 import com.fasosoft.vera.ui.themeColor
-import com.fasosoft.vera.ui.themeFont
-import com.fasosoft.vera.ui.views.GaugeView
-import com.fasosoft.vera.ui.views.SpeedRingView
 
 /* Accueil : puces d'état, trajet, carburant, entretien, échéance et moteur. */
 internal fun HomeViews.chips(ui: HomeUi) {
@@ -62,7 +44,13 @@ internal fun HomeViews.fuel(ui: HomeUi) {
     val average = ui.averageL100
     val days = HomeFacts.daysSinceFill(ui.followUp, ui.today)
     val lastFill = days?.let {
-        if (it == 0L) context.getString(R.string.home_fuel_today) else context.getString(R.string.home_fuel_last, it.toInt())
+        if (it ==
+            0L
+        ) {
+            context.getString(R.string.home_fuel_today)
+        } else {
+            context.getString(R.string.home_fuel_last, it.toInt())
+        }
     }
     val value = percent?.let { context.getString(R.string.home_fuel_percent, it) }
         ?: average?.let { context.getString(R.string.home_fuel_average, Formats.decimal(it)) }
@@ -93,7 +81,14 @@ internal fun HomeViews.maintenance(ui: HomeUi) {
     val color = if (status.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning
     val panel = root.findViewById<View>(R.id.homeMaintenancePanel)
     if (panel.findViewById<View>(R.id.tileKey) != null) {
-        tile(panel, R.drawable.ic_m_wrench, R.attr.veraAccent2, status.task.name, detail, context.getString(R.string.home_reminder_at))
+        tile(
+            panel,
+            R.drawable.ic_m_wrench,
+            R.attr.veraAccent2,
+            status.task.name,
+            detail,
+            context.getString(R.string.home_reminder_at),
+        )
         return
     }
     text(R.id.homeMaintenanceName, status.task.name)
@@ -154,7 +149,6 @@ internal fun HomeViews.engine(ui: HomeUi) {
     ).joinToString(" · ")
     text(R.id.homeEngineDetail, detail)
 }
-
 
 private const val MIN_TRIP_KM = 0.5
 private const val HUNDRED = 100.0

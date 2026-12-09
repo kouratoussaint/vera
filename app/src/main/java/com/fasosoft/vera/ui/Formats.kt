@@ -9,7 +9,9 @@ object Formats {
 
     /** Entier groupé par milliers avec une espace insécable : « 148 320 ». */
     fun grouped(value: Int): String {
-        val digits = kotlin.math.abs(value).toString().reversed().chunked(GROUP).joinToString(NBSP.toString()).reversed()
+        val digits = kotlin.math.abs(
+            value,
+        ).toString().reversed().chunked(GROUP).joinToString(NBSP.toString()).reversed()
         return if (value < 0) "-$digits" else digits
     }
 

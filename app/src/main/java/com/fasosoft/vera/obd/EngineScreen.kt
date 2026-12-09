@@ -70,13 +70,16 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
         }
         root.findViewById<View>(R.id.engineRow2).visibility = if (shown.size > ROW) View.VISIBLE else View.GONE
         CodeCard(root, catalog).render(ui.obd)
-        readiness(ui.obd.readiness)
+        ReadinessCard(root).render(ui.obd.readiness)
     }
 
     private fun status(ui: EngineUi) {
         val (text, color) = when (ui.obd.status) {
             ObdStatus.CONNECTED ->
-                context.getString(R.string.engine_status_connected, ui.protocol ?: context.getString(R.string.engine_protocol_auto)) to
+                context.getString(
+                    R.string.engine_status_connected,
+                    ui.protocol ?: context.getString(R.string.engine_protocol_auto),
+                ) to
                     R.attr.veraPositiveStrong
             ObdStatus.CONNECTING -> context.getString(R.string.engine_status_connecting) to R.attr.veraWarning
             ObdStatus.NO_CAR -> context.getString(R.string.engine_status_no_car) to R.attr.veraWarning
@@ -96,25 +99,46 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
     }
 
     private fun view(sensor: Sensor, r: EngineReadings, ui: EngineUi): SensorView? = when (sensor) {
-        Sensor.RPM -> r.rpm?.let { SensorView(sensor, Formats.grouped(it), R.string.home_unit_rpm, rpmColor(it), note(rpmNote(it))) }
-        Sensor.COOLANT -> r.coolantC?.let { SensorView(sensor, "$it", R.string.home_unit_celsius, coolantColor(it), note(coolantNote(it))) }
+        Sensor.RPM, Sensor.COOLANT, Sensor.BATTERY, Sensor.LOAD -> engineView(sensor, r)
+        else -> otherView(sensor, r, ui)
+    }
+
+    /** Régime, liquide, batterie, charge : valeur et note selon les seuils du moteur. */
+    private fun engineView(sensor: Sensor, r: EngineReadings): SensorView? = when (sensor) {
+        Sensor.RPM -> r.rpm?.let {
+            SensorView(sensor, Formats.grouped(it), R.string.home_unit_rpm, rpmColor(it), note(rpmNote(it)))
+        }
+        Sensor.COOLANT -> r.coolantC?.let {
+            SensorView(sensor, "$it", R.string.home_unit_celsius, coolantColor(it), note(coolantNote(it)))
+        }
         Sensor.BATTERY -> r.voltage?.let { v ->
             val (note, color) = batteryState(v, (r.rpm ?: 0) > 0)
             SensorView(sensor, Formats.decimal(v), R.string.home_unit_volt, color, note(note))
         }
-        Sensor.LOAD -> r.loadPercent?.let { SensorView(sensor, "$it", R.string.unit_percent, loadColor(it), note(loadNote(it))) }
-        Sensor.CONSUMPTION -> r.instantL100?.let { SensorView(sensor, Formats.decimal(it), R.string.unit_l100, R.attr.veraAccent, averageNote(ui)) }
-        Sensor.INTAKE -> r.intakeC?.let {
-            SensorView(sensor, "$it", R.string.home_unit_celsius, R.attr.veraTextSecondary, note(if (it >= HOT_AIR_C) R.string.note_hot_air else R.string.note_normal))
+        else -> r.loadPercent?.let {
+            SensorView(sensor, "$it", R.string.unit_percent, loadColor(it), note(loadNote(it)))
         }
-        Sensor.FUEL_LEVEL -> r.fuelLevelPercent?.let {
-            SensorView(sensor, "$it", R.string.unit_percent, R.attr.veraAccent, ui.rangeKm?.let { km -> context.getString(R.string.note_range, Formats.km(km)) }.orEmpty())
-        }
-        Sensor.AMBIENT -> r.ambientC?.let { SensorView(sensor, "$it", R.string.home_unit_celsius, R.attr.veraTextSecondary, "") }
     }
 
-    private fun averageNote(ui: EngineUi): String = ui.tripAverage?.let { context.getString(R.string.note_trip_average, Formats.decimal(it)) }
-        ?: ui.fillAverage?.let { context.getString(R.string.note_fill_average, Formats.decimal(it)) }.orEmpty()
+    /** Consommation, air d'admission, réservoir, air extérieur. */
+    private fun otherView(sensor: Sensor, r: EngineReadings, ui: EngineUi): SensorView? = when (sensor) {
+        Sensor.CONSUMPTION -> r.instantL100?.let {
+            SensorView(sensor, Formats.decimal(it), R.string.unit_l100, R.attr.veraAccent, averageNote(ui))
+        }
+        Sensor.INTAKE -> r.intakeC?.let {
+            val note = if (it >= HOT_AIR_C) R.string.note_hot_air else R.string.note_normal
+            SensorView(sensor, "$it", R.string.home_unit_celsius, R.attr.veraTextSecondary, note(note))
+        }
+        Sensor.FUEL_LEVEL -> r.fuelLevelPercent?.let {
+            val range = ui.rangeKm?.let { km -> context.getString(R.string.note_range, Formats.km(km)) }.orEmpty()
+            SensorView(sensor, "$it", R.string.unit_percent, R.attr.veraAccent, range)
+        }
+        else -> r.ambientC?.let { SensorView(sensor, "$it", R.string.home_unit_celsius, R.attr.veraTextSecondary, "") }
+    }
+
+    private fun averageNote(ui: EngineUi): String =
+        ui.tripAverage?.let { context.getString(R.string.note_trip_average, Formats.decimal(it)) }
+            ?: ui.fillAverage?.let { context.getString(R.string.note_fill_average, Formats.decimal(it)) }.orEmpty()
 
     private fun note(@StringRes text: Int) = context.getString(text)
 
@@ -124,7 +148,11 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
         tile.findViewById<ImageView>(R.id.sensorIcon).setImageResource(sensor.sensor.icon())
         tile.findViewById<TextView>(R.id.sensorValue).text = SpannableStringBuilder(sensor.value).append(" ").append(
             context.getString(sensor.unit),
-            SpanSet(context.themeFont(R.attr.veraFontNumbersRegular), context.dp(UNIT_SP).toInt(), context.themeColor(R.attr.veraTextSecondary)),
+            SpanSet(
+                context.themeFont(R.attr.veraFontNumbersRegular),
+                context.dp(UNIT_SP).toInt(),
+                context.themeColor(R.attr.veraTextSecondary),
+            ),
             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
         )
         tile.findViewById<SparklineView>(R.id.sensorCurve).setValues(history, color)
@@ -135,7 +163,19 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
         }
     }
 
-    private fun readiness(list: List<Readiness>) {
+    private companion object {
+        const val MAX_TILES = 6
+        const val ROW = 3
+        const val UNIT_SP = 22f
+        const val HOT_AIR_C = 40
+    }
+}
+
+/** Tests antipollution : « Prêt » en vert, « En cours » en ambre ; carte cachée sans données. */
+private class ReadinessCard(private val root: View) {
+    private val context = root.context
+
+    fun render(list: List<Readiness>) {
         val card = root.findViewById<View>(R.id.readinessCard)
         card.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
         val rows = root.findViewById<LinearLayout>(R.id.readinessRows)
@@ -157,7 +197,10 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
                     if (item.complete) R.attr.veraPositiveStrong else R.attr.veraWarning,
                 ),
             )
-            rows.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, context.dp(ROW_HEIGHT).toInt()))
+            rows.addView(
+                row,
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, context.dp(ROW_HEIGHT).toInt()),
+            )
         }
     }
 
@@ -169,12 +212,8 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
     }
 
     private companion object {
-        const val MAX_TILES = 6
-        const val ROW = 3
-        const val UNIT_SP = 22f
         const val ROW_SP = 16f
         const val ROW_HEIGHT = 40f
-        const val HOT_AIR_C = 40
     }
 }
 
@@ -185,35 +224,53 @@ private class CodeCard(private val root: View, private val catalog: DtcCatalog) 
     fun render(obd: ObdUiState) {
         val codes = obd.snapshot.codes.takeIf { obd.status == ObdStatus.CONNECTED }
         val first = codes?.firstOrNull()
-        val alarm = first != null
-        val card = root.findViewById<View>(R.id.codeCard)
-        card.background = context.panel(
+        frame(alarm = first != null, count = codes.orEmpty().size, milOn = obd.snapshot.milOn)
+        val dtc = first?.let(catalog::explain)
+        val noCode = if (codes == null) R.string.engine_not_read else R.string.engine_no_code
+        text(R.id.codeValue, first ?: context.getString(noCode))
+        text(R.id.codeTitle, dtc?.description.orEmpty())
+        root.findViewById<View>(R.id.codeTitle).visibility = if (dtc == null) View.GONE else View.VISIBLE
+        text(R.id.codeAdvice, advice(dtc?.serious, codes, obd.pendingCodes))
+        root.findViewById<View>(R.id.codeActions).visibility = if (first != null) View.VISIBLE else View.GONE
+    }
+
+    /** Cadre, compteur, voyant et icône : ambre et triangle s'il y a un code, sinon le bouclier. */
+    private fun frame(alarm: Boolean, count: Int, milOn: Boolean) {
+        root.findViewById<View>(R.id.codeCard).background = context.panel(
             context.themeColor(if (alarm) R.attr.veraHighlight else R.attr.veraPanel),
             context.themeDimension(R.attr.veraRadiusTile),
             context.themeColor(if (alarm) R.attr.veraAccent else R.attr.veraPanelStroke),
         )
-        text(R.id.codeCount, if (alarm) context.getString(R.string.engine_code_count, codes!!.size) else context.getString(R.string.engine_code_none))
-        root.findViewById<TextView>(R.id.codeCount).setTextColor(context.themeColor(if (alarm) R.attr.veraAccentLight else R.attr.veraTextSecondary))
-        text(R.id.codeLight, context.getString(if (obd.snapshot.milOn) R.string.engine_light_on else R.string.engine_light_off))
-        root.findViewById<ImageView>(R.id.codeIcon).apply {
-            setImageResource(if (alarm) R.drawable.ic_m_alert else R.drawable.ic_m_shield)
-            imageTintList = ColorStateList.valueOf(context.themeColor(if (alarm) R.attr.veraAccent else R.attr.veraPositiveStrong))
-        }
-        val dtc = first?.let(catalog::explain)
-        text(R.id.codeValue, first ?: if (codes == null) context.getString(R.string.engine_not_read) else context.getString(R.string.engine_no_code))
-        text(R.id.codeTitle, dtc?.description ?: "")
-        root.findViewById<View>(R.id.codeTitle).visibility = if (dtc == null) View.GONE else View.VISIBLE
-        val pending = obd.pendingCodes.orEmpty().filter { it !in codes.orEmpty() }
         text(
-            R.id.codeAdvice,
-            when {
-                dtc != null -> context.getString(if (dtc.serious) R.string.engine_serious else R.string.engine_not_urgent)
-                codes == null -> context.getString(R.string.engine_not_read_detail)
-                pending.isNotEmpty() -> context.getString(R.string.engine_pending, pending.joinToString())
-                else -> context.getString(R.string.engine_no_code_detail)
+            R.id.codeCount,
+            if (alarm) {
+                context.getString(
+                    R.string.engine_code_count,
+                    count,
+                )
+            } else {
+                context.getString(R.string.engine_code_none)
             },
         )
-        root.findViewById<View>(R.id.codeActions).visibility = if (alarm) View.VISIBLE else View.GONE
+        root.findViewById<TextView>(R.id.codeCount).setTextColor(
+            context.themeColor(if (alarm) R.attr.veraAccentLight else R.attr.veraTextSecondary),
+        )
+        text(R.id.codeLight, context.getString(if (milOn) R.string.engine_light_on else R.string.engine_light_off))
+        root.findViewById<ImageView>(R.id.codeIcon).apply {
+            setImageResource(if (alarm) R.drawable.ic_m_alert else R.drawable.ic_m_shield)
+            imageTintList =
+                ColorStateList.valueOf(context.themeColor(if (alarm) R.attr.veraAccent else R.attr.veraPositiveStrong))
+        }
+    }
+
+    private fun advice(serious: Boolean?, codes: List<String>?, pendingCodes: List<String>?): String {
+        val pending = pendingCodes.orEmpty().filter { it !in codes.orEmpty() }
+        return when {
+            serious != null -> context.getString(if (serious) R.string.engine_serious else R.string.engine_not_urgent)
+            codes == null -> context.getString(R.string.engine_not_read_detail)
+            pending.isNotEmpty() -> context.getString(R.string.engine_pending, pending.joinToString())
+            else -> context.getString(R.string.engine_no_code_detail)
+        }
     }
 
     private fun text(id: Int, value: CharSequence) {

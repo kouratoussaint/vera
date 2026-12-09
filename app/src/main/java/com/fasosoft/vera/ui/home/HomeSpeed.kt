@@ -1,26 +1,14 @@
 package com.fasosoft.vera.ui.home
 
-import android.content.res.ColorStateList
-import android.graphics.Typeface
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
-import android.text.style.TypefaceSpan
 import android.view.Gravity
-import android.view.View
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.annotation.AttrRes
-import androidx.annotation.DrawableRes
-import androidx.annotation.IdRes
-import androidx.core.graphics.ColorUtils
 import com.fasosoft.vera.R
-import com.fasosoft.vera.feature.followup.Urgency
 import com.fasosoft.vera.feature.speed.SpeedSettings
-import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.panel
 import com.fasosoft.vera.ui.themeColor
@@ -57,7 +45,7 @@ internal fun HomeViews.limitLine(ui: HomeUi): CharSequence {
     val start = text.indexOf(number)
     return SpannableStringBuilder(text).apply {
         setSpan(ForegroundColorSpan(context.themeColor(R.attr.veraDanger)), start, start + number.length, 0)
-        setSpan(TypefaceSpan(context.themeFont(R.attr.veraFontStrong)), start, start + number.length, 0)
+        setSpan(SpanSet(context.themeFont(R.attr.veraFontStrong)), start, start + number.length, 0)
     }
 }
 
@@ -90,7 +78,6 @@ internal fun HomeViews.profiles(container: LinearLayout, settings: SpeedSettings
         container.addView(button, params)
     }
 }
-
 
 private const val PROFILE_NAME_SP = 15f
 private const val PROFILE_LIMIT_SP = 20f

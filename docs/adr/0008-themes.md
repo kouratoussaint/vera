@@ -1,6 +1,6 @@
 # 0008 — Trois thèmes au choix, portés par des attributs de thème
 
-- **Statut** : Acceptée
+- **Statut** : Acceptée, modifiée par l'[ADR 0013](0013-maquettes-du-labo.md) (polices embarquées, tailles de la maquette)
 - **Date** : 2026-12-09
 
 ## Contexte
@@ -25,12 +25,14 @@ Règles de couleur :
 
 - `veraAccent` sert aux actions (boutons, sélection). Il ne sert jamais à dire si tout va bien.
 - `veraPositive`, `veraWarning` et `veraDanger` portent les états. Dans Carbone, dont l'accent est ambre, l'avertissement passe au jaune et l'état normal au vert, pour ne jamais confondre action et alerte.
-- Polices : uniquement celles du système (Roboto fine, condensée, medium). Aucune police embarquée, donc aucun poids ajouté à l'APK et aucune licence en plus.
+- Polices : ~~uniquement celles du système~~. **Remplacé par l'ADR 0013** : chaque thème embarque ses polices sous licence OFL, en graisses statiques (Sora + Inter pour Aurore, Barlow Condensed + Inter pour Carbone, Space Grotesk + DM Sans pour Harmattan), environ 680 Ko en tout, citées dans `NOTICE`.
+- Tailles de texte : celles de la maquette, au pixel près (1 px de maquette = 1 dp à 1280 × 800). Les petits libellés de 14 à 16 sp sont une exception assumée à la règle « texte ≥ 20 sp » ; tout ce qui se lit en roulant (vitesse, limite, alertes, mode conduite) garde les grandes tailles.
 
 ## Conséquences
 
 - Ajouter un quatrième thème : un style dans `themes.xml`, ses couleurs dans `colors.xml` et une entrée dans `VeraTheme`.
 - Toute nouvelle couleur d'écran doit passer par un attribut ; une couleur `@color/…` directe dans un layout est une erreur de relecture.
-- Les décors restent statiques pour ménager l'autoradio : halos d'Aurore en dégradés dessinés une fois, liseré d'Harmattan en petite image répétée (123 octets).
+- Les décors restent statiques pour ménager l'autoradio : halos d'Aurore en dégradés dessinés une fois, liseré d'Harmattan en petite image répétée, paysage baobab en VectorDrawable. Seul l'orbe d'Aurore s'anime, et seulement pendant l'écoute.
+- La mise en page de l'accueil change avec le thème (`?attr/veraHomeLayout`), la logique reste unique (voir ADR 0013).
 - L'icône de l'application garde ses couleurs d'origine dans tous les thèmes ; seul le logo affiché dans l'appli suit le thème.
 - À valider sur l'autoradio : lisibilité de chaque thème de jour et de nuit, et absence de ralentissement au changement de thème.

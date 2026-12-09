@@ -70,11 +70,7 @@ class ObdClient(private val elm: (String) -> String) {
             voltage = ElmResponse.voltage(elm("ATRV")),
             loadPercent = if (has(PID_LOAD)) elm.pid("0104", "4104")?.let { it[0] * PERCENT / BYTE_MAX } else null,
             fuelRateLh = fuelRate ?: maf?.let(::litersPerHourFromMaf),
-            // PID récents : demandés seulement si la voiture les annonce
-            fuelLevelPercent = if (PID_FUEL_LEVEL in supported) elm.percent("012F", "412F") else null,
-            ambientC = if (PID_AMBIENT in supported) elm.pid("0146", "4146")?.let { it[0] - COOLANT_OFFSET } else null,
-            intakeC = if (PID_INTAKE in supported) elm.pid("010F", "410F")?.let { it[0] - COOLANT_OFFSET } else null,
-        )
+        ).withExtras(elm, supported)
     }
 
     /** Lecture de la fiche du véhicule (F15) : VIN, protocole, carburant, PID pris en charge. */
@@ -147,9 +143,6 @@ class ObdClient(private val elm: (String) -> String) {
         const val PID_FUEL_TYPE = 0x51
         const val PID_FUEL_RATE = 0x5E
         const val PID_ODOMETER = 0xA6
-        const val PID_FUEL_LEVEL = 0x2F
-        const val PID_AMBIENT = 0x46
-        const val PID_INTAKE = 0x0F
         val SUPPORT_BASES = listOf(0x00, 0x20, 0x40, 0x60, 0x80, 0xA0)
         const val MIL_BIT = 0x80
         const val COUNT_MASK = 0x7F
@@ -171,6 +164,22 @@ private const val GRAMS_PER_LITER = 740.0
 private fun ((String) -> String).pid(command: String, header: String): List<Int>? =
     ElmResponse.payload(this(command), header)?.takeIf { it.isNotEmpty() }
 
+/** PID récents (réservoir, air extérieur, admission) : demandés seulement si la voiture les annonce. */
+private fun EngineReadings.withExtras(elm: (String) -> String, supported: Set<Int>): EngineReadings {
+    fun temperature(pid: Int, command: String) =
+        if (pid in supported) elm.pid(command, "41" + command.drop(2))?.let { it[0] - TEMPERATURE_OFFSET } else null
+    return copy(
+        fuelLevelPercent = if (EXTRA_FUEL_LEVEL in supported) elm.percent("012F", "412F") else null,
+        ambientC = temperature(EXTRA_AMBIENT, "0146"),
+        intakeC = temperature(EXTRA_INTAKE, "010F"),
+    )
+}
+
+private const val TEMPERATURE_OFFSET = 40
+private const val EXTRA_FUEL_LEVEL = 0x2F
+private const val EXTRA_AMBIENT = 0x46
+private const val EXTRA_INTAKE = 0x0F
+
 /** Pourcentage sur un octet (A × 100 / 255). */
 private fun ((String) -> String).percent(command: String, header: String): Int? =
     pid(command, header)?.let { it[0] * PERCENT_FULL / BYTE_FULL }
@@ -180,8 +189,8 @@ private fun ((String) -> String).percent(command: String, header: String): Int? 
  * « disponible » et un bit « pas terminé » par test.
  */
 internal fun readiness(bytes: List<Int>): List<Readiness> {
-    if (bytes.size < STATUS_BYTES || bytes[1] and DIESEL_BIT != 0) return emptyList()
-    val (b, c, d) = Triple(bytes[1], bytes[2], bytes[3])
+    if (bytes.size < STATUS_BYTES || bytes[BYTE_B] and DIESEL_BIT != 0) return emptyList()
+    val (b, c, d) = Triple(bytes[BYTE_B], bytes[BYTE_C], bytes[BYTE_D])
     return listOfNotNull(
         Readiness(Readiness.Monitor.CATALYST, d and CATALYST_BIT == 0).takeIf { c and CATALYST_BIT != 0 },
         Readiness(Readiness.Monitor.OXYGEN_SENSOR, d and OXYGEN_BIT == 0).takeIf { c and OXYGEN_BIT != 0 },
@@ -193,6 +202,9 @@ internal fun readiness(bytes: List<Int>): List<Readiness> {
 private const val PERCENT_FULL = 100
 private const val BYTE_FULL = 255
 private const val STATUS_BYTES = 4
+private const val BYTE_B = 1
+private const val BYTE_C = 2
+private const val BYTE_D = 3
 private const val DIESEL_BIT = 0x08
 private const val MISFIRE_BIT = 0x01
 private const val MISFIRE_INCOMPLETE = 0x10

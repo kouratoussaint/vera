@@ -20,6 +20,7 @@ import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.VehicleActivity
+import com.fasosoft.vera.vehicle.VehicleHealthActivity
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -78,6 +79,11 @@ class SettingsActivity : VeraActivity() {
                 GarageActivity::class.java,
             ),
             screen(R.string.vehicle_title, getString(R.string.settings_hub_vehicle_value), VehicleActivity::class.java),
+            screen(
+                R.string.settings_hub_health,
+                getString(R.string.settings_hub_health_value),
+                VehicleHealthActivity::class.java,
+            ),
             screen(
                 R.string.report_title,
                 getString(R.string.settings_hub_report_value),

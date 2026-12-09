@@ -219,7 +219,7 @@ class VeraService : Service() {
             val speed = VeraState.speed.value.speedKmh?.toDouble()
             val now = SystemClock.elapsedRealtime()
             val event = trip.onTick(now, speed)
-            VeraState.updateTrip(trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar()) })
+            VeraState.tripState.value = trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar) }
             event?.let { ended ->
                 // F23 : conseil d'éco-conduite à l'arrivée
                 val tip = (ended as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }

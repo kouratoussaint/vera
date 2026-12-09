@@ -123,7 +123,9 @@ class EngineActivity : VeraActivity() {
         }
         AlertDialog.Builder(this)
             .setMessage(R.string.engine_clear_confirm)
-            .setPositiveButton(R.string.engine_clear) { _, _ -> VeraService.obdRequest(this, ObdMonitor.Request.CLEAR_CODES) }
+            .setPositiveButton(R.string.engine_clear) { _, _ ->
+                VeraService.obdRequest(this, ObdMonitor.Request.CLEAR_CODES)
+            }
             .setNegativeButton(R.string.follow_up_cancel, null)
             .show()
     }

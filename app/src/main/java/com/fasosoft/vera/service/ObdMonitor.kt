@@ -86,7 +86,7 @@ class ObdMonitor(
     }
 
     /** Litres mesurés par l'OBD depuis le début du trajet, sans remise à zéro (accueil). */
-    fun tripLitersSoFar(): Double? = watch.litersSoFar
+    val tripLitersSoFar: Double? get() = watch.litersSoFar
 
     /** Litres consommés depuis le dernier bilan de trajet, mesurés par l'OBD (F26). */
     fun takeTripLiters(): Double? = watch.takeLiters()

@@ -24,6 +24,8 @@ class GaugeView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     private val tick = stroke(R.attr.veraTick, TICK_WIDTH)
     private val limit = stroke(R.attr.veraDanger, LIMIT_WIDTH).apply { strokeCap = Paint.Cap.ROUND }
     private val oval = RectF()
+    private var cx = 0f
+    private var cy = 0f
 
     private var speed = 0
     private var limitKmh: Int? = null
@@ -37,8 +39,8 @@ class GaugeView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
 
     override fun onDraw(canvas: Canvas) {
         val unit = min(width, height) / DESIGN_SIZE
-        val cx = width / 2f
-        val cy = height / 2f
+        cx = width / 2f
+        cy = height / 2f
         listOf(outer, track, progress, tick, limit).forEach { it.strokeWidth = it.strokeMiter * unit }
         canvas.drawCircle(cx, cy, OUTER_RADIUS * unit, outer)
         oval.set(cx - RING_RADIUS * unit, cy - RING_RADIUS * unit, cx + RING_RADIUS * unit, cy + RING_RADIUS * unit)
@@ -48,8 +50,6 @@ class GaugeView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
             val angle = Math.toRadians((START + i * SWEEP / TICKS).toDouble())
             line(
                 canvas,
-                cx,
-                cy,
                 angle,
                 (TICK_RADIUS - TICK_LENGTH / 2) * unit,
                 (TICK_RADIUS + TICK_LENGTH / 2) * unit,
@@ -58,11 +58,12 @@ class GaugeView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         }
         limitKmh?.let {
             val angle = Math.toRadians((START + SWEEP * it / MAX_KMH).toDouble())
-            line(canvas, cx, cy, angle, LIMIT_FROM * unit, LIMIT_TO * unit, limit)
+            line(canvas, angle, LIMIT_FROM * unit, LIMIT_TO * unit, limit)
         }
     }
 
-    private fun line(canvas: Canvas, cx: Float, cy: Float, angle: Double, from: Float, to: Float, paint: Paint) {
+    /** Trait radial, de [from] à [to] pixels du centre. */
+    private fun line(canvas: Canvas, angle: Double, from: Float, to: Float, paint: Paint) {
         val c = cos(angle).toFloat()
         val s = sin(angle).toFloat()
         canvas.drawLine(cx + c * from, cy + s * from, cx + c * to, cy + s * to, paint)

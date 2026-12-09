@@ -71,17 +71,18 @@ data class HomeUi(
 
 /** Calculs de l'accueil, sans Android. */
 object HomeFacts {
-    fun nextTask(followUp: FollowUp, today: LocalDate): TaskStatus? =
-        FollowUpPlanner.tasks(followUp, today)
-            .filter { it.urgency != Urgency.UNKNOWN }
-            .minByOrNull { score(it) }
+    fun nextTask(followUp: FollowUp, today: LocalDate): TaskStatus? = FollowUpPlanner.tasks(followUp, today)
+        .filter { it.urgency != Urgency.UNKNOWN }
+        .minByOrNull { score(it) }
 
     fun nextDeadline(followUp: FollowUp, today: LocalDate): DeadlineStatus? =
-        FollowUpPlanner.deadlines(followUp, today).filter { it.remainingDays != null }.minByOrNull { it.remainingDays!! }
+        FollowUpPlanner.deadlines(followUp, today).filter {
+            it.remainingDays != null
+        }.minByOrNull { it.remainingDays!! }
 
     fun range(percent: Int?, tankLiters: Int?, averageL100: Double?): Int? {
-        if (percent == null || tankLiters == null || averageL100 == null || averageL100 <= 0) return null
-        return (percent / PERCENT * tankLiters / averageL100 * HUNDRED_KM).roundToInt()
+        val liters = if (percent != null && tankLiters != null) percent / PERCENT * tankLiters else null
+        return liters?.let { l -> averageL100?.takeIf { it > 0 }?.let { (l / it * HUNDRED_KM).roundToInt() } }
     }
 
     /** Jours depuis le dernier plein, s'il y en a un. */

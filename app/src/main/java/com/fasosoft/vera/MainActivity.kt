@@ -19,8 +19,11 @@ import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.followup.FollowUpActivity
+import com.fasosoft.vera.fuel.FuelActivity
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
+import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.service.ListeningState
 import com.fasosoft.vera.service.LiveSpeed
 import com.fasosoft.vera.service.LocationPermissions
@@ -70,10 +73,12 @@ class MainActivity : VeraActivity() {
         preferences = VeraPreferences(this)
         home = HomeScreen(root, greetings, { ListeningActivity.open(this) }, ::onNotice)
         root.findViewById<DockView>(R.id.dock).bind(this, DockView.Destination.HOME, withTalk = !home.hasTalkButton)
-        driving = DrivingScreen(LayoutDrivingBinding.bind(root.findViewById(R.id.driving))) { ListeningActivity.open(this) }
+        driving =
+            DrivingScreen(LayoutDrivingBinding.bind(root.findViewById(R.id.driving))) { ListeningActivity.open(this) }
         clock = ClockScreen(LayoutClockBinding.bind(root.findViewById(R.id.clock)), greetings)
         alert = LayoutSpeedAlertBinding.bind(root.findViewById(R.id.alert))
         alert.alertChangeProfile.setOnClickListener { VeraState.updateSpeedSettings(SpeedSettings::withNextProfile) }
+        links(root)
 
         SystemScreens.askNotifications(this, notificationPermission)
         if (!LocationPermissions.hasPrecise(this)) locationPermission.launch(LocationPermissions.FOREGROUND)
@@ -127,6 +132,20 @@ class MainActivity : VeraActivity() {
                     }
                 }
             }
+        }
+    }
+
+    /** Chaque bloc de l'accueil mène à son écran : carburant, suivi, moteur, santé. */
+    private fun links(root: View) {
+        mapOf(
+            R.id.homeFuelPanel to FuelActivity::class.java,
+            R.id.homeMaintenancePanel to FollowUpActivity::class.java,
+            R.id.homeDeadlinePanel to FollowUpActivity::class.java,
+            R.id.homeEnginePanel to EngineActivity::class.java,
+            R.id.homeStats to EngineActivity::class.java,
+            R.id.homeChipObd to EngineActivity::class.java,
+        ).forEach { (id, screen) ->
+            root.findViewById<View>(id)?.setOnClickListener { startActivity(Intent(this, screen)) }
         }
     }
 

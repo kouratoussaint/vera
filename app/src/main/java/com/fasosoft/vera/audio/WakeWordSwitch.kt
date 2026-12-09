@@ -17,8 +17,14 @@ import com.fasosoft.vera.ui.themeColor
  * Interrupteur du mot de réveil « Vera » (F07), dans l'écran « Son et mot de réveil » depuis que
  * l'accueil suit les maquettes. Demande le micro avant d'activer l'écoute.
  */
-class WakeWordSwitch(private val activity: ComponentActivity, private val toggle: Switch, private val status: TextView) {
-    private val microphone = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+class WakeWordSwitch(
+    private val activity: ComponentActivity,
+    private val toggle: Switch,
+    private val status: TextView,
+) {
+    private val microphone = activity.registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
         VeraService.setWakeWord(activity, granted)
         if (!granted) toggle.isChecked = false
     }
