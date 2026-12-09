@@ -75,14 +75,20 @@ object MediaState {
         listener = ComponentName(app, MediaListener::class.java)
         val msm = app.getSystemService(MediaSessionManager::class.java) ?: return
         manager = msm
-        runCatching {
+        try {
             msm.addOnActiveSessionsChangedListener(sessions, listener, handler)
             choose(msm.getActiveSessions(listener))
+        } catch (_: SecurityException) {
+            // Accès retiré entre-temps : le bloc média invite à l'accorder de nouveau
         }
     }
 
     fun detach() {
-        runCatching { manager?.removeOnActiveSessionsChangedListener(sessions) }
+        try {
+            manager?.removeOnActiveSessionsChangedListener(sessions)
+        } catch (_: SecurityException) {
+            // Déjà détaché par Android
+        }
         controller?.unregisterCallback(callback)
         controller = null
         manager = null

@@ -150,8 +150,9 @@ class LanceurScreenshotTest {
     fun applis() = VeraTheme.entries.forEach { theme ->
         install()
         VeraState.updateTheme(theme)
-        val activity = Robolectric.buildActivity(LauncherAppsActivity::class.java).setup().get()
-        activity.window.decorView.capture("applis_${theme.name.lowercase()}.png")
+        val controller = Robolectric.buildActivity(LauncherAppsActivity::class.java).setup()
+        controller.get().window.decorView.capture("applis_${theme.name.lowercase()}.png")
+        controller.pause().stop().destroy()
     }
 
     @Test
@@ -164,8 +165,9 @@ class LanceurScreenshotTest {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
             PackageManager.DONT_KILL_APP,
         )
-        val activity = Robolectric.buildActivity(LauncherSettingsActivity::class.java).setup().get()
-        activity.window.decorView.capture("reglages_${theme.name.lowercase()}.png")
+        val controller = Robolectric.buildActivity(LauncherSettingsActivity::class.java).setup()
+        controller.get().window.decorView.capture("reglages_${theme.name.lowercase()}.png")
+        controller.pause().stop().destroy()
     }
 
     private fun homeUi() = HomeUi(
@@ -223,6 +225,7 @@ class LanceurScreenshotTest {
     }
 
     /** Déclare les applis fictives auprès d'Android (Robolectric), plus Vera elle-même. */
+    @Suppress("DEPRECATION")
     private fun install() {
         val app = RuntimeEnvironment.getApplication()
         val pm = shadowOf(app.packageManager)

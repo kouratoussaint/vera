@@ -24,7 +24,11 @@ object LauncherReturn {
             val enabled = store.config.returnHome && LauncherMode.enabled(context)
             val otherApp = !AppForeground.visible && power?.isInteractive == true
             if (timer.update(SystemClock.elapsedRealtime(), enabled, otherApp, VeraState.speed.value.speedKmh)) {
-                runCatching { LauncherActivity.open(context) }
+                try {
+                    LauncherActivity.open(context)
+                } catch (_: RuntimeException) {
+                    // Android refuse parfois d'ouvrir un écran depuis l'arrière-plan : on réessaiera au prochain arrêt
+                }
             }
         }
     }

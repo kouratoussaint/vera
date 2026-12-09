@@ -56,6 +56,7 @@ class ToggleView @JvmOverloads constructor(context: Context, attrs: AttributeSet
         canvas.drawCircle(left + radius, height / 2f, radius, knob)
     }
 
+    @Suppress("DEPRECATION") // setChecked(Boolean) reste la seule voie sous Android 8.1
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(info)
         info.isCheckable = true
