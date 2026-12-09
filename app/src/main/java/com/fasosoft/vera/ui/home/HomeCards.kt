@@ -55,9 +55,9 @@ internal fun HomeViews.fuel(ui: HomeUi) {
     val value = percent?.let { context.getString(R.string.home_fuel_percent, it) }
         ?: average?.let { context.getString(R.string.home_fuel_average, Formats.decimal(it)) }
     show(R.id.homeFuelPanel, value != null)
-    value ?: return
+    val panel = root.findViewById<View>(R.id.homeFuelPanel)
+    if (value == null || panel == null) return
     val rangeText = range?.let { context.getString(R.string.home_fuel_range, Formats.km(it)) }
-    val panel = root.findViewById<View>(R.id.homeFuelPanel) ?: return
     if (panel.findViewById<View>(R.id.tileKey) != null) {
         // Tuile Harmattan : « 62 % · 410 km » puis la date du dernier plein
         val combined = listOfNotNull(value, range?.let(Formats::km)).joinToString(" · ")
@@ -76,10 +76,10 @@ internal fun HomeViews.fuel(ui: HomeUi) {
 internal fun HomeViews.maintenance(ui: HomeUi) {
     val status = ui.maintenance
     show(R.id.homeMaintenancePanel, status != null)
-    status ?: return
+    val panel = root.findViewById<View>(R.id.homeMaintenancePanel)
+    if (status == null || panel == null) return
     val detail = remaining(status.remainingKm, status.remainingDays)
     val color = if (status.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning
-    val panel = root.findViewById<View>(R.id.homeMaintenancePanel) ?: return
     if (panel.findViewById<View>(R.id.tileKey) != null) {
         tile(
             panel,
@@ -117,10 +117,10 @@ internal fun HomeViews.deadline(ui: HomeUi) {
 internal fun HomeViews.engine(ui: HomeUi) {
     val readings = ui.readings
     show(R.id.homeEnginePanel, readings != null)
-    readings ?: return
+    val panel = root.findViewById<View>(R.id.homeEnginePanel)
+    if (readings == null || panel == null) return
     val codes = ui.obd.snapshot.codes.orEmpty()
     val volts = readings.voltage?.let(Formats::decimal)
-    val panel = root.findViewById<View>(R.id.homeEnginePanel) ?: return
     val ok = codes.isEmpty() && !ui.obd.snapshot.milOn
     if (panel.findViewById<View>(R.id.tileKey) != null) {
         val short = listOfNotNull(readings.coolantC?.let { "$it °C" }, volts?.let { "$it V" }).joinToString(" · ")
