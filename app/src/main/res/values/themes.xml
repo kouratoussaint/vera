@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Vera" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/vera_cyan</item>
+        <item name="android:colorAccent">@color/vera_cyan</item>
+        <item name="android:windowBackground">@color/vera_navy</item>
+        <item name="android:statusBarColor">@color/vera_navy</item>
+        <item name="android:navigationBarColor">@color/vera_navy</item>
+    </style>
+</resources>

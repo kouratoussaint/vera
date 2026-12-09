@@ -1,0 +1,27 @@
+name: Proposer une idée
+description: Une fonctionnalité ou une amélioration.
+labels: [idée]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Quel besoin ?
+      description: La situation de conduite où ça manque.
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Ce que tu proposes
+      description: Ce que tu dirais à Vera et ce qu'elle répondrait.
+    validations:
+      required: true
+  - type: checkboxes
+    id: contraintes
+    attributes:
+      label: Contraintes du projet
+      options:
+        - label: L'idée fonctionne sans internet
+          required: true
+        - label: Elle ne demande pas de toucher l'écran en roulant
+          required: true

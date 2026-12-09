@@ -1,0 +1,44 @@
+name: Rapport de compatibilité d'autoradio
+description: Vera marche (ou pas) sur ton autoradio ? Aide-nous à tenir la liste de compatibilité.
+labels: [compatibilité]
+body:
+  - type: input
+    id: modele
+    attributes:
+      label: Modèle d'autoradio
+      placeholder: ex. autoradio 10 pouces, processeur UIS8141E
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Version d'Android affichée et numéro de build
+      description: Le numéro de build révèle la vraie version (ex. OPM2… = Android 8.1).
+    validations:
+      required: true
+  - type: input
+    id: materiel
+    attributes:
+      label: Processeur, RAM, architecture
+      description: L'architecture s'obtient avec `adb shell getprop ro.product.cpu.abi`.
+  - type: input
+    id: version
+    attributes:
+      label: Version de Vera testée
+    validations:
+      required: true
+  - type: checkboxes
+    id: resultats
+    attributes:
+      label: Ce qui fonctionne
+      options:
+        - label: Démarrage automatique et salutation
+        - label: Voix française hors ligne
+        - label: GPS et alerte de vitesse
+        - label: Micro et reconnaissance vocale
+        - label: Commande au volant
+        - label: Lanceur tiers accepté
+  - type: textarea
+    id: notes
+    attributes:
+      label: Remarques

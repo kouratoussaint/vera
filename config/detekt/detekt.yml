@@ -1,0 +1,11 @@
+# Règles detekt de Vera : configuration par défaut, avec ces ajustements.
+naming:
+  FunctionNaming:
+    # Noms de tests JUnit entre accents graves, en français
+    excludes: ['**/test/**', '**/androidTest/**']
+
+style:
+  MaxLineLength:
+    maxLineLength: 120
+  MagicNumber:
+    excludes: ['**/test/**', '**/androidTest/**', '**/*.kts']

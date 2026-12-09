@@ -1,0 +1,42 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas comme prévu.
+labels: [bug]
+body:
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Que se passe-t-il ?
+      description: Ce que tu as fait, ce que tu attendais, ce qui s'est passé.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Démarrer la voiture
+        2. Dire « Vera, mode ville »
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version de Vera
+      placeholder: ex. 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: appareil
+    attributes:
+      label: Appareil
+      description: Modèle d'autoradio ou de téléphone, processeur, RAM et version d'Android réelle (numéro de build).
+      placeholder: ex. autoradio UIS8141E, 2 Go, build OPM2.171019.012 (Android 8.1)
+    validations:
+      required: true
+  - type: textarea
+    id: journaux
+    attributes:
+      label: Journaux (facultatif)
+      description: Sortie de `adb logcat`, sans données personnelles.
+      render: text

@@ -1,0 +1,12 @@
+# Décisions d'architecture
+
+Chaque décision importante tient sur une fiche : contexte, décision, conséquences. Une décision remplacée n'est pas effacée : sa fiche passe au statut « Remplacée par … ».
+
+| N° | Décision | Statut |
+| --- | --- | --- |
+| [0001](0001-tout-hors-ligne.md) | Tout fonctionne hors ligne | Acceptée |
+| [0002](0002-kotlin-vues-classiques.md) | Kotlin et vues Android classiques | Acceptée |
+| [0003](0003-vosk-et-intentions.md) | Vosk et moteur d'intentions maison | Acceptée |
+| [0004](0004-mode-lanceur-differe.md) | Mode lanceur en déclinaison séparée | Acceptée |
+
+Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

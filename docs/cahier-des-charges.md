@@ -1,0 +1,91 @@
+# Cahier des charges de Vera (résumé)
+
+Vera est une assistante vocale en français, entièrement hors ligne, installée sur l'autoradio Android d'une voiture personnelle. Elle démarre avec le véhicule, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Ce fichier résume le cahier des charges validé le 9 décembre 2026.
+
+## Objectifs
+
+- Accueillir le conducteur à chaque démarrage, sans action de sa part.
+- Alerter le conducteur dès qu'il dépasse la vitesse limite qu'il a choisie.
+- Donner des informations et exécuter des ordres à la voix, sans quitter la route des yeux.
+- Tenir le suivi du véhicule (entretien, échéances, carburant) et le rappeler au bon moment.
+- Fonctionner à 100 % sans connexion internet.
+- Publier un code propre, documenté et facile à installer sur d'autres autoradios.
+
+## Périmètre fonctionnel
+
+| ID | Fonctionnalité | Priorité | Version |
+| --- | --- | --- | --- |
+| F01 | Démarrage automatique au démarrage de l'autoradio et au réveil de l'écran | Must | v0.1 |
+| F02 | Salutation selon l'heure, avec prénom, date et heure | Must | v0.1 |
+| F03 | Synthèse vocale française hors ligne, musique baissée pendant la réponse | Must | v0.1 |
+| F13 | Alerte de dépassement de vitesse, avec au moins 2 seuils configurables | Must | v0.2 |
+| F04 | Reconnaissance vocale française hors ligne | Must | v0.3 |
+| F05 | Commandes de base : heure, date, répéter, se taire, aide, changer de seuil de vitesse | Must | v0.3 |
+| F06 | Activation par un gros bouton à l'écran, et par la commande au volant si l'autoradio la transmet | Must | v0.3 |
+| F07 | Mot de réveil « Vera » | Should | v0.4 |
+| F08 | Carnet d'entretien à la voix, rappels par kilométrage ou par date | Should | v0.5 |
+| F09 | Échéances administratives : assurance, visite technique | Should | v0.5 |
+| F10 | Suivi du carburant et calcul de la consommation | Could | v0.6 |
+| F11 | Lecture OBD-II (codes défaut, température moteur) via boîtier ELM327 Bluetooth | Could | v0.7 |
+| F12 | Petites conversations scriptées : encouragements, salutations de fin de trajet | Could | v0.7 |
+
+### Détail de F13, alerte de vitesse
+
+Valeurs par défaut proposées, toutes modifiables :
+
+- **Source** : GPS de l'autoradio (sans internet) ; vitesse OBD-II en complément à partir de la v0.7.
+- **Seuils** : au moins 2 profils nommés, par exemple « Ville » 50 km/h et « Route » 90 km/h ; un troisième possible (« Autoroute »).
+- **Changement de profil** : bouton à l'écran dès la v0.2, à la voix (« Vera, mode ville ») dès la v0.3.
+- **Déclenchement** : vitesse au-dessus du seuil plus une tolérance de 3 km/h, pendant plus de 3 secondes.
+- **Alerte** : phrase courte (« Attention, 97 pour une limite de 90 »), vitesse affichée en ambre puis en rouge, rappel toutes les 30 secondes tant que le dépassement dure.
+- **Retour sous la limite** : l'alerte s'arrête sans message.
+
+### Hors périmètre de la v1.0
+
+- Conversation libre par modèle de langage (2 Go de RAM ne suffisent pas).
+- Langues locales (mooré, dioula) : pas de modèle vocal hors ligne fiable aujourd'hui.
+- Détection automatique des limitations (panneaux, cartes) : envisageable après la v1.0 avec OpenStreetMap hors ligne.
+- Mode lanceur : déclinaison séparée, développée après l'application (voir [ADR 0004](adr/0004-mode-lanceur-differe.md)).
+- Appels, SMS, navigation GPS et toute fonction qui exige internet.
+
+## Exigences non fonctionnelles
+
+| Domaine | Exigence | Cible |
+| --- | --- | --- |
+| Hors ligne | Toutes les fonctions marchent sans connexion, aucune donnée envoyée | 100 % |
+| Réactivité | Délai entre le contact et la salutation | < 15 s après réveil, < 60 s après démarrage à froid |
+| Réactivité | Délai entre la fin d'une phrase et le début de la réponse | < 2 s |
+| Réactivité | Délai entre la fin de la tolérance de vitesse et l'alerte vocale | < 2 s |
+| Ressources | Mémoire utilisée, modèle vocal chargé | < 300 Mo |
+| Ressources | Taille de l'APK, modèle vocal inclus | < 80 Mo |
+| Sécurité routière | Aucune manipulation de l'écran nécessaire en roulant | Réponse < 15 s de parole |
+| Sécurité routière | L'alerte de vitesse passe avant toute autre réponse | Priorité absolue |
+| Confidentialité | Aucun enregistrement audio ni trajet GPS conservé | Aucun fichier audio ni historique de positions |
+| Fiabilité | Redémarrage seul après un arrêt forcé | 0 plantage bloquant |
+| Compatibilité | Android 8.0 et plus, ARM 32 et 64 bits | API 26+, armeabi-v7a et arm64-v8a |
+| Lisibilité | Thème sombre, écran 1280 × 800 | Boutons ≥ 64 dp, texte ≥ 20 sp |
+
+## Matériel
+
+- **Autoradio de référence** : UIS8141E 4 cœurs 1,3 GHz, 2 Go de RAM, 32 Go, écran 1280 × 800. Affiche « Android 12 », mais le build `OPM2.171019.012` correspond à Android 8.1 (API 27). Accepte les lanceurs tiers.
+- **Développement** : téléphone Android en paysage ; l'autoradio valide chaque version.
+
+## Jalons et critères d'acceptation
+
+| Version | Contenu | Critère d'acceptation |
+| --- | --- | --- |
+| v0.0 Cadrage | Dépôt, CI, normes | Une pull request de test passe toute la CI |
+| v0.1 Accueil | F01 à F03 | Salutation dans les 15 s après le contact, 10 démarrages sur 10 |
+| v0.2 Vitesse | F13 | Sur 5 trajets tests : alerte à chaque dépassement des 2 seuils, aucune sous le seuil |
+| v0.3 Écoute | F04 à F06 | ≥ 80 % de 50 phrases test comprises, moteur tournant |
+| v0.4 Réveil | F07 | ≥ 90 % des « Vera » détectés, ≤ 1 faux réveil par heure |
+| v0.5 Suivi | F08, F09 | Rappels au bon kilométrage et à la bonne date sur un scénario de test |
+| v0.6 Carburant | F10 | Consommation identique au calcul manuel sur 5 pleins |
+| v0.7 OBD-II | F11, F12 | Codes défaut lus et expliqués avec un boîtier ELM327 réel |
+| v1.0 Publique | Stabilisation | 2 semaines d'usage quotidien sans plantage, README complet |
+
+## Identité
+
+- **Nom et mot de réveil** : Vera. Voix féminine, tutoiement, phrases courtes.
+- **Logo, palette, typographie** : [docs/brand](brand/README.md).
+- **Direction artistique des écrans** : fond bleu nuit, cyan pour l'action, ambre pour ce qui approche, rouge pour le danger ; grands chiffres en Roboto fine ; zones tactiles ≥ 64 dp.

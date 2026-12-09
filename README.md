@@ -1,0 +1,75 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/svg/vera-logo-horizontal-fond-sombre.svg">
+    <img alt="Vera" src="docs/brand/svg/vera-logo-horizontal-fond-clair.svg" width="320">
+  </picture>
+</p>
+
+<p align="center"><strong>Assistante vocale hors ligne pour autoradio Android</strong></p>
+
+<p align="center">
+  <a href="https://github.com/kouratoussaint/vera/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/kouratoussaint/vera/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Licence Apache 2.0" src="https://img.shields.io/badge/licence-Apache--2.0-22D3EE"></a>
+</p>
+
+Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
+
+> **Statut : v0.0, squelette du projet.** L'application s'installe et affiche son identité visuelle ; les fonctions arrivent version par version.
+
+## Feuille de route
+
+| Version | Contenu |
+| --- | --- |
+| v0.0 Cadrage | Dépôt, intégration continue, normes de qualité |
+| v0.1 Accueil | Démarrage automatique, salutation selon l'heure, synthèse vocale hors ligne |
+| v0.2 Vitesse | Alerte de dépassement de vitesse, au moins 2 seuils configurables |
+| v0.3 Écoute | Reconnaissance vocale hors ligne (Vosk), commandes de base, bouton et commande au volant |
+| v0.4 Réveil | Mot de réveil « Vera » |
+| v0.5 Suivi | Carnet d'entretien, assurance, visite technique |
+| v0.6 Carburant | Suivi des pleins et de la consommation |
+| v0.7 OBD-II | Codes défaut via un boîtier ELM327 Bluetooth |
+| v1.0 Publique | Stabilisation et documentation |
+
+Une déclinaison « lanceur » (Vera comme écran d'accueil de l'autoradio) suivra l'application. Détails : [cahier des charges](docs/cahier-des-charges.md).
+
+## Compiler et lancer
+
+Prérequis : JDK 17 et le SDK Android (Android Studio suffit).
+
+```bash
+git clone https://github.com/kouratoussaint/vera.git
+cd vera
+./gradlew assembleDebug                 # APK : app/build/outputs/apk/debug/
+./gradlew installDebug                  # installation sur l'appareil branché en USB
+```
+
+Le développement se fait sur téléphone (en paysage) ; chaque version est validée sur autoradio avant sa sortie. Pour tester l'alerte de vitesse sans rouler, utilise une application de position fictive (options pour les développeurs).
+
+Avant chaque pull request, lance les mêmes vérifications que la CI :
+
+```bash
+./gradlew ktlintCheck detekt lint test koverVerify assembleDebug
+```
+
+`./gradlew ktlintFormat` corrige automatiquement la plupart des problèmes de formatage.
+
+## Structure
+
+```
+vera/
+├── app/            application Android (écrans, service, ressources)
+├── core/nlu/       compréhension des phrases (Kotlin pur, testé)
+├── core/voice/     voix : synthèse, reconnaissance, mot de réveil
+├── config/detekt/  règles d'analyse statique
+└── docs/           cahier des charges, décisions (adr/), identité visuelle (brand/)
+```
+
+Les modules `core:data` et `feature:*` sont ajoutés quand leur version arrive.
+
+## Contribuer
+
+Les contributions sont bienvenues, en particulier les **rapports de compatibilité d'autoradio**. Lis [CONTRIBUTING.md](CONTRIBUTING.md) avant d'ouvrir une pull request.
+
+## Licence
+
+[Apache 2.0](LICENSE). Le logo et l'identité visuelle sont décrits dans [docs/brand](docs/brand/README.md).
