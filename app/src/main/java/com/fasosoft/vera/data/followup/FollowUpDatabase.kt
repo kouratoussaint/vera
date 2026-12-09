@@ -1,6 +1,7 @@
 package com.fasosoft.vera.data.followup
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -34,6 +35,17 @@ data class DeadlineRow(@PrimaryKey val id: String, val dueDay: Long?, val remind
 @Entity(tableName = "maintenance_log")
 data class LogRow(@PrimaryKey(autoGenerate = true) val id: Long = 0, val taskId: String, val km: Int?, val day: Long)
 
+/** Un plein de carburant (v0.6). [amount] en francs CFA. */
+@Entity(tableName = "fuel_fill")
+data class FuelRow(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val day: Long,
+    val km: Int,
+    val liters: Double,
+    val amount: Int?,
+    val full: Boolean,
+)
+
 @Dao
 interface FollowUpDao {
     @Query("SELECT * FROM maintenance_task")
@@ -61,10 +73,30 @@ interface FollowUpDao {
     suspend fun insert(row: LogRow)
 }
 
-/** Base locale du suivi de la voiture (ADR 0006). Rien ne quitte l'appareil. */
-@Database(entities = [TaskRow::class, DeadlineRow::class, LogRow::class], version = 1, exportSchema = true)
+/** Pleins de carburant. */
+@Dao
+interface FuelDao {
+    @Query("SELECT * FROM fuel_fill ORDER BY km, day, id")
+    fun fuel(): Flow<List<FuelRow>>
+
+    @Insert
+    suspend fun insert(row: FuelRow)
+
+    @Query("DELETE FROM fuel_fill WHERE id = :id")
+    suspend fun deleteFuel(id: Long)
+}
+
+/** Base locale du suivi de la voiture (ADR 0006). Rien ne quitte l'appareil. v2 : pleins de carburant. */
+@Database(
+    entities = [TaskRow::class, DeadlineRow::class, LogRow::class, FuelRow::class],
+    version = 2,
+    exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 abstract class FollowUpDatabase : RoomDatabase() {
     abstract fun dao(): FollowUpDao
+
+    abstract fun fuelDao(): FuelDao
 
     companion object {
         fun open(context: Context): FollowUpDatabase =

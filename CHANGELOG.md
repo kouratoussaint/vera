@@ -4,6 +4,22 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.6.0] — Carburant
+
+### Ajouté
+
+- Écran « Carburant » (F10), dans la barre latérale : ajout d'un plein (kilométrage, litres, montant en F CFA, plein complet ou partiel, date), liste des pleins avec prix au litre et consommation de chaque trajet, suppression d'un plein saisi par erreur.
+- Consommation calculée de plein complet à plein complet (les pleins partiels comptent avec le plein complet suivant) : moyenne, dernier plein, coût aux 100 km et dépenses du mois.
+- Un plein daté du jour corrige aussi le compteur estimé.
+- À la voix : « ma consommation », « dernier plein », « combien j'ai dépensé ce mois ».
+- Base Room en version 2, migrée automatiquement depuis la version 1.
+- Test d'acceptation sur 5 pleins comparés au calcul manuel (critère de la v0.6).
+
+### Changé
+
+- Mot de réveil : « Vera » ou « Véra ». Pour le modèle vocal, « Véra » se prononce comme « verra » : les deux réveillent Vera s'ils ouvrent la phrase (après « hé » au plus), ce qui écarte « on verra », « il verra » ou « tu verras ». Sur des voix de synthèse, 76 % des appels détectés au lieu de 34 %, avec moins de fausses détections (ADR 0005 mise à jour).
+- Sensibilité du mot de réveil réglable sur l'écran « Son de Vera » : basse, normale ou haute.
+
 ## [0.5.0] — Suivi
 
 ### Ajouté

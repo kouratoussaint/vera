@@ -7,6 +7,7 @@
     <string name="nav_home">Accueil</string>
     <string name="nav_speed">Vitesse</string>
     <string name="nav_follow_up">Suivi</string>
+    <string name="nav_fuel">Carburant</string>
 
     <!-- Voix -->
     <string name="voice_title">Voix de Vera</string>
@@ -40,11 +41,16 @@
     <string name="audio_engine_label">Moteur vocal</string>
     <string name="audio_engine_unknown">Pas encore démarré</string>
     <string name="audio_tip">Sur beaucoup d\'autoradios, il faut aussi choisir Vera comme application de navigation, ou activer le mixage GPS, dans les réglages de l\'autoradio pour qu\'elle parle par-dessus la radio.</string>
+    <string name="wake_sensitivity_label">Mot de réveil : sensibilité</string>
+    <string name="wake_sensitivity_low">Basse</string>
+    <string name="wake_sensitivity_normal">Normale</string>
+    <string name="wake_sensitivity_high">Haute</string>
+    <string name="wake_sensitivity_hint">Vera ne t\'entend pas ? Monte la sensibilité. Elle se réveille toute seule ? Baisse-la.</string>
     <string name="cd_volume_down">Baisser le volume</string>
     <string name="cd_volume_up">Monter le volume</string>
 
     <!-- Mot de réveil -->
-    <string name="wake_word_switch">Mot de réveil « Vera »</string>
+    <string name="wake_word_switch">Mot de réveil « Vera » ou « Véra »</string>
     <string name="wake_word_listening">Micro actif : dis « Vera », attends le bip, puis ta demande.</string>
     <string name="wake_word_paused">En pause pendant que Vera parle ou t\'écoute.</string>
     <string name="wake_word_need_mic">Autorise le micro pour utiliser le mot de réveil.</string>
@@ -154,6 +160,36 @@
     <string name="cd_task_done">%1$s : noter comme fait</string>
     <string name="cd_task_edit">%1$s : régler</string>
     <string name="cd_deadline_date">%1$s : choisir la date</string>
+
+    <!-- Carburant -->
+    <string name="fuel_title">Carburant</string>
+    <string name="fuel_average_label">Consommation moyenne</string>
+    <string name="fuel_per_100">%1$s L/100 km</string>
+    <string name="fuel_unknown">—</string>
+    <string name="fuel_need_two">Note au moins deux pleins complets pour calculer ta consommation.</string>
+    <string name="fuel_last">Dernier plein complet : %1$s L/100 km</string>
+    <string name="fuel_cost">Coût : %1$s F aux 100 km</string>
+    <string name="fuel_month">Ce mois-ci : %1$s L</string>
+    <string name="fuel_month_amount">Ce mois-ci : %1$s L, %2$s F</string>
+    <string name="fuel_add">Ajouter un plein</string>
+    <string name="fuel_list">Pleins</string>
+    <string name="fuel_empty">Aucun plein noté pour l\'instant.</string>
+    <string name="fuel_row_title">%1$s · %2$s km</string>
+    <string name="fuel_row_liters">%1$s L</string>
+    <string name="fuel_row_amount">%1$s F</string>
+    <string name="fuel_row_price">%1$s F/L</string>
+    <string name="fuel_row_full">plein complet</string>
+    <string name="fuel_row_partial">plein partiel</string>
+    <string name="fuel_row_consumption">%1$s L/100 km depuis le plein précédent</string>
+    <string name="fuel_delete">Supprimer</string>
+    <string name="fuel_delete_confirm">Supprimer le plein du %1$s ?</string>
+    <string name="fuel_dialog_title">Nouveau plein</string>
+    <string name="fuel_km">Kilométrage au tableau de bord</string>
+    <string name="fuel_liters">Litres (par exemple 32,5)</string>
+    <string name="fuel_amount">Montant en F CFA (facultatif)</string>
+    <string name="fuel_full">Réservoir rempli à ras</string>
+    <string name="fuel_date">Date : %1$s</string>
+    <string name="cd_fuel_delete">Supprimer le plein du %1$s</string>
 
     <plurals name="follow_up_days">
         <item quantity="one">%d jour</item>
