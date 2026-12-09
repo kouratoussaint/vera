@@ -27,6 +27,9 @@ enum class Intent {
     HELP,
     GREETING,
     THANKS,
+
+    /** Fin de la conversation (« c'est terminé ») : Vera arrête d'écouter. */
+    END,
     UNKNOWN,
 }
 

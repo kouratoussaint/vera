@@ -4,6 +4,14 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.15.0] — Conversation
+
+### Ajouté
+
+- Mode conversation : après chaque réponse, Vera se remet à écouter (signal plus doux), jusqu'à « c'est terminé », « au revoir », « merci, c'est tout » ou le bouton **Terminer**. « Tais-toi » coupe la phrase sans finir la conversation. Une alerte de vitesse interrompt l'écoute, puis la conversation reprend. La musique reste en pause pendant la conversation.
+- L'écran d'écoute reste ouvert pendant la conversation et affiche la réponse de Vera.
+- Garde-fou : après 5 minutes sans aucune phrase reconnue, Vera se remet en veille et le dit.
+
 ## [0.14.0] — Lanceur
 
 ### Ajouté

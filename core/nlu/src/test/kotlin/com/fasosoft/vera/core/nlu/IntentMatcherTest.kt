@@ -76,6 +76,14 @@ class IntentMatcherTest {
     }
 
     @Test
+    fun `fin de conversation`() {
+        assertEquals(Intent.END, matcher.match("c'est terminé").intent)
+        assertEquals(Intent.END, matcher.match("Vera merci c'est tout").intent)
+        assertEquals(Intent.THANKS, matcher.match("merci").intent)
+        assertEquals(Intent.STOP, matcher.match("tais-toi").intent)
+    }
+
+    @Test
     fun `la formulation la plus longue l'emporte`() {
         // « mode autoroute » ne doit pas être pris pour « mode route »
         assertEquals("autoroute", matcher.match("mode autoroute").argument)

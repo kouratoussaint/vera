@@ -52,6 +52,8 @@ Les mises à jour suivantes se font depuis Vera : **Réglages › Mise à jour p
 
 Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aussi toucher **Parler à Vera** ou la touche vocale du volant.
 
+Vera reste ensuite en conversation : après chaque réponse, un signal plus doux, et tu peux enchaîner. Dis « c'est terminé » (ou « au revoir », « merci, c'est tout ») ou touche **Terminer** pour finir. « Tais-toi » coupe seulement la phrase en cours. Après 5 minutes sans rien entendre, Vera se remet en veille d'elle-même.
+
 | Demande | Exemples |
 | --- | --- |
 | Heure, date | « quelle heure est-il », « on est quel jour » |

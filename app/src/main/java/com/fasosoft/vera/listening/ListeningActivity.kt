@@ -14,11 +14,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.databinding.ActivityListeningBinding
+import com.fasosoft.vera.service.ConversationState
 import com.fasosoft.vera.service.ListeningState
 import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.VeraActivity
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
@@ -52,7 +54,15 @@ class ListeningActivity : VeraActivity() {
         }
         if (savedInstanceState == null) listen()
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { VeraState.listening.collect(::render) }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                combine(VeraState.listening, ConversationState.inProgress, ConversationState.reply) {
+                        state,
+                        talking,
+                        reply,
+                    ->
+                    Triple(state, talking, reply)
+                }.collect { (state, talking, reply) -> render(state, talking, reply) }
+            }
         }
     }
 
@@ -64,7 +74,11 @@ class ListeningActivity : VeraActivity() {
         }
     }
 
-    private fun render(state: ListeningState) {
+    /**
+     * En conversation (v0.15), l'écran reste ouvert : ta phrase, la réponse de Vera, puis l'écoute
+     * qui repart. Il se ferme quand la conversation se termine.
+     */
+    private fun render(state: ListeningState, talking: Boolean, reply: String?) {
         val active = state is ListeningState.Preparing || state is ListeningState.Listening
         if (active) {
             sawSession = true
@@ -72,22 +86,39 @@ class ListeningActivity : VeraActivity() {
         } else {
             stopPulse()
         }
+        conversation(talking, reply)
         when (state) {
-            ListeningState.Preparing -> showState(R.string.listening_preparing, retry = false)
+            // En conversation, la reprise après un silence ne montre pas « Préparation »
+            ListeningState.Preparing -> if (!talking) showState(R.string.listening_preparing, retry = false)
             is ListeningState.Listening -> {
                 showState(R.string.listening_title, retry = false)
                 showHeard(state.partial)
             }
-            // Un résultat ne ferme l'écran que s'il vient de l'écoute affichée ici
-            is ListeningState.Heard -> if (sawSession) {
-                showHeard(state.text)
-                binding.root.postDelayed({ finish() }, CLOSE_DELAY_MS)
-            }
+            is ListeningState.Heard -> heard(state.text, talking)
             ListeningState.Nothing -> showState(R.string.listening_nothing, retry = true)
             ListeningState.Error -> showState(R.string.listening_error, retry = true)
             ListeningState.NeedsMicrophone -> showState(R.string.listening_need_mic, retry = true)
-            // Session terminée ailleurs (annulée, ou résultat déjà affiché) : l'écran n'a plus d'objet
-            ListeningState.Idle -> if (sawSession) finish()
+            // Conversation terminée (ou annulée) : l'écran n'a plus d'objet
+            ListeningState.Idle -> if (sawSession && !talking) finish()
+        }
+    }
+
+    /** Bouton Terminer, réponse de Vera et rappel pour finir, pendant une conversation. */
+    private fun conversation(talking: Boolean, reply: String?) {
+        binding.cancel.setText(if (talking) R.string.conversation_end else R.string.listening_cancel)
+        binding.hint.setText(if (talking) R.string.conversation_hint else R.string.listening_hint)
+        binding.reply.visibility = if (talking && reply != null) View.VISIBLE else View.GONE
+        binding.reply.text = reply?.let { getString(R.string.conversation_reply, it) }
+    }
+
+    /** Un résultat ne ferme l'écran que hors conversation, et s'il vient de l'écoute affichée ici. */
+    private fun heard(text: String, talking: Boolean) {
+        if (!sawSession) return
+        showHeard(text)
+        if (talking) {
+            showState(R.string.conversation_answering, retry = false)
+        } else {
+            binding.root.postDelayed({ if (!ConversationState.inProgress.value) finish() }, CLOSE_DELAY_MS)
         }
     }
 

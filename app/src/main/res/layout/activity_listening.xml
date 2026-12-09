@@ -53,6 +53,19 @@
             android:textSize="32sp" />
 
         <TextView
+            android:id="@+id/reply"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="?attr/veraFontBody"
+            android:gravity="center"
+            android:maxWidth="900dp"
+            android:textColor="?attr/veraText"
+            android:textSize="24sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/hint"
             style="@style/TextAppearance.Vera.Secondary"
             android:layout_width="wrap_content"
