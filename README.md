@@ -14,7 +14,7 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
 
-> **Statut : v0.9, candidate à la 1.0.** Toutes les fonctions de la v1.0 sont là ; la v1.0 sera publiée après deux semaines d'usage quotidien sans plantage sur l'autoradio de référence.
+> **Statut : v0.10, candidate à la 1.0.** Toutes les fonctions de la v1.0 sont là ; la v1.0 sera publiée après deux semaines d'usage quotidien sans plantage sur l'autoradio de référence.
 
 ## Ce que fait Vera
 
@@ -23,12 +23,12 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
 - **Écoute** : comprend des phrases en français hors ligne, après un appui sur le bouton, la commande au volant ou le mot de réveil « Vera » (« Véra »).
 - **Suivi** : compteur estimé, carnet d'entretien, assurance et visite technique, avec des rappels au bon kilométrage et à la bonne date.
 - **Carburant** : pleins, consommation de plein à plein, coût aux 100 km et dépenses du mois en F CFA.
-- **Moteur** : avec un boîtier ELM327 Bluetooth, température, régime, batterie et codes défaut expliqués en français ; alerte de surchauffe.
+- **Moteur** : avec un boîtier ELM327 Bluetooth ou Wi-Fi, température, régime, batterie et codes défaut expliqués en français ; alerte de surchauffe.
 - **Compagnon de route** : propose une pause après deux heures de conduite et salue la fin du trajet.
 - **Apparence** : trois thèmes, Aurore (par défaut), Carbone et Harmattan.
 - **Entretien de l'appli** : journal de diagnostic à joindre à un ticket, mise à jour par clé USB avec vérification de la signature.
 
-Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture.
+Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture. L'accès réseau demandé par Android sert uniquement à joindre un boîtier OBD Wi-Fi sur son réseau local.
 
 ## Installer sur l'autoradio
 
@@ -38,7 +38,7 @@ Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture.
 4. Sur l'accueil, touche **Régler le son** et essaie chaque canal : garde celui où tu entends la phrase de test. Si tu n'entends rien sur aucun, choisis Vera comme application de navigation (ou active le mixage GPS) dans les réglages de l'autoradio.
 5. Écris ton prénom, puis renseigne le kilométrage et tes échéances dans **Suivi**.
 
-Les mises à jour suivantes se font depuis Vera : **Diagnostic et mise à jour › Mise à jour**, puis choisis le nouvel APK sur la clé. Vera n'installe que Vera, signée par la même clé et plus récente.
+Les mises à jour suivantes se font depuis Vera : **Réglages › Mise à jour par clé USB**, puis choisis le nouvel APK sur la clé. Vera n'installe que Vera, signée par la même clé et plus récente.
 
 ## Parler à Vera
 
@@ -51,7 +51,7 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 | Suivi | « prochain entretien », « mes échéances », « kilométrage », « vidange faite », « plaquettes changées » |
 | Carburant | « ma consommation », « dernier plein », « combien j'ai dépensé ce mois » |
 | Moteur | « codes défaut », « voyant moteur », « température du moteur », « état de la batterie » |
-| Apparence | « thème carbone », « thème harmattan », « change de thème » |
+| Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre latérale › **Réglages** › Apparence) |
 | Conversation | « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi » |
 | Contrôle | « répète », « tais-toi », « aide » |
 
@@ -59,11 +59,13 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 
 | Problème | Que faire |
 | --- | --- |
-| Vera ne parle pas | Accueil › **Régler le son** : essaie chaque canal ; si le bip passe mais pas la phrase, installe une voix française hors ligne dans les réglages de synthèse vocale. |
+| Vera ne parle pas | **Réglages › Son et mot de réveil** : essaie chaque canal. L'accueil affiche « Voix française absente » si aucune voix française n'est installée. |
 | Le mot de réveil ne répond pas | Vérifie l'autorisation du micro ; monte la sensibilité dans **Son de Vera**. Elle se réveille toute seule ? Baisse-la. |
 | Pas de vitesse | Autorise la localisation et active le GPS ; à l'intérieur d'un garage, le signal peut manquer. |
-| Le boîtier OBD ne se connecte pas | Associe-le d'abord dans les réglages Bluetooth de l'autoradio (code 1234 ou 0000), puis choisis-le dans **Moteur**. Contact mis, moteur de préférence tournant. |
-| Autre problème | **Diagnostic et mise à jour › Journal** › Enregistrer le rapport, puis joins-le à un [ticket](https://github.com/kouratoussaint/vera/issues). Le rapport ne contient ni position ni prénom. |
+| Le boîtier OBD Bluetooth ne se connecte pas | Associe-le d'abord dans les réglages Bluetooth de l'autoradio (code 1234 ou 0000), puis choisis-le dans **Moteur**. Contact mis, moteur de préférence tournant. |
+| Le boîtier OBD Wi-Fi ne se connecte pas | Dans **Moteur**, choisis Wi-Fi. Connecte l'autoradio au réseau du boîtier (souvent « WiFi_OBDII ») dans les réglages Wi-Fi. Laisse l'adresse vide : Vera essaie les adresses courantes. |
+| Vera reste muette | Si le bip du test passe mais pas la phrase, la voix française n'est pas téléchargée : réglages de synthèse vocale de l'appareil › moteur (par exemple Google) › installer les données vocales › français. |
+| Autre problème | **Réglages › Journal de diagnostic** › Enregistrer le rapport, puis joins-le à un [ticket](https://github.com/kouratoussaint/vera/issues). Le rapport ne contient ni position ni prénom. |
 
 ## Feuille de route
 
@@ -71,6 +73,7 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 | --- | --- |
 | v0.0 à v0.8 | Cadrage, accueil, vitesse, écoute, réveil, suivi, carburant, OBD-II, thèmes : livrés |
 | v0.9 | Candidate à la 1.0 : journal de diagnostic, mise à jour par clé USB, outils de compilation à jour |
+| v0.10 | Boîtier OBD Wi-Fi, écran Réglages, détection de la voix française non téléchargée |
 | v1.0 Publique | Deux semaines d'usage quotidien sans plantage, première version signée |
 | v1.1 Véhicule | Fiche du véhicule par l'OBD, saisie à la voix, export QR, batterie, mode conduite… |
 | v1.2 Pro | Plusieurs véhicules, score de santé, éco-conduite, rapport pour le garagiste, sauvegarde |

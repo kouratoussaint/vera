@@ -9,6 +9,16 @@
     <string name="nav_follow_up">Suivi</string>
     <string name="nav_fuel">Carburant</string>
     <string name="nav_engine">Moteur</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="settings_hub_title">Réglages</string>
+    <string name="settings_hub_theme">Apparence</string>
+    <string name="settings_hub_theme_value">Thème %1$s. Touche pour en choisir un autre.</string>
+    <string name="settings_hub_sound">Son et mot de réveil</string>
+    <string name="settings_hub_sound_value">Canal de la voix, test du son, sensibilité du mot de réveil.</string>
+    <string name="settings_hub_log">Journal de diagnostic</string>
+    <string name="settings_hub_log_value">À joindre à un ticket quand quelque chose ne va pas.</string>
+    <string name="settings_hub_update">Mise à jour par clé USB</string>
+    <string name="settings_hub_update_value">Version installée : %1$s.</string>
 
     <!-- Voix -->
     <string name="voice_title">Voix de Vera</string>
@@ -201,6 +211,18 @@
     <string name="obd_no_device">Aucun boîtier choisi</string>
     <string name="obd_no_paired">Aucun appareil associé. Associe d\'abord le boîtier dans les réglages Bluetooth (code 1234 ou 0000).</string>
     <string name="obd_hint">Branche le boîtier ELM327 sur la prise OBD, sous le volant. Associe-le dans les réglages Bluetooth de l\'autoradio, puis choisis-le ici.</string>
+    <string name="obd_transport_bluetooth">Bluetooth</string>
+    <string name="obd_transport_wifi">Wi-Fi</string>
+    <string name="obd_wifi_host">Adresse (vide : automatique)</string>
+    <string name="obd_wifi_port">Port</string>
+    <string name="obd_wifi_save">Enregistrer</string>
+    <string name="obd_wifi_settings">Réglages Wi-Fi</string>
+    <string name="obd_wifi_invalid">Adresse invalide : il faut une adresse du réseau du boîtier, par exemple 192.168.0.10, et un port, par exemple 35000.</string>
+    <string name="obd_wifi_saved">Adresse enregistrée</string>
+    <string name="obd_wifi_auto">Adresse automatique : Vera essaie 192.168.0.10, puis les autres adresses courantes.</string>
+    <string name="obd_device_wifi">Boîtier Wi-Fi : %1$s</string>
+    <string name="obd_hint_wifi">Branche le boîtier sur la prise OBD et mets le contact. Dans les réglages Wi-Fi de l\'autoradio, connecte-toi à son réseau (souvent « WiFi_OBDII », sans mot de passe), puis reviens ici. Laisse l\'adresse vide si tu ne la connais pas.</string>
+    <string name="obd_status_unreachable_wifi">Boîtier injoignable : vérifie que l\'autoradio est connecté au Wi-Fi du boîtier. Nouvel essai dans 30 secondes.</string>
     <string name="obd_status_off">Lecture du moteur désactivée</string>
     <string name="obd_status_not_configured">Choisis le boîtier pour commencer</string>
     <string name="obd_status_no_permission">Autorise le Bluetooth pour lire le moteur</string>

@@ -137,9 +137,28 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         }
     }
 
-    private fun selectFrench(tts: TextToSpeech): Boolean = listOf(Locale.FRANCE, Locale.FRENCH).any { locale ->
-        val result = tts.setLanguage(locale)
-        result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED
+    /**
+     * Choisit une voix française installée et utilisable sans internet. Certains moteurs acceptent
+     * le français alors que la voix n'est pas téléchargée : ils le signalent sur chaque voix
+     * (« non installée », « réseau requis »). Les moteurs sans liste de voix (anciens) sont jugés
+     * sur la réponse à la langue.
+     */
+    private fun selectFrench(tts: TextToSpeech): Boolean {
+        val languageOk = listOf(Locale.FRANCE, Locale.FRENCH).any { locale ->
+            val result = tts.setLanguage(locale)
+            result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED
+        }
+        val french = runCatching { tts.voices }.getOrNull().orEmpty().filter {
+            it.locale.language ==
+                Locale.FRENCH.language
+        }
+        if (french.isEmpty()) return languageOk
+        val offline = french.filter { voice ->
+            !voice.isNetworkConnectionRequired &&
+                TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in voice.features.orEmpty()
+        }
+        val best = offline.maxWithOrNull(compareBy({ it.locale.country == Locale.FRANCE.country }, { it.quality }))
+        return best != null && tts.setVoice(best) == TextToSpeech.SUCCESS
     }
 
     private fun retryOrGiveUp() {

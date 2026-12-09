@@ -122,7 +122,7 @@ class VeraService : Service() {
         goForeground()
         speedAlerts.onGpsStarted(gps.start(), gps.isProviderEnabled())
         voiceSession.configure(preferences.wakeWordEnabled, microphoneForService())
-        obd.configure(preferences.obdEnabled, preferences.obdAddress)
+        obd.configure(preferences.obdEnabled, preferences.obdTarget)
         when (intent?.action) {
             ACTION_GREET_NOW -> greet()
             ACTION_LISTEN -> {

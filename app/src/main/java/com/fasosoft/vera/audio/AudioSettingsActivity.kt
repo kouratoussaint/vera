@@ -43,7 +43,7 @@ class AudioSettingsActivity : VeraActivity() {
         binding = ActivityAudioSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         audio = getSystemService(AudioManager::class.java)
-        NavRail.bind(this, binding.rail, NavRail.Destination.AUDIO)
+        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
 
         AudioChannel.entries.forEach { channel -> cards[channel] = createCard(channel) }
         binding.test.setOnClickListener { VeraService.testVoice(this) }

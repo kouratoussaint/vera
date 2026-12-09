@@ -21,6 +21,11 @@
         android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+    <!-- Boîtier OBD-II en Wi-Fi (v0.10, ADR 0010) : liaison avec le réseau local du boîtier
+         uniquement ; Vera refuse toute adresse hors réseau local et n'utilise jamais internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- Mise à jour par clé USB (v1.0) : installation confirmée par le conducteur ;
          lecture des clés seulement jusqu'à Android 9, pour signaler une mise à jour trouvée -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -91,6 +96,12 @@
 
         <activity
             android:name=".obd.ObdActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
