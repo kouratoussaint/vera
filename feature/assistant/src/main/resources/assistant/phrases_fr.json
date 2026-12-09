@@ -1,0 +1,11 @@
+{
+  "heure": "Il est {heure}.",
+  "date": "Nous sommes {date}.",
+  "vitesse": "Tu roules à {vitesse} kilomètres heure. La limite est de {limite}.",
+  "vitesseInconnue": "Je n'ai pas encore de signal GPS.",
+  "aide": "Tu peux me demander l'heure, la date ou ta vitesse, me dire mode ville, mode route ou mode autoroute, ou tais-toi.",
+  "rienARepeter": "Je n'ai encore rien dit.",
+  "salutation": "{titre} !",
+  "merci": "Avec plaisir.",
+  "inconnu": "Je n'ai pas compris. Dis « aide » pour connaître mes commandes."
+}

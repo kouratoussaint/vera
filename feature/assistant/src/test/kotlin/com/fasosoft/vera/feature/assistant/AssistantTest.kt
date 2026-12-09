@@ -1,0 +1,66 @@
+package com.fasosoft.vera.feature.assistant
+
+import com.fasosoft.vera.feature.speed.SpeedPhrases
+import com.fasosoft.vera.feature.speed.SpeedSettings
+import java.time.LocalDateTime
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class AssistantTest {
+    private val assistant = Assistant.french()
+    private val settings = SpeedSettings.defaults(SpeedPhrases.loadFrench())
+    private val context = AssistantContext(
+        now = LocalDateTime.of(2026, 12, 9, 19, 30),
+        firstName = "Awa",
+        speedKmh = 72,
+        speedSettings = settings,
+        lastSpoken = "Bonsoir Awa.",
+    )
+
+    private fun reply(heard: String, ctx: AssistantContext = context) = assistant.respond(heard, ctx)
+
+    @Test
+    fun `heure et date`() {
+        assertEquals("Il est 19 heures 30.", reply("Vera, quelle heure est-il ?").text)
+        assertEquals("Nous sommes mercredi 9 décembre.", reply("on est quel jour").text)
+    }
+
+    @Test
+    fun `vitesse avec et sans GPS`() {
+        assertEquals("Tu roules à 72 kilomètres heure. La limite est de 90.", reply("je roule à combien").text)
+        assertEquals("Je n'ai pas encore de signal GPS.", reply("ma vitesse", context.copy(speedKmh = null)).text)
+    }
+
+    @Test
+    fun `changement de profil`() {
+        val answer = reply("Vera, mode ville")
+        assertEquals("Mode ville : limite à 50.", answer.text)
+        assertEquals(AssistantReply.Action.SetSpeedProfile("ville"), answer.action)
+    }
+
+    @Test
+    fun `profil inconnu des reglages`() {
+        val onlyTwo = SpeedSettings(profiles = settings.profiles.take(2), activeProfileId = "route")
+        val answer = reply("mode autoroute", context.copy(speedSettings = onlyTwo))
+        assertEquals(AssistantReply.Action.None, answer.action)
+        assertEquals("Je n'ai pas compris. Dis « aide » pour connaître mes commandes.", answer.text)
+    }
+
+    @Test
+    fun `repeter et se taire`() {
+        assertEquals("Bonsoir Awa.", reply("répète").text)
+        assertEquals("Je n'ai encore rien dit.", reply("redis", context.copy(lastSpoken = null)).text)
+        val stop = reply("tais-toi")
+        assertNull(stop.text)
+        assertEquals(AssistantReply.Action.Stop, stop.action)
+    }
+
+    @Test
+    fun `politesse, aide et phrase inconnue`() {
+        assertEquals("Bonsoir Awa !", reply("bonsoir Vera").text)
+        assertEquals("Avec plaisir.", reply("merci").text)
+        assertEquals(true, reply("aide").text?.startsWith("Tu peux me demander l'heure"))
+        assertEquals("Je n'ai pas compris. Dis « aide » pour connaître mes commandes.", reply("chante").text)
+    }
+}

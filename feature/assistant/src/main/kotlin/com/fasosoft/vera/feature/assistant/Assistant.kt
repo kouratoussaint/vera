@@ -1,0 +1,111 @@
+package com.fasosoft.vera.feature.assistant
+
+import com.fasosoft.vera.core.nlu.Intent
+import com.fasosoft.vera.core.nlu.IntentMatcher
+import com.fasosoft.vera.feature.greeting.GreetingBuilder
+import com.fasosoft.vera.feature.greeting.GreetingPhrases
+import com.fasosoft.vera.feature.speed.SpeedPhrases
+import com.fasosoft.vera.feature.speed.SpeedSettings
+import java.time.LocalDateTime
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/** Ce que Vera sait au moment de répondre. */
+data class AssistantContext(
+    val now: LocalDateTime,
+    val firstName: String,
+    val speedKmh: Int?,
+    val speedSettings: SpeedSettings,
+    val lastSpoken: String?,
+)
+
+/** Réponse de Vera : une phrase à dire (ou aucune) et une action éventuelle à exécuter. */
+data class AssistantReply(val text: String?, val action: Action = Action.None) {
+    sealed interface Action {
+        data object None : Action
+
+        /** Couper immédiatement la parole (« Vera, tais-toi »). */
+        data object Stop : Action
+
+        /** Activer un profil de vitesse ; [text] confirme la nouvelle limite. */
+        data class SetSpeedProfile(val profileId: String) : Action
+    }
+}
+
+/**
+ * Le « cerveau » de Vera pour les commandes vocales (F05) : comprend la phrase entendue et
+ * prépare la réponse. Sans accès à Android, donc entièrement testable.
+ */
+class Assistant(
+    private val matcher: IntentMatcher,
+    private val phrases: AssistantPhrases,
+    private val greetings: GreetingBuilder,
+    private val speedPhrases: SpeedPhrases,
+) {
+    fun respond(heard: String, context: AssistantContext): AssistantReply {
+        val command = matcher.match(heard)
+        return when (command.intent) {
+            Intent.TIME -> say(phrases.heure.replace("{heure}", greetings.timeWords(context.now)))
+            Intent.DATE -> say(phrases.date.replace("{date}", greetings.dateWords(context.now.toLocalDate())))
+            Intent.SPEED -> say(speedText(context))
+            Intent.PROFILE -> profile(command.argument, context.speedSettings)
+            Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
+            Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
+            Intent.HELP -> say(phrases.aide)
+            Intent.GREETING ->
+                say(phrases.salutation.replace("{titre}", greetings.title(context.firstName, context.now)))
+            Intent.THANKS -> say(phrases.merci)
+            Intent.UNKNOWN -> say(phrases.inconnu)
+        }
+    }
+
+    private fun say(text: String) = AssistantReply(text)
+
+    private fun speedText(context: AssistantContext): String {
+        val speed = context.speedKmh ?: return phrases.vitesseInconnue
+        return phrases.vitesse
+            .replace("{vitesse}", speed.toString())
+            .replace("{limite}", context.speedSettings.activeProfile.limitKmh.toString())
+    }
+
+    private fun profile(id: String?, settings: SpeedSettings): AssistantReply {
+        val target = settings.profiles.firstOrNull { it.id == id } ?: return say(phrases.inconnu)
+        return AssistantReply(speedPhrases.profileChanged(target), AssistantReply.Action.SetSpeedProfile(target.id))
+    }
+
+    companion object {
+        /** Assemble l'assistant français avec toutes ses phrases. */
+        fun french() = Assistant(
+            IntentMatcher.loadFrench(),
+            AssistantPhrases.loadFrench(),
+            GreetingBuilder(GreetingPhrases.loadFrench()),
+            SpeedPhrases.loadFrench(),
+        )
+    }
+}
+
+/** Phrases des réponses, lues depuis `assistant/phrases_fr.json`. */
+@Serializable
+data class AssistantPhrases(
+    val heure: String,
+    val date: String,
+    val vitesse: String,
+    val vitesseInconnue: String,
+    val aide: String,
+    val rienARepeter: String,
+    val salutation: String,
+    val merci: String,
+    val inconnu: String,
+) {
+    companion object {
+        private const val FRENCH_RESOURCE = "/assistant/phrases_fr.json"
+
+        fun loadFrench(): AssistantPhrases {
+            val stream = checkNotNull(AssistantPhrases::class.java.getResourceAsStream(FRENCH_RESOURCE)) {
+                "Ressource introuvable : $FRENCH_RESOURCE"
+            }
+            val text = stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            return Json.decodeFromString(serializer(), text)
+        }
+    }
+}

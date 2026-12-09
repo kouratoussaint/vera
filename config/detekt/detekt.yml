@@ -9,3 +9,8 @@ style:
     maxLineLength: 120
   MagicNumber:
     excludes: ['**/test/**', '**/androidTest/**', '**/*.kts']
+
+complexity:
+  TooManyFunctions:
+    # Les méthodes imposées par Android (cycle de vie, rappels) ne sont pas comptées
+    ignoreOverridden: true

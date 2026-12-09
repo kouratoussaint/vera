@@ -1,0 +1,52 @@
+{
+  "motDeReveil": "vera",
+  "intentions": [
+    {
+      "intention": "TIME",
+      "phrases": ["quelle heure est-il", "quelle heure", "il est quelle heure", "donne-moi l'heure", "l'heure"]
+    },
+    {
+      "intention": "DATE",
+      "phrases": ["quel jour sommes-nous", "on est quel jour", "quelle est la date", "quelle date", "quel jour", "la date"]
+    },
+    {
+      "intention": "SPEED",
+      "phrases": ["quelle est ma vitesse", "je roule à combien", "à quelle vitesse je roule", "ma vitesse", "quelle vitesse"]
+    },
+    {
+      "intention": "PROFILE",
+      "argument": "ville",
+      "phrases": ["mode ville", "profil ville", "passe en mode ville", "en ville"]
+    },
+    {
+      "intention": "PROFILE",
+      "argument": "route",
+      "phrases": ["mode route", "profil route", "passe en mode route"]
+    },
+    {
+      "intention": "PROFILE",
+      "argument": "autoroute",
+      "phrases": ["mode autoroute", "profil autoroute", "passe en mode autoroute", "sur l'autoroute"]
+    },
+    {
+      "intention": "REPEAT",
+      "phrases": ["répète", "tu peux répéter", "répéter", "redis", "pardon"]
+    },
+    {
+      "intention": "STOP",
+      "phrases": ["tais-toi", "stop", "silence", "arrête", "ça suffit"]
+    },
+    {
+      "intention": "HELP",
+      "phrases": ["aide", "aide-moi", "qu'est-ce que tu sais faire", "que sais-tu faire", "tes commandes"]
+    },
+    {
+      "intention": "GREETING",
+      "phrases": ["bonjour", "bonsoir", "salut", "coucou"]
+    },
+    {
+      "intention": "THANKS",
+      "phrases": ["merci", "merci beaucoup"]
+    }
+  ]
+}
