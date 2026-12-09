@@ -44,6 +44,16 @@ class FollowUpIntentsTest {
         "vera thème carbone" to (Intent.THEME to "carbone"),
         "mets le thème harmattan" to (Intent.THEME to "harmattan"),
         "véra change de thème" to (Intent.THEME to "suivant"),
+        "vera change de conducteur" to (Intent.GARAGE to "conducteur-suivant"),
+        "c'est quelqu'un d'autre qui conduit" to (Intent.GARAGE to "conducteur-suivant"),
+        "vera qui conduit" to (Intent.GARAGE to "qui-conduit"),
+        "véra change de voiture" to (Intent.GARAGE to "vehicule-suivant"),
+        "on est dans quelle voiture" to (Intent.GARAGE to "quelle-voiture"),
+        "vera comment va la voiture" to (Intent.HEALTH to null),
+        "quel est l'état de la voiture" to (Intent.HEALTH to null),
+        "score de santé" to (Intent.HEALTH to null),
+        "vera comment je conduis" to (Intent.ECO to null),
+        "un conseil de conduite" to (Intent.ECO to null),
     )
 
     @Test

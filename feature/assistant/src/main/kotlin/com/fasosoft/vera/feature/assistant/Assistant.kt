@@ -4,10 +4,15 @@ import com.fasosoft.vera.core.nlu.Command
 import com.fasosoft.vera.core.nlu.FrenchNumbers
 import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.core.nlu.IntentMatcher
+import com.fasosoft.vera.feature.assistant.pro.EcoSummary
+import com.fasosoft.vera.feature.assistant.pro.HealthScore
+import com.fasosoft.vera.feature.assistant.pro.ProSpeech
 import com.fasosoft.vera.feature.assistant.trip.TalkSpeech
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpSpeech
 import com.fasosoft.vera.feature.followup.FuelSpeech
+import com.fasosoft.vera.feature.followup.Garage
+import com.fasosoft.vera.feature.followup.nextDriver
 import com.fasosoft.vera.feature.followup.odometerSet
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
@@ -29,10 +34,20 @@ data class AssistantContext(
     val lastSpoken: String?,
     val followUp: FollowUp = FollowUp(),
     val obd: ObdSnapshot = ObdSnapshot(),
+    /** Véhicules et conducteurs (F19). */
+    val garage: Garage = Garage.initial("", firstName),
+    /** Éco-conduite du trajet en cours (F23), `null` hors trajet. */
+    val eco: EcoSummary? = null,
 )
 
-/** Phrases du suivi de la voiture, du carburant, du moteur et des petites conversations. */
-data class CarSpeech(val followUp: FollowUpSpeech, val fuel: FuelSpeech, val engine: ObdSpeech, val talk: TalkSpeech)
+/** Phrases du suivi de la voiture, du carburant, du moteur, des petites conversations et de la v1.2. */
+data class CarSpeech(
+    val followUp: FollowUpSpeech,
+    val fuel: FuelSpeech,
+    val engine: ObdSpeech,
+    val talk: TalkSpeech,
+    val pro: ProSpeech = ProSpeech.french(),
+)
 
 /** Réponse de Vera : une phrase à dire (ou aucune) et une action éventuelle à exécuter. */
 data class AssistantReply(val text: String?, val action: Action = Action.None) {
@@ -45,14 +60,20 @@ data class AssistantReply(val text: String?, val action: Action = Action.None) {
         /** Activer un profil de vitesse ; [text] confirme la nouvelle limite. */
         data class SetSpeedProfile(val profileId: String) : Action
 
-        /** Noter un entretien fait le [date], au kilométrage estimé [km] s'il est connu. */
         /** Nouveau relevé du compteur dicté par le conducteur (F17). */
         data class SetOdometer(val km: Int) : Action
 
         /** Changer de thème (F14) : [themeId] « aurore », « carbone », « harmattan » ou « suivant ». */
         data class SetTheme(val themeId: String) : Action
 
+        /** Noter un entretien fait le [date], au kilométrage estimé [km] s'il est connu. */
         data class RecordMaintenance(val taskId: String, val km: Int?, val date: LocalDate) : Action
+
+        /** Passer au conducteur suivant (F19) ; [text] le salue. */
+        data object NextDriver : Action
+
+        /** Passer au véhicule suivant (F19) ; [text] le confirme. */
+        data object NextVehicle : Action
     }
 }
 
@@ -81,13 +102,11 @@ class Assistant(
             Intent.PROFILE -> profile(command.argument, context.speedSettings)
             Intent.FOLLOW_UP, Intent.ODOMETER, Intent.ODOMETER_SET, Intent.MAINTENANCE_DONE, Intent.FUEL ->
                 followUpReply(command, context)
-            Intent.OBD, Intent.SMALL_TALK, Intent.THEME -> companion(command, context)
+            Intent.OBD, Intent.SMALL_TALK, Intent.THEME, Intent.GREETING, Intent.THANKS -> companion(command, context)
+            Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
             Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
             Intent.HELP -> say(phrases.aide)
-            Intent.GREETING ->
-                say(phrases.salutation.replace("{titre}", greetings.title(context.firstName, context.now)))
-            Intent.THANKS -> say(phrases.merci)
             Intent.UNKNOWN -> say(phrases.inconnu)
         }
     }
@@ -138,7 +157,7 @@ class Assistant(
         }
     }
 
-    /** F11 : moteur lu par le boîtier OBD ; F12 : petites conversations ; F14 : thème. */
+    /** F11 : moteur lu par le boîtier OBD ; F12 : salutations et petites conversations ; F14 : thème. */
     private fun companion(command: Command, context: AssistantContext): AssistantReply {
         val obd = context.obd
         val readings = obd.readings
@@ -147,6 +166,9 @@ class Assistant(
         }
         return say(
             when {
+                command.intent == Intent.GREETING ->
+                    phrases.salutation.replace("{titre}", greetings.title(context.firstName, context.now))
+                command.intent == Intent.THANKS -> phrases.merci
                 command.intent == Intent.SMALL_TALK ->
                     talk.smallTalk(command.argument, context.now.second) ?: phrases.inconnu
                 command.argument == "temperature" -> engine.temperature(readings?.coolantC, obd.connected)
@@ -154,6 +176,25 @@ class Assistant(
                 else -> engine.codes(obd.codes.takeIf { obd.connected }, obd.milOn)
             },
         )
+    }
+
+    /** F19 : conducteurs et véhicules ; F22 : santé ; F23 : éco-conduite. */
+    private fun pro(command: Command, context: AssistantContext): AssistantReply {
+        val garage = context.garage
+        val pro = car.pro
+        return when {
+            command.intent == Intent.HEALTH ->
+                say(pro.health(HealthScore.compute(context.followUp, context.obd, context.now.toLocalDate())))
+            command.intent == Intent.ECO -> say(pro.ecoNow(context.eco))
+            command.argument == "conducteur-suivant" && garage.drivers.size > 1 ->
+                AssistantReply(pro.nextDriver(garage.nextDriver().driver.firstName), AssistantReply.Action.NextDriver)
+            command.argument == "conducteur-suivant" -> say(pro.nextDriver(null))
+            command.argument == "vehicule-suivant" && garage.vehicles.size > 1 ->
+                AssistantReply(pro.nextVehicle(garage.nextVehicle().vehicle.name), AssistantReply.Action.NextVehicle)
+            command.argument == "vehicule-suivant" -> say(pro.nextVehicle(null))
+            command.argument == "quelle-voiture" -> say(pro.vehicle(garage.vehicle.name))
+            else -> say(pro.driver(garage.driver.firstName))
+        }
     }
 
     private fun maintenanceDone(taskId: String?, context: AssistantContext): AssistantReply {

@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.SystemClock
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.SpeechOutput
+import com.fasosoft.vera.data.followup.setOdometer
+import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.EngineWatch
 import com.fasosoft.vera.feature.obd.ObdClient
 import com.fasosoft.vera.feature.obd.ObdSpeech
@@ -12,6 +14,7 @@ import com.fasosoft.vera.obd.BluetoothAccess
 import com.fasosoft.vera.obd.ElmLink
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.vehicle.VehicleReader
+import com.fasosoft.vera.vehicle.VehicleRecognizer
 import com.fasosoft.vera.vehicle.VehicleState
 import java.io.IOException
 import java.time.LocalDate
@@ -41,7 +44,8 @@ class ObdMonitor(
     private val scope: CoroutineScope,
     private val speech: ObdSpeech,
     private val voice: SpeechOutput,
-    private val onSpeed: (Int) -> Unit,
+    /** Chaque relevé du moteur, sur le fil principal : vitesse en renfort du GPS, régime pour l'éco-conduite. */
+    private val onReadings: (EngineReadings) -> Unit,
 ) {
     enum class Request { READ_CODES, CLEAR_CODES, READ_VEHICLE }
 
@@ -51,6 +55,10 @@ class ObdMonitor(
     private val announced = mutableSetOf<String>()
     private var job: Job? = null
     private var current: ObdTarget? = null
+
+    /** Faux si la voiture branchée n'est pas le véhicule actif : sa fiche et son compteur restent intacts. */
+    @Volatile
+    private var known = true
 
     /** Applique les réglages ; relance la liaison seulement si le boîtier a changé. */
     fun configure(enabled: Boolean, target: ObdTarget?) {
@@ -111,8 +119,13 @@ class ObdMonitor(
             return
         }
         VeraState.updateObd { ObdUiState(ObdStatus.CONNECTED) }
+        known = VehicleRecognizer.recognize(client, appContext) { say(it, SpeechOutput.Priority.NORMAL) }
         // Premier branchement : la fiche du véhicule se remplit toute seule (F15)
-        val supported = if (VehicleState.vehicle.value == null) VehicleReader.read(client) else client.supportedPids()
+        val supported = if (known && VehicleState.vehicle.value == null) {
+            VehicleReader.read(client)
+        } else {
+            client.supportedPids()
+        }
         readCodes(client, supported)
         var lastCodesAt = SystemClock.elapsedRealtime()
         var silentPolls = 0
@@ -120,7 +133,7 @@ class ObdMonitor(
             val readings = client.readings(supported)
             silentPolls = if (readings.coolantC == null && readings.rpm == null) silentPolls + 1 else 0
             VeraState.updateObd { it.copy(snapshot = it.snapshot.copy(connected = true, readings = readings)) }
-            readings.speedKmh?.let { withContext(Dispatchers.Main) { onSpeed(it) } }
+            withContext(Dispatchers.Main) { onReadings(readings) }
             watch.onReadings(readings, SystemClock.elapsedRealtime()).forEach { alert -> say(alert) }
             var request = requests.tryReceive().getOrNull()
             if (request == null && SystemClock.elapsedRealtime() - lastCodesAt >= CODES_EVERY_MS) {
@@ -134,7 +147,9 @@ class ObdMonitor(
     /** Traite une demande de l'écran ; renvoie `true` si les codes ont été relus. */
     private suspend fun handle(request: Request, client: ObdClient, supported: Set<Int>): Boolean {
         if (request == Request.READ_VEHICLE) {
+            // Lecture demandée depuis l'écran : la voiture branchée devient celle du véhicule actif
             VehicleReader.read(client)
+            known = true
             return false
         }
         if (request == Request.CLEAR_CODES) client.clearCodes()
@@ -144,7 +159,7 @@ class ObdMonitor(
 
     /** Codes défaut, et compteur de la voiture quand elle le fournit (F18). */
     private suspend fun readCodes(client: ObdClient, supported: Set<Int>) {
-        if (PID_ODOMETER in supported) {
+        if (known && PID_ODOMETER in supported) {
             client.odometerKm()?.let { km ->
                 withContext(Dispatchers.Main) { VeraState.followUp.setOdometer(km, LocalDate.now()) }
             }

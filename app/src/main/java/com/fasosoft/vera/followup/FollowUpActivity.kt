@@ -7,9 +7,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.data.followup.FollowUpSnapshot
+import com.fasosoft.vera.data.followup.setOdometer
 import com.fasosoft.vera.databinding.ActivityFollowUpBinding
 import com.fasosoft.vera.databinding.ItemDeadlineBinding
 import com.fasosoft.vera.databinding.ItemFollowUpTaskBinding
+import com.fasosoft.vera.feature.assistant.pro.HealthScore
+import com.fasosoft.vera.feature.assistant.pro.ProSpeech
 import com.fasosoft.vera.feature.followup.FollowUpPlanner
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
@@ -17,6 +20,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.vehicle.Garages
 import java.time.LocalDate
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -30,6 +34,7 @@ class FollowUpActivity : VeraActivity() {
     private val texts by lazy { FollowUpTexts(this) }
     private val dialogs by lazy { FollowUpDialogs(this, texts) }
     private val repository get() = VeraState.followUp
+    private val pro by lazy { ProSpeech.french() }
     private val taskRows = mutableMapOf<String, ItemFollowUpTaskBinding>()
     private val deadlineRows = mutableMapOf<String, ItemDeadlineBinding>()
 
@@ -62,6 +67,10 @@ class FollowUpActivity : VeraActivity() {
     private fun render(snapshot: FollowUpSnapshot) {
         val followUp = snapshot.followUp
         val today = LocalDate.now()
+        val report = HealthScore.compute(followUp, VeraState.obd.value.snapshot, today)
+        binding.health.text =
+            getString(R.string.follow_up_health, Garages.garage.value.vehicle.name, pro.health(report))
+        binding.health.setTextColor(themeColor(healthColor(report.score)))
         binding.odometer.text = texts.odometer(followUp.odometer)
         binding.odometerDetail.text = texts.odometerDetail(followUp.odometer)
 
@@ -109,3 +118,13 @@ class FollowUpActivity : VeraActivity() {
         return row
     }
 }
+
+/** Couleur du score de santé : vert, ambre ou rouge. */
+private fun healthColor(score: Int): Int = when {
+    score >= HEALTH_GOOD -> R.attr.veraPositive
+    score >= HEALTH_FAIR -> R.attr.veraWarning
+    else -> R.attr.veraDanger
+}
+
+private const val HEALTH_GOOD = 80
+private const val HEALTH_FAIR = 50

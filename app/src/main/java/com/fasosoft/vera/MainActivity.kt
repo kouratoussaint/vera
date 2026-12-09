@@ -17,6 +17,7 @@ import com.fasosoft.vera.audio.AudioSettingsActivity
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityMainBinding
+import com.fasosoft.vera.feature.followup.renameDriver
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.speed.SpeedPhrases
@@ -32,6 +33,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.ui.ClockScreen
 import com.fasosoft.vera.ui.CompatibilityActivity
 import com.fasosoft.vera.ui.DrivingScreen
 import com.fasosoft.vera.ui.NavRail
@@ -39,9 +41,12 @@ import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.ThemeSettingsActivity
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.vehicle.Garages
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** Écran d'accueil : salutation, heure, vitesse en direct, état de la voix, prénom et alerte. */
@@ -49,6 +54,7 @@ class MainActivity : VeraActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var preferences: VeraPreferences
     private lateinit var driving: DrivingScreen
+    private lateinit var clock: ClockScreen
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private val speedPhrases by lazy { SpeedPhrases.loadFrench() }
 
@@ -69,10 +75,11 @@ class MainActivity : VeraActivity() {
         preferences = VeraPreferences(this)
         NavRail.bind(this, binding.rail, NavRail.Destination.HOME)
 
-        binding.firstName.setText(preferences.firstName)
+        binding.firstName.setText(Garages.firstName)
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.talk.setOnClickListener { ListeningActivity.open(this) }
         driving = DrivingScreen(binding.driving) { ListeningActivity.open(this) }
+        clock = ClockScreen(binding.clock, greetings)
         binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
         binding.themeButton.text = getString(R.string.theme_card_button, getString(preferences.theme.label))
         binding.themeButton.setOnClickListener { startActivity(Intent(this, ThemeSettingsActivity::class.java)) }
@@ -94,6 +101,11 @@ class MainActivity : VeraActivity() {
         }
     }
 
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        clock.touched()
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         if (VoiceKeys.isVoiceKey(keyCode)) {
             ListeningActivity.open(this)
@@ -112,18 +124,29 @@ class MainActivity : VeraActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { VeraState.voice.collect(::showVoiceStatus) }
                 launch { VeraState.wakeWordActive.collect(::showWakeWord) }
+                // F19 : un autre conducteur, c'est un autre prénom
+                launch {
+                    Garages.garage.map { it.driver }.distinctUntilChanged().collect { driver ->
+                        binding.firstName.setText(driver.firstName)
+                        refreshHeader()
+                    }
+                }
                 launch {
                     combine(VeraState.speed, VeraState.speedSettings, ::Pair).collect { (live, settings) ->
                         showSpeed(live, settings)
-                        driving.render(live, settings, preferences.drivingMode)
+                        val shown = driving.render(live, settings, preferences.drivingMode)
+                        clock.render(preferences.screenSaver, live.speedKmh, shown)
                         showAlert(live, settings)
                     }
                 }
-                // Sans nouvelle vitesse (GPS perdu), l'écran de conduite doit pouvoir se refermer
+                // Sans nouvelle vitesse (GPS perdu), l'écran de conduite doit pouvoir se refermer ;
+                // l'écran de veille (F31) s'ouvre et son heure avance
                 launch {
                     while (true) {
                         delay(DRIVING_CHECK_MS)
-                        driving.render(VeraState.speed.value, VeraState.speedSettings.value, preferences.drivingMode)
+                        val live = VeraState.speed.value
+                        val shown = driving.render(live, VeraState.speedSettings.value, preferences.drivingMode)
+                        clock.render(preferences.screenSaver, live.speedKmh, shown)
                     }
                 }
             }
@@ -134,12 +157,13 @@ class MainActivity : VeraActivity() {
 
     private fun refreshHeader() {
         val now = LocalDateTime.now()
-        binding.greetingTitle.text = greetings.title(preferences.firstName, now)
+        binding.greetingTitle.text = greetings.title(Garages.firstName, now)
         binding.dateLine.text = greetings.dateWords(now.toLocalDate()).replaceFirstChar(Char::titlecase)
     }
 
     private fun saveFirstName() {
-        preferences.firstName = binding.firstName.text.toString()
+        val name = binding.firstName.text.toString()
+        Garages.update { it.renameDriver(it.activeDriverId, name) }
         refreshHeader()
         Toast.makeText(this, R.string.first_name_saved, Toast.LENGTH_SHORT).show()
     }

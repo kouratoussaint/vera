@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saisie d'un nom : véhicule ou prénom du conducteur -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
+
+    <EditText
+        android:id="@+id/text"
+        style="@style/Widget.Vera.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/garage_name_hint"
+        android:importantForAutofill="no"
+        android:inputType="textCapWords"
+        android:maxLength="24" />
+</FrameLayout>

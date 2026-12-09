@@ -4,6 +4,24 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.12.0] — Pro
+
+Contenu de la v1.2 « Pro » du cahier des charges.
+
+### Ajouté
+
+- Plusieurs véhicules et conducteurs, cinq au plus de chaque (F19) : écran **Réglages › Véhicules et conducteurs**. Chaque véhicule a son carnet, ses pleins, son compteur et sa fiche ; chaque conducteur, son prénom et ses seuils de vitesse. Branché, le boîtier OBD reconnaît la voiture à son VIN et passe à son carnet ; une voiture inconnue ne touche à aucune fiche. À la voix : « qui conduit », « change de conducteur », « quelle voiture », « change de voiture ».
+- Score de santé du véhicule sur 100 (F22) : dit à la première salutation du jour, affiché sur l'écran Suivi, donné sur demande (« comment va la voiture »). Il baisse pour chaque entretien ou échéance en retard ou proche, code défaut, voyant moteur, batterie faible ou moteur trop chaud.
+- Éco-conduite (F23) : accélérations et freinages brusques (vitesse GPS) et montées en régime (OBD) comptés pendant le trajet, conseil à l'arrivée, bilan sur demande (« comment je conduis »).
+- Rapport pour le garagiste (F29) : **Réglages › Rapport pour le garagiste**. Fiche, kilométrage, santé, codes défaut expliqués, entretiens avec leur prochaine échéance, assurance, visite technique et carnet ; en PDF à enregistrer sur une clé, ou en QR code à scanner avec un téléphone. Ni prénom ni position.
+- Sauvegarde chiffrée (F30) : **Réglages › Sauvegarde**. Une fois par jour sur la clé USB ou la carte SD branchée, chiffrée en AES-256 par le mot de passe du conducteur ; les 7 dernières sont gardées. Restauration sur n'importe quel appareil, par exemple un second autoradio. Le mot de passe n'est jamais enregistré.
+- Écran de veille horloge (F31) : à l'arrêt, après deux minutes sans toucher l'écran, grande heure et date sur fond noir ; l'horloge change de place chaque minute. Désactivable dans Réglages.
+- ADR 0012.
+
+### Changé
+
+- Le prénom saisi sur l'accueil devient celui du premier conducteur. Les données existantes deviennent celles du premier véhicule, sans rien perdre.
+
 ## [0.11.0] — Véhicule
 
 Contenu de la v1.1 « Véhicule » du cahier des charges.

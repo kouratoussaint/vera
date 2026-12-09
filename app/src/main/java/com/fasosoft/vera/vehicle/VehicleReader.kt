@@ -2,6 +2,7 @@ package com.fasosoft.vera.vehicle
 
 import android.os.SystemClock
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.data.followup.setOdometer
 import com.fasosoft.vera.feature.obd.ObdClient
 import com.fasosoft.vera.feature.obd.VehicleSheets
 import com.fasosoft.vera.service.VeraState

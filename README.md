@@ -25,7 +25,11 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
 - **Carburant** : pleins, consommation de plein à plein, coût aux 100 km et dépenses du mois en F CFA.
 - **Moteur** : avec un boîtier ELM327 Bluetooth ou Wi-Fi, température, régime, charge, consommation instantanée, batterie et codes défaut expliqués en français ; alertes de surchauffe et de batterie ; vitesse OBD quand le GPS ne capte pas.
 - **Fiche du véhicule** : VIN, constructeur, année, carburant et capteurs lus par l'OBD, exportable en QR code ou en fichier.
-- **Mode conduite** : écran simplifié au-dessus de 10 km/h.
+- **Mode conduite** : écran simplifié au-dessus de 10 km/h ; à l'arrêt, écran de veille horloge.
+- **Véhicules et conducteurs** : jusqu'à cinq de chaque ; chaque voiture a son carnet, son compteur et sa fiche, reconnue à son VIN dès que le boîtier OBD est branché ; chaque conducteur a son prénom et ses seuils de vitesse.
+- **Santé et éco-conduite** : score de santé sur 100 au premier démarrage du jour ; accélérations, freinages brusques et montées en régime comptés, avec un conseil à l'arrivée.
+- **Rapport pour le garagiste** : carnet, échéances, codes défaut expliqués et kilométrage, en PDF ou en QR code.
+- **Sauvegarde** : chiffrée par ton mot de passe, chaque jour sur la clé USB ou la carte SD branchée ; restaurable sur un autre autoradio.
 - **Compagnon de route** : propose une pause après deux heures de conduite et salue la fin du trajet.
 - **Apparence** : trois thèmes, Aurore (par défaut), Carbone et Harmattan, chacun en version de nuit et de jour, automatique selon le soleil.
 - **Entretien de l'appli** : journal de diagnostic à joindre à un ticket, mise à jour par clé USB avec vérification de la signature.
@@ -54,6 +58,8 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 | Suivi | « prochain entretien », « mes échéances », « kilométrage », « le compteur affiche cent quarante-huit mille », « vidange faite » |
 | Carburant | « ma consommation », « dernier plein », « combien j'ai dépensé ce mois » |
 | Moteur | « codes défaut », « voyant moteur », « température du moteur », « état de la batterie » |
+| Véhicules | « qui conduit », « change de conducteur », « quelle voiture », « change de voiture » |
+| Santé, conduite | « comment va la voiture », « score de santé », « comment je conduis » |
 | Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre latérale › **Réglages** › Apparence) |
 | Conversation | « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi » |
 | Contrôle | « répète », « tais-toi », « aide » |
@@ -68,6 +74,8 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 | Le boîtier OBD Bluetooth ne se connecte pas | Associe-le d'abord dans les réglages Bluetooth de l'autoradio (code 1234 ou 0000), puis choisis-le dans **Moteur**. Contact mis, moteur de préférence tournant. |
 | Le boîtier OBD Wi-Fi ne se connecte pas | Dans **Moteur**, choisis Wi-Fi. Connecte l'autoradio au réseau du boîtier (souvent « WiFi_OBDII ») dans les réglages Wi-Fi. Laisse l'adresse vide : Vera essaie les adresses courantes. |
 | Vera reste muette | Si le bip du test passe mais pas la phrase, la voix française n'est pas téléchargée : réglages de synthèse vocale de l'appareil › moteur (par exemple Google) › installer les données vocales › français. |
+| Aucune sauvegarde sur la clé | **Réglages › Sauvegarde** : choisis un mot de passe, puis « Sauvegarder maintenant ». Les fichiers sont dans `Android/data/com.fasosoft.vera/files` sur la clé. Sans le mot de passe, une sauvegarde ne peut pas être relue. |
+| « Je ne connais pas cette voiture » | La voiture branchée n'est dans aucune fiche : **Réglages › Véhicules et conducteurs** › Ajouter un véhicule, puis **Fiche du véhicule** › Lire par l'OBD. |
 | Autre problème | **Réglages › Journal de diagnostic** › Enregistrer le rapport, puis joins-le à un [ticket](https://github.com/kouratoussaint/vera/issues). Le rapport ne contient ni position ni prénom. |
 
 ## Feuille de route
@@ -78,8 +86,9 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 | v0.9 | Candidate à la 1.0 : journal de diagnostic, mise à jour par clé USB, outils de compilation à jour |
 | v0.10 | Boîtier OBD Wi-Fi, écran Réglages, détection de la voix française non téléchargée |
 | v0.11 | Contenu de la v1.1 « Véhicule » : fiche par OBD, kilométrage à la voix, batterie, vitesse OBD, mode conduite, jour et nuit, assistant de compatibilité |
+| v0.12 | Contenu de la v1.2 « Pro » : plusieurs véhicules et conducteurs, score de santé, éco-conduite, rapport pour le garagiste, sauvegarde chiffrée, écran de veille |
 | v1.0 Publique | Deux semaines d'usage quotidien sans plantage, première version signée |
-| v1.2 Pro | Plusieurs véhicules, score de santé, éco-conduite, rapport pour le garagiste, sauvegarde |
+| Lanceur | Déclinaison de Vera en écran d'accueil de l'autoradio |
 
 Une déclinaison « lanceur » (Vera comme écran d'accueil de l'autoradio) suivra l'application. Détails : [cahier des charges](docs/cahier-des-charges.md).
 

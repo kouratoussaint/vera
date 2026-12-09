@@ -11,6 +11,7 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
+import com.fasosoft.vera.data.GarageFiles
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -99,7 +100,11 @@ abstract class FollowUpDatabase : RoomDatabase() {
     abstract fun fuelDao(): FuelDao
 
     companion object {
-        fun open(context: Context): FollowUpDatabase =
-            Room.databaseBuilder(context.applicationContext, FollowUpDatabase::class.java, "vera-suivi.db").build()
+        /** Une base par véhicule (F19) ; le premier garde `vera-suivi.db`. */
+        fun open(context: Context, vehicleId: Int): FollowUpDatabase = Room.databaseBuilder(
+            context.applicationContext,
+            FollowUpDatabase::class.java,
+            GarageFiles.database(vehicleId),
+        ).build()
     }
 }

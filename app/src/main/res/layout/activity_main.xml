@@ -363,6 +363,10 @@
         layout="@layout/layout_driving" />
 
     <include
+        android:id="@+id/clock"
+        layout="@layout/layout_clock" />
+
+    <include
         android:id="@+id/alert"
         layout="@layout/layout_speed_alert" />
 </FrameLayout>

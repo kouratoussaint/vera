@@ -76,6 +76,8 @@ android {
         disable += "OldTargetApi"
         // Les nouvelles versions des dépendances sont proposées par Dependabot
         disable += setOf("GradleDependency", "NewerVersionAvailable")
+        // SecureRandom (sauvegardes, F30) n'est faible que jusqu'à Android 4.3 ; minSdk 26
+        disable += "TrulyRandom"
     }
 }
 

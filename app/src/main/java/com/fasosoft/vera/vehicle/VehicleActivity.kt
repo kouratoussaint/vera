@@ -1,7 +1,5 @@
 package com.fasosoft.vera.vehicle
 
-import android.graphics.Bitmap
-import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
@@ -21,10 +19,8 @@ import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.QrCodes
 import com.fasosoft.vera.ui.VeraActivity
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.EncodeHintType
-import com.google.zxing.qrcode.QRCodeWriter
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -100,23 +96,7 @@ class VehicleActivity : VeraActivity() {
             getString(R.string.vehicle_sensors, sheet.supportedPids.size),
             getString(if (sheet.odometerFromObd) R.string.vehicle_odometer_obd else R.string.vehicle_odometer_gps),
         ).joinToString("\n")
-        binding.qr.setImageBitmap(qr(sheet.toJson()))
-    }
-
-    /** QR code noir sur blanc, lisible par n'importe quel téléphone, quel que soit le thème. */
-    private fun qr(text: String): Bitmap {
-        val matrix = QRCodeWriter().encode(
-            text,
-            BarcodeFormat.QR_CODE,
-            QR_SIZE,
-            QR_SIZE,
-            mapOf(
-                EncodeHintType.CHARACTER_SET to "UTF-8",
-            ),
-        )
-        val pixels =
-            IntArray(QR_SIZE * QR_SIZE) { i -> if (matrix[i % QR_SIZE, i / QR_SIZE]) Color.BLACK else Color.WHITE }
-        return Bitmap.createBitmap(pixels, QR_SIZE, QR_SIZE, Bitmap.Config.RGB_565)
+        binding.qr.setImageBitmap(QrCodes.bitmap(sheet.toJson()))
     }
 
     private fun write(uri: Uri) = lifecycleScope.launch {
@@ -161,7 +141,6 @@ class VehicleActivity : VeraActivity() {
 
     private companion object {
         const val FILE_NAME = "vera-vehicule.json"
-        const val QR_SIZE = 512
         const val MILLIS_PER_SECOND = 1_000
     }
 }

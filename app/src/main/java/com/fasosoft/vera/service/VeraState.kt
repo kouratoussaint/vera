@@ -11,12 +11,18 @@ import com.fasosoft.vera.feature.obd.ObdSnapshot
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.ui.VeraTheme
+import com.fasosoft.vera.vehicle.Garages
+import com.fasosoft.vera.vehicle.VehicleState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 /** État de la liaison avec le boîtier OBD-II. */
 enum class ObdStatus { OFF, NOT_CONFIGURED, NO_PERMISSION, CONNECTING, CONNECTED, NO_CAR, UNREACHABLE }
@@ -102,13 +108,24 @@ object VeraState {
 
     fun init(context: Context) {
         if (::settings.isInitialized) return
-        store = SpeedSettingsStore(context)
         preferences = VeraPreferences(context)
+        val garage = Garages.init(context, preferences.legacyFirstName)
+        val phrases = SpeedPhrases.loadFrench()
+        store = SpeedSettingsStore(context, garage.activeDriverId)
         channel = MutableStateFlow(preferences.audioChannel)
         sensitivity = MutableStateFlow(preferences.wakeSensitivity)
         themeState = MutableStateFlow(preferences.theme)
-        followUp = FollowUpRepository(context, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
-        settings = MutableStateFlow(store.load(SpeedPhrases.loadFrench()))
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        followUp = FollowUpRepository(context, scope, garage.activeVehicleId)
+        settings = MutableStateFlow(store.load(phrases))
+        VehicleState.init(context, garage.activeVehicleId)
+        // F19 : chaque conducteur a ses propres seuils de vitesse
+        scope.launch {
+            Garages.garage.map { it.activeDriverId }.distinctUntilChanged().drop(1).collect { driverId ->
+                store = SpeedSettingsStore(context, driverId)
+                settings.value = store.load(phrases)
+            }
+        }
     }
 
     /** Modifie les réglages de vitesse, les enregistre et prévient le service et les écrans. */

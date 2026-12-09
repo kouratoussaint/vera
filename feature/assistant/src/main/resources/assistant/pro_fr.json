@@ -1,0 +1,33 @@
+{
+  "santeParfaite": "Santé de la voiture : 100 sur 100, rien à signaler.",
+  "sante": "Santé de la voiture : {score} sur 100. À voir : {liste}.",
+  "et": "et",
+  "problemes": {
+    "TASK_DUE": "{sujet} à faire",
+    "TASK_SOON": "{sujet} à prévoir",
+    "DEADLINE_DUE": "{sujet} à renouveler",
+    "DEADLINE_SOON": "{sujet} bientôt à renouveler",
+    "CODES": "{n} codes défaut",
+    "CODE": "un code défaut",
+    "WARNING_LIGHT": "le voyant moteur allumé",
+    "BATTERY": "la batterie faible",
+    "HOT": "le moteur trop chaud"
+  },
+  "ecoSouple": "Conduite souple, bravo.",
+  "ecoAcceleration": "Une accélération brusque : en accélérant plus doucement, tu consommes moins.",
+  "ecoAccelerations": "{n} accélérations brusques : en accélérant plus doucement, tu consommes moins.",
+  "ecoFreinage": "Un freinage brusque : en anticipant un peu plus, tu ménages les freins et le carburant.",
+  "ecoFreinages": "{n} freinages brusques : en anticipant un peu plus, tu ménages les freins et le carburant.",
+  "ecoRegime": "Le moteur est monté haut dans les tours : passe la vitesse supérieure un peu plus tôt.",
+  "ecoRegimes": "Le moteur est monté {n} fois haut dans les tours : passe la vitesse supérieure un peu plus tôt.",
+  "ecoEnCours": "Depuis le départ, {bilan}",
+  "ecoPasDeTrajet": "Pas encore de trajet en cours. Je te ferai un bilan à l'arrivée.",
+  "conducteur": "C'est {nom} qui conduit.",
+  "conducteurSansNom": "Le conducteur n'a pas encore donné son prénom.",
+  "conducteurSuivant": "Bonjour {nom}, je prends tes réglages de vitesse.",
+  "conducteurSuivantSansNom": "Conducteur suivant : je prends ses réglages de vitesse.",
+  "unSeulConducteur": "Il n'y a qu'un conducteur. Ajoute-en dans Réglages, Véhicules et conducteurs.",
+  "vehicule": "Tu es dans {nom}.",
+  "vehiculeSuivant": "Je passe au carnet de {nom}.",
+  "unSeulVehicule": "Il n'y a qu'un véhicule. Ajoute-en dans Réglages, Véhicules et conducteurs."
+}

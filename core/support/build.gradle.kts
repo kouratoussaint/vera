@@ -15,6 +15,11 @@ kotlin {
     }
 }
 
+// SecureRandom n'est faible que jusqu'à Android 4.3 ; Vera demande Android 8 (API 26)
+lint {
+    disable += "TrulyRandom"
+}
+
 dependencies {
     testImplementation(libs.junit)
 }
