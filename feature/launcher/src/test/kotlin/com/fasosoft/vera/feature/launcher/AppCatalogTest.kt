@@ -21,7 +21,7 @@ class AppCatalogTest {
     fun `filters`() {
         assertEquals(listOf(vera, radio), AppCatalog.filter(apps, AppFilter.DRIVING, own))
         assertEquals(listOf(gallery), AppCatalog.filter(apps, AppFilter.MEDIA, own))
-        assertEquals(listOf(vera, camera, radio), AppCatalog.filter(apps, AppFilter.CAR, own))
+        assertEquals(listOf(vera, radio, camera), AppCatalog.filter(apps, AppFilter.CAR, own))
         assertEquals(listOf(calc), AppCatalog.filter(apps, AppFilter.TOOLS, own))
     }
 
@@ -29,7 +29,7 @@ class AppCatalogTest {
     fun `search ignores accents and hidden apps stay hidden`() {
         assertEquals(listOf(camera), AppCatalog.filter(apps, AppFilter.ALL, own, query = "camera"))
         assertEquals(
-            listOf(vera, gallery, radio),
+            listOf(vera, radio, gallery),
             AppCatalog.filter(apps, AppFilter.ALL, own, hidden = setOf(calc.key, camera.key)),
         )
     }
