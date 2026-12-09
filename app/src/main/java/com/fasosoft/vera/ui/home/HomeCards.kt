@@ -57,7 +57,7 @@ internal fun HomeViews.fuel(ui: HomeUi) {
     show(R.id.homeFuelPanel, value != null)
     value ?: return
     val rangeText = range?.let { context.getString(R.string.home_fuel_range, Formats.km(it)) }
-    val panel = root.findViewById<View>(R.id.homeFuelPanel)
+    val panel = root.findViewById<View>(R.id.homeFuelPanel) ?: return
     if (panel.findViewById<View>(R.id.tileKey) != null) {
         // Tuile Harmattan : « 62 % · 410 km » puis la date du dernier plein
         val combined = listOfNotNull(value, range?.let(Formats::km)).joinToString(" · ")
@@ -79,7 +79,7 @@ internal fun HomeViews.maintenance(ui: HomeUi) {
     status ?: return
     val detail = remaining(status.remainingKm, status.remainingDays)
     val color = if (status.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning
-    val panel = root.findViewById<View>(R.id.homeMaintenancePanel)
+    val panel = root.findViewById<View>(R.id.homeMaintenancePanel) ?: return
     if (panel.findViewById<View>(R.id.tileKey) != null) {
         tile(
             panel,
@@ -120,7 +120,7 @@ internal fun HomeViews.engine(ui: HomeUi) {
     readings ?: return
     val codes = ui.obd.snapshot.codes.orEmpty()
     val volts = readings.voltage?.let(Formats::decimal)
-    val panel = root.findViewById<View>(R.id.homeEnginePanel)
+    val panel = root.findViewById<View>(R.id.homeEnginePanel) ?: return
     val ok = codes.isEmpty() && !ui.obd.snapshot.milOn
     if (panel.findViewById<View>(R.id.tileKey) != null) {
         val short = listOfNotNull(readings.coolantC?.let { "$it °C" }, volts?.let { "$it V" }).joinToString(" · ")

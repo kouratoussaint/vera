@@ -192,7 +192,7 @@ class MaquettesScreenshotTest {
                 View.MeasureSpec.makeMeasureSpec(HEIGHT, View.MeasureSpec.EXACTLY),
             )
             frame.layout(0, 0, WIDTH, HEIGHT)
-            frame.captureRoboImage("build/outputs/roborazzi/${name}_${theme.name.lowercase()}.png")
+            frame.captureRoboImage("${name}_${theme.name.lowercase()}.png")
         }
     }
 

@@ -51,7 +51,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: captures-maquettes
-          path: app/build/outputs/roborazzi/*.png
+          path: app/build/outputs/roborazzi/**/*.png
           retention-days: 30
 
       - name: APK de test
