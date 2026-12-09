@@ -20,6 +20,7 @@ import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.greeting.GreetingPolicy
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.listening.ListeningActivity
 import java.time.Instant
 import java.time.LocalDateTime
 import kotlinx.coroutines.CoroutineScope
@@ -33,7 +34,7 @@ import kotlinx.coroutines.launch
  *
  * - F01 à F03 : salue au démarrage de l'appareil et au réveil de l'écran, selon [GreetingPolicy].
  * - F13 : suit la vitesse GPS et dit l'alerte de dépassement ([SpeedAlertController]).
- * - F05 : exécute les commandes vocales reconnues par l'écran d'écoute ([Assistant]).
+ * - F04 à F07 : écoute le mot de réveil et les commandes ([VoiceSession]) et y répond ([Assistant]).
  */
 class VeraService : Service() {
     private lateinit var preferences: VeraPreferences
@@ -41,11 +42,15 @@ class VeraService : Service() {
     private lateinit var voice: RememberingSpeech
     private lateinit var gps: GpsSpeedSource
     private lateinit var speedAlerts: SpeedAlertController
+    private lateinit var voiceSession: VoiceSession
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val policy = GreetingPolicy()
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private val assistant by lazy { Assistant.french() }
     private var voiceStatus = VoiceStatus.STARTING
+
+    /** Android 11 et plus : le micro n'est permis au service qu'après une ouverture de l'appli. */
+    private var openedFromScreen = false
 
     private val screenOnReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -64,6 +69,8 @@ class VeraService : Service() {
             VeraNotifications.update(this, status)
         }
         voice = RememberingSpeech(tts)
+        voiceSession = VoiceSession(this, onWake = ::openListeningScreen, onCommand = ::handleCommand)
+        tts.speakingListener = voiceSession::onSpeakingChanged
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
         gps = GpsSpeedSource(this, speedAlerts)
         ContextCompat.registerReceiver(
@@ -82,13 +89,22 @@ class VeraService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // Une autorisation de localisation a pu être accordée depuis le dernier démarrage
+        if (intent?.getBooleanExtra(EXTRA_FROM_SCREEN, false) == true) openedFromScreen = true
+        if (intent?.action == ACTION_SET_WAKE_WORD) {
+            preferences.wakeWordEnabled = intent.getBooleanExtra(EXTRA_ENABLED, false)
+        }
+        // Une autorisation (localisation, micro) a pu être accordée depuis le dernier démarrage
         goForeground()
         speedAlerts.onGpsStarted(gps.start(), gps.isProviderEnabled())
+        voiceSession.configure(preferences.wakeWordEnabled, microphoneForService())
         when (intent?.action) {
             ACTION_GREET_NOW -> greet()
-            ACTION_COMMAND -> intent.getStringExtra(EXTRA_TEXT)?.let(::handleCommand)
-            ACTION_STOP_SPEAKING -> voice.stop()
+            ACTION_LISTEN -> {
+                voice.stop()
+                voiceSession.startCommand()
+            }
+            ACTION_CANCEL_LISTENING -> voiceSession.cancelCommand()
+            ACTION_SET_WAKE_WORD -> Unit
             else -> greetIfDue()
         }
         return START_STICKY
@@ -96,6 +112,7 @@ class VeraService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
+        voiceSession.release()
         gps.stop()
         unregisterReceiver(screenOnReceiver)
         tts.shutdown()
@@ -136,6 +153,14 @@ class VeraService : Service() {
         }
     }
 
+    /** Ouvre l'écran d'écoute après « Vera » (Android peut l'empêcher si l'appli est en arrière-plan). */
+    private fun openListeningScreen() {
+        startActivity(Intent(this, ListeningActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    private fun microphoneForService(): Boolean =
+        MicrophonePermission.granted(this) && (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || openedFromScreen)
+
     private fun goForeground() {
         var types = 0
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -144,31 +169,41 @@ class VeraService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && LocationPermissions.hasPrecise(this)) {
             types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && preferences.wakeWordEnabled && microphoneForService()) {
+            types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+        }
         ServiceCompat.startForeground(this, VeraNotifications.ID, VeraNotifications.build(this, voiceStatus), types)
     }
 
     companion object {
         private const val ACTION_GREET_NOW = "com.fasosoft.vera.action.GREET_NOW"
-        private const val ACTION_COMMAND = "com.fasosoft.vera.action.COMMAND"
-        private const val ACTION_STOP_SPEAKING = "com.fasosoft.vera.action.STOP_SPEAKING"
-        private const val EXTRA_TEXT = "text"
+        private const val ACTION_LISTEN = "com.fasosoft.vera.action.LISTEN"
+        private const val ACTION_CANCEL_LISTENING = "com.fasosoft.vera.action.CANCEL_LISTENING"
+        private const val ACTION_SET_WAKE_WORD = "com.fasosoft.vera.action.SET_WAKE_WORD"
+        private const val EXTRA_FROM_SCREEN = "from_screen"
+        private const val EXTRA_ENABLED = "enabled"
 
-        /** Démarre (ou relance) le service ; avec [greetNow], Vera salue tout de suite. */
-        fun start(context: Context, greetNow: Boolean = false) {
-            val intent = Intent(context, VeraService::class.java)
-            if (greetNow) intent.action = ACTION_GREET_NOW
-            ContextCompat.startForegroundService(context, intent)
+        /** Démarre (ou relance) le service depuis un écran de l'appli. */
+        fun start(context: Context) = send(context, null)
+
+        /** Écoute une commande (bouton « Parler à Vera », commande au volant). */
+        fun listen(context: Context) = send(context, ACTION_LISTEN)
+
+        fun cancelListening(context: Context) = send(context, ACTION_CANCEL_LISTENING)
+
+        /** Active ou coupe l'écoute du mot de réveil « Vera ». */
+        fun setWakeWord(context: Context, enabled: Boolean) = send(context, ACTION_SET_WAKE_WORD) {
+            putExtra(EXTRA_ENABLED, enabled)
         }
 
-        /** Transmet une phrase reconnue ; Vera répond à voix haute. */
-        fun handleCommand(context: Context, heard: String) {
-            val intent = Intent(context, VeraService::class.java).setAction(ACTION_COMMAND).putExtra(EXTRA_TEXT, heard)
-            ContextCompat.startForegroundService(context, intent)
+        /** Démarrage sans écran : fin du démarrage de l'appareil ou mise à jour de l'appli. */
+        fun startInBackground(context: Context) {
+            ContextCompat.startForegroundService(context, Intent(context, VeraService::class.java))
         }
 
-        /** Coupe la parole de Vera, par exemple avant d'écouter le conducteur. */
-        fun stopSpeaking(context: Context) {
-            val intent = Intent(context, VeraService::class.java).setAction(ACTION_STOP_SPEAKING)
+        private fun send(context: Context, action: String?, extras: Intent.() -> Unit = {}) {
+            val intent = Intent(context, VeraService::class.java).setAction(action).putExtra(EXTRA_FROM_SCREEN, true)
+            intent.extras()
             ContextCompat.startForegroundService(context, intent)
         }
     }

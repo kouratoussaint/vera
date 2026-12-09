@@ -28,6 +28,7 @@ import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.LiveSpeed
 import com.fasosoft.vera.service.LocationPermissions
+import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
@@ -47,6 +48,10 @@ class MainActivity : ComponentActivity() {
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
     private val locationPermission =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { VeraService.start(this) }
+    private val wakeWordMicrophone = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        VeraService.setWakeWord(this, granted)
+        if (!granted) binding.wakeWord.isChecked = false
+    }
     private val backgroundLocationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { VeraService.start(this) }
 
@@ -63,6 +68,8 @@ class MainActivity : ComponentActivity() {
         binding.speedProfile.setOnClickListener { nextProfile() }
         binding.alert.alertChangeProfile.setOnClickListener { nextProfile() }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
+        binding.wakeWord.isChecked = preferences.wakeWordEnabled
+        binding.wakeWord.setOnCheckedChangeListener { _, checked -> onWakeWordToggled(checked) }
 
         SystemScreens.askNotifications(this, notificationPermission)
         if (!LocationPermissions.hasPrecise(this)) locationPermission.launch(LocationPermissions.FOREGROUND)
@@ -87,6 +94,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { VeraState.voice.collect(::showVoiceStatus) }
+                launch { VeraState.wakeWordActive.collect(::showWakeWord) }
                 launch {
                     combine(VeraState.speed, VeraState.speedSettings, ::Pair).collect { (live, settings) ->
                         showSpeed(live, settings)
@@ -172,6 +180,28 @@ class MainActivity : ComponentActivity() {
     }
 
     // --- Voix ---
+
+    private fun onWakeWordToggled(enabled: Boolean) {
+        if (enabled && !MicrophonePermission.granted(this)) {
+            wakeWordMicrophone.launch(Manifest.permission.RECORD_AUDIO)
+        } else {
+            VeraService.setWakeWord(this, enabled)
+        }
+        showWakeWord(VeraState.wakeWordActive.value)
+    }
+
+    private fun showWakeWord(active: Boolean) {
+        val text = when {
+            !binding.wakeWord.isChecked -> null
+            active -> R.string.wake_word_listening
+            !MicrophonePermission.granted(this) -> R.string.wake_word_need_mic
+            else -> R.string.wake_word_paused
+        }
+        binding.wakeStatus.visibility = if (text == null) View.GONE else View.VISIBLE
+        text?.let(binding.wakeStatus::setText)
+        val color = if (active) R.color.vera_cyan else R.color.vera_text_secondary
+        binding.wakeStatus.setTextColor(ContextCompat.getColor(this, color))
+    }
 
     private fun showVoiceStatus(status: VoiceStatus) {
         binding.voiceStatus.setText(status.label())

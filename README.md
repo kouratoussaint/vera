@@ -14,7 +14,7 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
 
-> **Statut : v0.3, écoute.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi et répond à la voix : heure, date, vitesse, changement de profil, aide.
+> **Statut : v0.4, réveil.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi et répond à la voix, au bouton ou au mot de réveil « Vera » : heure, date, vitesse, changement de profil, aide.
 
 ## Feuille de route
 

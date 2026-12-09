@@ -11,7 +11,7 @@ class BootReceiver : BroadcastReceiver() {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
             QUICKBOOT_POWERON,
-            -> VeraService.start(context)
+            -> VeraService.startInBackground(context)
         }
     }
 

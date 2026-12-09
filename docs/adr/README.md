@@ -8,5 +8,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0002](0002-kotlin-vues-classiques.md) | Kotlin et vues Android classiques | Acceptée |
 | [0003](0003-vosk-et-intentions.md) | Vosk et moteur d'intentions maison | Acceptée |
 | [0004](0004-mode-lanceur-differe.md) | Mode lanceur en déclinaison séparée | Acceptée |
+| [0005](0005-mot-de-reveil-vosk.md) | Mot de réveil repéré par Vosk | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

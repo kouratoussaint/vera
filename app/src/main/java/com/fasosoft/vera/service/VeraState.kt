@@ -19,15 +19,38 @@ data class LiveSpeed(
     val alerting: Boolean = false,
 )
 
+/** Étapes d'une écoute de commande, affichées par l'écran « Vera écoute ». */
+sealed interface ListeningState {
+    data object Idle : ListeningState
+
+    data object Preparing : ListeningState
+
+    data class Listening(val partial: String = "") : ListeningState
+
+    data class Heard(val text: String) : ListeningState
+
+    data object Nothing : ListeningState
+
+    data object Error : ListeningState
+
+    data object NeedsMicrophone : ListeningState
+}
+
 /** État partagé entre le service et les écrans. Initialisé par [com.fasosoft.vera.VeraApplication]. */
 object VeraState {
     private val voiceStatus = MutableStateFlow(VoiceStatus.STARTING)
     private val live = MutableStateFlow(LiveSpeed())
+    private val listeningState = MutableStateFlow<ListeningState>(ListeningState.Idle)
+    private val wakeListening = MutableStateFlow(false)
     private lateinit var store: SpeedSettingsStore
     private lateinit var settings: MutableStateFlow<SpeedSettings>
 
     val voice: StateFlow<VoiceStatus> = voiceStatus.asStateFlow()
     val speed: StateFlow<LiveSpeed> = live.asStateFlow()
+    val listening: StateFlow<ListeningState> = listeningState.asStateFlow()
+
+    /** Vrai quand le micro attend le mot de réveil « Vera ». */
+    val wakeWordActive: StateFlow<Boolean> = wakeListening.asStateFlow()
     val speedSettings: StateFlow<SpeedSettings> get() = settings.asStateFlow()
 
     fun init(context: Context) {
@@ -50,5 +73,13 @@ object VeraState {
 
     internal fun updateSpeed(value: LiveSpeed) {
         live.value = value
+    }
+
+    internal fun updateListening(value: ListeningState) {
+        listeningState.value = value
+    }
+
+    internal fun updateWakeWordActive(value: Boolean) {
+        wakeListening.value = value
     }
 }

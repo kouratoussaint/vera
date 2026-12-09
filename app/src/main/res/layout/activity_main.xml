@@ -192,6 +192,26 @@
                                 android:textColor="@color/vera_amber"
                                 android:textSize="24sp" />
 
+                            <Switch
+                                android:id="@+id/wakeWord"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:minHeight="64dp"
+                                android:text="@string/wake_word_switch"
+                                android:textColor="@color/vera_text"
+                                android:textSize="20sp"
+                                android:thumbTint="@color/vera_text"
+                                android:trackTint="@color/vera_cyan" />
+
+                            <TextView
+                                android:id="@+id/wakeStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/vera_text_secondary"
+                                android:textSize="18sp"
+                                android:visibility="gone" />
+
                             <Button
                                 android:id="@+id/voiceAction"
                                 style="@style/Widget.Vera.Button.Secondary"
