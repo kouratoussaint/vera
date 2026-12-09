@@ -4,6 +4,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.2.0] — Vitesse
+
+### Ajouté
+
+- Alerte de dépassement de vitesse (F13) : vitesse lue par le GPS de l'appareil, sans internet.
+- Profils Ville 50, Route 90 et Autoroute 110 km/h, modifiables par pas de 10 km/h ; changement de profil par la puce de l'accueil ou les cartes des réglages, confirmé à voix haute.
+- Déclenchement au-delà de la limite plus la tolérance (3 km/h), pendant le délai (3 s), puis rappel toutes les 30 s ; arrêt silencieux sous la limite. Tous ces réglages sont modifiables.
+- Alerte vocale prioritaire (« Attention, 97 pour une limite de 90. ») et écran d'alerte rouge.
+- Vitesse calculée depuis les positions quand le GPS ne fournit pas de vitesse (positions fictives pour les tests).
+- Barre latérale (Accueil, Vitesse), carte vitesse en direct sur l'accueil, écran « Alertes de vitesse ».
+- Module `feature:speed` (Kotlin pur) et 19 tests unitaires.
+
 ## [0.1.0] — Accueil
 
 ### Ajouté

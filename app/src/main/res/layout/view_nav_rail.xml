@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="112dp"
+    android:layout_height="match_parent"
+    android:background="@color/vera_surface"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="12dp"
+    tools:ignore="Overdraw">
+
+    <ImageView
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginBottom="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_launcher_foreground" />
+
+    <Button
+        android:id="@+id/navHome"
+        style="@style/Widget.Vera.NavItem"
+        android:layout_width="96dp"
+        android:layout_height="wrap_content"
+        android:drawableTop="@drawable/ic_nav_home"
+        android:text="@string/nav_home" />
+
+    <Button
+        android:id="@+id/navSpeed"
+        style="@style/Widget.Vera.NavItem"
+        android:layout_width="96dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:drawableTop="@drawable/ic_nav_speed"
+        android:text="@string/nav_speed" />
+</LinearLayout>
