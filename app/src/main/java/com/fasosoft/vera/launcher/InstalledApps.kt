@@ -59,14 +59,17 @@ class InstalledApps(context: Context) {
 
     /** Paquets qui remplissent chaque rôle standard d'Android. */
     private fun roles(): Map<Role, Set<String>> = mapOf(
-        Role.MUSIC to handlers(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC)),
-        Role.MAPS to handlers(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=0,0"))) +
-            handlers(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MAPS)),
+        Role.MUSIC to category(Intent.CATEGORY_APP_MUSIC),
+        Role.MAPS to
+            handlers(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=0,0"))) + category(Intent.CATEGORY_APP_MAPS),
         Role.DIALER to handlers(Intent(Intent.ACTION_DIAL)),
         Role.SETTINGS to handlers(Intent(Settings.ACTION_SETTINGS)),
-        Role.BROWSER to handlers(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER)),
-        Role.GALLERY to handlers(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)),
+        Role.BROWSER to category(Intent.CATEGORY_APP_BROWSER),
+        Role.GALLERY to category(Intent.CATEGORY_APP_GALLERY),
     )
+
+    /** Applis dont l'entrée principale déclare la catégorie (lecteur de musique, cartes…). */
+    private fun category(name: String): Set<String> = handlers(Intent(Intent.ACTION_MAIN).addCategory(name))
 
     private fun handlers(intent: Intent): Set<String> =
         pm.queryIntentActivities(intent, 0).map { it.activityInfo.packageName }.toSet()

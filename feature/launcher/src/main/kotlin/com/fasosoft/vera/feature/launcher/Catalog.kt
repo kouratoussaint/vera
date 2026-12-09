@@ -8,7 +8,7 @@ enum class AppGroup { DRIVING, MEDIA, TOOLS }
 
 /** Range les applis de l'autoradio par filtre et par famille. */
 object AppCatalog {
-    /** Applis du filtre, Vera d'abord puis par nom, sans les applis cachées. */
+    /** Applis du filtre, Vera d'abord, puis par famille (conduite, médias et voiture, outils) et par nom. */
     fun filter(
         apps: List<AppEntry>,
         filter: AppFilter,
@@ -25,7 +25,7 @@ object AppCatalog {
                     filterOf(it, own) == filter ||
                     (filter == AppFilter.CAR && isCar(it, own))
             }
-            .sortedWith(compareBy<AppEntry>({ it.packageName != own }, { normalize(it.label) }))
+            .sortedWith(compareBy<AppEntry>({ it.packageName != own }, { groupOf(it, own) }, { normalize(it.label) }))
     }
 
     /** Filtre principal d'une appli : en roulant, musique et vidéo, voiture ou outils. */

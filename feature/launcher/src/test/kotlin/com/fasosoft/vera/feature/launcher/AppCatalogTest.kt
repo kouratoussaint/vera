@@ -13,8 +13,8 @@ class AppCatalogTest {
     private val apps = listOf(calc, camera, gallery, radio, vera)
 
     @Test
-    fun `Vera comes first, then by name`() {
-        assertEquals(listOf(vera, calc, camera, gallery, radio), AppCatalog.filter(apps, AppFilter.ALL, own))
+    fun `Vera comes first, then by family and name`() {
+        assertEquals(listOf(vera, radio, camera, gallery, calc), AppCatalog.filter(apps, AppFilter.ALL, own))
     }
 
     @Test

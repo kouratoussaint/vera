@@ -224,14 +224,13 @@ class LanceurScreenshotTest {
         )
     }
 
-    /** Déclare les applis fictives auprès d'Android (Robolectric), plus Vera elle-même. */
+    /** Déclare les applis fictives auprès d'Android (Robolectric) ; Vera y est déjà par son manifeste. */
     @Suppress("DEPRECATION")
     private fun install() {
         val app = RuntimeEnvironment.getApplication()
         val pm = shadowOf(app.packageManager)
         val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        pm.removeResolveInfosForIntent(launcher, app.packageName)
-        (apps + (app.packageName to "Vera")).forEach { (pkg, label) ->
+        apps.forEach { (pkg, label) ->
             pm.addResolveInfoForIntent(
                 launcher,
                 ResolveInfo().apply {
