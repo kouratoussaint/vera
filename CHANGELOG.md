@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.7.0] — OBD-II
+
+### Ajouté
+
+- Écran « Moteur » (F11), dans la barre latérale : choix du boîtier ELM327 Bluetooth associé, état de la liaison, température du moteur, régime et tension de la batterie en direct, codes défaut expliqués en français (en rouge quand il faut faire vérifier sans attendre), codes en attente, relecture et effacement des codes avec confirmation.
+- Surveillance en tâche de fond : nouveaux codes défaut annoncés à la voix, alerte de surchauffe à partir de 105 °C avec rappel chaque minute, reconnexion automatique du boîtier.
+- À la voix : « codes défaut », « voyant moteur », « température du moteur », « état de la batterie ».
+- Compagnon de route (F12) : propose une pause après 2 heures de conduite, puis toutes les 30 minutes ; salue la fin du trajet avec la distance et la durée.
+- Petites conversations : « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi ».
+- Module `feature:obd` sans Android, testé contre un faux boîtier ELM327 (ADR 0007).
+
 ## [0.6.0] — Carburant
 
 ### Ajouté

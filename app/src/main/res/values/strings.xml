@@ -8,6 +8,7 @@
     <string name="nav_speed">Vitesse</string>
     <string name="nav_follow_up">Suivi</string>
     <string name="nav_fuel">Carburant</string>
+    <string name="nav_engine">Moteur</string>
 
     <!-- Voix -->
     <string name="voice_title">Voix de Vera</string>
@@ -190,6 +191,39 @@
     <string name="fuel_full">Réservoir rempli à ras</string>
     <string name="fuel_date">Date : %1$s</string>
     <string name="cd_fuel_delete">Supprimer le plein du %1$s</string>
+
+    <!-- Moteur (OBD-II) -->
+    <string name="obd_title">Moteur</string>
+    <string name="obd_enabled">Lire le moteur</string>
+    <string name="obd_choose">Choisir le boîtier</string>
+    <string name="obd_bluetooth_settings">Réglages Bluetooth</string>
+    <string name="obd_device">Boîtier : %1$s</string>
+    <string name="obd_no_device">Aucun boîtier choisi</string>
+    <string name="obd_no_paired">Aucun appareil associé. Associe d\'abord le boîtier dans les réglages Bluetooth (code 1234 ou 0000).</string>
+    <string name="obd_hint">Branche le boîtier ELM327 sur la prise OBD, sous le volant. Associe-le dans les réglages Bluetooth de l\'autoradio, puis choisis-le ici.</string>
+    <string name="obd_status_off">Lecture du moteur désactivée</string>
+    <string name="obd_status_not_configured">Choisis le boîtier pour commencer</string>
+    <string name="obd_status_no_permission">Autorise le Bluetooth pour lire le moteur</string>
+    <string name="obd_status_connecting">Connexion au boîtier…</string>
+    <string name="obd_status_connected">Connecté au moteur</string>
+    <string name="obd_status_no_car">Boîtier connecté, la voiture ne répond pas (contact coupé ?)</string>
+    <string name="obd_status_unreachable">Boîtier injoignable, nouvel essai dans 30 secondes</string>
+    <string name="obd_coolant">Température</string>
+    <string name="obd_rpm">Régime</string>
+    <string name="obd_voltage">Batterie</string>
+    <string name="obd_value_coolant">%1$d °C</string>
+    <string name="obd_value_rpm">%1$s tr/min</string>
+    <string name="obd_value_voltage">%1$s V</string>
+    <string name="obd_value_unknown">—</string>
+    <string name="obd_codes">Codes défaut</string>
+    <string name="obd_codes_unknown">Pas encore lus.</string>
+    <string name="obd_codes_none">Aucun code défaut enregistré.</string>
+    <string name="obd_codes_mil">Le voyant moteur est allumé.</string>
+    <string name="obd_pending">En attente de confirmation : %1$s</string>
+    <string name="obd_read_codes">Relire les codes</string>
+    <string name="obd_clear_codes">Effacer les codes</string>
+    <string name="obd_clear_confirm">Effacer les codes éteint le voyant, mais ne répare pas la panne : il se rallumera si le défaut revient. Effacer quand même ?</string>
+    <string name="obd_clear">Effacer</string>
 
     <plurals name="follow_up_days">
         <item quantity="one">%d jour</item>

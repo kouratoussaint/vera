@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.R
@@ -18,11 +19,14 @@ import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.Assistant
 import com.fasosoft.vera.feature.assistant.AssistantContext
 import com.fasosoft.vera.feature.assistant.AssistantReply
+import com.fasosoft.vera.feature.assistant.trip.TalkSpeech
+import com.fasosoft.vera.feature.assistant.trip.TripCompanion
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpSpeech
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.greeting.GreetingPolicy
+import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.listening.ListeningActivity
 import java.time.Instant
@@ -31,6 +35,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -42,6 +47,7 @@ import kotlinx.coroutines.launch
  * - F13 : suit la vitesse GPS et dit l'alerte de dépassement ([SpeedAlertController]).
  * - F04 à F07 : écoute le mot de réveil et les commandes ([VoiceSession]) et y répond ([Assistant]).
  * - F08, F09 : fait avancer le compteur estimé ([OdometerTracker]) et rappelle entretiens et échéances.
+ * - F11 : lit le moteur par le boîtier OBD-II ([ObdMonitor]) ; F12 : compagnon de route ([TripCompanion]).
  */
 class VeraService : Service() {
     private lateinit var preferences: VeraPreferences
@@ -51,6 +57,9 @@ class VeraService : Service() {
     private lateinit var speedAlerts: SpeedAlertController
     private lateinit var voiceSession: VoiceSession
     private lateinit var cues: ListeningCues
+    private lateinit var obd: ObdMonitor
+    private val trip = TripCompanion()
+    private val talk by lazy { TalkSpeech.french() }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val policy = GreetingPolicy()
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
@@ -83,7 +92,9 @@ class VeraService : Service() {
         tts.speakingListener = voiceSession::onSpeakingChanged
         cues = ListeningCues(this)
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
-        gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, speedAlerts))
+        gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, speedAlerts))
+        obd = ObdMonitor(this, scope, ObdSpeech.french(), voice)
+        startTripCompanion()
         ContextCompat.registerReceiver(
             this,
             screenOnReceiver,
@@ -109,6 +120,7 @@ class VeraService : Service() {
         goForeground()
         speedAlerts.onGpsStarted(gps.start(), gps.isProviderEnabled())
         voiceSession.configure(preferences.wakeWordEnabled, microphoneForService())
+        obd.configure(preferences.obdEnabled, preferences.obdAddress)
         when (intent?.action) {
             ACTION_GREET_NOW -> greet()
             ACTION_LISTEN -> {
@@ -117,6 +129,9 @@ class VeraService : Service() {
             }
             ACTION_CANCEL_LISTENING -> voiceSession.cancelCommand()
             ACTION_TEST_VOICE -> testVoice()
+            ACTION_OBD -> intent.getStringExtra(EXTRA_REQUEST)
+                ?.let { name -> ObdMonitor.Request.entries.firstOrNull { it.name == name } }
+                ?.let(obd::request)
             ACTION_SET_WAKE_WORD -> Unit
             else -> greetIfDue()
         }
@@ -127,6 +142,7 @@ class VeraService : Service() {
         scope.cancel()
         voiceSession.release()
         gps.stop()
+        obd.stop()
         VeraState.followUp.flush()
         unregisterReceiver(screenOnReceiver)
         tts.shutdown()
@@ -152,6 +168,17 @@ class VeraService : Service() {
         }
     }
 
+    /** F12 : propose une pause après deux heures de route et salue la fin du trajet. */
+    private fun startTripCompanion() = scope.launch {
+        while (true) {
+            delay(TRIP_TICK_MS)
+            val speed = VeraState.speed.value.speedKmh?.toDouble()
+            trip.onTick(SystemClock.elapsedRealtime(), speed)?.let {
+                voice.speak(talk.event(it, preferences.firstName))
+            }
+        }
+    }
+
     /** Bip puis phrase de test : le bip passe même si le moteur vocal est en panne. */
     private fun testVoice() {
         voice.stop()
@@ -168,6 +195,7 @@ class VeraService : Service() {
             speedSettings = settings,
             lastSpoken = voice.lastSpoken,
             followUp = VeraState.followUp.snapshot.value?.followUp ?: FollowUp(),
+            obd = VeraState.obd.value.snapshot,
         )
         val reply = assistant.respond(heard, context)
         when (val action = reply.action) {
@@ -215,6 +243,9 @@ class VeraService : Service() {
         private const val ACTION_CANCEL_LISTENING = "com.fasosoft.vera.action.CANCEL_LISTENING"
         private const val ACTION_SET_WAKE_WORD = "com.fasosoft.vera.action.SET_WAKE_WORD"
         private const val ACTION_TEST_VOICE = "com.fasosoft.vera.action.TEST_VOICE"
+        private const val ACTION_OBD = "com.fasosoft.vera.action.OBD"
+        private const val EXTRA_REQUEST = "request"
+        private const val TRIP_TICK_MS = 15_000L
         private const val EXTRA_FROM_SCREEN = "from_screen"
         private const val EXTRA_ENABLED = "enabled"
 
@@ -225,6 +256,11 @@ class VeraService : Service() {
         fun listen(context: Context) = send(context, ACTION_LISTEN)
 
         fun cancelListening(context: Context) = send(context, ACTION_CANCEL_LISTENING)
+
+        /** Relit ou efface les codes défaut par le boîtier OBD-II. */
+        fun obdRequest(context: Context, request: ObdMonitor.Request) = send(context, ACTION_OBD) {
+            putExtra(EXTRA_REQUEST, request.name)
+        }
 
         /** Fait dire une phrase de test sur le canal audio choisi. */
         fun testVoice(context: Context) = send(context, ACTION_TEST_VOICE)
