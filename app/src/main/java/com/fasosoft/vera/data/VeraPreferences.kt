@@ -83,6 +83,11 @@ class VeraPreferences(context: Context) {
             ?: DayNightMode.AUTO
         set(value) = prefs.edit { putString(KEY_DAY_NIGHT, value.name) }
 
+    /** Assistant de compatibilité (F34) terminé : il ne s'ouvre plus tout seul. */
+    var compatibilityDone: Boolean
+        get() = prefs.getBoolean(KEY_COMPATIBILITY, false)
+        set(value) = prefs.edit { putBoolean(KEY_COMPATIBILITY, value) }
+
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
@@ -105,6 +110,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_THEME = "theme"
         private const val KEY_DRIVING_MODE = "driving_mode"
         private const val KEY_DAY_NIGHT = "day_night"
+        private const val KEY_COMPATIBILITY = "compatibility_done"
         private const val NEVER = -1L
     }
 }

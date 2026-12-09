@@ -14,6 +14,7 @@ import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.vehicle.VehicleActivity
 
 /** Réglages, toujours accessibles depuis la barre latérale : apparence, son, journal, mise à jour. */
 class SettingsActivity : VeraActivity() {
@@ -28,9 +29,19 @@ class SettingsActivity : VeraActivity() {
 
     override fun onResume() {
         super.onResume()
+        render()
+    }
+
+    private fun render() {
         binding.left.removeAllViews()
         binding.right.removeAllViews()
-        val theme = getString(VeraPreferences(this).theme.label)
+        val preferences = VeraPreferences(this)
+        val theme = getString(preferences.theme.label)
+        val driving =
+            getString(
+                if (preferences.drivingMode) R.string.settings_hub_driving_on else R.string.settings_hub_driving_off,
+            )
+        val update = getString(R.string.settings_hub_update_value, BuildConfig.VERSION_NAME)
         entry(
             binding.left,
             R.string.settings_hub_theme,
@@ -44,16 +55,27 @@ class SettingsActivity : VeraActivity() {
             AudioSettingsActivity::class.java,
         )
         entry(
+            binding.left,
+            R.string.vehicle_title,
+            getString(R.string.settings_hub_vehicle_value),
+            VehicleActivity::class.java,
+        )
+        entry(binding.left, R.string.settings_hub_driving, driving) {
+            preferences.drivingMode = !preferences.drivingMode
+            render()
+        }
+        entry(
             binding.right,
             R.string.settings_hub_log,
             getString(R.string.settings_hub_log_value),
             DiagnosticActivity::class.java,
         )
+        entry(binding.right, R.string.settings_hub_update, update, UpdateActivity::class.java)
         entry(
             binding.right,
-            R.string.settings_hub_update,
-            getString(R.string.settings_hub_update_value, BuildConfig.VERSION_NAME),
-            UpdateActivity::class.java,
+            R.string.compat_title,
+            getString(R.string.settings_hub_compat_value),
+            CompatibilityActivity::class.java,
         )
     }
 
@@ -65,11 +87,14 @@ class SettingsActivity : VeraActivity() {
         return super.onKeyDown(keyCode, event)
     }
 
-    private fun entry(column: LinearLayout, title: Int, value: String, screen: Class<*>) {
+    private fun entry(column: LinearLayout, title: Int, value: String, screen: Class<*>) =
+        entry(column, title, value) { startActivity(Intent(this, screen)) }
+
+    private fun entry(column: LinearLayout, title: Int, value: String, onClick: () -> Unit) {
         val row = ItemSettingsEntryBinding.inflate(layoutInflater, column, false)
         row.title.setText(title)
         row.value.text = value
-        row.root.setOnClickListener { startActivity(Intent(this, screen)) }
+        row.root.setOnClickListener { onClick() }
         column.addView(row.root)
     }
 }

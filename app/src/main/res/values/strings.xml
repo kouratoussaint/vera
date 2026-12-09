@@ -18,6 +18,11 @@
     <string name="settings_hub_log">Journal de diagnostic</string>
     <string name="settings_hub_log_value">À joindre à un ticket quand quelque chose ne va pas.</string>
     <string name="settings_hub_update">Mise à jour par clé USB</string>
+    <string name="settings_hub_vehicle_value">VIN, constructeur, année, carburant, export par QR code.</string>
+    <string name="settings_hub_driving">Mode conduite</string>
+    <string name="settings_hub_driving_on">Activé : écran simplifié au-dessus de 10 km/h. Touche pour le désactiver.</string>
+    <string name="settings_hub_driving_off">Désactivé. Touche pour l\'activer.</string>
+    <string name="settings_hub_compat_value">Vérifie le son, le micro, le GPS, le Bluetooth et la commande au volant.</string>
     <string name="settings_hub_update_value">Version installée : %1$s.</string>
 
     <!-- Voix -->
@@ -318,6 +323,32 @@
     <string name="driving_unit">km/h</string>
     <string name="driving_hint">Écran de conduite : il disparaît quand la voiture est à l\'arrêt.</string>
     <string name="speed_from_obd">Vitesse lue par l\'OBD, le GPS ne capte pas</string>
+
+    <!-- Assistant de compatibilité (v1.1) -->
+    <string name="compat_title">Assistant de compatibilité</string>
+    <string name="compat_intro">Vérifions ensemble que l\'autoradio convient à Vera. Règle ce qui est en ambre ou en rouge, puis touche Terminer.</string>
+    <string name="compat_done">Terminer</string>
+    <string name="compat_test">Tester</string>
+    <string name="compat_allow">Autoriser</string>
+    <string name="compat_open">Ouvrir</string>
+    <string name="compat_sound">Son</string>
+    <string name="compat_sound_ok">Voix française prête. Touche Tester : tu dois entendre un bip puis une phrase.</string>
+    <string name="compat_mic">Micro</string>
+    <string name="compat_mic_ok">Micro autorisé</string>
+    <string name="compat_mic_missing">Micro non autorisé : pas de commandes vocales</string>
+    <string name="compat_gps">GPS</string>
+    <string name="compat_gps_ok">Signal reçu</string>
+    <string name="compat_gps_searching">Recherche du signal… (plus rapide dehors)</string>
+    <string name="compat_bluetooth">Bluetooth</string>
+    <string name="compat_bluetooth_ok">Présent : boîtier OBD Bluetooth possible</string>
+    <string name="compat_bluetooth_missing">Absent : utilise un boîtier OBD Wi-Fi</string>
+    <string name="compat_steering">Commande au volant</string>
+    <string name="compat_steering_wait">Appuie sur la touche vocale ou de recherche du volant…</string>
+    <string name="compat_steering_ok">Touche vocale reçue : elle lance l\'écoute de Vera.</string>
+    <string name="compat_steering_other">Touche reçue, mais ce n\'est pas une touche vocale : %1$s. Note ce code pour un ticket.</string>
+    <string name="compat_vehicle">Fiche du véhicule</string>
+    <string name="compat_vehicle_ok">Remplie : %1$s</string>
+    <string name="compat_vehicle_missing">Vide : connecte le boîtier OBD pour la remplir</string>
 
     <plurals name="follow_up_days">
         <item quantity="one">%d jour</item>

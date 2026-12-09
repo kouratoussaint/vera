@@ -32,6 +32,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.ui.CompatibilityActivity
 import com.fasosoft.vera.ui.DrivingScreen
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
@@ -87,6 +88,10 @@ class MainActivity : VeraActivity() {
         if (!LocationPermissions.hasPrecise(this)) locationPermission.launch(LocationPermissions.FOREGROUND)
         VeraService.start(this)
         observeState()
+        // F34 : au premier lancement, l'assistant vérifie que l'autoradio convient
+        if (!preferences.compatibilityDone && savedInstanceState == null) {
+            startActivity(Intent(this, CompatibilityActivity::class.java))
+        }
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
