@@ -147,7 +147,8 @@ private fun HomeViews.live(ui: LauncherUi, visible: Boolean) {
         R.id.launcherLiveService,
         R.id.launcherLiveServiceValue,
         task?.let {
-            remaining(it.remainingKm, it.remainingDays)
+            it.remainingKm?.takeIf { km -> km > 0 }?.let(Formats::km)
+                ?: remaining(it.remainingKm, it.remainingDays)
         },
         if (task?.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning,
     )

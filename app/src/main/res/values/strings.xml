@@ -679,7 +679,7 @@
     <string name="launcher_navigation">Navigation</string>
     <string name="launcher_navigation_open">Ouvrir le GPS</string>
     <string name="launcher_vehicle">Véhicule</string>
-    <string name="launcher_vehicle_task">%1$s dans %2$s</string>
+    <string name="launcher_vehicle_task">%1$s %2$s</string>
     <string name="launcher_vehicle_late">%1$s en retard</string>
     <string name="launcher_vehicle_ok">Santé du véhicule</string>
     <string name="launcher_music">Musique</string>

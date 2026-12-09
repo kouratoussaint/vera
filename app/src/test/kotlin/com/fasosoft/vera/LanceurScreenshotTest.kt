@@ -16,6 +16,7 @@ import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.feature.followup.FollowUp
+import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.MaintenanceTask
 import com.fasosoft.vera.feature.followup.Odometer
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
@@ -114,7 +115,10 @@ class LanceurScreenshotTest {
             MaintenanceTask("vidange", "Vidange", "la vidange", 5_000, 6, 144_560, LocalDate.of(2026, 10, 20)),
         ),
         deadlines = emptyList(),
-        fuel = emptyList(),
+        fuel = listOf(
+            FuelFill(1, LocalDate.of(2026, 11, 20), 147_000, 40.0, 34_000),
+            FuelFill(2, LocalDate.of(2026, 12, 5), 147_600, 45.4, 38_600),
+        ),
     )
 
     @Test
@@ -257,7 +261,7 @@ class LanceurScreenshotTest {
             View.MeasureSpec.makeMeasureSpec(HEIGHT, View.MeasureSpec.EXACTLY),
         )
         layout(0, 0, WIDTH, HEIGHT)
-        captureRoboImage(file)
+        this.captureRoboImage(file)
     }
 
     private fun windowBackground(context: Context) = TypedValue().let {
