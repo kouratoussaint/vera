@@ -1,0 +1,14 @@
+{
+  "entretiens": [
+    { "id": "vidange", "nom": "Vidange", "dit": "la vidange", "intervalleKm": 5000, "intervalleMois": 6 },
+    { "id": "filtre-air", "nom": "Filtre à air", "dit": "le filtre à air", "intervalleKm": 15000, "intervalleMois": 12 },
+    { "id": "plaquettes", "nom": "Plaquettes de frein", "dit": "les plaquettes de frein", "intervalleKm": 30000 },
+    { "id": "pneus", "nom": "Pneus", "dit": "les pneus", "intervalleKm": 40000, "intervalleMois": 60 },
+    { "id": "courroie", "nom": "Courroie de distribution", "dit": "la courroie de distribution", "intervalleKm": 60000, "intervalleMois": 60 },
+    { "id": "refroidissement", "nom": "Liquide de refroidissement", "dit": "le liquide de refroidissement", "intervalleKm": 40000, "intervalleMois": 24 }
+  ],
+  "echeances": [
+    { "id": "assurance", "nom": "Assurance", "dit": "l'assurance" },
+    { "id": "visite-technique", "nom": "Visite technique", "dit": "la visite technique" }
+  ]
+}

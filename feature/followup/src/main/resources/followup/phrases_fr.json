@@ -1,0 +1,22 @@
+{
+  "entretienDansKm": "{quoi} est à faire dans {km} kilomètres.",
+  "entretienDansJours": "{quoi} est à faire dans {jours}.",
+  "entretienMaintenant": "{quoi} est à faire maintenant.",
+  "entretienRetardKm": "{quoi} est en retard de {km} kilomètres.",
+  "entretienRetardJours": "{quoi} est en retard de {jours}.",
+  "echeanceDans": "{quoi} expire dans {jours}.",
+  "echeanceAujourdhui": "{quoi} expire aujourd'hui.",
+  "echeanceDemain": "{quoi} expire demain.",
+  "echeanceExpiree": "{quoi} a expiré il y a {jours}.",
+  "jour": "1 jour",
+  "jours": "{n} jours",
+  "rappel": "Petit rappel. {liste}",
+  "toutAJour": "Tout est à jour.",
+  "prochainKm": "Prochain entretien : {quoi}, dans {km} kilomètres.",
+  "prochainJours": "Prochain entretien : {quoi}, dans {jours}.",
+  "suiviVide": "Le suivi n'est pas encore rempli. Ouvre l'écran Suivi pour indiquer ton kilométrage, tes entretiens et tes échéances.",
+  "noteKm": "C'est noté pour {quoi}, à {km} kilomètres.",
+  "noteSansKm": "C'est noté pour {quoi}, aujourd'hui. Indique ton kilométrage sur l'écran Suivi pour les rappels au kilomètre.",
+  "compteur": "Le compteur est à environ {km} kilomètres.",
+  "compteurInconnu": "Je ne connais pas encore ton kilométrage. Indique-le sur l'écran Suivi."
+}
