@@ -12,10 +12,23 @@
     <!-- Commandes vocales (F04) : reconnaissance hors ligne, rien n'est enregistré -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- Boîtier OBD-II ELM327 en Bluetooth (v0.7) -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
     <!-- Alerte de vitesse (F13) : GPS de l'appareil, sans internet -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
 
     <uses-feature
         android:name="android.hardware.location.gps"
@@ -65,6 +78,12 @@
 
         <activity
             android:name=".fuel.FuelActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".obd.ObdActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />

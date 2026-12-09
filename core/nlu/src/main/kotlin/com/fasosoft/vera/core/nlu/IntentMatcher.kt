@@ -15,6 +15,8 @@ enum class Intent {
     ODOMETER,
     MAINTENANCE_DONE,
     FUEL,
+    OBD,
+    SMALL_TALK,
     REPEAT,
     STOP,
     HELP,

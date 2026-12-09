@@ -21,6 +21,7 @@ dependencies {
     implementation(project(":feature:greeting"))
     implementation(project(":feature:speed"))
     api(project(":feature:followup"))
+    api(project(":feature:obd"))
     implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }

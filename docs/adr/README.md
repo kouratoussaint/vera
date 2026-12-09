@@ -10,5 +10,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0004](0004-mode-lanceur-differe.md) | Mode lanceur en déclinaison séparée | Acceptée |
 | [0005](0005-mot-de-reveil-vosk.md) | Mot de réveil repéré par Vosk | Acceptée |
 | [0006](0006-stockage-room.md) | Stockage local avec Room | Acceptée |
+| [0007](0007-obd-elm327.md) | Lecture du moteur par un boîtier ELM327 Bluetooth | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

@@ -31,6 +31,14 @@ class FollowUpIntentsTest {
         "quand j'ai fait le plein" to (Intent.FUEL to "dernier"),
         "combien j'ai dépensé ce mois" to (Intent.FUEL to "depenses"),
         "véra dépenses de carburant" to (Intent.FUEL to "depenses"),
+        "vera codes défaut" to (Intent.OBD to "codes"),
+        "pourquoi le voyant moteur est allumé" to (Intent.OBD to "codes"),
+        "quelle est la température du moteur" to (Intent.OBD to "temperature"),
+        "état de la batterie" to (Intent.OBD to "batterie"),
+        "comment ça va vera" to (Intent.SMALL_TALK to "ca-va"),
+        "présente-toi" to (Intent.SMALL_TALK to "qui"),
+        "je suis fatiguée" to (Intent.SMALL_TALK to "fatigue"),
+        "encourage-moi" to (Intent.SMALL_TALK to "encourage"),
     )
 
     @Test

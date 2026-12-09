@@ -7,6 +7,7 @@ import com.fasosoft.vera.data.SpeedSettingsStore
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.data.followup.FollowUpRepository
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
+import com.fasosoft.vera.feature.obd.ObdSnapshot
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +16,16 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+
+/** État de la liaison avec le boîtier OBD-II. */
+enum class ObdStatus { OFF, NOT_CONFIGURED, NO_PERMISSION, CONNECTING, CONNECTED, NO_CAR, UNREACHABLE }
+
+/** Moteur tel qu'il s'affiche sur l'écran Moteur et sert aux réponses de Vera. */
+data class ObdUiState(
+    val status: ObdStatus = ObdStatus.OFF,
+    val snapshot: ObdSnapshot = ObdSnapshot(),
+    val pendingCodes: List<String>? = null,
+)
 
 /** État du GPS tel qu'il s'affiche sur l'accueil. */
 enum class GpsStatus { NO_PERMISSION, DISABLED, SEARCHING, OK }
@@ -50,6 +61,7 @@ object VeraState {
     private val listeningState = MutableStateFlow<ListeningState>(ListeningState.Idle)
     private val wakeListening = MutableStateFlow(false)
     private val engine = MutableStateFlow<String?>(null)
+    private val obdState = MutableStateFlow(ObdUiState())
     private lateinit var preferences: VeraPreferences
     private lateinit var channel: MutableStateFlow<AudioChannel>
     private lateinit var sensitivity: MutableStateFlow<WakeSensitivity>
@@ -73,6 +85,9 @@ object VeraState {
 
     /** Sensibilité du mot de réveil. */
     val wakeSensitivity: StateFlow<WakeSensitivity> get() = sensitivity.asStateFlow()
+
+    /** Liaison OBD-II et dernières mesures du moteur (v0.7). */
+    val obd: StateFlow<ObdUiState> = obdState.asStateFlow()
 
     /** Paquet du moteur de synthèse vocale utilisé, une fois démarré. */
     val voiceEngine: StateFlow<String?> = engine.asStateFlow()
@@ -104,6 +119,11 @@ object VeraState {
     fun updateWakeSensitivity(value: WakeSensitivity) {
         preferences.wakeSensitivity = value
         sensitivity.value = value
+    }
+
+    @Synchronized
+    internal fun updateObd(transform: (ObdUiState) -> ObdUiState) {
+        obdState.value = transform(obdState.value)
     }
 
     internal fun updateVoiceEngine(value: String?) {

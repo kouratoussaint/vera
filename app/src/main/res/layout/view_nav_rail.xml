@@ -50,4 +50,13 @@
         android:layout_marginTop="8dp"
         android:drawableTop="@drawable/ic_nav_fuel"
         android:text="@string/nav_fuel" />
+
+    <Button
+        android:id="@+id/navEngine"
+        style="@style/Widget.Vera.NavItem"
+        android:layout_width="96dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:drawableTop="@drawable/ic_nav_engine"
+        android:text="@string/nav_engine" />
 </LinearLayout>

@@ -82,6 +82,41 @@
       "phrases": ["combien j'ai dépensé", "dépenses de carburant", "dépenses du mois", "combien de carburant ce mois", "combien d'essence ce mois"]
     },
     {
+      "intention": "OBD",
+      "argument": "codes",
+      "phrases": ["codes défaut", "code défaut", "voyant moteur", "diagnostic", "diagnostic moteur", "il y a un défaut", "état du moteur"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "temperature",
+      "phrases": ["température moteur", "température du moteur", "le moteur chauffe"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "batterie",
+      "phrases": ["batterie", "tension batterie", "état de la batterie"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "ca-va",
+      "phrases": ["comment ça va", "ça va", "comment vas-tu", "tu vas bien"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "qui",
+      "phrases": ["qui es-tu", "tu es qui", "présente toi", "comment tu t'appelles"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "fatigue",
+      "phrases": ["je suis fatigué", "je suis fatiguée", "j'ai sommeil", "je suis crevé"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "encourage",
+      "phrases": ["encourage moi", "motive moi", "dis-moi quelque chose de gentil"]
+    },
+    {
       "intention": "REPEAT",
       "phrases": ["répète", "tu peux répéter", "répéter", "redis", "pardon"]
     },

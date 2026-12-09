@@ -1,0 +1,27 @@
+{
+  "finTrajet": "Fin du trajet : {km} kilomètres en {duree}. À bientôt !",
+  "finTrajetPrenom": "Fin du trajet, {prenom} : {km} kilomètres en {duree}. À bientôt !",
+  "pause": "Ça fait {duree} que tu roules. Une petite pause te ferait du bien.",
+  "minute": "1 minute",
+  "minutes": "{n} minutes",
+  "heure": "1 heure",
+  "heures": "{n} heures",
+  "causerie": {
+    "ca-va": [
+      "Ça va bien, merci ! Et toi, la route se passe bien ?",
+      "Très bien, merci. Je garde un œil sur la route avec toi."
+    ],
+    "qui": [
+      "Je suis Vera, ton assistante de route. Je marche sans internet : je surveille ta vitesse, l'entretien, le carburant et le moteur."
+    ],
+    "fatigue": [
+      "Si la fatigue se fait sentir, arrête-toi dès que possible. Vingt minutes de pause font une vraie différence.",
+      "La fatigue, c'est sérieux au volant. Trouve un endroit sûr pour faire une pause."
+    ],
+    "encourage": [
+      "Tu conduis bien, continue comme ça.",
+      "Courage, on avance bien.",
+      "Garde ta concentration, chaque kilomètre compte."
+    ]
+  }
+}

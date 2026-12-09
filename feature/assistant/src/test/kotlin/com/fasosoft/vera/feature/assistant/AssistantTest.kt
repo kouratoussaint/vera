@@ -4,6 +4,8 @@ import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpCatalog
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.Odometer
+import com.fasosoft.vera.feature.obd.EngineReadings
+import com.fasosoft.vera.feature.obd.ObdSnapshot
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import java.time.LocalDate
@@ -101,5 +103,25 @@ class AssistantTest {
             "Ce mois-ci, tu as mis 70 litres de carburant, pour 59500 francs.",
             reply("combien j'ai dépensé ce mois", ctx).text,
         )
+    }
+
+    @Test
+    fun `moteur et petites conversations`() {
+        val obd = ObdSnapshot(
+            connected = true,
+            readings = EngineReadings(coolantC = 92, rpm = 800, speedKmh = 0, voltage = 14.2),
+            codes = emptyList(),
+        )
+        val ctx = context.copy(obd = obd)
+        assertEquals("Aucun code défaut enregistré.", reply("Vera, codes défaut", ctx).text)
+        assertEquals("Le moteur est à 92 degrés.", reply("température du moteur", ctx).text)
+        assertEquals("La batterie est à 14,2 volts.", reply("état de la batterie", ctx).text)
+        assertEquals(
+            "Le boîtier OBD n'est pas connecté. Vérifie-le sur l'écran Moteur.",
+            reply("voyant moteur", context).text,
+        )
+        assertEquals(true, reply("qui es-tu", ctx).text?.startsWith("Je suis Vera"))
+        assertEquals(true, reply("je suis fatigué", ctx).text?.contains("pause"))
+        assertEquals(true, reply("ça va Vera", ctx).text?.isNotBlank())
     }
 }

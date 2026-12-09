@@ -28,6 +28,19 @@ class VeraPreferences(context: Context) {
         get() = AudioChannel.fromName(prefs.getString(KEY_AUDIO_CHANNEL, null))
         set(value) = prefs.edit().putString(KEY_AUDIO_CHANNEL, value.name).apply()
 
+    /** Lecture OBD-II activée, et boîtier ELM327 choisi (adresse et nom Bluetooth). */
+    var obdEnabled: Boolean
+        get() = prefs.getBoolean(KEY_OBD_ENABLED, false)
+        set(value) = prefs.edit().putBoolean(KEY_OBD_ENABLED, value).apply()
+
+    var obdAddress: String?
+        get() = prefs.getString(KEY_OBD_ADDRESS, null)
+        set(value) = prefs.edit().putString(KEY_OBD_ADDRESS, value).apply()
+
+    var obdName: String?
+        get() = prefs.getString(KEY_OBD_NAME, null)
+        set(value) = prefs.edit().putString(KEY_OBD_NAME, value).apply()
+
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit().putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER).apply()
@@ -39,6 +52,9 @@ class VeraPreferences(context: Context) {
         const val KEY_WAKE_WORD = "wake_word"
         const val KEY_AUDIO_CHANNEL = "audio_channel"
         const val KEY_WAKE_SENSITIVITY = "wake_sensitivity"
+        const val KEY_OBD_ENABLED = "obd_enabled"
+        const val KEY_OBD_ADDRESS = "obd_address"
+        const val KEY_OBD_NAME = "obd_name"
         const val NEVER = -1L
     }
 }

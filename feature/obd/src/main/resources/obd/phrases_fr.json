@@ -1,0 +1,19 @@
+{
+  "aucunCode": "Aucun code défaut enregistré.",
+  "unCode": "Un code défaut : {liste}",
+  "plusieursCodes": "{n} codes défaut : {liste}",
+  "codeLigne": "{code}, {texte}.",
+  "conseilGrave": "Fais vérifier la voiture rapidement.",
+  "conseil": "Fais-le vérifier au prochain passage au garage.",
+  "nouveauDefaut": "Le calculateur signale un nouveau défaut.",
+  "voyantSansCode": "Le voyant moteur est allumé, mais je n'arrive pas à lire le code.",
+  "nonConnecte": "Le boîtier OBD n'est pas connecté. Vérifie-le sur l'écran Moteur.",
+  "temperature": "Le moteur est à {temp} degrés.",
+  "temperatureFroid": "Le moteur est encore froid : {temp} degrés.",
+  "temperatureInconnue": "La voiture ne donne pas la température du moteur.",
+  "surchauffe": "Attention, le moteur chauffe : {temp} degrés. Arrête-toi dès que possible.",
+  "batterie": "La batterie est à {volts} volts.",
+  "batterieFaible": "La batterie est à {volts} volts : c'est faible, fais-la vérifier.",
+  "chargeFaible": "La batterie est à {volts} volts moteur tournant : la charge semble faible, fais vérifier l'alternateur.",
+  "batterieInconnue": "Je n'arrive pas à lire la tension de la batterie."
+}
