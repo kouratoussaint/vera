@@ -15,6 +15,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 - Écran d'accueil : salutation, date, heure, état de la voix, réglage du prénom, bouton « Écouter la salutation ».
 - Notification permanente qui indique l'état de la voix.
 
+### Changé
+
+- Identifiant de l'application et paquets Kotlin : `com.fasosoft.vera` (auparavant `io.github.kouratoussaint.vera`).
+
 ## [0.0.0] — Cadrage
 
 ### Ajouté

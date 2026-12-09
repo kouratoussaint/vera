@@ -10,11 +10,11 @@ val veraVersionCode = veraVersionName.split(".").map(String::toInt).let { (major
 }
 
 android {
-    namespace = "io.github.kouratoussaint.vera"
+    namespace = "com.fasosoft.vera"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "io.github.kouratoussaint.vera"
+        applicationId = "com.fasosoft.vera"
         // L'autoradio de référence tourne sous Android 8.1 (API 27)
         minSdk = 26
         targetSdk = 34
