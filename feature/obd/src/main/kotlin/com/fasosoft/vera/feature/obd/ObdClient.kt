@@ -3,8 +3,28 @@ package com.fasosoft.vera.feature.obd
 /** État du voyant moteur et nombre de codes enregistrés (PID 01 01). */
 data class MonitorStatus(val milOn: Boolean, val codeCount: Int)
 
-/** Mesures du moteur lues à un instant ; `null` quand la voiture ne fournit pas la valeur. */
-data class EngineReadings(val coolantC: Int?, val rpm: Int?, val speedKmh: Int?, val voltage: Double?)
+/**
+ * Mesures du moteur lues à un instant ; `null` quand la voiture ne fournit pas la valeur.
+ * [loadPercent] : charge du moteur ; [fuelRateLh] : consommation instantanée en litres par heure,
+ * lue directement ou estimée par le débit d'air (F21).
+ */
+data class EngineReadings(
+    val coolantC: Int?,
+    val rpm: Int?,
+    val speedKmh: Int?,
+    val voltage: Double?,
+    val loadPercent: Int? = null,
+    val fuelRateLh: Double? = null,
+) {
+    /** Litres aux 100 km à cet instant, quand la voiture roule. */
+    val instantL100: Double?
+        get() = fuelRateLh?.let { rate -> speedKmh?.takeIf { it >= MIN_MOVING_KMH }?.let { rate / it * HUNDRED } }
+
+    private companion object {
+        const val MIN_MOVING_KMH = 5
+        const val HUNDRED = 100.0
+    }
+}
 
 /**
  * Dialogue avec un boîtier ELM327 (F11). [elm] envoie une commande et renvoie la réponse brute
@@ -21,14 +41,59 @@ class ObdClient(private val elm: (String) -> String) {
         return ElmResponse.payload(elm("0100"), "4100") != null
     }
 
-    fun readings(): EngineReadings = EngineReadings(
-        coolantC = pid("0105", "4105")?.let { it[0] - COOLANT_OFFSET },
-        rpm = pid("010C", "410C")?.takeIf { it.size >= 2 }?.let { (it[0] * BYTE + it[1]) / RPM_DIVIDER },
-        speedKmh = pid("010D", "410D")?.get(0),
-        voltage = ElmResponse.voltage(elm("ATRV")),
-    )
+    /**
+     * Mesures du moteur ; avec la liste des PID pris en charge ([supported]), seuls ceux que la
+     * voiture fournit sont demandés, ce qui raccourcit chaque relevé.
+     */
+    fun readings(supported: Set<Int> = emptySet()): EngineReadings {
+        fun has(pid: Int) = supported.isEmpty() || pid in supported
+        val fuelRate = if (has(PID_FUEL_RATE)) elm.word("015E", "415E")?.let { it / FUEL_RATE_DIVIDER } else null
+        val maf = if (fuelRate == null && has(PID_MAF)) elm.word("0110", "4110")?.let { it / MAF_DIVIDER } else null
+        return EngineReadings(
+            coolantC = elm.pid("0105", "4105")?.let { it[0] - COOLANT_OFFSET },
+            rpm = elm.word("010C", "410C")?.let { (it / RPM_DIVIDER).toInt() },
+            speedKmh = elm.pid("010D", "410D")?.get(0),
+            voltage = ElmResponse.voltage(elm("ATRV")),
+            loadPercent = if (has(PID_LOAD)) elm.pid("0104", "4104")?.let { it[0] * PERCENT / BYTE_MAX } else null,
+            fuelRateLh = fuelRate ?: maf?.let(::litersPerHourFromMaf),
+        )
+    }
 
-    fun status(): MonitorStatus? = pid("0101", "4101")?.let {
+    /** Lecture de la fiche du véhicule (F15) : VIN, protocole, carburant, PID pris en charge. */
+    fun vehicle(): VehicleReading {
+        val supported = supportedPids()
+        return VehicleReading(
+            vin = VinParser.parse(elm("0902")),
+            protocolCode = ElmResponse.lines(elm("ATDPN")).firstOrNull(),
+            fuelTypeCode = if (PID_FUEL_TYPE in supported) elm.pid("0151", "4151")?.get(0) else null,
+            supportedPids = supported,
+            odometerKm = if (PID_ODOMETER in supported) odometerKm() else null,
+        )
+    }
+
+    /** Compteur kilométrique de la voiture (PID 01 A6), sur les modèles récents qui le fournissent (F18). */
+    fun odometerKm(): Int? = elm.pid("01A6", "41A6")?.takeIf { it.size >= ODOMETER_BYTES }
+        ?.fold(0L) { acc, byte -> acc * BYTE + byte }
+        ?.let { (it / ODOMETER_DIVIDER).toInt() }
+
+    /** PID du mode 01 que la voiture fournit, d'après les masques 0100, 0120, 0140… */
+    fun supportedPids(): Set<Int> {
+        val supported = mutableSetOf<Int>()
+        var base: Int? = 0
+        while (base != null && base in SUPPORT_BASES) {
+            val mask = elm.pid("01%02X".format(base), "41%02X".format(base))?.takeIf { it.size >= MASK_BYTES }
+            mask?.take(MASK_BYTES)?.forEachIndexed { byteIndex, byte ->
+                for (bit in 0 until BYTE_BITS) {
+                    if (byte and (HIGH_BIT shr bit) != 0) supported.add(base + byteIndex * BYTE_BITS + bit + 1)
+                }
+            }
+            // Le dernier bit de chaque masque annonce le masque suivant
+            base = (base + MASK_SPAN).takeIf { mask != null && it in supported }
+        }
+        return supported
+    }
+
+    fun status(): MonitorStatus? = elm.pid("0101", "4101")?.let {
         MonitorStatus(milOn = it[0] and MIL_BIT != 0, codeCount = it[0] and COUNT_MASK)
     }
 
@@ -41,18 +106,52 @@ class ObdClient(private val elm: (String) -> String) {
     /** Efface les codes et éteint le voyant (mode 04). La panne, elle, reste à réparer. */
     fun clearCodes(): Boolean = ElmResponse.lines(elm("04")).any { it.startsWith("44") }
 
-    private fun pid(command: String, header: String): List<Int>? =
-        ElmResponse.payload(elm(command), header)?.takeIf { it.isNotEmpty() }
-
     private companion object {
         val setup = listOf("ATZ", "ATE0", "ATL0", "ATS0", "ATH0", "ATSP0")
         const val COOLANT_OFFSET = 40
         const val BYTE = 256
-        const val RPM_DIVIDER = 4
+        const val BYTE_MAX = 255
+        const val PERCENT = 100
+        const val RPM_DIVIDER = 4.0
+        const val FUEL_RATE_DIVIDER = 20.0
+        const val MAF_DIVIDER = 100.0
+        const val ODOMETER_DIVIDER = 10
+        const val ODOMETER_BYTES = 4
+        const val MASK_BYTES = 4
+        const val MASK_SPAN = 0x20
+        const val BYTE_BITS = 8
+        const val HIGH_BIT = 0x80
+        const val PID_LOAD = 0x04
+        const val PID_MAF = 0x10
+        const val PID_FUEL_TYPE = 0x51
+        const val PID_FUEL_RATE = 0x5E
+        const val PID_ODOMETER = 0xA6
+        val SUPPORT_BASES = listOf(0x00, 0x20, 0x40, 0x60, 0x80, 0xA0)
         const val MIL_BIT = 0x80
         const val COUNT_MASK = 0x7F
     }
 }
+
+/**
+ * Débit d'air (g/s) → litres d'essence par heure : mélange stœchiométrique 14,7 et masse
+ * volumique 740 g/L. Estimation pour les voitures sans PID de consommation.
+ */
+fun litersPerHourFromMaf(gramsPerSecond: Double): Double =
+    gramsPerSecond * SECONDS_PER_HOUR / (AIR_FUEL_RATIO * GRAMS_PER_LITER)
+
+private const val SECONDS_PER_HOUR = 3_600.0
+private const val AIR_FUEL_RATIO = 14.7
+private const val GRAMS_PER_LITER = 740.0
+
+/** Octets d'une réponse à une demande de PID, sans son en-tête. */
+private fun ((String) -> String).pid(command: String, header: String): List<Int>? =
+    ElmResponse.payload(this(command), header)?.takeIf { it.isNotEmpty() }
+
+/** Valeur sur deux octets (A × 256 + B) d'une réponse à une demande de PID. */
+private fun ((String) -> String).word(command: String, header: String): Double? =
+    pid(command, header)?.takeIf { it.size >= 2 }?.let { (it[0] * WORD_HIGH + it[1]).toDouble() }
+
+private const val WORD_HIGH = 256
 
 /** Ce que Vera sait du moteur à un instant : connexion, mesures, codes enregistrés. */
 data class ObdSnapshot(
