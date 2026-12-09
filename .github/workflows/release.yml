@@ -22,6 +22,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Cache du modèle vocal (vérifié par SHA-256 à la compilation)
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: vosk-model-small-fr-0.22
+
       - name: Vérifier que le tag correspond à vera.versionName
         run: |
           VERSION=$(grep '^vera.versionName=' gradle.properties | cut -d= -f2)

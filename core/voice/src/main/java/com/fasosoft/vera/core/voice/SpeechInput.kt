@@ -1,0 +1,30 @@
+package com.fasosoft.vera.core.voice
+
+/** Contrat de la reconnaissance vocale de Vera (F04), hors ligne. */
+interface SpeechInput {
+    /** Prépare le modèle vocal (long la première fois) ; [onReady] reçoit `false` en cas d'échec. */
+    fun prepare(onReady: (Boolean) -> Unit)
+
+    /**
+     * Écoute une phrase. [grammar] restreint la reconnaissance aux formulations connues,
+     * ce qui la rend bien plus fiable avec un petit modèle.
+     */
+    fun listen(grammar: List<String>, listener: Listener)
+
+    /** Arrête l'écoute en cours sans résultat. */
+    fun cancel()
+
+    interface Listener {
+        /** Texte provisoire pendant que le conducteur parle. */
+        fun onPartial(text: String)
+
+        /** Phrase complète reconnue. */
+        fun onResult(text: String)
+
+        /** Aucune phrase reconnue avant la fin du délai d'écoute. */
+        fun onSilence()
+
+        /** Micro ou modèle indisponible. */
+        fun onError()
+    }
+}
