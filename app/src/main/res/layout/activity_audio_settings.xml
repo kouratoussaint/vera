@@ -129,6 +129,69 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
+                        android:text="@string/wake_sensitivity_label" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/sensitivityLow"
+                            style="@style/Widget.Vera.Button"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_profile_card"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/wake_sensitivity_low"
+                            android:textColor="@color/vera_text"
+                            android:textSize="20sp" />
+
+                        <Button
+                            android:id="@+id/sensitivityNormal"
+                            style="@style/Widget.Vera.Button"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_profile_card"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/wake_sensitivity_normal"
+                            android:textColor="@color/vera_text"
+                            android:textSize="20sp" />
+
+                        <Button
+                            android:id="@+id/sensitivityHigh"
+                            style="@style/Widget.Vera.Button"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_profile_card"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/wake_sensitivity_high"
+                            android:textColor="@color/vera_text"
+                            android:textSize="20sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/TextAppearance.Vera.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/wake_sensitivity_hint"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        style="@style/TextAppearance.Vera.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
                         android:text="@string/audio_engine_label" />
 
                     <TextView

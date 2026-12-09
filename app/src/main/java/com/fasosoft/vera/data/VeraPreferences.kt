@@ -2,6 +2,7 @@ package com.fasosoft.vera.data
 
 import android.content.Context
 import com.fasosoft.vera.core.voice.AudioChannel
+import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import java.time.Instant
 
 /** Réglages simples de Vera, conservés sur l'appareil. */
@@ -16,6 +17,11 @@ class VeraPreferences(context: Context) {
     var wakeWordEnabled: Boolean
         get() = prefs.getBoolean(KEY_WAKE_WORD, false)
         set(value) = prefs.edit().putBoolean(KEY_WAKE_WORD, value).apply()
+
+    /** Sensibilité du mot de réveil, réglée depuis l'écran « Son de Vera ». */
+    var wakeSensitivity: WakeSensitivity
+        get() = WakeSensitivity.fromName(prefs.getString(KEY_WAKE_SENSITIVITY, null))
+        set(value) = prefs.edit().putString(KEY_WAKE_SENSITIVITY, value.name).apply()
 
     /** Canal audio choisi par le conducteur depuis l'écran « Son de Vera ». */
     var audioChannel: AudioChannel
@@ -32,6 +38,7 @@ class VeraPreferences(context: Context) {
         const val KEY_LAST_GREETING = "last_greeting"
         const val KEY_WAKE_WORD = "wake_word"
         const val KEY_AUDIO_CHANNEL = "audio_channel"
+        const val KEY_WAKE_SENSITIVITY = "wake_sensitivity"
         const val NEVER = -1L
     }
 }
