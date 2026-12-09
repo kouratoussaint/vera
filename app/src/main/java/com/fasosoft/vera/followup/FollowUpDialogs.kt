@@ -12,12 +12,11 @@ import java.time.LocalDate
 
 /** Fenêtres de saisie de l'écran Suivi. */
 class FollowUpDialogs(private val activity: Activity, private val texts: FollowUpTexts) {
-    private val theme = android.R.style.Theme_Material_Dialog_Alert
 
     fun confirmDone(task: MaintenanceTask, km: Int?, onConfirm: () -> Unit) {
         val message = km?.let { activity.getString(R.string.follow_up_done_confirm_km, task.name, texts.km(it)) }
             ?: activity.getString(R.string.follow_up_done_confirm, task.name)
-        AlertDialog.Builder(activity, theme)
+        AlertDialog.Builder(activity)
             .setMessage(message)
             .setPositiveButton(R.string.follow_up_record) { _, _ -> onConfirm() }
             .setNegativeButton(R.string.follow_up_cancel, null)
@@ -27,7 +26,7 @@ class FollowUpDialogs(private val activity: Activity, private val texts: FollowU
     fun odometer(current: Int?, onSave: (Int) -> Unit) {
         val view = DialogNumberBinding.inflate(activity.layoutInflater)
         current?.let { view.number.setText(it.toString()) }
-        AlertDialog.Builder(activity, theme)
+        AlertDialog.Builder(activity)
             .setTitle(R.string.follow_up_odometer_dialog)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->
@@ -54,7 +53,7 @@ class FollowUpDialogs(private val activity: Activity, private val texts: FollowU
                 showDate()
             }
         }
-        AlertDialog.Builder(activity, theme)
+        AlertDialog.Builder(activity)
             .setTitle(task.name)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->
@@ -75,7 +74,6 @@ class FollowUpDialogs(private val activity: Activity, private val texts: FollowU
         val start = initial ?: LocalDate.now()
         DatePickerDialog(
             activity,
-            theme,
             { _, year, month, day -> onPicked(LocalDate.of(year, month + 1, day)) },
             start.year,
             start.monthValue - 1,
