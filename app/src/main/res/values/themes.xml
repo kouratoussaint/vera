@@ -142,7 +142,7 @@
         <item name="veraHomeLayout">@layout/home_carbone</item>
         <item name="veraDockStyle">bar</item>
         <item name="android:windowFullscreen">true</item>
-        <item name="veraDockHeight">84dp</item>
+        <item name="veraDockHeight">96dp</item>
         <item name="veraPagePaddingTop">24dp</item>
         <item name="veraPagePaddingBottom">24dp</item>
         <item name="veraFontTitle">@font/barlow_condensed_500</item>

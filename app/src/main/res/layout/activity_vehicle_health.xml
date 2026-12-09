@@ -103,11 +103,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
             <com.fasosoft.vera.ui.views.CarTopView
                 android:id="@+id/healthCar"
                 android:layout_width="170dp"

@@ -112,10 +112,11 @@
                         android:textSize="16sp" />
 
                     <TextView
+                        android:layout_marginBottom="-6dp"
                         android:id="@+id/homeGreeting"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="4dp"
                         android:fontFamily="?attr/veraFontDisplay"
                         android:includeFontPadding="false"
                         android:textColor="?attr/veraText"
@@ -192,6 +193,8 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:layout_marginBottom="-14dp"
+                            android:layout_marginTop="-14dp"
                             android:id="@+id/homeSpeed"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"

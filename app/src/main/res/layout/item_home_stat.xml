@@ -28,10 +28,11 @@
     </LinearLayout>
 
     <TextView
+        android:layout_marginBottom="-4dp"
         android:id="@+id/statValue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="0dp"
         android:fontFamily="?attr/veraFontNumbersRegular"
         android:includeFontPadding="false"
         android:textColor="?attr/veraText"

@@ -2,6 +2,7 @@ package com.fasosoft.vera.vehicle
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
@@ -19,6 +20,8 @@ import com.fasosoft.vera.ui.panel
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.CarTopView
 import com.fasosoft.vera.ui.views.ControlPoint
+import com.fasosoft.vera.ui.views.Glow
+import com.fasosoft.vera.ui.views.GlowDrawable
 
 /** Provenance d'une information de la fiche, montrée par une pastille. */
 enum class Source { OBD, VIN, TO_CONFIRM, TYPED }
@@ -46,6 +49,17 @@ data class SheetUi(
  */
 class VehicleSheetScreen(private val root: View, private val onRow: (SheetField) -> Unit) {
     private val context = root.context
+
+    init {
+        // Halo de la maquette Aurore derrière la voiture : ellipse 520 × 420 à 24 % 52 %
+        val glow = context.themeColor(R.attr.veraGlow1)
+        if (Color.alpha(glow) > 0) {
+            root.background = GlowDrawable(
+                context.themeColor(R.attr.veraBackground),
+                listOf(Glow(GLOW_X, GLOW_Y, context.dp(GLOW_RX), context.dp(GLOW_RY), glow)),
+            )
+        }
+    }
 
     fun render(ui: SheetUi) {
         banner(ui)
@@ -241,3 +255,8 @@ private const val VIN_MASKED = 5
 private const val VERY_GOOD = 85
 private const val GOOD = 70
 private const val WATCH = 50
+
+private const val GLOW_X = 0.24f
+private const val GLOW_Y = 0.52f
+private const val GLOW_RX = 520f
+private const val GLOW_RY = 420f

@@ -110,6 +110,8 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:layout_marginBottom="-4dp"
+                    android:layout_marginTop="-4dp"
                     android:id="@+id/homeTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -169,6 +171,8 @@
                         android:layout_weight="1" />
 
                     <TextView
+                        android:layout_marginBottom="-23dp"
+                        android:layout_marginTop="-23dp"
                         android:id="@+id/homeSpeed"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

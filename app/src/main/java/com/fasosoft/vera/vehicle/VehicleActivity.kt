@@ -18,11 +18,7 @@ import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.VeraActivity
-import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.expandTouch
-import com.fasosoft.vera.ui.themeColor
-import com.fasosoft.vera.ui.views.Glow
-import com.fasosoft.vera.ui.views.GlowDrawable
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
@@ -44,14 +40,6 @@ class VehicleActivity : VeraActivity() {
         setContentView(R.layout.activity_vehicle)
         editor = SheetEditor(this)
         val root = findViewById<View>(R.id.sheetRoot)
-        val glow = themeColor(R.attr.veraGlow1)
-        if (android.graphics.Color.alpha(glow) > 0) {
-            root.background =
-                GlowDrawable(
-                    themeColor(R.attr.veraBackground),
-                    listOf(Glow(GLOW_X, GLOW_Y, dp(GLOW_RX), dp(GLOW_RY), glow)),
-                )
-        }
         screen = VehicleSheetScreen(root, editor::edit)
         findViewById<View>(R.id.back).apply {
             setOnClickListener { finish() }
@@ -116,12 +104,5 @@ class VehicleActivity : VeraActivity() {
             if (sheet != null) R.string.vehicle_imported else R.string.vehicle_file_error,
             Toast.LENGTH_LONG,
         ).show()
-    }
-
-    private companion object {
-        const val GLOW_X = 0.24f
-        const val GLOW_Y = 0.52f
-        const val GLOW_RX = 520f
-        const val GLOW_RY = 420f
     }
 }
