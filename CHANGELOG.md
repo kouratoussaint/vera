@@ -4,6 +4,25 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.9.0] — Candidate à la 1.0
+
+### Ajouté
+
+- Journal de diagnostic (F32) : écran « Journal », ouvert depuis la carte « Diagnostic et mise à jour » de l'accueil. Vera y note les changements d'état (voix, micro, GPS, alertes, OBD, rappels, mises à jour) et les plantages. Le rapport s'enregistre sur une clé USB ou une carte SD pour être joint à un ticket ; positions, adresses Bluetooth, VIN et prénom y sont masqués.
+- Mise à jour par clé USB (F33) : écran « Mise à jour » pour choisir l'APK sur la clé. Vera vérifie qu'il s'agit bien de Vera, signée par la même clé et plus récente, puis Android demande la confirmation. Jusqu'à Android 9, une notification signale une clé contenant une mise à jour.
+- Changement de thème à la voix : « thème carbone », « thème harmattan », « thème aurore », « change de thème ». Les écrans ouverts se redessinent aussitôt.
+- Guide de publication d'une version signée (`docs/publication.md`) et ADR 0009.
+
+### Changé
+
+- Outils de compilation à jour (remplace la PR Dependabot #10) : Gradle 9.9, AGP 9.5 avec Kotlin intégré, Kotlin 2.5, KSP 2.3, Room 2.8, coroutines 1.11, serialization 1.13, Kover 0.9, ktlint-gradle 15. `compileSdk` 36 et AndroidX à jour ; `targetSdk` reste 34.
+- README réécrit : installation sur l'autoradio, commandes vocales, dépannage.
+- Le workflow de publication refuse de publier sans clé de signature.
+
+### Corrigé
+
+- Les fenêtres de saisie (plein, entretien, OBD) et le choix de date suivent maintenant le thème actif.
+
 ## [0.8.0] — Thèmes
 
 ### Ajouté

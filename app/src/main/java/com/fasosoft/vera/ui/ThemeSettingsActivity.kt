@@ -9,6 +9,7 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityThemeSettingsBinding
 import com.fasosoft.vera.databinding.ItemThemeChoiceBinding
+import com.fasosoft.vera.service.VeraState
 
 /**
  * Écran « Apparence » : trois cartes, une par thème, chacune avec un aperçu à ses propres couleurs.
@@ -58,8 +59,7 @@ class ThemeSettingsActivity : VeraActivity() {
         card.root.contentDescription = getString(R.string.theme_choose_a11y, name)
         card.root.setOnClickListener {
             if (preferences.theme != theme) {
-                preferences.theme = theme
-                recreate()
+                VeraState.updateTheme(theme)
             }
         }
     }

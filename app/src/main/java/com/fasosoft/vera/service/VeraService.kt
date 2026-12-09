@@ -12,6 +12,7 @@ import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.R
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.core.voice.VoiceStatus
@@ -29,6 +30,8 @@ import com.fasosoft.vera.feature.greeting.GreetingPolicy
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
 import java.time.LocalDateTime
 import kotlinx.coroutines.CoroutineScope
@@ -83,8 +86,7 @@ class VeraService : Service() {
         goForeground()
         tts = AndroidTtsSpeechOutput(this) { status ->
             voiceStatus = status
-            VeraState.updateVoice(status)
-            VeraState.updateVoiceEngine(tts.engineName)
+            VeraState.updateVoice(status, tts.engineName)
             VeraNotifications.update(this, status)
         }
         voice = RememberingSpeech(tts)
@@ -164,6 +166,12 @@ class VeraService : Service() {
             val snapshot = VeraState.followUp.snapshot.filterNotNull().first()
             val reminders = followUpSpeech.reminders(snapshot.followUp, now.toLocalDate(), snapshot.remindedOn)
             voice.speak(listOfNotNull(greeting, reminders.text).joinToString(" "))
+            if (reminders.ids.isNotEmpty()) {
+                DiagnosticLog.info(
+                    Area.SUIVI,
+                    "Rappels dits : ${reminders.ids.joinToString()}",
+                )
+            }
             VeraState.followUp.markReminded(reminders.ids, now.toLocalDate())
         }
     }
@@ -177,6 +185,15 @@ class VeraService : Service() {
                 voice.speak(talk.event(it, preferences.firstName))
             }
         }
+    }
+
+    /** F14 à la voix : thème nommé, ou le suivant dans la liste. */
+    private fun setTheme(themeId: String) {
+        val current = VeraState.theme.value
+        val target = VeraTheme.entries.firstOrNull { it.name.equals(themeId, ignoreCase = true) }
+            ?: VeraTheme.entries[(current.ordinal + 1) % VeraTheme.entries.size]
+        VeraState.updateTheme(target)
+        voice.speak(getString(R.string.theme_spoken, getString(target.label)))
     }
 
     /** Bip puis phrase de test : le bip passe même si le moteur vocal est en panne. */
@@ -211,6 +228,7 @@ class VeraService : Service() {
                 VeraState.followUp.recordDone(action.taskId, action.km, action.date)
                 reply.text?.let(voice::speak)
             }
+            is AssistantReply.Action.SetTheme -> setTheme(action.themeId)
             AssistantReply.Action.None -> reply.text?.let(voice::speak)
         }
     }

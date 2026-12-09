@@ -19,6 +19,7 @@ rootProject.name = "vera"
 include(":app")
 include(":core:nlu")
 include(":core:voice")
+include(":core:support")
 include(":feature:greeting")
 include(":feature:speed")
 include(":feature:assistant")

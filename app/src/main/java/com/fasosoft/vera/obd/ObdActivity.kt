@@ -39,7 +39,6 @@ class ObdActivity : VeraActivity() {
     private lateinit var preferences: VeraPreferences
     private val catalog by lazy { DtcCatalog.loadFrench() }
     private val numbers = NumberFormat.getIntegerInstance(Locale.FRENCH)
-    private val dialogTheme = android.R.style.Theme_Material_Dialog_Alert
 
     private val bluetoothPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         VeraService.start(this)
@@ -127,7 +126,7 @@ class ObdActivity : VeraActivity() {
     private fun chooseDevice() {
         val devices = BluetoothAccess.pairedDevices(this)
         if (devices.isEmpty()) {
-            AlertDialog.Builder(this, dialogTheme).setMessage(R.string.obd_no_paired)
+            AlertDialog.Builder(this).setMessage(R.string.obd_no_paired)
                 .setPositiveButton(R.string.obd_bluetooth_settings) { _, _ ->
                     SystemScreens.open(this, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
                 }
@@ -135,7 +134,7 @@ class ObdActivity : VeraActivity() {
                 .show()
             return
         }
-        AlertDialog.Builder(this, dialogTheme)
+        AlertDialog.Builder(this)
             .setTitle(R.string.obd_choose)
             .setItems(devices.map { "${it.name}  (${it.address})" }.toTypedArray()) { _, index ->
                 preferences.obdAddress = devices[index].address
@@ -149,7 +148,7 @@ class ObdActivity : VeraActivity() {
     }
 
     private fun confirmClear() {
-        AlertDialog.Builder(this, dialogTheme)
+        AlertDialog.Builder(this)
             .setMessage(R.string.obd_clear_confirm)
             .setPositiveButton(R.string.obd_clear) { _, _ ->
                 VeraService.obdRequest(this, ObdMonitor.Request.CLEAR_CODES)

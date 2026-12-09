@@ -3,7 +3,6 @@ package com.fasosoft.vera
 import android.Manifest
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
@@ -31,6 +30,8 @@ import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
+import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.UpdateActivity
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.ThemeSettingsActivity
@@ -70,6 +71,8 @@ class MainActivity : VeraActivity() {
         binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
         binding.themeButton.text = getString(R.string.theme_card_button, getString(preferences.theme.label))
         binding.themeButton.setOnClickListener { startActivity(Intent(this, ThemeSettingsActivity::class.java)) }
+        binding.diagnosticButton.setOnClickListener { startActivity(Intent(this, DiagnosticActivity::class.java)) }
+        binding.updateButton.setOnClickListener { startActivity(Intent(this, UpdateActivity::class.java)) }
         binding.speedProfile.setOnClickListener { nextProfile() }
         binding.alert.alertChangeProfile.setOnClickListener { nextProfile() }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
@@ -160,7 +163,7 @@ class MainActivity : VeraActivity() {
             gps == GpsStatus.DISABLED ->
                 R.string.speed_enable_gps to
                     { SystemScreens.open(this, Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }
-            !LocationPermissions.hasBackground(this) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ->
+            !LocationPermissions.hasBackground(this) ->
                 R.string.speed_allow_background to {
                     backgroundLocationPermission.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
                 }
@@ -177,7 +180,7 @@ class MainActivity : VeraActivity() {
         val speed = live.speedKmh
         val visible = live.alerting && settings.enabled && speed != null
         binding.alert.root.visibility = if (visible) View.VISIBLE else View.GONE
-        if (!visible || speed == null) return
+        if (!visible) return
         val profile = settings.activeProfile
         binding.alert.alertSpeed.text = speed.toString()
         binding.alert.alertLimit.text = getString(R.string.alert_limit, profile.limitKmh, profile.name)

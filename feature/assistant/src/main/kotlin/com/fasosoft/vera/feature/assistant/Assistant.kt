@@ -44,6 +44,9 @@ data class AssistantReply(val text: String?, val action: Action = Action.None) {
         data class SetSpeedProfile(val profileId: String) : Action
 
         /** Noter un entretien fait le [date], au kilométrage estimé [km] s'il est connu. */
+        /** Changer de thème (F14) : [themeId] « aurore », « carbone », « harmattan » ou « suivant ». */
+        data class SetTheme(val themeId: String) : Action
+
         data class RecordMaintenance(val taskId: String, val km: Int?, val date: LocalDate) : Action
     }
 }
@@ -72,7 +75,7 @@ class Assistant(
             Intent.SPEED -> say(speedText(context))
             Intent.PROFILE -> profile(command.argument, context.speedSettings)
             Intent.FOLLOW_UP, Intent.ODOMETER, Intent.MAINTENANCE_DONE, Intent.FUEL -> followUpReply(command, context)
-            Intent.OBD, Intent.SMALL_TALK -> say(companionText(command, context))
+            Intent.OBD, Intent.SMALL_TALK, Intent.THEME -> companion(command, context)
             Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
             Intent.HELP -> say(phrases.aide)
@@ -116,17 +119,22 @@ class Assistant(
         }
     }
 
-    /** F11 : moteur lu par le boîtier OBD ; F12 : petites conversations. */
-    private fun companionText(command: Command, context: AssistantContext): String {
+    /** F11 : moteur lu par le boîtier OBD ; F12 : petites conversations ; F14 : thème. */
+    private fun companion(command: Command, context: AssistantContext): AssistantReply {
         val obd = context.obd
         val readings = obd.readings
-        return when {
-            command.intent == Intent.SMALL_TALK ->
-                talk.smallTalk(command.argument, context.now.second) ?: phrases.inconnu
-            command.argument == "temperature" -> engine.temperature(readings?.coolantC, obd.connected)
-            command.argument == "batterie" -> engine.battery(readings?.voltage, readings?.rpm, obd.connected)
-            else -> engine.codes(obd.codes.takeIf { obd.connected }, obd.milOn)
+        if (command.intent == Intent.THEME) {
+            return AssistantReply(null, AssistantReply.Action.SetTheme(command.argument ?: "suivant"))
         }
+        return say(
+            when {
+                command.intent == Intent.SMALL_TALK ->
+                    talk.smallTalk(command.argument, context.now.second) ?: phrases.inconnu
+                command.argument == "temperature" -> engine.temperature(readings?.coolantC, obd.connected)
+                command.argument == "batterie" -> engine.battery(readings?.voltage, readings?.rpm, obd.connected)
+                else -> engine.codes(obd.codes.takeIf { obd.connected }, obd.milOn)
+            },
+        )
     }
 
     private fun maintenanceDone(taskId: String?, context: AssistantContext): AssistantReply {

@@ -5,7 +5,6 @@ import java.util.zip.ZipInputStream
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
 }
 
@@ -17,7 +16,7 @@ val veraVersionCode = veraVersionName.split(".").map(String::toInt).let { (major
 
 android {
     namespace = "com.fasosoft.vera"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.fasosoft.vera"
@@ -67,16 +66,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     lint {
         abortOnError = true
         checkDependencies = true
         warningsAsErrors = false
         // Appli pour autoradios et téléphones ARM : pas de Chromebook x86 visé
         disable += "ChromeOsAbiSupport"
+        // targetSdk 34 voulu : l'autoradio est en Android 8.1 et l'appli n'est pas publiée sur le Play Store
+        disable += "OldTargetApi"
+        // Les nouvelles versions des dépendances sont proposées par Dependabot
+        disable += setOf("GradleDependency", "NewerVersionAvailable")
     }
 }
 
@@ -85,9 +84,17 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+// AGP 9 compile le Kotlin lui-même : plus besoin du plugin kotlin-android
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 dependencies {
     implementation(project(":core:nlu"))
     implementation(project(":core:voice"))
+    implementation(project(":core:support"))
     implementation(project(":feature:greeting"))
     implementation(project(":feature:speed"))
     implementation(project(":feature:assistant"))

@@ -112,6 +112,7 @@ class VoiceSession(context: Context, private val onWake: () -> Unit, private val
             }
             input.listenForKeyword(WakeWord.grammar, isWakeWord, ::onWakeWord) {
                 // Micro occupé par une autre appli (appel, navigation…) : on réessaie un peu plus tard
+                StateLog.wakeWord(detected = false)
                 mode = Mode.IDLE
                 VeraState.updateWakeWordActive(false)
                 handler.postDelayed(::refreshWakeLoop, RETRY_MS)
@@ -127,6 +128,7 @@ class VoiceSession(context: Context, private val onWake: () -> Unit, private val
     }
 
     private fun onWakeWord() {
+        StateLog.wakeWord(detected = true)
         mode = Mode.IDLE
         VeraState.updateWakeWordActive(false)
         onWake()

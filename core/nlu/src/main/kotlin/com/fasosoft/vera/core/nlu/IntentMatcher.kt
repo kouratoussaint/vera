@@ -17,6 +17,7 @@ enum class Intent {
     FUEL,
     OBD,
     SMALL_TALK,
+    THEME,
     REPEAT,
     STOP,
     HELP,

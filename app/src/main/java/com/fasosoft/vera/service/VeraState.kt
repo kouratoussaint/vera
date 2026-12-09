@@ -10,6 +10,7 @@ import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import com.fasosoft.vera.feature.obd.ObdSnapshot
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.ui.VeraTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -65,6 +66,7 @@ object VeraState {
     private lateinit var preferences: VeraPreferences
     private lateinit var channel: MutableStateFlow<AudioChannel>
     private lateinit var sensitivity: MutableStateFlow<WakeSensitivity>
+    private lateinit var themeState: MutableStateFlow<VeraTheme>
 
     /** Suivi de la voiture : entretiens, échéances, compteur (v0.5). */
     lateinit var followUp: FollowUpRepository
@@ -83,6 +85,9 @@ object VeraState {
     /** Canal audio de la voix de Vera. */
     val audioChannel: StateFlow<AudioChannel> get() = channel.asStateFlow()
 
+    /** Thème choisi (ADR 0008) ; les écrans ouverts se redessinent quand il change. */
+    val theme: StateFlow<VeraTheme> get() = themeState.asStateFlow()
+
     /** Sensibilité du mot de réveil. */
     val wakeSensitivity: StateFlow<WakeSensitivity> get() = sensitivity.asStateFlow()
 
@@ -98,6 +103,7 @@ object VeraState {
         preferences = VeraPreferences(context)
         channel = MutableStateFlow(preferences.audioChannel)
         sensitivity = MutableStateFlow(preferences.wakeSensitivity)
+        themeState = MutableStateFlow(preferences.theme)
         followUp = FollowUpRepository(context, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
         settings = MutableStateFlow(store.load(SpeedPhrases.loadFrench()))
     }
@@ -112,8 +118,15 @@ object VeraState {
 
     /** Change le canal de la voix, l'enregistre et prévient le service. */
     fun updateAudioChannel(value: AudioChannel) {
+        StateLog.audioChannel(value)
         preferences.audioChannel = value
         channel.value = value
+    }
+
+    /** Change de thème, depuis l'écran « Apparence » ou à la voix. */
+    fun updateTheme(value: VeraTheme) {
+        preferences.theme = value
+        themeState.value = value
     }
 
     fun updateWakeSensitivity(value: WakeSensitivity) {
@@ -123,22 +136,27 @@ object VeraState {
 
     @Synchronized
     internal fun updateObd(transform: (ObdUiState) -> ObdUiState) {
-        obdState.value = transform(obdState.value)
+        val before = obdState.value
+        val after = transform(before)
+        obdState.value = after
+        if (after.status != before.status) StateLog.obdStatus(after.status)
+        if (after.snapshot.codes != before.snapshot.codes) StateLog.obdCodes(after.snapshot.codes)
     }
 
-    internal fun updateVoiceEngine(value: String?) {
-        engine.value = value
-    }
-
-    internal fun updateVoice(status: VoiceStatus) {
+    /** État de la voix et paquet du moteur de synthèse utilisé. */
+    internal fun updateVoice(status: VoiceStatus, engineName: String?) {
+        engine.value = engineName
+        if (status != voiceStatus.value) StateLog.voice(status, engineName)
         voiceStatus.value = status
     }
 
     internal fun updateSpeed(value: LiveSpeed) {
+        if (value.gps != live.value.gps) StateLog.gps(value.gps)
         live.value = value
     }
 
     internal fun updateListening(value: ListeningState) {
+        if (value != listeningState.value) StateLog.listening(value)
         listeningState.value = value
     }
 

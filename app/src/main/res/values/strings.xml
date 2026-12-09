@@ -225,6 +225,45 @@
     <string name="obd_clear_confirm">Effacer les codes éteint le voyant, mais ne répare pas la panne : il se rallumera si le défaut revient. Effacer quand même ?</string>
     <string name="obd_clear">Effacer</string>
 
+    <!-- Diagnostic et mise à jour (v1.0) -->
+    <string name="support_card_title">Diagnostic et mise à jour</string>
+    <string name="support_diagnostic">Journal</string>
+    <string name="support_update">Mise à jour</string>
+    <string name="diagnostic_title">Journal de diagnostic</string>
+    <string name="diagnostic_intro">Vera note ici ce qui aide à comprendre un problème : voix, micro, GPS, OBD et plantages. Ni position, ni son enregistré. Joins le rapport à un ticket sur github.com/kouratoussaint/vera/issues.</string>
+    <string name="diagnostic_device">Appareil et réglages</string>
+    <string name="diagnostic_recent">Derniers événements, du plus récent au plus ancien</string>
+    <string name="diagnostic_empty">Rien à signaler pour l\'instant.</string>
+    <string name="diagnostic_save">Enregistrer le rapport</string>
+    <string name="diagnostic_share">Partager</string>
+    <string name="diagnostic_clear">Effacer</string>
+    <string name="diagnostic_cleared">Journal effacé</string>
+    <string name="diagnostic_saved">Rapport enregistré</string>
+    <string name="diagnostic_saved_at">Rapport enregistré dans %1$s</string>
+    <string name="diagnostic_save_failed">Impossible d\'enregistrer le rapport</string>
+    <string name="diagnostic_no_share">Aucune appli pour partager sur cet appareil : enregistre plutôt le rapport.</string>
+    <string name="update_title">Mise à jour par clé USB</string>
+    <string name="update_installed">Version installée : %1$s</string>
+    <string name="update_steps">1. Sur un ordinateur, télécharge le fichier vera-vX.Y.Z.apk depuis github.com/kouratoussaint/vera/releases.\n2. Copie-le à la racine d\'une clé USB ou d\'une carte SD.\n3. Branche la clé sur l\'autoradio et choisis le fichier ici.</string>
+    <string name="update_choose">Choisir l\'APK sur la clé</string>
+    <string name="update_checking">Vérification du fichier…</string>
+    <string name="update_ok">Vera %1$s, signature vérifiée. Prête à installer.</string>
+    <string name="update_install">Installer</string>
+    <string name="update_allow_install">Autorise Vera à installer des applis, puis reviens ici et touche Installer.</string>
+    <string name="update_unreadable">Ce fichier n\'est pas un APK lisible. Recopie-le sur la clé.%1$s</string>
+    <string name="update_other_app">Ce fichier n\'est pas cette version de Vera (débogage ou publication).%1$s</string>
+    <string name="update_unsigned">Ce fichier n\'est pas signé : installation refusée.%1$s</string>
+    <string name="update_other_signature">Vera %1$s, mais signée par une autre clé que la version installée : installation refusée par sécurité.</string>
+    <string name="update_not_newer">Vera %1$s n\'est pas plus récente que la version installée.</string>
+    <string name="update_detection_title">Clé branchée</string>
+    <string name="update_detection_on">Quand une clé contenant Vera est branchée, une notification le signale.</string>
+    <string name="update_detection_off">Autorise la lecture des clés USB pour être prévenu quand une mise à jour y est trouvée.</string>
+    <string name="update_detection_unavailable">Sur cette version d\'Android, choisis le fichier toi-même.</string>
+    <string name="update_detection_allow">Autoriser la lecture des clés</string>
+    <string name="update_safety">Vera n\'installe que Vera, signée par la même clé que la version installée, et plus récente. Rien n\'est téléchargé.</string>
+    <string name="update_channel">Mises à jour</string>
+    <string name="update_found_title">Mise à jour de Vera trouvée sur la clé</string>
+
     <plurals name="follow_up_days">
         <item quantity="one">%d jour</item>
         <item quantity="many">%d jours</item>
@@ -239,6 +278,7 @@
 
     <!-- Apparence (thèmes, ADR 0008) -->
     <string name="theme_title">Apparence</string>
+    <string name="theme_spoken">Thème %1$s.</string>
     <string name="theme_subtitle">Choisis le style de Vera. Il s\'applique tout de suite à tous les écrans.</string>
     <string name="theme_aurore">Aurore</string>
     <string name="theme_aurore_description">Verre et lumière, cyan et violet sur fond de nuit.</string>

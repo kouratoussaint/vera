@@ -37,7 +37,6 @@ class FuelActivity : VeraActivity() {
     private val numbers = NumberFormat.getIntegerInstance(Locale.FRENCH)
     private val dates = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.FRENCH)
     private val rows = mutableListOf<View>()
-    private val dialogTheme = android.R.style.Theme_Material_Dialog_Alert
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,7 +97,7 @@ class FuelActivity : VeraActivity() {
         }
         row.delete.contentDescription = getString(R.string.cd_fuel_delete, date)
         row.delete.setOnClickListener {
-            AlertDialog.Builder(this, dialogTheme)
+            AlertDialog.Builder(this)
                 .setMessage(getString(R.string.fuel_delete_confirm, date))
                 .setPositiveButton(R.string.fuel_delete) { _, _ -> repository.deleteFuel(fill.id) }
                 .setNegativeButton(R.string.follow_up_cancel, null)
@@ -114,12 +113,12 @@ class FuelActivity : VeraActivity() {
         repository.snapshot.value?.followUp?.odometer?.estimateKm?.let { view.km.setText(it.toString()) }
         view.date.text = getString(R.string.fuel_date, dates.format(date))
         view.date.setOnClickListener {
-            DatePickerDialog(this, dialogTheme, { _, year, month, day ->
+            DatePickerDialog(this, { _, year, month, day ->
                 date = LocalDate.of(year, month + 1, day)
                 view.date.text = getString(R.string.fuel_date, dates.format(date))
             }, date.year, date.monthValue - 1, date.dayOfMonth).show()
         }
-        AlertDialog.Builder(this, dialogTheme)
+        AlertDialog.Builder(this)
             .setTitle(R.string.fuel_dialog_title)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->

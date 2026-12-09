@@ -51,7 +51,11 @@ class ElmLink private constructor(private val socket: BluetoothSocket) : Closeab
     }
 
     override fun close() {
-        runCatching { socket.close() }
+        try {
+            socket.close()
+        } catch (_: IOException) {
+            // Déjà fermée : rien à faire
+        }
     }
 
     private fun readUntilPrompt(timeoutMs: Long): String {

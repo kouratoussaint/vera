@@ -31,6 +31,9 @@
         <item name="veraRadiusInput">16dp</item>
         <item name="veraFontDisplay">sans-serif-light</item>
         <item name="veraFontNumbers">sans-serif-thin</item>
+        <!-- Fenêtres de saisie et choix de date : suivent le thème actif -->
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.Vera.Dialog</item>
+        <item name="android:datePickerDialogTheme">@style/ThemeOverlay.Vera.Dialog</item>
     </style>
 
     <style name="Theme.Vera.Aurore" />
@@ -98,6 +101,18 @@
     </style>
 
     <!-- Textes : 20 sp minimum pour la lecture en conduite (cahier des charges) -->
+    <!-- Fenêtres de dialogue : couleurs lues dans le thème de l'écran qui les ouvre (ADR 0008) -->
+    <style name="ThemeOverlay.Vera.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorBackground">?attr/veraSurface</item>
+        <item name="android:colorPrimary">?attr/veraAccent</item>
+        <item name="android:colorAccent">?attr/veraAccent</item>
+        <item name="android:colorControlActivated">?attr/veraAccent</item>
+        <item name="android:textColorPrimary">?attr/veraText</item>
+        <item name="android:textColorSecondary">?attr/veraTextSecondary</item>
+        <item name="android:textColorHint">?attr/veraTextSecondary</item>
+        <item name="android:textColorAlertDialogListItem">?attr/veraText</item>
+    </style>
+
     <style name="TextAppearance.Vera.Title" parent="android:TextAppearance.Material">
         <item name="android:fontFamily">?attr/veraFontDisplay</item>
         <item name="android:textColor">?attr/veraText</item>

@@ -291,6 +291,45 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="12dp" />
                         </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/bg_card"
+                            android:orientation="vertical"
+                            android:padding="24dp">
+
+                            <TextView
+                                style="@style/TextAppearance.Vera.Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/support_card_title" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="horizontal">
+
+                                <Button
+                                    android:id="@+id/diagnosticButton"
+                                    style="@style/Widget.Vera.Button.Secondary"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/support_diagnostic" />
+
+                                <Button
+                                    android:id="@+id/updateButton"
+                                    style="@style/Widget.Vera.Button.Secondary"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/support_update" />
+                            </LinearLayout>
+                        </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
 

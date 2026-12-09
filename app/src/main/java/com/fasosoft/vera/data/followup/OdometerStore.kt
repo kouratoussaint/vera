@@ -1,6 +1,7 @@
 package com.fasosoft.vera.data.followup
 
 import android.content.Context
+import androidx.core.content.edit
 import com.fasosoft.vera.feature.followup.Odometer
 import java.time.LocalDate
 
@@ -21,11 +22,11 @@ class OdometerStore(context: Context) {
     fun save(odometer: Odometer, force: Boolean = true) {
         if (!force && unsavedMeters < SAVE_EVERY_METERS) return
         unsavedMeters = 0.0
-        prefs.edit()
-            .putInt(KEY_KM, odometer.readingKm ?: NONE)
-            .putLong(KEY_DAY, odometer.readingDate?.toEpochDay() ?: NONE.toLong())
-            .putFloat(KEY_GPS, odometer.gpsMeters.toFloat())
-            .apply()
+        prefs.edit {
+            putInt(KEY_KM, odometer.readingKm ?: NONE)
+            putLong(KEY_DAY, odometer.readingDate?.toEpochDay() ?: NONE.toLong())
+            putFloat(KEY_GPS, odometer.gpsMeters.toFloat())
+        }
     }
 
     fun added(meters: Double) {

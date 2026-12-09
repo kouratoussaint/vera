@@ -14,29 +14,72 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
 
-> **Statut : v0.8, Thèmes.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi, rappelle les entretiens et les échéances, calcule la consommation, lit les codes défaut et la température du moteur par un boîtier ELM327, propose des pauses, et répond à la voix, au bouton ou au mot de réveil « Vera » ou « Véra » : heure, date, vitesse, kilométrage, prochain entretien, consommation, dépenses, codes défaut, température du moteur, batterie, changement de profil, aide. Trois thèmes au choix : Aurore (par défaut), Carbone et Harmattan.
+> **Statut : v0.9, candidate à la 1.0.** Toutes les fonctions de la v1.0 sont là ; la v1.0 sera publiée après deux semaines d'usage quotidien sans plantage sur l'autoradio de référence.
+
+## Ce que fait Vera
+
+- **Accueil** : démarre avec l'autoradio et salue le conducteur selon le moment de la journée, avec son prénom, la date et l'heure.
+- **Vitesse** : alerte à la voix au-dessus de la limite du profil choisi (Ville, Route, Autoroute), par le GPS, sans internet.
+- **Écoute** : comprend des phrases en français hors ligne, après un appui sur le bouton, la commande au volant ou le mot de réveil « Vera » (« Véra »).
+- **Suivi** : compteur estimé, carnet d'entretien, assurance et visite technique, avec des rappels au bon kilométrage et à la bonne date.
+- **Carburant** : pleins, consommation de plein à plein, coût aux 100 km et dépenses du mois en F CFA.
+- **Moteur** : avec un boîtier ELM327 Bluetooth, température, régime, batterie et codes défaut expliqués en français ; alerte de surchauffe.
+- **Compagnon de route** : propose une pause après deux heures de conduite et salue la fin du trajet.
+- **Apparence** : trois thèmes, Aurore (par défaut), Carbone et Harmattan.
+- **Entretien de l'appli** : journal de diagnostic à joindre à un ticket, mise à jour par clé USB avec vérification de la signature.
+
+Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture.
+
+## Installer sur l'autoradio
+
+1. Sur un ordinateur, télécharge le dernier fichier `vera-vX.Y.Z.apk` depuis la page [Releases](https://github.com/kouratoussaint/vera/releases).
+2. Copie-le sur une clé USB, branche-la sur l'autoradio, ouvre le fichier avec le gestionnaire de fichiers et accepte l'installation d'applis de cette source.
+3. Ouvre Vera une première fois et accepte les autorisations : localisation (vitesse), notifications, et micro si tu veux le mot de réveil.
+4. Sur l'accueil, touche **Régler le son** et essaie chaque canal : garde celui où tu entends la phrase de test. Si tu n'entends rien sur aucun, choisis Vera comme application de navigation (ou active le mixage GPS) dans les réglages de l'autoradio.
+5. Écris ton prénom, puis renseigne le kilométrage et tes échéances dans **Suivi**.
+
+Les mises à jour suivantes se font depuis Vera : **Diagnostic et mise à jour › Mise à jour**, puis choisis le nouvel APK sur la clé. Vera n'installe que Vera, signée par la même clé et plus récente.
+
+## Parler à Vera
+
+Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aussi toucher **Parler à Vera** ou la touche vocale du volant.
+
+| Demande | Exemples |
+| --- | --- |
+| Heure, date | « quelle heure est-il », « on est quel jour » |
+| Vitesse | « quelle est ma vitesse », « mode ville », « mode route », « mode autoroute » |
+| Suivi | « prochain entretien », « mes échéances », « kilométrage », « vidange faite », « plaquettes changées » |
+| Carburant | « ma consommation », « dernier plein », « combien j'ai dépensé ce mois » |
+| Moteur | « codes défaut », « voyant moteur », « température du moteur », « état de la batterie » |
+| Apparence | « thème carbone », « thème harmattan », « change de thème » |
+| Conversation | « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi » |
+| Contrôle | « répète », « tais-toi », « aide » |
+
+## Dépannage
+
+| Problème | Que faire |
+| --- | --- |
+| Vera ne parle pas | Accueil › **Régler le son** : essaie chaque canal ; si le bip passe mais pas la phrase, installe une voix française hors ligne dans les réglages de synthèse vocale. |
+| Le mot de réveil ne répond pas | Vérifie l'autorisation du micro ; monte la sensibilité dans **Son de Vera**. Elle se réveille toute seule ? Baisse-la. |
+| Pas de vitesse | Autorise la localisation et active le GPS ; à l'intérieur d'un garage, le signal peut manquer. |
+| Le boîtier OBD ne se connecte pas | Associe-le d'abord dans les réglages Bluetooth de l'autoradio (code 1234 ou 0000), puis choisis-le dans **Moteur**. Contact mis, moteur de préférence tournant. |
+| Autre problème | **Diagnostic et mise à jour › Journal** › Enregistrer le rapport, puis joins-le à un [ticket](https://github.com/kouratoussaint/vera/issues). Le rapport ne contient ni position ni prénom. |
 
 ## Feuille de route
 
 | Version | Contenu |
 | --- | --- |
-| v0.0 Cadrage | Dépôt, intégration continue, normes de qualité |
-| v0.1 Accueil | Démarrage automatique, salutation selon l'heure, synthèse vocale hors ligne |
-| v0.2 Vitesse | Alerte de dépassement de vitesse, au moins 2 seuils configurables |
-| v0.3 Écoute | Reconnaissance vocale hors ligne (Vosk), commandes de base, bouton et commande au volant |
-| v0.4 Réveil | Mot de réveil « Vera » |
-| v0.5 Suivi | Carnet d'entretien, assurance, visite technique |
-| v0.6 Carburant | Suivi des pleins et de la consommation |
-| v0.7 OBD-II | Codes défaut via un boîtier ELM327 Bluetooth |
-| v0.8 Thèmes | Aurore (par défaut), Carbone et Harmattan au choix |
-| v1.0 Publique | Stabilisation et documentation |
-| v1.1 et v1.2 | Fiche véhicule par OBD, diagnostic enrichi, conduite, outils pro (voir le cahier des charges) |
+| v0.0 à v0.8 | Cadrage, accueil, vitesse, écoute, réveil, suivi, carburant, OBD-II, thèmes : livrés |
+| v0.9 | Candidate à la 1.0 : journal de diagnostic, mise à jour par clé USB, outils de compilation à jour |
+| v1.0 Publique | Deux semaines d'usage quotidien sans plantage, première version signée |
+| v1.1 Véhicule | Fiche du véhicule par l'OBD, saisie à la voix, export QR, batterie, mode conduite… |
+| v1.2 Pro | Plusieurs véhicules, score de santé, éco-conduite, rapport pour le garagiste, sauvegarde |
 
 Une déclinaison « lanceur » (Vera comme écran d'accueil de l'autoradio) suivra l'application. Détails : [cahier des charges](docs/cahier-des-charges.md).
 
-## Compiler et lancer
+## Pour les développeurs
 
-Prérequis : JDK 17 et le SDK Android (Android Studio suffit).
+Prérequis : JDK 17 et le SDK Android (Android Studio suffit). Outils : Gradle 9.9, AGP 9.5 (Kotlin intégré), Kotlin 2.5, KSP 2.
 
 ```bash
 git clone https://github.com/kouratoussaint/vera.git
@@ -61,13 +104,14 @@ Avant chaque pull request, lance les mêmes vérifications que la CI :
 
 `./gradlew ktlintFormat` corrige automatiquement la plupart des problèmes de formatage.
 
-## Structure
+### Structure
 
 ```
 vera/
 ├── app/            application Android (écrans, service, ressources)
 ├── core/nlu/       compréhension des phrases (Kotlin pur, testé)
 ├── core/voice/     voix : synthèse, reconnaissance, mot de réveil
+├── core/support/   journal de diagnostic et règles de mise à jour (Kotlin pur, testé)
 ├── feature/greeting/ salutation selon l'heure (Kotlin pur, testé)
 ├── feature/speed/  alerte de vitesse : profils, règle de déclenchement (Kotlin pur, testé)
 ├── feature/assistant/ réponses aux commandes vocales (Kotlin pur, testé)
@@ -78,7 +122,7 @@ vera/
 └── docs/           cahier des charges, décisions (adr/), identité visuelle (brand/)
 ```
 
-La base locale du suivi (Room) est dans `app/data/followup`, son schéma dans `app/schemas`. Les autres modules sont ajoutés quand leur version arrive.
+La base locale du suivi (Room) est dans `app/data/followup`, son schéma dans `app/schemas`. Les décisions d'architecture sont dans [docs/adr](docs/adr/README.md), la publication d'une version signée dans [docs/publication.md](docs/publication.md).
 
 ## Contribuer
 
