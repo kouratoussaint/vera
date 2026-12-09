@@ -2,6 +2,7 @@ package com.fasosoft.vera.feature.assistant
 
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpCatalog
+import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.Odometer
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
@@ -85,5 +86,20 @@ class AssistantTest {
         assertEquals(AssistantReply.Action.RecordMaintenance("vidange", 45_000, today), done.action)
         val unknown = reply("vidange faite", context)
         assertEquals(AssistantReply.Action.None, unknown.action)
+    }
+
+    @Test
+    fun `carburant`() {
+        val fills = listOf(
+            FuelFill(1, LocalDate.of(2026, 12, 1), 40_000, 30.0, 25_500),
+            FuelFill(2, LocalDate.of(2026, 12, 8), 40_500, 40.0, 34_000),
+        )
+        val ctx = context.copy(followUp = FollowUp(fuel = fills))
+        assertEquals("Ta consommation moyenne est de 8 litres aux 100 kilomètres.", reply("ma consommation", ctx).text)
+        assertEquals("Ton dernier plein, hier : 40 litres pour 34000 francs.", reply("dernier plein", ctx).text)
+        assertEquals(
+            "Ce mois-ci, tu as mis 70 litres de carburant, pour 59500 francs.",
+            reply("combien j'ai dépensé ce mois", ctx).text,
+        )
     }
 }

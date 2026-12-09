@@ -14,6 +14,7 @@ enum class Intent {
     FOLLOW_UP,
     ODOMETER,
     MAINTENANCE_DONE,
+    FUEL,
     REPEAT,
     STOP,
     HELP,

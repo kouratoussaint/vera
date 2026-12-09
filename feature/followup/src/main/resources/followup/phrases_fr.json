@@ -18,5 +18,17 @@
   "noteKm": "C'est noté pour {quoi}, à {km} kilomètres.",
   "noteSansKm": "C'est noté pour {quoi}, aujourd'hui. Indique ton kilométrage sur l'écran Suivi pour les rappels au kilomètre.",
   "compteur": "Le compteur est à environ {km} kilomètres.",
-  "compteurInconnu": "Je ne connais pas encore ton kilométrage. Indique-le sur l'écran Suivi."
+  "compteurInconnu": "Je ne connais pas encore ton kilométrage. Indique-le sur l'écran Suivi.",
+  "consommation": "Ta consommation moyenne est de {moyenne} litres aux 100 kilomètres.",
+  "consommationDernier": "Sur le dernier plein : {dernier}.",
+  "consommationInconnue": "Il me faut au moins deux pleins complets pour calculer ta consommation. Note tes pleins sur l'écran Carburant.",
+  "dernierPlein": "Ton dernier plein, {quand} : {litres} litres.",
+  "dernierPleinMontant": "Ton dernier plein, {quand} : {litres} litres pour {montant} francs.",
+  "aujourdhui": "aujourd'hui",
+  "hier": "hier",
+  "ilYa": "il y a {jours}",
+  "aucunPlein": "Aucun plein noté pour l'instant. Ajoute-les sur l'écran Carburant.",
+  "depensesMois": "Ce mois-ci, tu as mis {litres} litres de carburant, pour {montant} francs.",
+  "litresMois": "Ce mois-ci, tu as mis {litres} litres de carburant.",
+  "aucunPleinMois": "Aucun plein noté ce mois-ci."
 }

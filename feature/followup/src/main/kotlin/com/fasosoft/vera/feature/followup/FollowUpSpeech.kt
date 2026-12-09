@@ -28,6 +28,18 @@ data class FollowUpPhrases(
     val noteSansKm: String,
     val compteur: String,
     val compteurInconnu: String,
+    val consommation: String,
+    val consommationDernier: String,
+    val consommationInconnue: String,
+    val dernierPlein: String,
+    val dernierPleinMontant: String,
+    val aujourdhui: String,
+    val hier: String,
+    val ilYa: String,
+    val aucunPlein: String,
+    val depensesMois: String,
+    val litresMois: String,
+    val aucunPleinMois: String,
 ) {
     companion object {
         fun loadFrench(): FollowUpPhrases = Json.decodeFromString(serializer(), resource("/followup/phrases_fr.json"))
@@ -135,7 +147,7 @@ class FollowUpSpeech(private val phrases: FollowUpPhrases) {
     }
 }
 
-private fun FollowUpPhrases.dayCount(days: Long): String {
+internal fun FollowUpPhrases.dayCount(days: Long): String {
     val n = days.absoluteValue
     return if (n == 1L) jour else jours.replace("{n}", n.toString())
 }

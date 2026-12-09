@@ -5,6 +5,7 @@ import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.core.nlu.IntentMatcher
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpSpeech
+import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.speed.SpeedPhrases
@@ -50,6 +51,7 @@ class Assistant(
     private val greetings: GreetingBuilder,
     private val speedPhrases: SpeedPhrases,
     private val followUp: FollowUpSpeech,
+    private val fuel: FuelSpeech,
 ) {
     fun respond(heard: String, context: AssistantContext): AssistantReply {
         val command = matcher.match(heard)
@@ -58,7 +60,7 @@ class Assistant(
             Intent.DATE -> say(phrases.date.replace("{date}", greetings.dateWords(context.now.toLocalDate())))
             Intent.SPEED -> say(speedText(context))
             Intent.PROFILE -> profile(command.argument, context.speedSettings)
-            Intent.FOLLOW_UP, Intent.ODOMETER, Intent.MAINTENANCE_DONE -> followUpReply(command, context)
+            Intent.FOLLOW_UP, Intent.ODOMETER, Intent.MAINTENANCE_DONE, Intent.FUEL -> followUpReply(command, context)
             Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
             Intent.HELP -> say(phrases.aide)
@@ -87,7 +89,19 @@ class Assistant(
     private fun followUpReply(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
         Intent.FOLLOW_UP -> say(followUp.summary(context.followUp, context.now.toLocalDate()))
         Intent.ODOMETER -> say(followUp.odometer(context.followUp.odometer))
+        Intent.FUEL -> say(fuelText(command.argument, context))
         else -> maintenanceDone(command.argument, context)
+    }
+
+    /** F10 : consommation, dernier plein, dépenses du mois. */
+    private fun fuelText(topic: String?, context: AssistantContext): String {
+        val fills = context.followUp.fuel
+        val today = context.now.toLocalDate()
+        return when (topic) {
+            "dernier" -> fuel.lastFill(fills, today)
+            "depenses" -> fuel.monthSpending(fills, today)
+            else -> fuel.consumption(fills, today)
+        }
     }
 
     private fun maintenanceDone(taskId: String?, context: AssistantContext): AssistantReply {
@@ -105,6 +119,7 @@ class Assistant(
             GreetingBuilder(GreetingPhrases.loadFrench()),
             SpeedPhrases.loadFrench(),
             FollowUpSpeech.french(),
+            FuelSpeech.french(),
         )
     }
 }

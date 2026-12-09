@@ -48,11 +48,12 @@ data class Odometer(val readingKm: Int? = null, val readingDate: LocalDate? = nu
     }
 }
 
-/** Tout le suivi de la voiture à un instant donné. */
+/** Tout le suivi de la voiture à un instant donné : compteur, entretiens, échéances et pleins. */
 data class FollowUp(
     val odometer: Odometer = Odometer(),
     val tasks: List<MaintenanceTask> = emptyList(),
     val deadlines: List<Deadline> = emptyList(),
+    val fuel: List<FuelFill> = emptyList(),
 ) {
     /** Vrai tant que rien n'a été renseigné : ni kilométrage, ni entretien, ni échéance. */
     val isEmpty: Boolean
