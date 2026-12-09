@@ -36,7 +36,61 @@
     <attr name="veraRadiusSmall" format="dimension" />
     <attr name="veraRadiusInput" format="dimension" />
 
-    <!-- Polices système : aucune police téléchargée ni embarquée -->
-    <attr name="veraFontDisplay" format="string" />
-    <attr name="veraFontNumbers" format="string" />
+    <!-- Maquettes du Labo (ADR 0012 bis, ADR 0008) : panneaux, puces, textes et états complémentaires -->
+    <attr name="veraPanel" format="color" />
+    <attr name="veraPanelStroke" format="color" />
+    <attr name="veraChip" format="color" />
+    <attr name="veraDivider" format="color" />
+    <attr name="veraTick" format="color" />
+    <attr name="veraAccentLight" format="color" />
+    <attr name="veraAccent2" format="color" />
+    <attr name="veraAccent2Soft" format="color" />
+    <attr name="veraTextSoft" format="color" />
+    <attr name="veraTextMuted" format="color" />
+    <attr name="veraPositiveStrong" format="color" />
+    <attr name="veraPositiveSoft" format="color" />
+    <attr name="veraWarningSoft" format="color" />
+    <attr name="veraHighlight" format="color" />
+    <attr name="veraLimitSign" format="color" />
+    <attr name="veraOnLimitSign" format="color" />
+    <attr name="veraNavActive" format="color" />
+    <attr name="veraOnNavActive" format="color" />
+    <!-- Halos du fond (Aurore) ; transparents dans les autres thèmes -->
+    <attr name="veraGlow1" format="color" />
+    <attr name="veraGlow2" format="color" />
+
+    <!-- Arrondis des maquettes : grands panneaux, tuiles, barre du bas, puces, bouton retour -->
+    <attr name="veraRadiusPanel" format="dimension" />
+    <attr name="veraRadiusTile" format="dimension" />
+    <attr name="veraRadiusDock" format="dimension" />
+    <attr name="veraRadiusChip" format="dimension" />
+    <attr name="veraRadiusBack" format="dimension" />
+    <attr name="veraRadiusAction" format="dimension" />
+    <!-- Hauteur de la barre du bas et marges de page des maquettes -->
+    <attr name="veraDockHeight" format="dimension" />
+    <attr name="veraPagePaddingTop" format="dimension" />
+    <attr name="veraPagePaddingBottom" format="dimension" />
+
+    <!-- Polices des maquettes, embarquées (OFL, voir NOTICE) : graisses statiques pour Android 8.1 -->
+    <attr name="veraFontBrand" format="reference|string" />
+    <attr name="veraFontDisplay" format="reference|string" />
+    <attr name="veraFontNumbers" format="reference|string" />
+    <attr name="veraFontNumbersRegular" format="reference|string" />
+    <attr name="veraFontBody" format="reference|string" />
+    <attr name="veraFontMedium" format="reference|string" />
+    <attr name="veraFontStrong" format="reference|string" />
+    <!-- Titre des écrans secondaires : police, taille, capitales et espacement de la maquette du thème -->
+    <attr name="veraFontTitle" format="reference|string" />
+    <attr name="veraTitleSize" format="dimension" />
+    <attr name="veraTitleCaps" format="boolean" />
+    <attr name="veraTitleSpacing" format="float" />
+
+    <!-- Mise en page de l'accueil, propre à chaque thème ; une seule logique derrière (HomeScreen) -->
+    <attr name="veraHomeLayout" format="reference" />
+    <!-- Barre du bas : tuiles (Aurore), barre soulignée (Carbone), pilules (Harmattan) -->
+    <attr name="veraDockStyle" format="enum">
+        <enum name="tiles" value="0" />
+        <enum name="bar" value="1" />
+        <enum name="pills" value="2" />
+    </attr>
 </resources>

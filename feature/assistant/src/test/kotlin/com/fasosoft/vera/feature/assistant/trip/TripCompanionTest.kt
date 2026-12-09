@@ -18,7 +18,9 @@ class TripCompanionTest {
     @Test
     fun `arrival after a real trip`() {
         val trip = TripCompanion()
+        assertNull(trip.progress(0))
         assertEquals(emptyList<TripCompanion.Event>(), trip.drive(0, 25))
+        assertEquals(TripCompanion.Progress(minutes = 25, km = 24.5), trip.progress(25 * minute))
         assertNull(trip.onTick(27 * minute, 0.0))
         assertEquals(TripCompanion.Event.Arrived(km = 24, minutes = 24), trip.onTick(29 * minute, null))
         assertNull(trip.onTick(40 * minute, 0.0))

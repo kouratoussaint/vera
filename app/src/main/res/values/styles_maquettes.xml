@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Styles des maquettes du Labo (1 px = 1 dp). Tailles de texte de la maquette, y compris les
+     petits libellés de 13 à 16 sp : exception voulue à la règle des 20 sp (ADR 0008). -->
+<resources>
+    <style name="Vera.M.Chip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/bg_m_chip</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="Vera.M.ChipText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:textColor">?attr/veraTextSoft</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Vera.M.Card">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_m_tile</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingBottom">18dp</item>
+    </style>
+
+    <style name="Vera.M.CardHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Vera.M.CardHeaderText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Vera.M.CardTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:fontFamily">?attr/veraFontStrong</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <style name="Vera.M.CardDetail">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Libellé en capitales espacées (Carbone) -->
+    <style name="Vera.M.Caps">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:letterSpacing">0.15</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Vera.M.WaveBar">
+        <item name="android:layout_width">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:background">?attr/veraAccent</item>
+    </style>
+
+    <style name="Vera.M.CarboneTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_m_outline</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <style name="Vera.M.CarboneTileValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontNumbersRegular</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">40sp</item>
+    </style>
+
+    <style name="Vera.M.CarboneTileDetail">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:textColor">?attr/veraTextSoft</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Écrans secondaires (Mon véhicule, Diagnostic, Santé) : retour, titre, boutons du pied -->
+    <style name="Vera.M.Back">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/bg_m_back</item>
+        <item name="android:contentDescription">@string/back</item>
+        <item name="android:padding">15dp</item>
+        <item name="android:src">@drawable/ic_m_back</item>
+        <item name="android:tint">?attr/veraText</item>
+    </style>
+
+    <style name="Vera.M.Title">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:fontFamily">?attr/veraFontTitle</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:letterSpacing">?attr/veraTitleSpacing</item>
+        <item name="android:textAllCaps">?attr/veraTitleCaps</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">?attr/veraTitleSize</item>
+    </style>
+
+    <style name="Vera.M.Footer">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_m_action</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Vera.M.FooterIcon">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">?attr/veraText</item>
+    </style>
+
+    <style name="Vera.M.FooterText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:fontFamily">?attr/veraFontMedium</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>

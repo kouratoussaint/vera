@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voiture vue de dessus, tracé de la maquette « Mon véhicule » (Aurore), 200 × 400 ; couleurs du thème -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="190dp"
+    android:height="380dp"
+    android:viewportWidth="200"
+    android:viewportHeight="400">
+    <path
+        android:fillColor="?attr/veraTrack"
+        android:pathData="M21,70h4a7,7 0 0 1 7,7v42a7,7 0 0 1 -7,7h-4a7,7 0 0 1 -7,-7v-42a7,7 0 0 1 7,-7z M175,70h4a7,7 0 0 1 7,7v42a7,7 0 0 1 -7,7h-4a7,7 0 0 1 -7,-7v-42a7,7 0 0 1 7,-7z M21,276h4a7,7 0 0 1 7,7v42a7,7 0 0 1 -7,7h-4a7,7 0 0 1 -7,-7v-42a7,7 0 0 1 7,-7z M175,276h4a7,7 0 0 1 7,7v42a7,7 0 0 1 -7,7h-4a7,7 0 0 1 -7,-7v-42a7,7 0 0 1 7,-7z" />
+    <path
+        android:fillColor="?attr/veraAccentFaint"
+        android:pathData="M100 18 C152 18 172 40 175 82 L178 318 C178 360 152 384 100 384 C48 384 22 360 22 318 L25 82 C28 40 48 18 100 18 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="?attr/veraAccent" />
+    <path
+        android:fillColor="?attr/veraAccent2Soft"
+        android:pathData="M46 128 C72 112 128 112 154 128 L147 170 C120 162 80 162 53 170 Z M53 292 C80 300 120 300 147 292 L154 328 C128 338 72 338 46 328 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="?attr/veraAccent2" />
+    <path
+        android:fillColor="?attr/veraPanel"
+        android:pathData="M68,178h64a14,14 0 0 1 14,14v78a14,14 0 0 1 -14,14h-64a14,14 0 0 1 -14,-14v-78a14,14 0 0 1 14,-14z"
+        android:strokeWidth="1.5"
+        android:strokeColor="?attr/veraTick" />
+    <path
+        android:pathData="M72 40 L78 106 M128 40 L122 106"
+        android:strokeWidth="1.5"
+        android:strokeColor="?attr/veraTick" />
+    <path
+        android:pathData="M40 34 L62 26 M160 34 L138 26"
+        android:strokeWidth="5"
+        android:strokeColor="?attr/veraAccentLight"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M44 372 L64 378 M156 372 L136 378"
+        android:strokeWidth="5"
+        android:strokeColor="?attr/veraDanger"
+        android:strokeLineCap="round" />
+</vector>

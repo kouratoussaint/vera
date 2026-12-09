@@ -1,7 +1,15 @@
 package com.fasosoft.vera.feature.obd
 
-/** État du voyant moteur et nombre de codes enregistrés (PID 01 01). */
-data class MonitorStatus(val milOn: Boolean, val codeCount: Int)
+/** Un test antipollution (moniteur de préparation) : [complete] faux tant qu'il n'a pas fini. */
+data class Readiness(val monitor: Monitor, val complete: Boolean) {
+    enum class Monitor { CATALYST, OXYGEN_SENSOR, MISFIRE, EVAP }
+}
+
+/**
+ * État du voyant moteur, nombre de codes enregistrés et tests antipollution (PID 01 01). Les
+ * tests ne sont donnés que pour les moteurs à essence, ceux que la voiture déclare.
+ */
+data class MonitorStatus(val milOn: Boolean, val codeCount: Int, val readiness: List<Readiness> = emptyList())
 
 /**
  * Mesures du moteur lues à un instant ; `null` quand la voiture ne fournit pas la valeur.
@@ -15,6 +23,12 @@ data class EngineReadings(
     val voltage: Double?,
     val loadPercent: Int? = null,
     val fuelRateLh: Double? = null,
+    /** Niveau du réservoir en % (PID 01 2F), quand la voiture le fournit. */
+    val fuelLevelPercent: Int? = null,
+    /** Température extérieure (PID 01 46). */
+    val ambientC: Int? = null,
+    /** Température de l'air d'admission (PID 01 0F). */
+    val intakeC: Int? = null,
 ) {
     /** Litres aux 100 km à cet instant, quand la voiture roule. */
     val instantL100: Double?
@@ -56,6 +70,10 @@ class ObdClient(private val elm: (String) -> String) {
             voltage = ElmResponse.voltage(elm("ATRV")),
             loadPercent = if (has(PID_LOAD)) elm.pid("0104", "4104")?.let { it[0] * PERCENT / BYTE_MAX } else null,
             fuelRateLh = fuelRate ?: maf?.let(::litersPerHourFromMaf),
+            // PID récents : demandés seulement si la voiture les annonce
+            fuelLevelPercent = if (PID_FUEL_LEVEL in supported) elm.percent("012F", "412F") else null,
+            ambientC = if (PID_AMBIENT in supported) elm.pid("0146", "4146")?.let { it[0] - COOLANT_OFFSET } else null,
+            intakeC = if (PID_INTAKE in supported) elm.pid("010F", "410F")?.let { it[0] - COOLANT_OFFSET } else null,
         )
     }
 
@@ -97,7 +115,7 @@ class ObdClient(private val elm: (String) -> String) {
     }
 
     fun status(): MonitorStatus? = elm.pid("0101", "4101")?.let {
-        MonitorStatus(milOn = it[0] and MIL_BIT != 0, codeCount = it[0] and COUNT_MASK)
+        MonitorStatus(milOn = it[0] and MIL_BIT != 0, codeCount = it[0] and COUNT_MASK, readiness = readiness(it))
     }
 
     /** Codes enregistrés (mode 03), ou `null` en cas d'erreur de communication. */
@@ -129,6 +147,9 @@ class ObdClient(private val elm: (String) -> String) {
         const val PID_FUEL_TYPE = 0x51
         const val PID_FUEL_RATE = 0x5E
         const val PID_ODOMETER = 0xA6
+        const val PID_FUEL_LEVEL = 0x2F
+        const val PID_AMBIENT = 0x46
+        const val PID_INTAKE = 0x0F
         val SUPPORT_BASES = listOf(0x00, 0x20, 0x40, 0x60, 0x80, 0xA0)
         const val MIL_BIT = 0x80
         const val COUNT_MASK = 0x7F
@@ -149,6 +170,35 @@ private const val GRAMS_PER_LITER = 740.0
 /** Octets d'une réponse à une demande de PID, sans son en-tête. */
 private fun ((String) -> String).pid(command: String, header: String): List<Int>? =
     ElmResponse.payload(this(command), header)?.takeIf { it.isNotEmpty() }
+
+/** Pourcentage sur un octet (A × 100 / 255). */
+private fun ((String) -> String).percent(command: String, header: String): Int? =
+    pid(command, header)?.let { it[0] * PERCENT_FULL / BYTE_FULL }
+
+/**
+ * Tests antipollution d'un moteur à essence, d'après les octets B, C et D du PID 01 01 : un bit
+ * « disponible » et un bit « pas terminé » par test.
+ */
+internal fun readiness(bytes: List<Int>): List<Readiness> {
+    if (bytes.size < STATUS_BYTES || bytes[1] and DIESEL_BIT != 0) return emptyList()
+    val (b, c, d) = Triple(bytes[1], bytes[2], bytes[3])
+    return listOfNotNull(
+        Readiness(Readiness.Monitor.CATALYST, d and CATALYST_BIT == 0).takeIf { c and CATALYST_BIT != 0 },
+        Readiness(Readiness.Monitor.OXYGEN_SENSOR, d and OXYGEN_BIT == 0).takeIf { c and OXYGEN_BIT != 0 },
+        Readiness(Readiness.Monitor.MISFIRE, b and MISFIRE_INCOMPLETE == 0).takeIf { b and MISFIRE_BIT != 0 },
+        Readiness(Readiness.Monitor.EVAP, d and EVAP_BIT == 0).takeIf { c and EVAP_BIT != 0 },
+    )
+}
+
+private const val PERCENT_FULL = 100
+private const val BYTE_FULL = 255
+private const val STATUS_BYTES = 4
+private const val DIESEL_BIT = 0x08
+private const val MISFIRE_BIT = 0x01
+private const val MISFIRE_INCOMPLETE = 0x10
+private const val CATALYST_BIT = 0x01
+private const val EVAP_BIT = 0x04
+private const val OXYGEN_BIT = 0x20
 
 /** Valeur sur deux octets (A × 256 + B) d'une réponse à une demande de PID. */
 private fun ((String) -> String).word(command: String, header: String): Double? =

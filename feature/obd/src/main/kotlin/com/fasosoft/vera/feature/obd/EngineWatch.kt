@@ -44,6 +44,9 @@ class EngineWatch {
         )
     }
 
+    /** Litres consommés depuis le dernier bilan, sans le remettre à zéro (affichage du trajet). */
+    val litersSoFar: Double? @Synchronized get() = liters.takeIf { it > 0 }
+
     /** Litres consommés depuis l'appel précédent (`null` si la voiture ne donne pas sa consommation). */
     @Synchronized
     fun takeLiters(): Double? = liters.takeIf { it > 0 }.also { liters = 0.0 }

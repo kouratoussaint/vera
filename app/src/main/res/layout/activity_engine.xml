@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Moteur en direct : maquette project/CarboneDiagnostic.dc.html, même structure dans les trois thèmes -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/veraBackground"
+    android:orientation="vertical"
+    android:paddingStart="32dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="32dp"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/back"
+            style="@style/Vera.M.Back" />
+
+        <TextView
+            style="@style/Vera.M.Title"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:text="@string/engine_title" />
+
+        <LinearLayout
+            android:id="@+id/engineLink"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minWidth="64dp"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <View
+                android:id="@+id/engineDot"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/dot" />
+
+            <TextView
+                android:id="@+id/engineStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="?attr/veraFontBody"
+                android:textColor="?attr/veraTextSecondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="18dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Six capteurs en courbe (deux rangées de trois) ; ou l'invitation à brancher le boîtier -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/engineGrid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@drawable/space_14"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <LinearLayout
+                    android:id="@+id/engineRow1"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:baselineAligned="false"
+                    android:divider="@drawable/space_14"
+                    android:orientation="horizontal"
+                    android:showDividers="middle">
+
+                    <include android:id="@+id/sensor1" layout="@layout/item_engine_tile" />
+                    <include android:id="@+id/sensor2" layout="@layout/item_engine_tile" />
+                    <include android:id="@+id/sensor3" layout="@layout/item_engine_tile" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/engineRow2"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:baselineAligned="false"
+                    android:divider="@drawable/space_14"
+                    android:orientation="horizontal"
+                    android:showDividers="middle">
+
+                    <include android:id="@+id/sensor4" layout="@layout/item_engine_tile" />
+                    <include android:id="@+id/sensor5" layout="@layout/item_engine_tile" />
+                    <include android:id="@+id/sensor6" layout="@layout/item_engine_tile" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/engineEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_m_tile"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_m_obd"
+                    android:tint="?attr/veraAccent" />
+
+                <TextView
+                    android:id="@+id/engineEmptyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="?attr/veraFontBody"
+                    android:gravity="center"
+                    android:textColor="?attr/veraTextSoft"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/engineSetup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="64dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_m_action_primary"
+                    android:fontFamily="?attr/veraFontStrong"
+                    android:gravity="center"
+                    android:paddingStart="28dp"
+                    android:paddingEnd="28dp"
+                    android:text="@string/engine_setup"
+                    android:textColor="?attr/veraOnAccent"
+                    android:textSize="18sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="400dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="20dp"
+            android:orientation="vertical">
+
+            <!-- Code défaut expliqué -->
+            <LinearLayout
+                android:id="@+id/codeCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/codeCount"
+                        style="@style/Vera.M.Caps"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/codeLight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:textColor="?attr/veraTextSecondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/codeIcon"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/codeValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="?attr/veraFontNumbers"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.02"
+                        android:textColor="?attr/veraText"
+                        android:textSize="40sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/codeTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/veraFontStrong"
+                    android:textColor="?attr/veraText"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/codeAdvice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="?attr/veraFontBody"
+                    android:lineSpacingMultiplier="1.15"
+                    android:textColor="?attr/veraTextSoft"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:id="@+id/codeActions"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/codeExplain"
+                        style="@style/Vera.M.Footer"
+                        android:background="@drawable/bg_m_action_primary">
+
+                        <ImageView
+                            style="@style/Vera.M.FooterIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_m_volume"
+                            android:tint="?attr/veraOnAccent" />
+
+                        <TextView
+                            style="@style/Vera.M.FooterText"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="?attr/veraFontStrong"
+                            android:text="@string/engine_explain"
+                            android:textColor="?attr/veraOnAccent"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/codeClear"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_m_action"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:gravity="center"
+                        android:text="@string/engine_clear"
+                        android:textColor="?attr/veraTextSoft"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Tests antipollution -->
+            <LinearLayout
+                android:id="@+id/readinessCard"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="14dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_m_outline"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="18dp">
+
+                <TextView
+                    style="@style/Vera.M.Caps"
+                    android:text="@string/engine_readiness"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/readinessRows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/engineReport"
+            style="@style/Vera.M.Footer">
+
+            <ImageView
+                style="@style/Vera.M.FooterIcon"
+                android:src="@drawable/ic_m_file" />
+
+            <TextView
+                style="@style/Vera.M.FooterText"
+                android:text="@string/engine_report" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/engineQr"
+            style="@style/Vera.M.Footer"
+            android:layout_marginStart="12dp">
+
+            <ImageView
+                style="@style/Vera.M.FooterIcon"
+                android:src="@drawable/ic_m_qr" />
+
+            <TextView
+                style="@style/Vera.M.FooterText"
+                android:text="@string/engine_qr" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/engineSensors"
+            style="@style/Vera.M.Footer"
+            android:layout_marginStart="12dp">
+
+            <ImageView
+                style="@style/Vera.M.FooterIcon"
+                android:src="@drawable/ic_m_sliders" />
+
+            <TextView
+                style="@style/Vera.M.FooterText"
+                android:text="@string/engine_sensors" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

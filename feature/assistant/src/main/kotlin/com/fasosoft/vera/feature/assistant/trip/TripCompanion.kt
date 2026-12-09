@@ -25,6 +25,14 @@ class TripCompanion {
     /** Vrai entre le départ et la fin du trajet. */
     val inProgress: Boolean get() = startedAt != null
 
+    /** Durée et distance du trajet en cours, `null` hors trajet. */
+    fun progress(nowMillis: Long): Progress? = startedAt?.let { start ->
+        Progress(((nowMillis - start) / MINUTE_MS).toInt(), meters / METERS_PER_KM)
+    }
+
+    /** Trajet en cours : minutes depuis le départ et kilomètres parcourus. */
+    data class Progress(val minutes: Int, val km: Double)
+
     /** Distance parcourue depuis l'appel précédent, mesurée par le GPS. */
     fun onMoved(distanceMeters: Double) {
         if (startedAt != null) meters += distanceMeters

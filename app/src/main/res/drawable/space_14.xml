@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Espace de 14 dp entre tuiles : seulement entre tuiles visibles, sans trou quand l'une est cachée -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <size android:width="14dp" android:height="14dp" />
+    <solid android:color="@android:color/transparent" />
+</shape>

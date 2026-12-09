@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paysage au baobab et soleil couchant de la maquette Harmattan (720 × 380), converti depuis ses tracés SVG -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="720dp"
+    android:height="380dp"
+    android:viewportWidth="720"
+    android:viewportHeight="380">
+    <path android:pathData="M0,0h720v380h-720z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#5A3220"
+                android:endX="0"
+                android:endY="380"
+                android:startColor="#2A1C12"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillAlpha="0.9"
+        android:fillColor="#E9B44C"
+        android:pathData="M532,222a78,78 0,1 0,156 0a78,78 0,1 0,-156 0z" />
+    <path
+        android:fillAlpha="0.12"
+        android:fillColor="#E9B44C"
+        android:pathData="M500,222a110,110 0,1 0,220 0a110,110 0,1 0,-220 0z" />
+    <path
+        android:fillColor="#3A2416"
+        android:pathData="M0 290 C120 260 240 280 360 268 C480 256 600 236 720 250 L720 380 L0 380 Z" />
+    <path
+        android:fillColor="#1F150E"
+        android:pathData="M0 320 C160 300 300 322 460 306 C580 294 660 300 720 296 L720 380 L0 380 Z" />
+    <path
+        android:fillColor="#120C08"
+        android:pathData="M580 312 C584 262 578 238 590 206 L616 206 C628 238 622 262 628 312 Z" />
+    <path
+        android:pathData="M594 212 C576 186 556 180 536 176 M600 208 C596 180 588 164 578 150 M612 208 C620 180 634 166 652 158 M616 214 C638 198 660 196 680 192"
+        android:strokeWidth="9"
+        android:strokeColor="#120C08"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#120C08"
+        android:pathData="M521,172a13,13 0,1 0,26 0a13,13 0,1 0,-26 0z M562,146a14,14 0,1 0,28 0a14,14 0,1 0,-28 0z M640,154a14,14 0,1 0,28 0a14,14 0,1 0,-28 0z M670,190a12,12 0,1 0,24 0a12,12 0,1 0,-24 0z" />
+</vector>

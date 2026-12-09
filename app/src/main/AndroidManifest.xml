@@ -107,6 +107,18 @@
             tools:ignore="DiscouragedApi" />
 
         <activity
+            android:name=".obd.EngineActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".vehicle.VehicleHealthActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
             android:name=".vehicle.GarageActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"

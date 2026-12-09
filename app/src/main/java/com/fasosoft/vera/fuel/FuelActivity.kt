@@ -18,7 +18,7 @@ import com.fasosoft.vera.feature.followup.FuelStats
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import java.text.NumberFormat
 import java.time.LocalDate
@@ -42,7 +42,7 @@ class FuelActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFuelBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.FUEL)
+        binding.dock.bind(this, DockView.Destination.FUEL)
         binding.add.setOnClickListener { showAddDialog() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

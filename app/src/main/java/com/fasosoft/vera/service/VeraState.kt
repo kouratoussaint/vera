@@ -7,7 +7,9 @@ import com.fasosoft.vera.data.SpeedSettingsStore
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.data.followup.FollowUpRepository
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
+import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.ObdSnapshot
+import com.fasosoft.vera.feature.obd.Readiness
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.ui.VeraTheme
@@ -27,13 +29,46 @@ import kotlinx.coroutines.launch
 /** État de la liaison avec le boîtier OBD-II. */
 enum class ObdStatus { OFF, NOT_CONFIGURED, NO_PERMISSION, CONNECTING, CONNECTED, NO_CAR, UNREACHABLE }
 
+/** Capteurs suivis en courbe sur l'écran Moteur. */
+enum class Sensor { RPM, COOLANT, BATTERY, LOAD, CONSUMPTION, INTAKE, FUEL_LEVEL, AMBIENT }
+
 /** Moteur tel qu'il s'affiche sur l'écran Moteur et sert aux réponses de Vera. */
 data class ObdUiState(
     val status: ObdStatus = ObdStatus.OFF,
     val snapshot: ObdSnapshot = ObdSnapshot(),
     val pendingCodes: List<String>? = null,
     val readingVehicle: Boolean = false,
-)
+    /** Derniers relevés de chaque capteur, du plus ancien au plus récent (courbes). */
+    val history: Map<Sensor, List<Double>> = emptyMap(),
+    /** Tests antipollution (PID 01 01). */
+    val readiness: List<Readiness> = emptyList(),
+) {
+    /** Ajoute un relevé ; garde les [HISTORY] derniers par capteur. */
+    fun withReadings(readings: EngineReadings): ObdUiState {
+        val values = mapOf(
+            Sensor.RPM to readings.rpm?.toDouble(),
+            Sensor.COOLANT to readings.coolantC?.toDouble(),
+            Sensor.BATTERY to readings.voltage,
+            Sensor.LOAD to readings.loadPercent?.toDouble(),
+            Sensor.CONSUMPTION to readings.instantL100,
+            Sensor.INTAKE to readings.intakeC?.toDouble(),
+            Sensor.FUEL_LEVEL to readings.fuelLevelPercent?.toDouble(),
+            Sensor.AMBIENT to readings.ambientC?.toDouble(),
+        )
+        val next = history.toMutableMap()
+        values.forEach { (sensor, value) ->
+            if (value != null) next[sensor] = (history[sensor].orEmpty() + value).takeLast(HISTORY)
+        }
+        return copy(snapshot = snapshot.copy(connected = true, readings = readings), history = next)
+    }
+
+    companion object {
+        const val HISTORY = 24
+    }
+}
+
+/** Trajet en cours, pour l'accueil : durée, distance et litres mesurés par l'OBD. */
+data class TripState(val minutes: Int, val km: Double, val liters: Double?)
 
 /** État du GPS tel qu'il s'affiche sur l'accueil. */
 enum class GpsStatus { NO_PERMISSION, DISABLED, SEARCHING, OK }
@@ -72,6 +107,7 @@ object VeraState {
     private val wakeListening = MutableStateFlow(false)
     private val engine = MutableStateFlow<String?>(null)
     private val obdState = MutableStateFlow(ObdUiState())
+    private val tripState = MutableStateFlow<TripState?>(null)
     private lateinit var preferences: VeraPreferences
     private lateinit var channel: MutableStateFlow<AudioChannel>
     private lateinit var sensitivity: MutableStateFlow<WakeSensitivity>
@@ -102,6 +138,9 @@ object VeraState {
 
     /** Liaison OBD-II et dernières mesures du moteur (v0.7). */
     val obd: StateFlow<ObdUiState> = obdState.asStateFlow()
+
+    /** Trajet en cours (F12, F26), `null` à l'arrêt. */
+    val trip: StateFlow<TripState?> = tripState.asStateFlow()
 
     /** Paquet du moteur de synthèse vocale utilisé, une fois démarré. */
     val voiceEngine: StateFlow<String?> = engine.asStateFlow()
@@ -178,6 +217,10 @@ object VeraState {
     internal fun updateListening(value: ListeningState) {
         if (value != listeningState.value) StateLog.listening(value)
         listeningState.value = value
+    }
+
+    internal fun updateTrip(value: TripState?) {
+        tripState.value = value
     }
 
     internal fun updateWakeWordActive(value: Boolean) {

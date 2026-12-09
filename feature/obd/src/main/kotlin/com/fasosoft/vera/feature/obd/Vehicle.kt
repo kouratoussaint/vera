@@ -17,6 +17,12 @@ data class VehicleSheet(
     val protocol: String? = null,
     val supportedPids: List<Int> = emptyList(),
     val odometerFromObd: Boolean = false,
+    /** Saisis par le conducteur (maquettes v0.13) : immatriculation, réservoir, cylindrée, huile, pneus. */
+    val plate: String? = null,
+    val tankLiters: Int? = null,
+    val displacement: String? = null,
+    val oil: String? = null,
+    val tires: String? = null,
 ) {
     fun toJson(): String = json.encodeToString(serializer(), this)
 

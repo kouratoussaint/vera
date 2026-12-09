@@ -29,7 +29,7 @@ import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.ObdUiState
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
@@ -55,7 +55,7 @@ class ObdActivity : VeraActivity() {
         binding = ActivityObdBinding.inflate(layoutInflater)
         setContentView(binding.root)
         preferences = VeraPreferences(this)
-        NavRail.bind(this, binding.rail, NavRail.Destination.ENGINE)
+        binding.dock.bind(this, DockView.Destination.ENGINE)
 
         binding.enabled.isChecked = preferences.obdEnabled
         binding.enabled.setOnCheckedChangeListener { _, checked ->

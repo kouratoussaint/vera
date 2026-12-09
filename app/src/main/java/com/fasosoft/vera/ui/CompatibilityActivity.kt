@@ -49,7 +49,7 @@ class CompatibilityActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCompatibilityBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
         listOf(R.string.compat_sound, R.string.compat_mic, R.string.compat_gps).forEach {
             rows[it] =
                 row(binding.left, it)

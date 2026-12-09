@@ -17,7 +17,7 @@ import com.fasosoft.vera.feature.followup.FollowUpPlanner
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.vehicle.Garages
@@ -42,7 +42,7 @@ class FollowUpActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFollowUpBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.FOLLOW_UP)
+        binding.dock.bind(this, DockView.Destination.FOLLOW_UP)
         binding.odometerEdit.setOnClickListener {
             dialogs.odometer(repository.snapshot.value?.followUp?.odometer?.estimateKm) { km ->
                 repository.setOdometer(km, LocalDate.now())

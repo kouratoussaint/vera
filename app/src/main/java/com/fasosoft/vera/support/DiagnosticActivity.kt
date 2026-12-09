@@ -21,7 +21,7 @@ import com.fasosoft.vera.core.support.Level
 import com.fasosoft.vera.databinding.ActivityDiagnosticBinding
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
 import java.io.File
@@ -46,7 +46,7 @@ class DiagnosticActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityDiagnosticBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.info.text = DiagnosticInfo.collect(this).joinToString("\n") { (key, value) -> "$key : $value" }
         binding.save.setOnClickListener { save() }
         binding.share.setOnClickListener { share() }

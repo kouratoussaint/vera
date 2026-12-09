@@ -18,7 +18,7 @@ import com.fasosoft.vera.service.ObdMonitor
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.QrCodes
 import com.fasosoft.vera.ui.VeraActivity
 import java.io.IOException
@@ -43,7 +43,7 @@ class VehicleActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityVehicleBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.ENGINE)
+        binding.dock.bind(this, DockView.Destination.ENGINE)
         binding.read.setOnClickListener { readByObd() }
         binding.export.setOnClickListener { exportFile.launch(FILE_NAME) }
         binding.importSheet.setOnClickListener { importFile.launch(arrayOf("application/json", "text/plain", "*/*")) }

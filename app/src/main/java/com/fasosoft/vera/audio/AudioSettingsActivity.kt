@@ -21,7 +21,7 @@ import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
@@ -37,13 +37,14 @@ class AudioSettingsActivity : VeraActivity() {
     private lateinit var binding: ActivityAudioSettingsBinding
     private lateinit var audio: AudioManager
     private val cards = mutableMapOf<AudioChannel, ItemAudioChannelBinding>()
+    private lateinit var wake: WakeWordSwitch
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityAudioSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         audio = getSystemService(AudioManager::class.java)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
 
         AudioChannel.entries.forEach { channel -> cards[channel] = createCard(channel) }
         binding.test.setOnClickListener { VeraService.testVoice(this) }
@@ -53,12 +54,14 @@ class AudioSettingsActivity : VeraActivity() {
             button.setOnClickListener { VeraState.updateWakeSensitivity(level) }
         }
         binding.ttsSettings.setOnClickListener { SystemScreens.open(this, Intent(SystemScreens.TTS_SETTINGS)) }
+        wake = WakeWordSwitch(this, binding.wakeWord, binding.wakeStatus)
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { VeraState.audioChannel.collect(::showChannel) }
                 launch { VeraState.voiceEngine.collect(::showEngine) }
                 launch { VeraState.voice.collect(::showVoiceStatus) }
+                launch { VeraState.wakeWordActive.collect(wake::show) }
                 launch {
                     VeraState.wakeSensitivity.collect { current ->
                         sensitivityButtons().forEach { (level, button) -> button.isActivated = level == current }
