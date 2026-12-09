@@ -1,0 +1,382 @@
+{
+  "codes": {
+    "P0010": {
+      "texte": "Calage variable de l'arbre à cames d'admission : défaut de circuit, rangée 1",
+      "grave": false
+    },
+    "P0011": {
+      "texte": "Calage de l'arbre à cames d'admission trop avancé, rangée 1",
+      "grave": false
+    },
+    "P0016": {
+      "texte": "Positions du vilebrequin et de l'arbre à cames incohérentes, rangée 1",
+      "grave": false
+    },
+    "P0087": {
+      "texte": "Pression de carburant trop basse dans la rampe",
+      "grave": false
+    },
+    "P0100": {
+      "texte": "Débitmètre d'air : défaut de circuit",
+      "grave": false
+    },
+    "P0101": {
+      "texte": "Débitmètre d'air : valeur hors plage",
+      "grave": false
+    },
+    "P0102": {
+      "texte": "Débitmètre d'air : signal trop faible",
+      "grave": false
+    },
+    "P0103": {
+      "texte": "Débitmètre d'air : signal trop fort",
+      "grave": false
+    },
+    "P0105": {
+      "texte": "Capteur de pression d'admission : défaut de circuit",
+      "grave": false
+    },
+    "P0106": {
+      "texte": "Capteur de pression d'admission : valeur hors plage",
+      "grave": false
+    },
+    "P0107": {
+      "texte": "Capteur de pression d'admission : signal trop faible",
+      "grave": false
+    },
+    "P0108": {
+      "texte": "Capteur de pression d'admission : signal trop fort",
+      "grave": false
+    },
+    "P0110": {
+      "texte": "Capteur de température d'air d'admission : défaut de circuit",
+      "grave": false
+    },
+    "P0112": {
+      "texte": "Capteur de température d'air d'admission : signal trop faible",
+      "grave": false
+    },
+    "P0113": {
+      "texte": "Capteur de température d'air d'admission : signal trop fort",
+      "grave": false
+    },
+    "P0115": {
+      "texte": "Capteur de température du liquide de refroidissement : défaut de circuit",
+      "grave": false
+    },
+    "P0116": {
+      "texte": "Capteur de température du liquide de refroidissement : valeur hors plage",
+      "grave": false
+    },
+    "P0117": {
+      "texte": "Capteur de température du liquide de refroidissement : signal trop faible",
+      "grave": false
+    },
+    "P0118": {
+      "texte": "Capteur de température du liquide de refroidissement : signal trop fort",
+      "grave": false
+    },
+    "P0120": {
+      "texte": "Capteur de position du papillon : défaut de circuit",
+      "grave": false
+    },
+    "P0121": {
+      "texte": "Capteur de position du papillon : valeur hors plage",
+      "grave": false
+    },
+    "P0122": {
+      "texte": "Capteur de position du papillon : signal trop faible",
+      "grave": false
+    },
+    "P0123": {
+      "texte": "Capteur de position du papillon : signal trop fort",
+      "grave": false
+    },
+    "P0125": {
+      "texte": "Le moteur met trop de temps à atteindre sa température de régulation",
+      "grave": false
+    },
+    "P0128": {
+      "texte": "Le moteur ne chauffe pas assez : thermostat probablement bloqué ouvert",
+      "grave": false
+    },
+    "P0130": {
+      "texte": "Sonde à oxygène avant, rangée 1 : défaut de circuit",
+      "grave": false
+    },
+    "P0131": {
+      "texte": "Sonde à oxygène avant, rangée 1 : tension trop faible",
+      "grave": false
+    },
+    "P0132": {
+      "texte": "Sonde à oxygène avant, rangée 1 : tension trop forte",
+      "grave": false
+    },
+    "P0133": {
+      "texte": "Sonde à oxygène avant, rangée 1 : réponse trop lente",
+      "grave": false
+    },
+    "P0134": {
+      "texte": "Sonde à oxygène avant, rangée 1 : aucune activité",
+      "grave": false
+    },
+    "P0135": {
+      "texte": "Sonde à oxygène avant, rangée 1 : défaut du chauffage",
+      "grave": false
+    },
+    "P0136": {
+      "texte": "Sonde à oxygène arrière, rangée 1 : défaut de circuit",
+      "grave": false
+    },
+    "P0137": {
+      "texte": "Sonde à oxygène arrière, rangée 1 : tension trop faible",
+      "grave": false
+    },
+    "P0138": {
+      "texte": "Sonde à oxygène arrière, rangée 1 : tension trop forte",
+      "grave": false
+    },
+    "P0140": {
+      "texte": "Sonde à oxygène arrière, rangée 1 : aucune activité",
+      "grave": false
+    },
+    "P0141": {
+      "texte": "Sonde à oxygène arrière, rangée 1 : défaut du chauffage",
+      "grave": false
+    },
+    "P0171": {
+      "texte": "Mélange air-carburant trop pauvre, rangée 1",
+      "grave": false
+    },
+    "P0172": {
+      "texte": "Mélange air-carburant trop riche, rangée 1",
+      "grave": false
+    },
+    "P0174": {
+      "texte": "Mélange air-carburant trop pauvre, rangée 2",
+      "grave": false
+    },
+    "P0175": {
+      "texte": "Mélange air-carburant trop riche, rangée 2",
+      "grave": false
+    },
+    "P0190": {
+      "texte": "Capteur de pression de carburant : défaut de circuit",
+      "grave": false
+    },
+    "P0201": {
+      "texte": "Injecteur du cylindre 1 : défaut de circuit",
+      "grave": false
+    },
+    "P0202": {
+      "texte": "Injecteur du cylindre 2 : défaut de circuit",
+      "grave": false
+    },
+    "P0203": {
+      "texte": "Injecteur du cylindre 3 : défaut de circuit",
+      "grave": false
+    },
+    "P0204": {
+      "texte": "Injecteur du cylindre 4 : défaut de circuit",
+      "grave": false
+    },
+    "P0217": {
+      "texte": "Surchauffe du moteur",
+      "grave": true
+    },
+    "P0230": {
+      "texte": "Pompe à carburant : défaut du circuit de commande",
+      "grave": false
+    },
+    "P0234": {
+      "texte": "Pression du turbo trop forte",
+      "grave": true
+    },
+    "P0299": {
+      "texte": "Pression du turbo trop faible",
+      "grave": false
+    },
+    "P0300": {
+      "texte": "Ratés d'allumage sur plusieurs cylindres",
+      "grave": true
+    },
+    "P0301": {
+      "texte": "Ratés d'allumage du cylindre 1",
+      "grave": true
+    },
+    "P0302": {
+      "texte": "Ratés d'allumage du cylindre 2",
+      "grave": true
+    },
+    "P0303": {
+      "texte": "Ratés d'allumage du cylindre 3",
+      "grave": true
+    },
+    "P0304": {
+      "texte": "Ratés d'allumage du cylindre 4",
+      "grave": true
+    },
+    "P0305": {
+      "texte": "Ratés d'allumage du cylindre 5",
+      "grave": true
+    },
+    "P0306": {
+      "texte": "Ratés d'allumage du cylindre 6",
+      "grave": true
+    },
+    "P0325": {
+      "texte": "Capteur de cliquetis, rangée 1 : défaut de circuit",
+      "grave": false
+    },
+    "P0335": {
+      "texte": "Capteur de position du vilebrequin : défaut de circuit, le moteur peut caler",
+      "grave": true
+    },
+    "P0340": {
+      "texte": "Capteur de position de l'arbre à cames : défaut de circuit",
+      "grave": false
+    },
+    "P0380": {
+      "texte": "Bougies de préchauffage : défaut de circuit",
+      "grave": false
+    },
+    "P0400": {
+      "texte": "Recirculation des gaz d'échappement : défaut de débit",
+      "grave": false
+    },
+    "P0401": {
+      "texte": "Recirculation des gaz d'échappement : débit insuffisant",
+      "grave": false
+    },
+    "P0402": {
+      "texte": "Recirculation des gaz d'échappement : débit excessif",
+      "grave": false
+    },
+    "P0403": {
+      "texte": "Recirculation des gaz d'échappement : défaut du circuit de commande",
+      "grave": false
+    },
+    "P0420": {
+      "texte": "Efficacité du catalyseur insuffisante, rangée 1",
+      "grave": false
+    },
+    "P0430": {
+      "texte": "Efficacité du catalyseur insuffisante, rangée 2",
+      "grave": false
+    },
+    "P0440": {
+      "texte": "Circuit des vapeurs d'essence : défaut",
+      "grave": false
+    },
+    "P0441": {
+      "texte": "Circuit des vapeurs d'essence : débit de purge incorrect",
+      "grave": false
+    },
+    "P0442": {
+      "texte": "Circuit des vapeurs d'essence : petite fuite",
+      "grave": false
+    },
+    "P0446": {
+      "texte": "Circuit des vapeurs d'essence : défaut de la commande de mise à l'air",
+      "grave": false
+    },
+    "P0455": {
+      "texte": "Circuit des vapeurs d'essence : grosse fuite, vérifie le bouchon du réservoir",
+      "grave": false
+    },
+    "P0456": {
+      "texte": "Circuit des vapeurs d'essence : très petite fuite",
+      "grave": false
+    },
+    "P0480": {
+      "texte": "Ventilateur de refroidissement : défaut de commande, surveille la température",
+      "grave": true
+    },
+    "P0500": {
+      "texte": "Capteur de vitesse du véhicule : défaut",
+      "grave": false
+    },
+    "P0505": {
+      "texte": "Régulation du ralenti : défaut",
+      "grave": false
+    },
+    "P0506": {
+      "texte": "Régime de ralenti trop bas",
+      "grave": false
+    },
+    "P0507": {
+      "texte": "Régime de ralenti trop haut",
+      "grave": false
+    },
+    "P0520": {
+      "texte": "Capteur de pression d'huile : défaut de circuit",
+      "grave": true
+    },
+    "P0524": {
+      "texte": "Pression d'huile moteur trop basse",
+      "grave": true
+    },
+    "P0562": {
+      "texte": "Tension du réseau électrique trop basse",
+      "grave": false
+    },
+    "P0563": {
+      "texte": "Tension du réseau électrique trop haute",
+      "grave": false
+    },
+    "P0600": {
+      "texte": "Liaison de communication du calculateur : défaut",
+      "grave": false
+    },
+    "P0601": {
+      "texte": "Calculateur moteur : erreur de mémoire",
+      "grave": false
+    },
+    "P0603": {
+      "texte": "Calculateur moteur : erreur de mémoire de maintien",
+      "grave": false
+    },
+    "P0606": {
+      "texte": "Calculateur moteur : défaut du processeur",
+      "grave": false
+    },
+    "P0700": {
+      "texte": "Boîte de vitesses automatique : défaut signalé par son calculateur",
+      "grave": false
+    },
+    "P0715": {
+      "texte": "Capteur de vitesse d'entrée de la boîte : défaut",
+      "grave": false
+    },
+    "P0741": {
+      "texte": "Embrayage du convertisseur de couple : performance insuffisante",
+      "grave": false
+    },
+    "U0100": {
+      "texte": "Perte de communication avec le calculateur moteur",
+      "grave": true
+    },
+    "U0121": {
+      "texte": "Perte de communication avec le calculateur des freins ABS",
+      "grave": false
+    }
+  },
+  "familles": {
+    "P00": "défaut lié au calage ou à la commande d'air et de carburant",
+    "P01": "défaut lié à la mesure de l'air ou du carburant",
+    "P02": "défaut lié à l'injection ou à l'alimentation en carburant",
+    "P03": "défaut lié à l'allumage",
+    "P04": "défaut lié à la dépollution",
+    "P05": "défaut lié à la vitesse, au ralenti ou aux circuits auxiliaires",
+    "P06": "défaut lié au calculateur moteur",
+    "P07": "défaut lié à la boîte de vitesses",
+    "P08": "défaut lié à la boîte de vitesses",
+    "P09": "défaut lié à la boîte de vitesses",
+    "P1": "défaut moteur propre au constructeur",
+    "P2": "défaut moteur",
+    "P3": "défaut moteur",
+    "C": "défaut du châssis : freins, direction ou suspension",
+    "B": "défaut de carrosserie : airbags, climatisation ou confort",
+    "U": "défaut de communication entre calculateurs"
+  }
+}
