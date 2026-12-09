@@ -20,6 +20,7 @@ dependencies {
     api(project(":core:nlu"))
     implementation(project(":feature:greeting"))
     implementation(project(":feature:speed"))
+    api(project(":feature:followup"))
     implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }

@@ -6,7 +6,21 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** Ce que le conducteur demande à Vera. */
-enum class Intent { TIME, DATE, SPEED, PROFILE, REPEAT, STOP, HELP, GREETING, THANKS, UNKNOWN }
+enum class Intent {
+    TIME,
+    DATE,
+    SPEED,
+    PROFILE,
+    FOLLOW_UP,
+    ODOMETER,
+    MAINTENANCE_DONE,
+    REPEAT,
+    STOP,
+    HELP,
+    GREETING,
+    THANKS,
+    UNKNOWN,
+}
 
 /** Résultat de la compréhension : l'intention, son argument éventuel (ex. « ville ») et le texte entendu. */
 data class Command(val intent: Intent, val argument: String? = null, val heard: String)

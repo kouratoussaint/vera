@@ -1,7 +1,11 @@
 package com.fasosoft.vera.feature.assistant
 
+import com.fasosoft.vera.feature.followup.FollowUp
+import com.fasosoft.vera.feature.followup.FollowUpCatalog
+import com.fasosoft.vera.feature.followup.Odometer
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import java.time.LocalDate
 import java.time.LocalDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -62,5 +66,24 @@ class AssistantTest {
         assertEquals("Avec plaisir.", reply("merci").text)
         assertEquals(true, reply("aide").text?.startsWith("Tu peux me demander l'heure"))
         assertEquals("Je n'ai pas compris. Dis « aide » pour connaître mes commandes.", reply("chante").text)
+    }
+
+    @Test
+    fun `suivi de la voiture`() {
+        val catalog = FollowUpCatalog.loadFrench()
+        val today = LocalDate.of(2026, 12, 9)
+        val followUp = FollowUp(
+            odometer = Odometer(45_000, today),
+            tasks = catalog.defaultTasks().map { if (it.id == "vidange") it.copy(lastKm = 40_300) else it },
+            deadlines = catalog.defaultDeadlines(),
+        )
+        val ctx = context.copy(followUp = followUp)
+        assertEquals("La vidange est à faire dans 300 kilomètres.", reply("Vera, prochain entretien", ctx).text)
+        assertEquals("Le compteur est à environ 45000 kilomètres.", reply("quel est le kilométrage", ctx).text)
+        val done = reply("vidange faite", ctx)
+        assertEquals("C'est noté pour la vidange, à 45000 kilomètres.", done.text)
+        assertEquals(AssistantReply.Action.RecordMaintenance("vidange", 45_000, today), done.action)
+        val unknown = reply("vidange faite", context)
+        assertEquals(AssistantReply.Action.None, unknown.action)
     }
 }

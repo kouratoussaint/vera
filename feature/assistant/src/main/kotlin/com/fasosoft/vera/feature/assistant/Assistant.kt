@@ -1,11 +1,15 @@
 package com.fasosoft.vera.feature.assistant
 
+import com.fasosoft.vera.core.nlu.Command
 import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.core.nlu.IntentMatcher
+import com.fasosoft.vera.feature.followup.FollowUp
+import com.fasosoft.vera.feature.followup.FollowUpSpeech
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -17,6 +21,7 @@ data class AssistantContext(
     val speedKmh: Int?,
     val speedSettings: SpeedSettings,
     val lastSpoken: String?,
+    val followUp: FollowUp = FollowUp(),
 )
 
 /** Réponse de Vera : une phrase à dire (ou aucune) et une action éventuelle à exécuter. */
@@ -29,6 +34,9 @@ data class AssistantReply(val text: String?, val action: Action = Action.None) {
 
         /** Activer un profil de vitesse ; [text] confirme la nouvelle limite. */
         data class SetSpeedProfile(val profileId: String) : Action
+
+        /** Noter un entretien fait le [date], au kilométrage estimé [km] s'il est connu. */
+        data class RecordMaintenance(val taskId: String, val km: Int?, val date: LocalDate) : Action
     }
 }
 
@@ -41,6 +49,7 @@ class Assistant(
     private val phrases: AssistantPhrases,
     private val greetings: GreetingBuilder,
     private val speedPhrases: SpeedPhrases,
+    private val followUp: FollowUpSpeech,
 ) {
     fun respond(heard: String, context: AssistantContext): AssistantReply {
         val command = matcher.match(heard)
@@ -49,6 +58,7 @@ class Assistant(
             Intent.DATE -> say(phrases.date.replace("{date}", greetings.dateWords(context.now.toLocalDate())))
             Intent.SPEED -> say(speedText(context))
             Intent.PROFILE -> profile(command.argument, context.speedSettings)
+            Intent.FOLLOW_UP, Intent.ODOMETER, Intent.MAINTENANCE_DONE -> followUpReply(command, context)
             Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
             Intent.HELP -> say(phrases.aide)
@@ -73,6 +83,20 @@ class Assistant(
         return AssistantReply(speedPhrases.profileChanged(target), AssistantReply.Action.SetSpeedProfile(target.id))
     }
 
+    /** F08, F09 : suivi de la voiture. */
+    private fun followUpReply(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
+        Intent.FOLLOW_UP -> say(followUp.summary(context.followUp, context.now.toLocalDate()))
+        Intent.ODOMETER -> say(followUp.odometer(context.followUp.odometer))
+        else -> maintenanceDone(command.argument, context)
+    }
+
+    private fun maintenanceDone(taskId: String?, context: AssistantContext): AssistantReply {
+        val task = taskId?.let(context.followUp::task) ?: return say(phrases.inconnu)
+        val km = context.followUp.odometer.estimateKm
+        val date = context.now.toLocalDate()
+        return AssistantReply(followUp.done(task, km), AssistantReply.Action.RecordMaintenance(task.id, km, date))
+    }
+
     companion object {
         /** Assemble l'assistant français avec toutes ses phrases. */
         fun french() = Assistant(
@@ -80,6 +104,7 @@ class Assistant(
             AssistantPhrases.loadFrench(),
             GreetingBuilder(GreetingPhrases.loadFrench()),
             SpeedPhrases.loadFrench(),
+            FollowUpSpeech.french(),
         )
     }
 }
