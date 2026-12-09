@@ -16,7 +16,8 @@ class ObdClient(private val elm: (String) -> String) {
      * Renvoie `true` si la voiture répond (moteur ou contact mis).
      */
     fun initialize(): Boolean {
-        setup.forEach { elm(it) }
+        // Les réponses aux réglages ne servent pas : seule compte celle de 0100
+        setup.forEach { command -> elm(command).let { } }
         return ElmResponse.payload(elm("0100"), "4100") != null
     }
 

@@ -1,6 +1,7 @@
 package com.fasosoft.vera.data
 
 import android.content.Context
+import androidx.core.content.edit
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 
@@ -12,7 +13,7 @@ class SpeedSettingsStore(context: Context) {
         SpeedSettings.fromJsonOrNull(prefs.getString(KEY, null)) ?: SpeedSettings.defaults(phrases)
 
     fun save(settings: SpeedSettings) {
-        prefs.edit().putString(KEY, settings.toJson()).apply()
+        prefs.edit { putString(KEY, settings.toJson()) }
     }
 
     private companion object {

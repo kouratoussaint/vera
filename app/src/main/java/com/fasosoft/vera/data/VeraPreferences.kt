@@ -1,6 +1,7 @@
 package com.fasosoft.vera.data
 
 import android.content.Context
+import androidx.core.content.edit
 import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import com.fasosoft.vera.ui.VeraTheme
@@ -12,44 +13,44 @@ class VeraPreferences(context: Context) {
 
     var firstName: String
         get() = prefs.getString(KEY_FIRST_NAME, "").orEmpty()
-        set(value) = prefs.edit().putString(KEY_FIRST_NAME, value.trim()).apply()
+        set(value) = prefs.edit { putString(KEY_FIRST_NAME, value.trim()) }
 
     /** Mot de réveil « Vera » : désactivé par défaut, le micro n'écoute qu'après accord du conducteur. */
     var wakeWordEnabled: Boolean
         get() = prefs.getBoolean(KEY_WAKE_WORD, false)
-        set(value) = prefs.edit().putBoolean(KEY_WAKE_WORD, value).apply()
+        set(value) = prefs.edit { putBoolean(KEY_WAKE_WORD, value) }
 
     /** Sensibilité du mot de réveil, réglée depuis l'écran « Son de Vera ». */
     var wakeSensitivity: WakeSensitivity
         get() = WakeSensitivity.fromName(prefs.getString(KEY_WAKE_SENSITIVITY, null))
-        set(value) = prefs.edit().putString(KEY_WAKE_SENSITIVITY, value.name).apply()
+        set(value) = prefs.edit { putString(KEY_WAKE_SENSITIVITY, value.name) }
 
     /** Canal audio choisi par le conducteur depuis l'écran « Son de Vera ». */
     var audioChannel: AudioChannel
         get() = AudioChannel.fromName(prefs.getString(KEY_AUDIO_CHANNEL, null))
-        set(value) = prefs.edit().putString(KEY_AUDIO_CHANNEL, value.name).apply()
+        set(value) = prefs.edit { putString(KEY_AUDIO_CHANNEL, value.name) }
 
     /** Apparence choisie depuis l'écran « Apparence » ; Aurore par défaut. */
     var theme: VeraTheme
         get() = VeraTheme.fromName(prefs.getString(KEY_THEME, null))
-        set(value) = prefs.edit().putString(KEY_THEME, value.name).apply()
+        set(value) = prefs.edit { putString(KEY_THEME, value.name) }
 
     /** Lecture OBD-II activée, et boîtier ELM327 choisi (adresse et nom Bluetooth). */
     var obdEnabled: Boolean
         get() = prefs.getBoolean(KEY_OBD_ENABLED, false)
-        set(value) = prefs.edit().putBoolean(KEY_OBD_ENABLED, value).apply()
+        set(value) = prefs.edit { putBoolean(KEY_OBD_ENABLED, value) }
 
     var obdAddress: String?
         get() = prefs.getString(KEY_OBD_ADDRESS, null)
-        set(value) = prefs.edit().putString(KEY_OBD_ADDRESS, value).apply()
+        set(value) = prefs.edit { putString(KEY_OBD_ADDRESS, value) }
 
     var obdName: String?
         get() = prefs.getString(KEY_OBD_NAME, null)
-        set(value) = prefs.edit().putString(KEY_OBD_NAME, value).apply()
+        set(value) = prefs.edit { putString(KEY_OBD_NAME, value) }
 
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
-        set(value) = prefs.edit().putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER).apply()
+        set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
 
     private companion object {
         const val FILE = "vera"
