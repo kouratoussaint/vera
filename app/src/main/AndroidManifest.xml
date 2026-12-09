@@ -21,6 +21,13 @@
         android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+    <!-- Mise à jour par clé USB (v1.0) : installation confirmée par le conducteur ;
+         lecture des clés seulement jusqu'à Android 9, pour signaler une mise à jour trouvée -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
     <!-- Alerte de vitesse (F13) : GPS de l'appareil, sans internet -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -87,6 +94,33 @@
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".support.DiagnosticActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".support.UpdateActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <receiver
+            android:name=".support.UpdateResultReceiver"
+            android:exported="false" />
+
+        <!-- Clé USB ou carte SD branchée -->
+        <receiver
+            android:name=".support.UsbMountReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_MOUNTED" />
+                <data android:scheme="file" />
+            </intent-filter>
+        </receiver>
 
         <activity
             android:name=".audio.AudioSettingsActivity"

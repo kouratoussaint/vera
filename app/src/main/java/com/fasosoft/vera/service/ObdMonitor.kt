@@ -2,6 +2,7 @@ package com.fasosoft.vera.service
 
 import android.content.Context
 import android.os.SystemClock
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.feature.obd.CoolantMonitor
 import com.fasosoft.vera.feature.obd.EngineReadings
@@ -9,6 +10,7 @@ import com.fasosoft.vera.feature.obd.ObdClient
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.obd.BluetoothAccess
 import com.fasosoft.vera.obd.ElmLink
+import com.fasosoft.vera.support.DiagnosticLog
 import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -70,8 +72,9 @@ class ObdMonitor(
             if (link != null) {
                 try {
                     session(ObdClient(link::send))
-                } catch (_: IOException) {
+                } catch (error: IOException) {
                     // Liaison perdue : on réessaie plus loin
+                    DiagnosticLog.warn(Area.OBD, "Liaison perdue : ${error.message}")
                 } finally {
                     link.close()
                 }
@@ -82,7 +85,10 @@ class ObdMonitor(
     }
 
     private suspend fun session(client: ObdClient) {
-        if (!client.initialize()) return
+        if (!client.initialize()) {
+            DiagnosticLog.warn(Area.OBD, "Boîtier connecté, la voiture ne répond pas à 0100")
+            return
+        }
         VeraState.updateObd { ObdUiState(ObdStatus.CONNECTED) }
         readCodes(client)
         var lastCodesAt = SystemClock.elapsedRealtime()

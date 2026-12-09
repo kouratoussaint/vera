@@ -94,6 +94,7 @@ kotlin {
 dependencies {
     implementation(project(":core:nlu"))
     implementation(project(":core:voice"))
+    implementation(project(":core:support"))
     implementation(project(":feature:greeting"))
     implementation(project(":feature:speed"))
     implementation(project(":feature:assistant"))

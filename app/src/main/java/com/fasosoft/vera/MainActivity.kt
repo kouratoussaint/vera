@@ -30,6 +30,8 @@ import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
+import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.UpdateActivity
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.ThemeSettingsActivity
@@ -69,6 +71,8 @@ class MainActivity : VeraActivity() {
         binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
         binding.themeButton.text = getString(R.string.theme_card_button, getString(preferences.theme.label))
         binding.themeButton.setOnClickListener { startActivity(Intent(this, ThemeSettingsActivity::class.java)) }
+        binding.diagnosticButton.setOnClickListener { startActivity(Intent(this, DiagnosticActivity::class.java)) }
+        binding.updateButton.setOnClickListener { startActivity(Intent(this, UpdateActivity::class.java)) }
         binding.speedProfile.setOnClickListener { nextProfile() }
         binding.alert.alertChangeProfile.setOnClickListener { nextProfile() }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)

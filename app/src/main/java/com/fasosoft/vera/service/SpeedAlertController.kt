@@ -1,10 +1,12 @@
 package com.fasosoft.vera.service
 
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.feature.speed.SpeedAlertMonitor
 import com.fasosoft.vera.feature.speed.SpeedEstimator
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.support.DiagnosticLog
 import kotlin.math.roundToInt
 
 /**
@@ -21,6 +23,7 @@ class SpeedAlertController(private val speech: SpeechOutput, private val setting
         val kmh = estimator.estimate(latitude, longitude, elapsedMillis, reportedMetersPerSecond) ?: return
         val event = monitor.onSpeed(kmh, elapsedMillis, settings())
         if (event is SpeedAlertMonitor.Event.Alert) {
+            if (event.first) DiagnosticLog.info(Area.VITESSE, "Alerte : ${event.speedKmh} pour ${event.limitKmh}")
             speech.speak(phrases.alert(event.speedKmh, event.limitKmh), SpeechOutput.Priority.URGENT)
         }
         VeraState.updateSpeed(LiveSpeed(GpsStatus.OK, kmh.roundToInt(), monitor.isAlerting))

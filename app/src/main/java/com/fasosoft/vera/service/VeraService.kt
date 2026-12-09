@@ -12,6 +12,7 @@ import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.R
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.core.voice.VoiceStatus
@@ -29,6 +30,7 @@ import com.fasosoft.vera.feature.greeting.GreetingPolicy
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.support.DiagnosticLog
 import java.time.Instant
 import java.time.LocalDateTime
 import kotlinx.coroutines.CoroutineScope
@@ -83,8 +85,8 @@ class VeraService : Service() {
         goForeground()
         tts = AndroidTtsSpeechOutput(this) { status ->
             voiceStatus = status
-            VeraState.updateVoice(status)
             VeraState.updateVoiceEngine(tts.engineName)
+            VeraState.updateVoice(status)
             VeraNotifications.update(this, status)
         }
         voice = RememberingSpeech(tts)
@@ -164,6 +166,12 @@ class VeraService : Service() {
             val snapshot = VeraState.followUp.snapshot.filterNotNull().first()
             val reminders = followUpSpeech.reminders(snapshot.followUp, now.toLocalDate(), snapshot.remindedOn)
             voice.speak(listOfNotNull(greeting, reminders.text).joinToString(" "))
+            if (reminders.ids.isNotEmpty()) {
+                DiagnosticLog.info(
+                    Area.SUIVI,
+                    "Rappels dits : ${reminders.ids.joinToString()}",
+                )
+            }
             VeraState.followUp.markReminded(reminders.ids, now.toLocalDate())
         }
     }

@@ -112,6 +112,7 @@ object VeraState {
 
     /** Change le canal de la voix, l'enregistre et prévient le service. */
     fun updateAudioChannel(value: AudioChannel) {
+        StateLog.audioChannel(value)
         preferences.audioChannel = value
         channel.value = value
     }
@@ -123,7 +124,11 @@ object VeraState {
 
     @Synchronized
     internal fun updateObd(transform: (ObdUiState) -> ObdUiState) {
-        obdState.value = transform(obdState.value)
+        val before = obdState.value
+        val after = transform(before)
+        obdState.value = after
+        if (after.status != before.status) StateLog.obdStatus(after.status)
+        if (after.snapshot.codes != before.snapshot.codes) StateLog.obdCodes(after.snapshot.codes)
     }
 
     internal fun updateVoiceEngine(value: String?) {
@@ -131,14 +136,17 @@ object VeraState {
     }
 
     internal fun updateVoice(status: VoiceStatus) {
+        if (status != voiceStatus.value) StateLog.voice(status, engine.value)
         voiceStatus.value = status
     }
 
     internal fun updateSpeed(value: LiveSpeed) {
+        if (value.gps != live.value.gps) StateLog.gps(value.gps)
         live.value = value
     }
 
     internal fun updateListening(value: ListeningState) {
+        if (value != listeningState.value) StateLog.listening(value)
         listeningState.value = value
     }
 
