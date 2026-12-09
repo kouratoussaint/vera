@@ -16,6 +16,12 @@
     <string name="voice_settings">Réglages de la voix</string>
     <string name="voice_install">Installer la voix française</string>
 
+    <!-- Mot de réveil -->
+    <string name="wake_word_switch">Mot de réveil « Vera »</string>
+    <string name="wake_word_listening">Micro actif : dis « Vera », attends le bip, puis ta demande.</string>
+    <string name="wake_word_paused">En pause pendant que Vera parle ou t\'écoute.</string>
+    <string name="wake_word_need_mic">Autorise le micro pour utiliser le mot de réveil.</string>
+
     <!-- Prénom -->
     <string name="first_name_title">Ton prénom</string>
     <string name="first_name_hint">Ex. : Awa</string>
@@ -32,7 +38,6 @@
     <string name="listening_nothing">Je n\'ai rien entendu.</string>
     <string name="listening_error">La reconnaissance vocale n\'a pas pu démarrer.</string>
     <string name="listening_need_mic">Vera a besoin du micro pour t\'écouter.</string>
-    <string name="listening_allow_mic">Autoriser le micro</string>
     <string name="listening_retry">Réessayer</string>
     <string name="listening_cancel">Annuler</string>
 

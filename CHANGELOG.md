@@ -4,6 +4,20 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.4.0] — Réveil
+
+### Ajouté
+
+- Mot de réveil « Vera » (F07) : dis « Vera », attends le bip, puis ta demande. Interrupteur sur l'accueil, désactivé par défaut, avec un indicateur quand le micro écoute.
+- Repérage du mot par Vosk avec une grammaire réduite à « vera » et des mots qui sonnent pareil (« verra », « verre »…) pour éviter les faux réveils, et une confiance minimale de 0,6.
+- L'écoute du mot de réveil se coupe pendant que Vera parle ou écoute une commande, et reprend toute seule ; aucun son n'est enregistré.
+- Tests du repérage et de la règle d'écoute.
+
+### Changé
+
+- Le micro appartient désormais au service : l'écran « Vera écoute » affiche l'écoute menée par le service, quelle que soit la façon dont elle a été lancée.
+- Sur Android 11 et plus, le mot de réveil fonctionne après une première ouverture de l'appli (règle d'Android sur le micro en arrière-plan) ; le service passe en type « micro » quand il est activé.
+
 ## [0.3.0] — Écoute
 
 ### Ajouté
