@@ -13,6 +13,9 @@ import androidx.core.content.ContextCompat
 import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.feature.assistant.Assistant
+import com.fasosoft.vera.feature.assistant.AssistantContext
+import com.fasosoft.vera.feature.assistant.AssistantReply
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.greeting.GreetingPolicy
@@ -30,15 +33,18 @@ import kotlinx.coroutines.launch
  *
  * - F01 à F03 : salue au démarrage de l'appareil et au réveil de l'écran, selon [GreetingPolicy].
  * - F13 : suit la vitesse GPS et dit l'alerte de dépassement ([SpeedAlertController]).
+ * - F05 : exécute les commandes vocales reconnues par l'écran d'écoute ([Assistant]).
  */
 class VeraService : Service() {
     private lateinit var preferences: VeraPreferences
-    private lateinit var speech: AndroidTtsSpeechOutput
+    private lateinit var tts: AndroidTtsSpeechOutput
+    private lateinit var voice: RememberingSpeech
     private lateinit var gps: GpsSpeedSource
     private lateinit var speedAlerts: SpeedAlertController
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val policy = GreetingPolicy()
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
+    private val assistant by lazy { Assistant.french() }
     private var voiceStatus = VoiceStatus.STARTING
 
     private val screenOnReceiver = object : BroadcastReceiver() {
@@ -52,12 +58,13 @@ class VeraService : Service() {
         preferences = VeraPreferences(this)
         VeraNotifications.createChannel(this)
         goForeground()
-        speech = AndroidTtsSpeechOutput(this) { status ->
+        tts = AndroidTtsSpeechOutput(this) { status ->
             voiceStatus = status
             VeraState.updateVoice(status)
             VeraNotifications.update(this, status)
         }
-        speedAlerts = SpeedAlertController(speech) { VeraState.speedSettings.value }
+        voice = RememberingSpeech(tts)
+        speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
         gps = GpsSpeedSource(this, speedAlerts)
         ContextCompat.registerReceiver(
             this,
@@ -78,7 +85,12 @@ class VeraService : Service() {
         // Une autorisation de localisation a pu être accordée depuis le dernier démarrage
         goForeground()
         speedAlerts.onGpsStarted(gps.start(), gps.isProviderEnabled())
-        if (intent?.action == ACTION_GREET_NOW) greet() else greetIfDue()
+        when (intent?.action) {
+            ACTION_GREET_NOW -> greet()
+            ACTION_COMMAND -> intent.getStringExtra(EXTRA_TEXT)?.let(::handleCommand)
+            ACTION_STOP_SPEAKING -> voice.stop()
+            else -> greetIfDue()
+        }
         return START_STICKY
     }
 
@@ -86,7 +98,7 @@ class VeraService : Service() {
         scope.cancel()
         gps.stop()
         unregisterReceiver(screenOnReceiver)
-        speech.shutdown()
+        tts.shutdown()
         super.onDestroy()
     }
 
@@ -98,7 +110,30 @@ class VeraService : Service() {
 
     private fun greet() {
         preferences.lastGreeting = Instant.now()
-        speech.speak(greetings.spoken(preferences.firstName, LocalDateTime.now()))
+        voice.speak(greetings.spoken(preferences.firstName, LocalDateTime.now()))
+    }
+
+    private fun handleCommand(heard: String) {
+        val settings = VeraState.speedSettings.value
+        val context = AssistantContext(
+            now = LocalDateTime.now(),
+            firstName = preferences.firstName,
+            speedKmh = VeraState.speed.value.speedKmh,
+            speedSettings = settings,
+            lastSpoken = voice.lastSpoken,
+        )
+        val reply = assistant.respond(heard, context)
+        when (val action = reply.action) {
+            AssistantReply.Action.Stop -> voice.stop()
+            // Un nouveau profil est confirmé à voix haute par SpeedAlertController
+            is AssistantReply.Action.SetSpeedProfile ->
+                if (settings.activeProfileId != action.profileId) {
+                    VeraState.updateSpeedSettings { it.withActiveProfile(action.profileId) }
+                } else {
+                    reply.text?.let(voice::speak)
+                }
+            AssistantReply.Action.None -> reply.text?.let(voice::speak)
+        }
     }
 
     private fun goForeground() {
@@ -114,11 +149,26 @@ class VeraService : Service() {
 
     companion object {
         private const val ACTION_GREET_NOW = "com.fasosoft.vera.action.GREET_NOW"
+        private const val ACTION_COMMAND = "com.fasosoft.vera.action.COMMAND"
+        private const val ACTION_STOP_SPEAKING = "com.fasosoft.vera.action.STOP_SPEAKING"
+        private const val EXTRA_TEXT = "text"
 
         /** Démarre (ou relance) le service ; avec [greetNow], Vera salue tout de suite. */
         fun start(context: Context, greetNow: Boolean = false) {
             val intent = Intent(context, VeraService::class.java)
             if (greetNow) intent.action = ACTION_GREET_NOW
+            ContextCompat.startForegroundService(context, intent)
+        }
+
+        /** Transmet une phrase reconnue ; Vera répond à voix haute. */
+        fun handleCommand(context: Context, heard: String) {
+            val intent = Intent(context, VeraService::class.java).setAction(ACTION_COMMAND).putExtra(EXTRA_TEXT, heard)
+            ContextCompat.startForegroundService(context, intent)
+        }
+
+        /** Coupe la parole de Vera, par exemple avant d'écouter le conducteur. */
+        fun stopSpeaking(context: Context) {
+            val intent = Intent(context, VeraService::class.java).setAction(ACTION_STOP_SPEAKING)
             ContextCompat.startForegroundService(context, intent)
         }
     }

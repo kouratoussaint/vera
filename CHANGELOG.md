@@ -4,6 +4,22 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.3.0] — Écoute
+
+### Ajouté
+
+- Reconnaissance vocale française hors ligne avec Vosk et le petit modèle `vosk-model-small-fr-0.22` (Apache 2.0), restreinte aux formulations connues (F04).
+- Commandes : heure, date, vitesse, « mode ville / route / autoroute », répète, tais-toi, aide, bonjour, merci (F05). Formulations dans `core/nlu/src/main/resources/nlu/intents_fr.json`, réponses dans `feature/assistant/src/main/resources/assistant/phrases_fr.json`.
+- Écran « Vera écoute » : bip, anneau qui pulse, texte entendu en direct, réessayer, annuler. La musique est mise en pause pendant l'écoute.
+- Activation par le bouton « Parler à Vera », par la commande au volant (touches voix ou recherche) et par le bouton d'assistant de l'appareil (F06).
+- Module `feature:assistant` et banc de 50 phrases test dans `core:nlu`.
+- Le modèle vocal est téléchargé à la compilation, vérifié par SHA-256, jamais versionné ; la CI le garde en cache.
+
+### Changé
+
+- Le bouton principal de l'accueil devient « Parler à Vera ».
+- APK limité aux processeurs ARM (armeabi-v7a, arm64-v8a).
+
 ## [0.2.0] — Vitesse
 
 ### Ajouté

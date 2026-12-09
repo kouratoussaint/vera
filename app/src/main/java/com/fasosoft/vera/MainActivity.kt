@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
+import android.view.KeyEvent
 import android.view.View
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -22,6 +23,8 @@ import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.LiveSpeed
 import com.fasosoft.vera.service.LocationPermissions
@@ -56,7 +59,7 @@ class MainActivity : ComponentActivity() {
 
         binding.firstName.setText(preferences.firstName)
         binding.saveFirstName.setOnClickListener { saveFirstName() }
-        binding.greetNow.setOnClickListener { VeraService.start(this, greetNow = true) }
+        binding.talk.setOnClickListener { ListeningActivity.open(this) }
         binding.speedProfile.setOnClickListener { nextProfile() }
         binding.alert.alertChangeProfile.setOnClickListener { nextProfile() }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
@@ -65,6 +68,14 @@ class MainActivity : ComponentActivity() {
         if (!LocationPermissions.hasPrecise(this)) locationPermission.launch(LocationPermissions.FOREGROUND)
         VeraService.start(this)
         observeState()
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (VoiceKeys.isVoiceKey(keyCode)) {
+            ListeningActivity.open(this)
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
     }
 
     override fun onResume() {

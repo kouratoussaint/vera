@@ -245,12 +245,17 @@
                 </LinearLayout>
 
                 <Button
-                    android:id="@+id/greetNow"
+                    android:id="@+id/talk"
                     style="@style/Widget.Vera.Button.Primary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="@string/greet_now" />
+                    android:drawableStart="@drawable/ic_mic"
+                    android:drawablePadding="16dp"
+                    android:drawableTint="@color/vera_navy"
+                    android:paddingStart="40dp"
+                    android:paddingEnd="40dp"
+                    android:text="@string/talk" />
 
                 <TextView
                     android:id="@+id/version"

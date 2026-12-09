@@ -14,7 +14,7 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
 
-> **Statut : v0.2, vitesse.** Vera démarre avec l'appareil, salue le conducteur à voix haute selon l'heure et l'alerte quand il dépasse la vitesse du profil choisi (Ville, Route, Autoroute).
+> **Statut : v0.3, écoute.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi et répond à la voix : heure, date, vitesse, changement de profil, aide.
 
 ## Feuille de route
 
@@ -49,6 +49,8 @@ Vera parle avec le moteur de synthèse vocale de l'appareil : installe une voix 
 
 Pour tester l'alerte de vitesse sans rouler : installe une application de position fictive, choisis-la dans Options pour les développeurs › Sélectionner une application de position fictive, puis simule un trajet. Si l'appli ne fournit pas de vitesse, Vera la calcule à partir des positions.
 
+La première compilation télécharge le modèle vocal français (42 Mo) dans `models/` et vérifie son empreinte ; les suivantes le réutilisent. L'APK ne contient que les versions ARM de la reconnaissance vocale : utilise un vrai téléphone plutôt qu'un émulateur x86.
+
 Avant chaque pull request, lance les mêmes vérifications que la CI :
 
 ```bash
@@ -66,6 +68,8 @@ vera/
 ├── core/voice/     voix : synthèse, reconnaissance, mot de réveil
 ├── feature/greeting/ salutation selon l'heure (Kotlin pur, testé)
 ├── feature/speed/  alerte de vitesse : profils, règle de déclenchement (Kotlin pur, testé)
+├── feature/assistant/ réponses aux commandes vocales (Kotlin pur, testé)
+├── models/         modèle vocal téléchargé à la compilation (ignoré par Git)
 ├── config/detekt/  règles d'analyse statique
 └── docs/           cahier des charges, décisions (adr/), identité visuelle (brand/)
 ```

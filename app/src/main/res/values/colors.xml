@@ -7,6 +7,8 @@
     <color name="vera_outline">#3A4350</color>
     <color name="vera_cyan">#22D3EE</color>
     <color name="vera_cyan_soft">#2422D3EE</color>
+    <color name="vera_cyan_faint">#0D22D3EE</color>
+    <color name="vera_cyan_ring">#5922D3EE</color>
     <color name="vera_text">#E6EDF3</color>
     <color name="vera_text_secondary">#9AA4B2</color>
     <color name="vera_amber">#F5B301</color>
