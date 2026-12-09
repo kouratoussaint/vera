@@ -3,6 +3,7 @@
 # Usage : scripts/verifier-signature.sh chemin/vers/app.apk
 # L'empreinte attendue (SHA-256 du certificat, publique) est dans gradle.properties : vera.signingCertSha256.
 set -euo pipefail
+trap 'echo "Erreur inattendue à la ligne $LINENO de verifier-signature.sh" >&2' ERR
 
 APK="${1:?Usage : $0 chemin/vers/app.apk}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,13 +18,24 @@ normalize() { tr -d ': \r\n' | tr '[:upper:]' '[:lower:]'; }
 EXPECTED="$(grep '^vera.signingCertSha256=' "$ROOT/gradle.properties" | cut -d= -f2- | normalize)"
 [ -n "$EXPECTED" ] || { echo "vera.signingCertSha256 absent de gradle.properties."; exit 1; }
 
-OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK")" || { echo "Signature invalide : $APK"; exit 1; }
-SIGNERS="$(grep -c '^Signer #[0-9]* certificate SHA-256 digest' <<<"$OUTPUT" || true)"
-ACTUAL="$(grep -m1 '^Signer #1 certificate SHA-256 digest' <<<"$OUTPUT" | cut -d: -f2- | normalize)"
-V2="$(grep -c 'Verified using v2 scheme (APK Signature Scheme v2): true' <<<"$OUTPUT" || true)"
+OUTPUT="$("$APKSIGNER" verify --verbose --print-certs "$APK" 2>&1)" || {
+  echo "Signature invalide : $APK"
+  echo "$OUTPUT"
+  exit 1
+}
+# Une ligne « … certificate SHA-256 digest: <hex> » par signataire ; le libellé varie selon apksigner
+# (« Signer #1 », « Signer (minSdkVersion=…) »), d'où une recherche large.
+DIGESTS="$(grep -E 'certificate SHA-256 digest:' <<<"$OUTPUT" | sed 's/.*digest: *//' | tr -d ': \r' | tr '[:upper:]' '[:lower:]' | sort -u || true)"
+SIGNERS="$(grep -c . <<<"$DIGESTS" || true)"
+ACTUAL="$(head -1 <<<"$DIGESTS")"
+MODERN="$(grep -cE 'Verified using v(2|3|3\.1|4) scheme.*: true' <<<"$OUTPUT" || true)"
 
-[ "$SIGNERS" = "1" ] || { echo "Un seul signataire attendu, trouvé : $SIGNERS."; exit 1; }
-[ "$V2" = "1" ] || { echo "Signature v2 absente : Android 8.1 et plus la demandent."; exit 1; }
+if [ "$SIGNERS" != "1" ]; then
+  echo "Un seul certificat de signature attendu, trouvé : $SIGNERS."
+  echo "$OUTPUT"
+  exit 1
+fi
+[ "$MODERN" -ge 1 ] || { echo "Signature v2 ou plus récente absente : Android 8.1 la demande."; echo "$OUTPUT"; exit 1; }
 if [ "$ACTUAL" != "$EXPECTED" ]; then
   echo "Mauvaise clé de signature."
   echo "  attendue : $EXPECTED"
