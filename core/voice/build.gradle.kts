@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.kouratoussaint.vera.core.voice"
+    namespace = "com.fasosoft.vera.core.voice"
     compileSdk = 34
 
     defaultConfig {

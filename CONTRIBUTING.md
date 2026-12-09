@@ -42,7 +42,7 @@ Ces vérifications tournent dans la CI et bloquent la fusion en cas d'erreur. La
 
 - **Formatage** : ktlint (style Android Studio, lignes de 120 caractères). `./gradlew ktlintFormat` corrige l'essentiel.
 - **Analyse statique** : detekt (`config/detekt/detekt.yml`) et Android Lint.
-- **Tests** : tests unitaires obligatoires pour les intentions, la salutation et les calculs. Couverture minimale de 70 % sur `core:nlu`.
+- **Tests** : tests unitaires obligatoires pour les intentions, la salutation et les calculs. Couverture minimale de 70 % sur `core:nlu` et les modules `feature:*` en Kotlin pur.
 - **Documentation** : KDoc sur les classes publiques ; une fiche dans `docs/adr/` pour chaque décision d'architecture importante.
 
 ## Tester sur un appareil

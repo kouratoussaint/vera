@@ -3,10 +3,11 @@
 <resources>
     <color name="vera_navy">#0E1116</color>
     <color name="vera_surface">#1A1F27</color>
+    <color name="vera_outline">#3A4350</color>
     <color name="vera_cyan">#22D3EE</color>
-    <color name="vera_cyan_dark">#0891B2</color>
     <color name="vera_text">#E6EDF3</color>
     <color name="vera_text_secondary">#9AA4B2</color>
     <color name="vera_amber">#F5B301</color>
-    <color name="vera_red">#EF4444</color>
+    <color name="vera_ripple_dark">#330E1116</color>
+    <color name="vera_ripple_light">#33E6EDF3</color>
 </resources>

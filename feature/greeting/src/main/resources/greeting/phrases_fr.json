@@ -1,0 +1,23 @@
+{
+  "titre": "{salutation}{prenom}",
+  "modele": "{salutation}{prenom}. Nous sommes {date}, il est {heure}. {conseil}",
+  "salutations": {
+    "MORNING": "Bonjour",
+    "AFTERNOON": "Bon après-midi",
+    "EVENING": "Bonsoir",
+    "NIGHT": "Bonsoir"
+  },
+  "conseils": {
+    "MORNING": "Je te souhaite une bonne route ce matin.",
+    "AFTERNOON": "Bonne route, et pense à bien t'hydrater.",
+    "EVENING": "Bonne route ce soir, reste prudent.",
+    "NIGHT": "Il est tard. Roule doucement et reste bien vigilant."
+  },
+  "heures": {
+    "minuit": "minuit",
+    "midi": "midi",
+    "une": "une heure",
+    "pluriel": "{h} heures"
+  },
+  "premierDuMois": "1er"
+}
