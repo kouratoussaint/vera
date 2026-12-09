@@ -18,6 +18,8 @@ import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.Assistant
 import com.fasosoft.vera.feature.assistant.AssistantContext
 import com.fasosoft.vera.feature.assistant.AssistantReply
+import com.fasosoft.vera.feature.followup.FollowUp
+import com.fasosoft.vera.feature.followup.FollowUpSpeech
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.greeting.GreetingPolicy
@@ -29,6 +31,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -37,6 +41,7 @@ import kotlinx.coroutines.launch
  * - F01 à F03 : salue au démarrage de l'appareil et au réveil de l'écran, selon [GreetingPolicy].
  * - F13 : suit la vitesse GPS et dit l'alerte de dépassement ([SpeedAlertController]).
  * - F04 à F07 : écoute le mot de réveil et les commandes ([VoiceSession]) et y répond ([Assistant]).
+ * - F08, F09 : fait avancer le compteur estimé ([OdometerTracker]) et rappelle entretiens et échéances.
  */
 class VeraService : Service() {
     private lateinit var preferences: VeraPreferences
@@ -50,6 +55,7 @@ class VeraService : Service() {
     private val policy = GreetingPolicy()
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private val assistant by lazy { Assistant.french() }
+    private val followUpSpeech by lazy { FollowUpSpeech.french() }
     private var voiceStatus = VoiceStatus.STARTING
 
     /** Android 11 et plus : le micro n'est permis au service qu'après une ouverture de l'appli. */
@@ -77,7 +83,7 @@ class VeraService : Service() {
         tts.speakingListener = voiceSession::onSpeakingChanged
         cues = ListeningCues(this)
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
-        gps = GpsSpeedSource(this, speedAlerts)
+        gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, speedAlerts))
         ContextCompat.registerReceiver(
             this,
             screenOnReceiver,
@@ -121,6 +127,7 @@ class VeraService : Service() {
         scope.cancel()
         voiceSession.release()
         gps.stop()
+        VeraState.followUp.flush()
         unregisterReceiver(screenOnReceiver)
         tts.shutdown()
         super.onDestroy()
@@ -132,9 +139,17 @@ class VeraService : Service() {
         if (policy.shouldGreet(preferences.lastGreeting, Instant.now())) greet()
     }
 
+    /** Salutation, suivie des rappels d'entretien et d'échéances du jour (au plus deux). */
     private fun greet() {
         preferences.lastGreeting = Instant.now()
-        voice.speak(greetings.spoken(preferences.firstName, LocalDateTime.now()))
+        val now = LocalDateTime.now()
+        val greeting = greetings.spoken(preferences.firstName, now)
+        scope.launch {
+            val snapshot = VeraState.followUp.snapshot.filterNotNull().first()
+            val reminders = followUpSpeech.reminders(snapshot.followUp, now.toLocalDate(), snapshot.remindedOn)
+            voice.speak(listOfNotNull(greeting, reminders.text).joinToString(" "))
+            VeraState.followUp.markReminded(reminders.ids, now.toLocalDate())
+        }
     }
 
     /** Bip puis phrase de test : le bip passe même si le moteur vocal est en panne. */
@@ -152,6 +167,7 @@ class VeraService : Service() {
             speedKmh = VeraState.speed.value.speedKmh,
             speedSettings = settings,
             lastSpoken = voice.lastSpoken,
+            followUp = VeraState.followUp.snapshot.value?.followUp ?: FollowUp(),
         )
         val reply = assistant.respond(heard, context)
         when (val action = reply.action) {
@@ -163,6 +179,10 @@ class VeraService : Service() {
                 } else {
                     reply.text?.let(voice::speak)
                 }
+            is AssistantReply.Action.RecordMaintenance -> {
+                VeraState.followUp.recordDone(action.taskId, action.km, action.date)
+                reply.text?.let(voice::speak)
+            }
             AssistantReply.Action.None -> reply.text?.let(voice::speak)
         }
     }

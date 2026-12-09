@@ -14,7 +14,7 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
 
-> **Statut : v0.4, réveil.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi et répond à la voix, au bouton ou au mot de réveil « Vera » : heure, date, vitesse, changement de profil, aide.
+> **Statut : v0.5, suivi.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi, rappelle les entretiens et les échéances, et répond à la voix, au bouton ou au mot de réveil « Vera » : heure, date, vitesse, kilométrage, prochain entretien, changement de profil, aide.
 
 ## Feuille de route
 
@@ -69,12 +69,13 @@ vera/
 ├── feature/greeting/ salutation selon l'heure (Kotlin pur, testé)
 ├── feature/speed/  alerte de vitesse : profils, règle de déclenchement (Kotlin pur, testé)
 ├── feature/assistant/ réponses aux commandes vocales (Kotlin pur, testé)
+├── feature/followup/ suivi : compteur, entretiens, échéances, rappels (Kotlin pur, testé)
 ├── models/         modèle vocal téléchargé à la compilation (ignoré par Git)
 ├── config/detekt/  règles d'analyse statique
 └── docs/           cahier des charges, décisions (adr/), identité visuelle (brand/)
 ```
 
-Les autres modules (`core:data`, `feature:maintenance`…) sont ajoutés quand leur version arrive.
+La base locale du suivi (Room) est dans `app/data/followup`, son schéma dans `app/schemas`. Les autres modules sont ajoutés quand leur version arrive.
 
 ## Contribuer
 
