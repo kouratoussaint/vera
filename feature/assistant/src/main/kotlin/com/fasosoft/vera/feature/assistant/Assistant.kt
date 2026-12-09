@@ -3,11 +3,14 @@ package com.fasosoft.vera.feature.assistant
 import com.fasosoft.vera.core.nlu.Command
 import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.core.nlu.IntentMatcher
+import com.fasosoft.vera.feature.assistant.trip.TalkSpeech
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpSpeech
 import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
+import com.fasosoft.vera.feature.obd.ObdSnapshot
+import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import java.time.LocalDate
@@ -23,7 +26,11 @@ data class AssistantContext(
     val speedSettings: SpeedSettings,
     val lastSpoken: String?,
     val followUp: FollowUp = FollowUp(),
+    val obd: ObdSnapshot = ObdSnapshot(),
 )
+
+/** Phrases du suivi de la voiture, du carburant, du moteur et des petites conversations. */
+data class CarSpeech(val followUp: FollowUpSpeech, val fuel: FuelSpeech, val engine: ObdSpeech, val talk: TalkSpeech)
 
 /** Réponse de Vera : une phrase à dire (ou aucune) et une action éventuelle à exécuter. */
 data class AssistantReply(val text: String?, val action: Action = Action.None) {
@@ -50,9 +57,13 @@ class Assistant(
     private val phrases: AssistantPhrases,
     private val greetings: GreetingBuilder,
     private val speedPhrases: SpeedPhrases,
-    private val followUp: FollowUpSpeech,
-    private val fuel: FuelSpeech,
+    private val car: CarSpeech,
 ) {
+    private val followUp get() = car.followUp
+    private val fuel get() = car.fuel
+    private val engine get() = car.engine
+    private val talk get() = car.talk
+
     fun respond(heard: String, context: AssistantContext): AssistantReply {
         val command = matcher.match(heard)
         return when (command.intent) {
@@ -61,6 +72,7 @@ class Assistant(
             Intent.SPEED -> say(speedText(context))
             Intent.PROFILE -> profile(command.argument, context.speedSettings)
             Intent.FOLLOW_UP, Intent.ODOMETER, Intent.MAINTENANCE_DONE, Intent.FUEL -> followUpReply(command, context)
+            Intent.OBD, Intent.SMALL_TALK -> say(companionText(command, context))
             Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
             Intent.HELP -> say(phrases.aide)
@@ -104,6 +116,19 @@ class Assistant(
         }
     }
 
+    /** F11 : moteur lu par le boîtier OBD ; F12 : petites conversations. */
+    private fun companionText(command: Command, context: AssistantContext): String {
+        val obd = context.obd
+        val readings = obd.readings
+        return when {
+            command.intent == Intent.SMALL_TALK ->
+                talk.smallTalk(command.argument, context.now.second) ?: phrases.inconnu
+            command.argument == "temperature" -> engine.temperature(readings?.coolantC, obd.connected)
+            command.argument == "batterie" -> engine.battery(readings?.voltage, readings?.rpm, obd.connected)
+            else -> engine.codes(obd.codes.takeIf { obd.connected }, obd.milOn)
+        }
+    }
+
     private fun maintenanceDone(taskId: String?, context: AssistantContext): AssistantReply {
         val task = taskId?.let(context.followUp::task) ?: return say(phrases.inconnu)
         val km = context.followUp.odometer.estimateKm
@@ -118,8 +143,7 @@ class Assistant(
             AssistantPhrases.loadFrench(),
             GreetingBuilder(GreetingPhrases.loadFrench()),
             SpeedPhrases.loadFrench(),
-            FollowUpSpeech.french(),
-            FuelSpeech.french(),
+            CarSpeech(FollowUpSpeech.french(), FuelSpeech.french(), ObdSpeech.french(), TalkSpeech.french()),
         )
     }
 }

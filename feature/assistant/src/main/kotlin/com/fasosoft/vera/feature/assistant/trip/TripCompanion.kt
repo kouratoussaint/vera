@@ -1,0 +1,77 @@
+package com.fasosoft.vera.feature.assistant.trip
+
+/**
+ * Compagnon de route (F12) : propose une pause après de longues heures de conduite et salue la
+ * fin du trajet. Suit seulement la durée et la distance, jamais les positions.
+ *
+ * - Le trajet commence quand la voiture roule à plus de [MOVING_KMH].
+ * - Après [BREAK_AFTER_MS] de conduite, propose une pause, puis toutes les [BREAK_REMINDER_MS].
+ * - Arrêt d'au moins [ARRIVAL_STOP_MS] après au moins [MIN_TRIP_METERS] : fin du trajet.
+ *
+ * Temps en millisecondes d'une horloge monotone.
+ */
+class TripCompanion {
+    sealed interface Event {
+        data class Break(val drivingMinutes: Int) : Event
+
+        data class Arrived(val km: Int, val minutes: Int) : Event
+    }
+
+    private var startedAt: Long? = null
+    private var lastMovingAt: Long? = null
+    private var meters = 0.0
+    private var nextBreakAt: Long? = null
+
+    /** Distance parcourue depuis l'appel précédent, mesurée par le GPS. */
+    fun onMoved(distanceMeters: Double) {
+        if (startedAt != null) meters += distanceMeters
+    }
+
+    /** À appeler régulièrement ; [speedKmh] `null` quand le GPS ne donne plus de position. */
+    fun onTick(nowMillis: Long, speedKmh: Double?): Event? {
+        val moving = (speedKmh ?: 0.0) >= MOVING_KMH
+        if (moving) {
+            if (startedAt == null) start(nowMillis)
+            lastMovingAt = nowMillis
+        }
+        val start = startedAt ?: return null
+        val lastMoving = lastMovingAt ?: start
+        return when {
+            !moving && nowMillis - lastMoving >= ARRIVAL_STOP_MS -> arrive(start, lastMoving)
+            moving && nowMillis >= (nextBreakAt ?: Long.MAX_VALUE) -> {
+                nextBreakAt = nowMillis + BREAK_REMINDER_MS
+                Event.Break(((nowMillis - start) / MINUTE_MS).toInt())
+            }
+            else -> null
+        }
+    }
+
+    private fun start(nowMillis: Long) {
+        startedAt = nowMillis
+        meters = 0.0
+        nextBreakAt = nowMillis + BREAK_AFTER_MS
+    }
+
+    private fun arrive(start: Long, lastMoving: Long): Event? {
+        val event = if (meters >= MIN_TRIP_METERS) {
+            Event.Arrived((meters / METERS_PER_KM).toInt(), ((lastMoving - start) / MINUTE_MS).toInt())
+        } else {
+            null
+        }
+        startedAt = null
+        lastMovingAt = null
+        nextBreakAt = null
+        meters = 0.0
+        return event
+    }
+
+    companion object {
+        const val MOVING_KMH = 10.0
+        const val MIN_TRIP_METERS = 3_000.0
+        const val ARRIVAL_STOP_MS = 4 * 60_000L
+        const val BREAK_AFTER_MS = 2 * 60 * 60_000L
+        const val BREAK_REMINDER_MS = 30 * 60_000L
+        private const val MINUTE_MS = 60_000L
+        private const val METERS_PER_KM = 1_000.0
+    }
+}

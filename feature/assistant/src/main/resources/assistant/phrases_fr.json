@@ -3,7 +3,7 @@
   "date": "Nous sommes {date}.",
   "vitesse": "Tu roules à {vitesse} kilomètres heure. La limite est de {limite}.",
   "vitesseInconnue": "Je n'ai pas encore de signal GPS.",
-  "aide": "Tu peux me demander l'heure, la date, ta vitesse, ton kilométrage, ta consommation ou le prochain entretien, me dire mode ville, mode route ou mode autoroute, vidange faite, ou tais-toi.",
+  "aide": "Tu peux me demander l'heure, la date, ta vitesse, ton kilométrage, ta consommation, le prochain entretien, les codes défaut ou la température du moteur, me dire mode ville, mode route ou mode autoroute, vidange faite, ou tais-toi.",
   "rienARepeter": "Je n'ai encore rien dit.",
   "salutation": "{titre} !",
   "merci": "Avec plaisir.",
