@@ -2,8 +2,6 @@ package com.fasosoft.vera.followup
 
 import android.os.Bundle
 import android.view.KeyEvent
-import androidx.activity.ComponentActivity
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -17,6 +15,8 @@ import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.VeraActivity
+import com.fasosoft.vera.ui.themeColor
 import java.time.LocalDate
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
  * Suivi de la voiture (F08, F09) : compteur estimé, échéances, entretiens et carnet.
  * Tout se règle ici à l'arrêt ; en roulant, Vera rappelle et note à la voix.
  */
-class FollowUpActivity : ComponentActivity() {
+class FollowUpActivity : VeraActivity() {
     private lateinit var binding: ActivityFollowUpBinding
     private val texts by lazy { FollowUpTexts(this) }
     private val dialogs by lazy { FollowUpDialogs(this, texts) }
@@ -70,7 +70,7 @@ class FollowUpActivity : ComponentActivity() {
             row.name.text = status.deadline.name
             texts.deadline(status).let { (text, color) ->
                 row.status.text = text
-                row.status.setTextColor(ContextCompat.getColor(this, color))
+                row.status.setTextColor(themeColor(color))
             }
             row.date.setOnClickListener {
                 dialogs.date(status.deadline.dueDate) { repository.setDeadline(status.deadline.id, it) }
@@ -84,7 +84,7 @@ class FollowUpActivity : ComponentActivity() {
             row.interval.text = texts.interval(task)
             texts.task(status).let { (text, color) ->
                 row.status.text = text
-                row.status.setTextColor(ContextCompat.getColor(this, color))
+                row.status.setTextColor(themeColor(color))
             }
             row.done.setOnClickListener {
                 val km = followUp.odometer.estimateKm

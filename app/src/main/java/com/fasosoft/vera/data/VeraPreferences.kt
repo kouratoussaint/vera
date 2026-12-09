@@ -3,6 +3,7 @@ package com.fasosoft.vera.data
 import android.content.Context
 import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
+import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
 
 /** Réglages simples de Vera, conservés sur l'appareil. */
@@ -27,6 +28,11 @@ class VeraPreferences(context: Context) {
     var audioChannel: AudioChannel
         get() = AudioChannel.fromName(prefs.getString(KEY_AUDIO_CHANNEL, null))
         set(value) = prefs.edit().putString(KEY_AUDIO_CHANNEL, value.name).apply()
+
+    /** Apparence choisie depuis l'écran « Apparence » ; Aurore par défaut. */
+    var theme: VeraTheme
+        get() = VeraTheme.fromName(prefs.getString(KEY_THEME, null))
+        set(value) = prefs.edit().putString(KEY_THEME, value.name).apply()
 
     /** Lecture OBD-II activée, et boîtier ELM327 choisi (adresse et nom Bluetooth). */
     var obdEnabled: Boolean
@@ -55,6 +61,7 @@ class VeraPreferences(context: Context) {
         const val KEY_OBD_ENABLED = "obd_enabled"
         const val KEY_OBD_ADDRESS = "obd_address"
         const val KEY_OBD_NAME = "obd_name"
+        const val KEY_THEME = "theme"
         const val NEVER = -1L
     }
 }

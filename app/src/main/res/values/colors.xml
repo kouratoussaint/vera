@@ -1,19 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Palette officielle : docs/brand/README.md -->
+<!-- Palettes des trois thèmes : docs/brand/README.md et ADR 0008.
+     Les écrans lisent ces couleurs via les attributs de values/attrs.xml, jamais directement. -->
 <resources>
-    <color name="vera_navy">#0E1116</color>
-    <color name="vera_surface">#1A1F27</color>
-    <color name="vera_track">#2A313C</color>
-    <color name="vera_outline">#3A4350</color>
-    <color name="vera_cyan">#22D3EE</color>
-    <color name="vera_cyan_soft">#2422D3EE</color>
-    <color name="vera_cyan_faint">#0D22D3EE</color>
-    <color name="vera_cyan_ring">#5922D3EE</color>
-    <color name="vera_text">#E6EDF3</color>
-    <color name="vera_text_secondary">#9AA4B2</color>
-    <color name="vera_amber">#F5B301</color>
-    <color name="vera_red">#EF4444</color>
-    <color name="vera_red_soft">#14EF4444</color>
-    <color name="vera_ripple_dark">#330E1116</color>
-    <color name="vera_ripple_light">#33E6EDF3</color>
+    <!-- Aurore (par défaut) : nuit profonde, cyan et violet -->
+    <color name="aurore_background">#070B1A</color>
+    <color name="aurore_surface">#121A2E</color>
+    <color name="aurore_track">#222B45</color>
+    <color name="aurore_outline">#34406A</color>
+    <color name="aurore_accent">#22D3EE</color>
+    <color name="aurore_accent_soft">#2422D3EE</color>
+    <color name="aurore_accent_faint">#0D22D3EE</color>
+    <color name="aurore_accent_ring">#5922D3EE</color>
+    <color name="aurore_on_accent">#04111A</color>
+    <color name="aurore_text">#EAF0FF</color>
+    <color name="aurore_text_secondary">#9AA6C8</color>
+    <color name="aurore_positive">#22D3EE</color>
+    <color name="aurore_warning">#FBBF24</color>
+    <color name="aurore_danger">#F87171</color>
+    <color name="aurore_danger_soft">#14F87171</color>
+    <color name="aurore_glow_cyan">#2E38BDF8</color>
+    <color name="aurore_glow_violet">#248B5CF6</color>
+
+    <!-- Carbone : noir mat, ambre, chiffres condensés -->
+    <color name="carbone_background">#050505</color>
+    <color name="carbone_surface">#111214</color>
+    <color name="carbone_track">#1C1D20</color>
+    <color name="carbone_outline">#2E3035</color>
+    <color name="carbone_accent">#F59E0B</color>
+    <color name="carbone_accent_soft">#26F59E0B</color>
+    <color name="carbone_accent_faint">#0DF59E0B</color>
+    <color name="carbone_accent_ring">#59F59E0B</color>
+    <color name="carbone_on_accent">#0A0A0A</color>
+    <color name="carbone_text">#F5F5F4</color>
+    <color name="carbone_text_secondary">#A1A1AA</color>
+    <color name="carbone_positive">#22C55E</color>
+    <color name="carbone_warning">#FACC15</color>
+    <color name="carbone_danger">#EF4444</color>
+    <color name="carbone_danger_soft">#14EF4444</color>
+
+    <!-- Harmattan : brun terre, sable, terracotta, or et vert du Faso -->
+    <color name="harmattan_background">#17110C</color>
+    <color name="harmattan_surface">#221912</color>
+    <color name="harmattan_track">#2E2219</color>
+    <color name="harmattan_outline">#4A3626</color>
+    <color name="harmattan_accent">#E2673A</color>
+    <color name="harmattan_accent_soft">#29E2673A</color>
+    <color name="harmattan_accent_faint">#0DE2673A</color>
+    <color name="harmattan_accent_ring">#59E2673A</color>
+    <color name="harmattan_on_accent">#1A0F08</color>
+    <color name="harmattan_text">#F3E6CF</color>
+    <color name="harmattan_text_secondary">#BFA98A</color>
+    <color name="harmattan_positive">#6CC486</color>
+    <color name="harmattan_warning">#E9B44C</color>
+    <color name="harmattan_danger">#FF5A4F</color>
+    <color name="harmattan_danger_soft">#14FF5A4F</color>
+
+    <!-- Communes -->
+    <color name="vera_ripple_dark">#33000000</color>
+    <color name="vera_ripple_light">#33FFFFFF</color>
 </resources>

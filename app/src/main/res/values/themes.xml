@@ -1,28 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Thème de base = Aurore, le thème par défaut (ADR 0008). -->
     <style name="Theme.Vera" parent="android:Theme.Material.NoActionBar">
-        <item name="android:colorPrimary">@color/vera_cyan</item>
-        <item name="android:colorAccent">@color/vera_cyan</item>
-        <item name="android:windowBackground">@color/vera_navy</item>
-        <item name="android:statusBarColor">@color/vera_navy</item>
-        <item name="android:navigationBarColor">@color/vera_navy</item>
+        <item name="android:colorPrimary">@color/aurore_accent</item>
+        <item name="android:colorAccent">@color/aurore_accent</item>
+        <item name="android:windowBackground">@drawable/bg_window_aurore</item>
+        <item name="android:statusBarColor">@color/aurore_background</item>
+        <item name="android:navigationBarColor">@color/aurore_background</item>
+        <item name="veraBackground">@color/aurore_background</item>
+        <item name="veraSurface">@color/aurore_surface</item>
+        <item name="veraTrack">@color/aurore_track</item>
+        <item name="veraOutline">@color/aurore_outline</item>
+        <item name="veraAccent">@color/aurore_accent</item>
+        <item name="veraAccentSoft">@color/aurore_accent_soft</item>
+        <item name="veraAccentFaint">@color/aurore_accent_faint</item>
+        <item name="veraAccentRing">@color/aurore_accent_ring</item>
+        <item name="veraOnAccent">@color/aurore_on_accent</item>
+        <item name="veraText">@color/aurore_text</item>
+        <item name="veraTextSecondary">@color/aurore_text_secondary</item>
+        <item name="veraPositive">@color/aurore_positive</item>
+        <item name="veraWarning">@color/aurore_warning</item>
+        <item name="veraDanger">@color/aurore_danger</item>
+        <item name="veraDangerSoft">@color/aurore_danger_soft</item>
+        <item name="veraRipple">@color/vera_ripple_light</item>
+        <item name="veraRippleOnAccent">@color/vera_ripple_dark</item>
+        <item name="veraRadiusCard">24dp</item>
+        <item name="veraRadiusButton">44dp</item>
+        <item name="veraRadiusMedium">28dp</item>
+        <item name="veraRadiusSmall">20dp</item>
+        <item name="veraRadiusInput">16dp</item>
+        <item name="veraFontDisplay">sans-serif-light</item>
+        <item name="veraFontNumbers">sans-serif-thin</item>
+    </style>
+
+    <style name="Theme.Vera.Aurore" />
+
+    <!-- Carbone : noir mat, ambre, angles vifs, chiffres condensés -->
+    <style name="Theme.Vera.Carbone">
+        <item name="android:colorPrimary">@color/carbone_accent</item>
+        <item name="android:colorAccent">@color/carbone_accent</item>
+        <item name="android:windowBackground">@color/carbone_background</item>
+        <item name="android:statusBarColor">@color/carbone_background</item>
+        <item name="android:navigationBarColor">@color/carbone_background</item>
+        <item name="veraBackground">@color/carbone_background</item>
+        <item name="veraSurface">@color/carbone_surface</item>
+        <item name="veraTrack">@color/carbone_track</item>
+        <item name="veraOutline">@color/carbone_outline</item>
+        <item name="veraAccent">@color/carbone_accent</item>
+        <item name="veraAccentSoft">@color/carbone_accent_soft</item>
+        <item name="veraAccentFaint">@color/carbone_accent_faint</item>
+        <item name="veraAccentRing">@color/carbone_accent_ring</item>
+        <item name="veraOnAccent">@color/carbone_on_accent</item>
+        <item name="veraText">@color/carbone_text</item>
+        <item name="veraTextSecondary">@color/carbone_text_secondary</item>
+        <item name="veraPositive">@color/carbone_positive</item>
+        <item name="veraWarning">@color/carbone_warning</item>
+        <item name="veraDanger">@color/carbone_danger</item>
+        <item name="veraDangerSoft">@color/carbone_danger_soft</item>
+        <item name="veraRadiusCard">12dp</item>
+        <item name="veraRadiusButton">12dp</item>
+        <item name="veraRadiusMedium">10dp</item>
+        <item name="veraRadiusSmall">8dp</item>
+        <item name="veraRadiusInput">8dp</item>
+        <item name="veraFontDisplay">sans-serif-condensed</item>
+        <item name="veraFontNumbers">sans-serif-condensed</item>
+    </style>
+
+    <!-- Harmattan : brun terre, sable, terracotta, liseré tissé inspiré du Faso Dan Fani -->
+    <style name="Theme.Vera.Harmattan">
+        <item name="android:colorPrimary">@color/harmattan_accent</item>
+        <item name="android:colorAccent">@color/harmattan_accent</item>
+        <item name="android:windowBackground">@drawable/bg_window_harmattan</item>
+        <item name="android:statusBarColor">@color/harmattan_background</item>
+        <item name="android:navigationBarColor">@color/harmattan_background</item>
+        <item name="veraBackground">@color/harmattan_background</item>
+        <item name="veraSurface">@color/harmattan_surface</item>
+        <item name="veraTrack">@color/harmattan_track</item>
+        <item name="veraOutline">@color/harmattan_outline</item>
+        <item name="veraAccent">@color/harmattan_accent</item>
+        <item name="veraAccentSoft">@color/harmattan_accent_soft</item>
+        <item name="veraAccentFaint">@color/harmattan_accent_faint</item>
+        <item name="veraAccentRing">@color/harmattan_accent_ring</item>
+        <item name="veraOnAccent">@color/harmattan_on_accent</item>
+        <item name="veraText">@color/harmattan_text</item>
+        <item name="veraTextSecondary">@color/harmattan_text_secondary</item>
+        <item name="veraPositive">@color/harmattan_positive</item>
+        <item name="veraWarning">@color/harmattan_warning</item>
+        <item name="veraDanger">@color/harmattan_danger</item>
+        <item name="veraDangerSoft">@color/harmattan_danger_soft</item>
+        <item name="veraRadiusCard">28dp</item>
+        <item name="veraRadiusButton">44dp</item>
+        <item name="veraRadiusMedium">32dp</item>
+        <item name="veraRadiusSmall">24dp</item>
+        <item name="veraRadiusInput">20dp</item>
+        <item name="veraFontDisplay">sans-serif-medium</item>
+        <item name="veraFontNumbers">sans-serif-light</item>
     </style>
 
     <!-- Textes : 20 sp minimum pour la lecture en conduite (cahier des charges) -->
     <style name="TextAppearance.Vera.Title" parent="android:TextAppearance.Material">
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textColor">@color/vera_text</item>
+        <item name="android:fontFamily">?attr/veraFontDisplay</item>
+        <item name="android:textColor">?attr/veraText</item>
         <item name="android:textSize">40sp</item>
     </style>
 
     <style name="TextAppearance.Vera.Secondary" parent="android:TextAppearance.Material">
-        <item name="android:textColor">@color/vera_text_secondary</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
         <item name="android:textSize">20sp</item>
     </style>
 
     <style name="TextAppearance.Vera.Label" parent="android:TextAppearance.Material">
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textColor">@color/vera_text_secondary</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
         <item name="android:textSize">20sp</item>
     </style>
 
@@ -39,13 +128,13 @@
     <style name="Widget.Vera.Button.Primary">
         <item name="android:background">@drawable/bg_button_primary</item>
         <item name="android:minHeight">88dp</item>
-        <item name="android:textColor">@color/vera_navy</item>
+        <item name="android:textColor">?attr/veraOnAccent</item>
         <item name="android:textSize">26sp</item>
     </style>
 
     <style name="Widget.Vera.Button.Secondary">
         <item name="android:background">@drawable/bg_button_secondary</item>
-        <item name="android:textColor">@color/vera_text</item>
+        <item name="android:textColor">?attr/veraText</item>
     </style>
 
     <style name="Widget.Vera.Input" parent="android:Widget.Material.EditText">
@@ -53,8 +142,8 @@
         <item name="android:minHeight">64dp</item>
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
-        <item name="android:textColor">@color/vera_text</item>
-        <item name="android:textColorHint">@color/vera_text_secondary</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textColorHint">?attr/veraTextSecondary</item>
         <item name="android:textSize">24sp</item>
     </style>
 
@@ -78,7 +167,7 @@
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/vera_cyan</item>
+        <item name="android:textColor">?attr/veraAccent</item>
         <item name="android:textSize">20sp</item>
     </style>
 
@@ -87,7 +176,7 @@
         <item name="android:minWidth">64dp</item>
         <item name="android:paddingStart">8dp</item>
         <item name="android:paddingEnd">8dp</item>
-        <item name="android:textColor">@color/vera_text</item>
+        <item name="android:textColor">?attr/veraText</item>
         <item name="android:textSize">32sp</item>
     </style>
 </resources>

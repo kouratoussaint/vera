@@ -2,14 +2,14 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
-            <solid android:color="@color/vera_track" />
+            <solid android:color="?attr/veraTrack" />
             <corners android:radius="6dp" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
         <clip>
             <shape android:shape="rectangle">
-                <solid android:color="@color/vera_cyan" />
+                <solid android:color="?attr/veraPositive" />
                 <corners android:radius="6dp" />
             </shape>
         </clip>

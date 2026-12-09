@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attributs des thèmes de Vera (ADR 0008) : couleurs, formes et polices.
+     Les écrans n'utilisent jamais une couleur fixe : ils passent par ces attributs. -->
+<resources>
+    <!-- Fonds -->
+    <attr name="veraBackground" format="color" />
+    <attr name="veraSurface" format="color" />
+    <attr name="veraTrack" format="color" />
+    <attr name="veraOutline" format="color" />
+
+    <!-- Couleur d'action (boutons, sélection) et ses variantes transparentes -->
+    <attr name="veraAccent" format="color" />
+    <attr name="veraAccentSoft" format="color" />
+    <attr name="veraAccentFaint" format="color" />
+    <attr name="veraAccentRing" format="color" />
+    <attr name="veraOnAccent" format="color" />
+
+    <!-- Textes -->
+    <attr name="veraText" format="color" />
+    <attr name="veraTextSecondary" format="color" />
+
+    <!-- États : tout va bien, ça approche, danger. Jamais confondus avec veraAccent. -->
+    <attr name="veraPositive" format="color" />
+    <attr name="veraWarning" format="color" />
+    <attr name="veraDanger" format="color" />
+    <attr name="veraDangerSoft" format="color" />
+
+    <!-- Retours tactiles -->
+    <attr name="veraRipple" format="color" />
+    <attr name="veraRippleOnAccent" format="color" />
+
+    <!-- Formes -->
+    <attr name="veraRadiusCard" format="dimension" />
+    <attr name="veraRadiusButton" format="dimension" />
+    <attr name="veraRadiusMedium" format="dimension" />
+    <attr name="veraRadiusSmall" format="dimension" />
+    <attr name="veraRadiusInput" format="dimension" />
+
+    <!-- Polices système : aucune police téléchargée ni embarquée -->
+    <attr name="veraFontDisplay" format="string" />
+    <attr name="veraFontNumbers" format="string" />
+</resources>

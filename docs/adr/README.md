@@ -11,5 +11,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0005](0005-mot-de-reveil-vosk.md) | Mot de réveil repéré par Vosk | Acceptée |
 | [0006](0006-stockage-room.md) | Stockage local avec Room | Acceptée |
 | [0007](0007-obd-elm327.md) | Lecture du moteur par un boîtier ELM327 Bluetooth | Acceptée |
+| [0008](0008-themes.md) | Trois thèmes au choix, portés par des attributs de thème | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

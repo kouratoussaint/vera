@@ -4,6 +4,20 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.8.0] — Thèmes
+
+### Ajouté
+
+- Trois thèmes au choix, issus du Labo Vera : **Aurore** (par défaut : nuit profonde, halos cyan et violet, chiffres fins), **Carbone** (noir mat, ambre, angles vifs, chiffres condensés) et **Harmattan** (brun terre, terracotta et or, liseré inspiré du Faso Dan Fani).
+- Écran « Apparence », ouvert depuis la nouvelle carte de l'accueil : un aperçu par thème, le choix s'applique tout de suite à tous les écrans.
+- Logo de la barre latérale et de l'écran d'écoute aux couleurs du thème actif.
+
+### Changé
+
+- Toutes les couleurs, arrondis et polices des écrans passent par des attributs de thème (ADR 0008) : plus aucune couleur fixe dans les layouts ni dans le code.
+- Les états « tout va bien » ont leur propre couleur (`veraPositive`), distincte de la couleur des boutons.
+- Fond d'Aurore légèrement plus profond (`#070B1A`) qu'en v0.7 ; l'icône de l'application ne change pas.
+
 ## [0.7.0] — OBD-II
 
 ### Ajouté

@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.lifecycle.Lifecycle
@@ -19,6 +18,7 @@ import com.fasosoft.vera.service.ListeningState
 import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.ui.VeraActivity
 import kotlinx.coroutines.launch
 
 /**
@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
  * Ouvert par le bouton « Parler à Vera », la commande au volant, le bouton d'assistant de l'appareil
  * ou le mot de réveil « Vera ».
  */
-class ListeningActivity : ComponentActivity() {
+class ListeningActivity : VeraActivity() {
     private lateinit var binding: ActivityListeningBinding
     private var pulse: ObjectAnimator? = null
     private var sawSession = false

@@ -1,7 +1,7 @@
 package com.fasosoft.vera.followup
 
 import android.content.Context
-import androidx.annotation.ColorRes
+import androidx.annotation.AttrRes
 import com.fasosoft.vera.R
 import com.fasosoft.vera.data.followup.LogEntry
 import com.fasosoft.vera.feature.followup.DeadlineStatus
@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /** Un texte d'état et sa couleur (cyan : à jour, ambre : bientôt, rouge : à faire). */
-data class StatusText(val text: String, @ColorRes val color: Int)
+data class StatusText(val text: String, @AttrRes val color: Int)
 
 /** Textes affichés sur l'écran Suivi. */
 class FollowUpTexts(private val context: Context) {
@@ -54,10 +54,10 @@ class FollowUpTexts(private val context: Context) {
             status.task.dueDate?.let { context.getString(R.string.follow_up_on_date, date(it)) },
         ).joinToString(" ${context.getString(R.string.follow_up_or)} ")
         return when {
-            due.isEmpty() -> StatusText(context.getString(R.string.follow_up_task_unknown), R.color.vera_text_secondary)
+            due.isEmpty() -> StatusText(context.getString(R.string.follow_up_task_unknown), R.attr.veraTextSecondary)
             status.urgency == Urgency.DUE -> StatusText(
                 context.getString(R.string.follow_up_task_due, due),
-                R.color.vera_red,
+                R.attr.veraDanger,
             )
             else -> StatusText(context.getString(R.string.follow_up_task_next, due), color(status.urgency))
         }
@@ -88,10 +88,10 @@ class FollowUpTexts(private val context: Context) {
     private fun months(count: Int) = context.resources.getQuantityString(R.plurals.follow_up_months, count, count)
 }
 
-@ColorRes
+@AttrRes
 private fun color(urgency: Urgency): Int = when (urgency) {
-    Urgency.UNKNOWN -> R.color.vera_text_secondary
-    Urgency.OK -> R.color.vera_cyan
-    Urgency.SOON -> R.color.vera_amber
-    Urgency.DUE -> R.color.vera_red
+    Urgency.UNKNOWN -> R.attr.veraTextSecondary
+    Urgency.OK -> R.attr.veraPositive
+    Urgency.SOON -> R.attr.veraWarning
+    Urgency.DUE -> R.attr.veraDanger
 }

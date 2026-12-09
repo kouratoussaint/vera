@@ -94,6 +94,12 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <activity
+            android:name=".ui.ThemeSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- Écoute : bouton « Parler à Vera », commande au volant ou bouton d'assistant de l'appareil -->
         <activity
             android:name=".listening.ListeningActivity"

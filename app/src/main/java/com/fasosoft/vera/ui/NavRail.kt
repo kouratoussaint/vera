@@ -12,8 +12,11 @@ import com.fasosoft.vera.speed.SpeedSettingsActivity
 
 /** Barre latérale commune aux écrans : Accueil, Vitesse, Suivi, Carburant, Moteur. */
 object NavRail {
-    /** [AUDIO] n'a pas de bouton : on y arrive depuis la carte « Voix de Vera ». */
-    enum class Destination { HOME, SPEED, FOLLOW_UP, FUEL, ENGINE, AUDIO }
+    /**
+     * [AUDIO] et [THEME] n'ont pas de bouton : on y arrive depuis les cartes « Voix de Vera »
+     * et « Apparence » de l'accueil.
+     */
+    enum class Destination { HOME, SPEED, FOLLOW_UP, FUEL, ENGINE, AUDIO, THEME }
 
     fun bind(activity: Activity, rail: ViewNavRailBinding, current: Destination) {
         rail.navHome.isSelected = current == Destination.HOME
@@ -37,6 +40,7 @@ object NavRail {
             Destination.FUEL -> FuelActivity::class.java
             Destination.ENGINE -> ObdActivity::class.java
             Destination.AUDIO -> AudioSettingsActivity::class.java
+            Destination.THEME -> ThemeSettingsActivity::class.java
         }
         activity.startActivity(Intent(activity, screen).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }

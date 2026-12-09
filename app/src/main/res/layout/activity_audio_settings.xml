@@ -102,7 +102,7 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-medium"
                             android:gravity="center"
-                            android:textColor="@color/vera_text"
+                            android:textColor="?attr/veraText"
                             android:textSize="28sp" />
 
                         <Button
@@ -120,7 +120,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/audio_volume_zero"
-                        android:textColor="@color/vera_amber"
+                        android:textColor="?attr/veraWarning"
                         android:textSize="17sp"
                         android:visibility="gone" />
 
@@ -147,7 +147,7 @@
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp"
                             android:text="@string/wake_sensitivity_low"
-                            android:textColor="@color/vera_text"
+                            android:textColor="?attr/veraText"
                             android:textSize="20sp" />
 
                         <Button
@@ -161,7 +161,7 @@
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp"
                             android:text="@string/wake_sensitivity_normal"
-                            android:textColor="@color/vera_text"
+                            android:textColor="?attr/veraText"
                             android:textSize="20sp" />
 
                         <Button
@@ -175,7 +175,7 @@
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp"
                             android:text="@string/wake_sensitivity_high"
-                            android:textColor="@color/vera_text"
+                            android:textColor="?attr/veraText"
                             android:textSize="20sp" />
                     </LinearLayout>
 
@@ -199,7 +199,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/vera_text"
+                        android:textColor="?attr/veraText"
                         android:textSize="20sp" />
 
                     <TextView

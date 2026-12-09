@@ -29,6 +29,23 @@ L'icône Android est adaptative (Android 8 et plus) : avant-plan vectoriel, arri
 | Avertissement (interface) | Ambre | `#F5B301` |
 | Défaut ou urgence (interface) | Rouge | `#EF4444` |
 
+## Thèmes de l'application
+
+Depuis la v0.8, l'interface existe en trois thèmes (ADR 0008). Les couleurs ci-dessus restent celles du logo et de l'icône.
+
+| Rôle | Aurore (par défaut) | Carbone | Harmattan |
+| --- | --- | --- | --- |
+| Fond | `#070B1A` | `#050505` | `#17110C` |
+| Surfaces | `#121A2E` | `#111214` | `#221912` |
+| Action (boutons) | Cyan `#22D3EE` | Ambre `#F59E0B` | Terracotta `#E2673A` |
+| Texte | `#EAF0FF` | `#F5F5F4` | `#F3E6CF` |
+| Tout va bien | Cyan `#22D3EE` | Vert `#22C55E` | Vert `#6CC486` |
+| Ça approche | Ambre `#FBBF24` | Jaune `#FACC15` | Or `#E9B44C` |
+| Danger | Rouge `#F87171` | Rouge `#EF4444` | Rouge `#FF5A4F` |
+| Grands chiffres | Roboto Thin | Roboto Condensed | Roboto Light |
+| Arrondis | Doux (24 dp) | Vifs (12 dp) | Ronds (28 dp) |
+| Décor | Halos cyan et violet | Aucun | Liseré tissé inspiré du Faso Dan Fani |
+
 ## Typographie
 
 Le mot « Vera » est en **Roboto Medium**, avec un espacement de 0,06 em. L'interface utilise Roboto, déjà présente sur Android.

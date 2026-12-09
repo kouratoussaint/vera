@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/vera_ripple_light">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/veraRipple">
     <item>
         <selector>
             <item android:state_activated="true">
                 <shape android:shape="rectangle">
-                    <solid android:color="@color/vera_cyan_soft" />
-                    <stroke android:width="3dp" android:color="@color/vera_cyan" />
-                    <corners android:radius="28dp" />
+                    <solid android:color="?attr/veraAccentSoft" />
+                    <stroke android:width="3dp" android:color="?attr/veraAccent" />
+                    <corners android:radius="?attr/veraRadiusMedium" />
                 </shape>
             </item>
             <item>
                 <shape android:shape="rectangle">
-                    <solid android:color="@color/vera_surface" />
-                    <stroke android:width="3dp" android:color="@color/vera_surface" />
-                    <corners android:radius="28dp" />
+                    <solid android:color="?attr/veraSurface" />
+                    <stroke android:width="3dp" android:color="?attr/veraSurface" />
+                    <corners android:radius="?attr/veraRadiusMedium" />
                 </shape>
             </item>
         </selector>

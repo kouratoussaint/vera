@@ -55,10 +55,10 @@
         android:checked="true"
         android:minHeight="64dp"
         android:text="@string/fuel_full"
-        android:textColor="@color/vera_text"
+        android:textColor="?attr/veraText"
         android:textSize="20sp"
-        android:thumbTint="@color/vera_text"
-        android:trackTint="@color/vera_cyan" />
+        android:thumbTint="?attr/veraText"
+        android:trackTint="?attr/veraAccent" />
 
     <Button
         android:id="@+id/date"
