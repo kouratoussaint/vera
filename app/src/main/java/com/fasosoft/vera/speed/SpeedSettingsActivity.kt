@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import android.widget.LinearLayout
-import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -18,10 +17,11 @@ import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.VeraActivity
 import kotlinx.coroutines.launch
 
 /** Réglages de l'alerte de vitesse : profils, tolérance, délai et rappel (maquette « Réglages de vitesse »). */
-class SpeedSettingsActivity : ComponentActivity() {
+class SpeedSettingsActivity : VeraActivity() {
     private lateinit var binding: ActivitySpeedSettingsBinding
     private val profileCards = mutableMapOf<String, ItemSpeedProfileBinding>()
 

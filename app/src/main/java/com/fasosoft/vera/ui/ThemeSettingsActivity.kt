@@ -1,0 +1,76 @@
+package com.fasosoft.vera.ui
+
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.view.View
+import android.widget.LinearLayout
+import com.fasosoft.vera.R
+import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.databinding.ActivityThemeSettingsBinding
+import com.fasosoft.vera.databinding.ItemThemeChoiceBinding
+
+/**
+ * Écran « Apparence » : trois cartes, une par thème, chacune avec un aperçu à ses propres couleurs.
+ * Toucher une carte enregistre le thème et redessine l'écran ; les autres écrans suivent à leur retour.
+ */
+class ThemeSettingsActivity : VeraActivity() {
+    private lateinit var binding: ActivityThemeSettingsBinding
+    private lateinit var preferences: VeraPreferences
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityThemeSettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        preferences = VeraPreferences(this)
+        NavRail.bind(this, binding.rail, NavRail.Destination.THEME)
+
+        val current = preferences.theme
+        VeraTheme.entries.forEachIndexed { index, theme ->
+            val card = ItemThemeChoiceBinding.inflate(layoutInflater, binding.choices, false)
+            (card.root.layoutParams as LinearLayout.LayoutParams).marginStart =
+                if (index == 0) 0 else resources.getDimensionPixelSize(R.dimen.card_gap)
+            bind(card, theme, selected = theme == current)
+            binding.choices.addView(card.root)
+        }
+    }
+
+    private fun bind(card: ItemThemeChoiceBinding, theme: VeraTheme, selected: Boolean) {
+        val preview = theme.preview
+        val density = resources.displayMetrics.density
+        card.preview.background = rounded(getColor(preview.background), PREVIEW_RADIUS_DP * density)
+        card.previewSurface.background = rounded(getColor(preview.surface), PREVIEW_RADIUS_DP * density)
+        card.previewBar.background = rounded(getColor(preview.accent), BAR_RADIUS_DP * density)
+        card.previewAccent.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(getColor(preview.accent))
+        }
+        card.previewSpeed.setTextColor(getColor(preview.text))
+        card.previewSpeed.typeface = Typeface.create(preview.numbersFont, Typeface.NORMAL)
+
+        val name = getString(theme.label)
+        card.name.text = name
+        card.description.setText(theme.description)
+        card.defaultBadge.visibility = if (theme == VeraTheme.DEFAULT) View.VISIBLE else View.GONE
+        card.state.setText(if (selected) R.string.theme_active else R.string.theme_choose)
+        card.state.setTextColor(themeColor(if (selected) R.attr.veraPositive else R.attr.veraAccent))
+        card.root.isActivated = selected
+        card.root.contentDescription = getString(R.string.theme_choose_a11y, name)
+        card.root.setOnClickListener {
+            if (preferences.theme != theme) {
+                preferences.theme = theme
+                recreate()
+            }
+        }
+    }
+
+    private fun rounded(color: Int, radius: Float) = GradientDrawable().apply {
+        cornerRadius = radius
+        setColor(color)
+    }
+
+    private companion object {
+        const val PREVIEW_RADIUS_DP = 16f
+        const val BAR_RADIUS_DP = 4f
+    }
+}

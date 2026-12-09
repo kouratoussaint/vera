@@ -21,7 +21,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
-            android:textColor="@color/vera_text"
+            android:textColor="?attr/veraText"
             android:textSize="20sp" />
 
         <TextView
@@ -35,7 +35,7 @@
             android:id="@+id/consumption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/vera_cyan"
+            android:textColor="?attr/veraAccent"
             android:textSize="17sp"
             android:visibility="gone" />
     </LinearLayout>

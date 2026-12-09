@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="112dp"
     android:layout_height="match_parent"
-    android:background="@color/vera_surface"
+    android:background="?attr/veraSurface"
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:paddingTop="12dp"
@@ -14,7 +14,7 @@
         android:layout_height="72dp"
         android:layout_marginBottom="8dp"
         android:importantForAccessibility="no"
-        android:src="@drawable/ic_launcher_foreground" />
+        android:src="@drawable/ic_vera_logo" />
 
     <Button
         android:id="@+id/navHome"

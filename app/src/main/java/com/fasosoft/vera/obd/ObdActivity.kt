@@ -9,9 +9,7 @@ import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.view.KeyEvent
 import android.view.View
-import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.core.text.inSpans
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -29,12 +27,14 @@ import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
+import com.fasosoft.vera.ui.VeraActivity
+import com.fasosoft.vera.ui.themeColor
 import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.launch
 
 /** Moteur (F11) : choix du boîtier ELM327, mesures en direct et codes défaut expliqués. */
-class ObdActivity : ComponentActivity() {
+class ObdActivity : VeraActivity() {
     private lateinit var binding: ActivityObdBinding
     private lateinit var preferences: VeraPreferences
     private val catalog by lazy { DtcCatalog.loadFrench() }
@@ -85,7 +85,7 @@ class ObdActivity : ComponentActivity() {
     private fun render(state: ObdUiState) {
         val (text, color) = state.status.display()
         binding.status.setText(text)
-        binding.status.setTextColor(ContextCompat.getColor(this, color))
+        binding.status.setTextColor(themeColor(color))
 
         val readings = state.snapshot.readings.takeIf { state.status == ObdStatus.CONNECTED }
         val unknown = getString(R.string.obd_value_unknown)
@@ -117,7 +117,7 @@ class ObdActivity : ComponentActivity() {
         val text = SpannableStringBuilder()
         codes.map(catalog::explain).forEachIndexed { index, dtc ->
             if (index > 0) text.append('\n')
-            val color = ContextCompat.getColor(this, if (dtc.serious) R.color.vera_red else R.color.vera_amber)
+            val color = themeColor(if (dtc.serious) R.attr.veraDanger else R.attr.veraWarning)
             text.inSpans(ForegroundColorSpan(color)) { append(dtc.code) }
             text.append(" : ").append(dtc.description)
         }
@@ -166,11 +166,11 @@ class ObdActivity : ComponentActivity() {
 
 /** Texte et couleur de l'état de la liaison. */
 private fun ObdStatus.display(): Pair<Int, Int> = when (this) {
-    ObdStatus.OFF -> R.string.obd_status_off to R.color.vera_text_secondary
-    ObdStatus.NOT_CONFIGURED -> R.string.obd_status_not_configured to R.color.vera_amber
-    ObdStatus.NO_PERMISSION -> R.string.obd_status_no_permission to R.color.vera_amber
-    ObdStatus.CONNECTING -> R.string.obd_status_connecting to R.color.vera_text_secondary
-    ObdStatus.CONNECTED -> R.string.obd_status_connected to R.color.vera_cyan
-    ObdStatus.NO_CAR -> R.string.obd_status_no_car to R.color.vera_amber
-    ObdStatus.UNREACHABLE -> R.string.obd_status_unreachable to R.color.vera_amber
+    ObdStatus.OFF -> R.string.obd_status_off to R.attr.veraTextSecondary
+    ObdStatus.NOT_CONFIGURED -> R.string.obd_status_not_configured to R.attr.veraWarning
+    ObdStatus.NO_PERMISSION -> R.string.obd_status_no_permission to R.attr.veraWarning
+    ObdStatus.CONNECTING -> R.string.obd_status_connecting to R.attr.veraTextSecondary
+    ObdStatus.CONNECTED -> R.string.obd_status_connected to R.attr.veraPositive
+    ObdStatus.NO_CAR -> R.string.obd_status_no_car to R.attr.veraWarning
+    ObdStatus.UNREACHABLE -> R.string.obd_status_unreachable to R.attr.veraWarning
 }

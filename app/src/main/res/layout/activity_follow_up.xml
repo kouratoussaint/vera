@@ -59,7 +59,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:fontFamily="sans-serif-medium"
-                            android:textColor="@color/vera_text"
+                            android:textColor="?attr/veraText"
                             android:textSize="40sp" />
 
                         <TextView
@@ -114,7 +114,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:lineSpacingExtra="6dp"
-                            android:textColor="@color/vera_text"
+                            android:textColor="?attr/veraText"
                             android:textSize="18sp" />
                     </LinearLayout>
                 </LinearLayout>

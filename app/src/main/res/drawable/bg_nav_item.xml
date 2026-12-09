@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/vera_ripple_light">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/veraRipple">
     <item>
         <selector>
             <item android:state_selected="true">
                 <shape android:shape="rectangle">
-                    <solid android:color="@color/vera_cyan_soft" />
-                    <corners android:radius="20dp" />
+                    <solid android:color="?attr/veraAccentSoft" />
+                    <corners android:radius="?attr/veraRadiusSmall" />
                 </shape>
             </item>
             <item>
                 <shape android:shape="rectangle">
                     <solid android:color="@android:color/transparent" />
-                    <corners android:radius="20dp" />
+                    <corners android:radius="?attr/veraRadiusSmall" />
                 </shape>
             </item>
         </selector>

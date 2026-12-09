@@ -53,10 +53,10 @@
                             android:layout_height="wrap_content"
                             android:minHeight="64dp"
                             android:text="@string/obd_enabled"
-                            android:textColor="@color/vera_text"
+                            android:textColor="?attr/veraText"
                             android:textSize="22sp"
-                            android:thumbTint="@color/vera_text"
-                            android:trackTint="@color/vera_cyan" />
+                            android:thumbTint="?attr/veraText"
+                            android:trackTint="?attr/veraAccent" />
 
                         <TextView
                             android:id="@+id/status"
@@ -132,7 +132,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans-serif-medium"
-                                android:textColor="@color/vera_text"
+                                android:textColor="?attr/veraText"
                                 android:textSize="30sp" />
                         </LinearLayout>
 
@@ -153,7 +153,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans-serif-medium"
-                                android:textColor="@color/vera_text"
+                                android:textColor="?attr/veraText"
                                 android:textSize="30sp" />
                         </LinearLayout>
 
@@ -174,7 +174,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans-serif-medium"
-                                android:textColor="@color/vera_text"
+                                android:textColor="?attr/veraText"
                                 android:textSize="30sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -201,7 +201,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:lineSpacingExtra="8dp"
-                        android:textColor="@color/vera_text"
+                        android:textColor="?attr/veraText"
                         android:textSize="19sp" />
 
                     <TextView

@@ -59,7 +59,7 @@
                         android:fontFamily="sans-serif-light"
                         android:format12Hour="HH:mm"
                         android:format24Hour="HH:mm"
-                        android:textColor="@color/vera_text"
+                        android:textColor="?attr/veraText"
                         android:textSize="72sp" />
                 </LinearLayout>
 
@@ -110,10 +110,10 @@
                                 android:id="@+id/speedValue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-light"
+                                android:fontFamily="?attr/veraFontNumbers"
                                 android:includeFontPadding="false"
                                 android:text="@string/speed_no_value"
-                                android:textColor="@color/vera_text"
+                                android:textColor="?attr/veraText"
                                 android:textSize="96sp" />
 
                             <TextView
@@ -121,7 +121,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
                                 android:text="@string/speed_unit"
-                                android:textColor="@color/vera_text_secondary"
+                                android:textColor="?attr/veraTextSecondary"
                                 android:textSize="24sp" />
                         </LinearLayout>
 
@@ -148,7 +148,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:textColor="@color/vera_amber"
+                            android:textColor="?attr/veraWarning"
                             android:textSize="20sp"
                             android:visibility="gone" />
 
@@ -189,7 +189,7 @@
                                 android:layout_marginTop="8dp"
                                 android:fontFamily="sans-serif-medium"
                                 android:text="@string/voice_starting"
-                                android:textColor="@color/vera_amber"
+                                android:textColor="?attr/veraWarning"
                                 android:textSize="24sp" />
 
                             <Switch
@@ -199,16 +199,16 @@
                                 android:layout_marginTop="8dp"
                                 android:minHeight="64dp"
                                 android:text="@string/wake_word_switch"
-                                android:textColor="@color/vera_text"
+                                android:textColor="?attr/veraText"
                                 android:textSize="20sp"
-                                android:thumbTint="@color/vera_text"
-                                android:trackTint="@color/vera_cyan" />
+                                android:thumbTint="?attr/veraText"
+                                android:trackTint="?attr/veraAccent" />
 
                             <TextView
                                 android:id="@+id/wakeStatus"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/vera_text_secondary"
+                                android:textColor="?attr/veraTextSecondary"
                                 android:textSize="18sp"
                                 android:visibility="gone" />
 
@@ -269,6 +269,28 @@
                                     android:text="@string/first_name_save" />
                             </LinearLayout>
                         </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/bg_card"
+                            android:orientation="vertical"
+                            android:padding="24dp">
+
+                            <TextView
+                                style="@style/TextAppearance.Vera.Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/theme_card_title" />
+
+                            <Button
+                                android:id="@+id/themeButton"
+                                style="@style/Widget.Vera.Button.Secondary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp" />
+                        </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
 
@@ -280,7 +302,7 @@
                     android:layout_marginTop="20dp"
                     android:drawableStart="@drawable/ic_mic"
                     android:drawablePadding="16dp"
-                    android:drawableTint="@color/vera_navy"
+                    android:drawableTint="?attr/veraOnAccent"
                     android:paddingStart="40dp"
                     android:paddingEnd="40dp"
                     android:text="@string/talk" />

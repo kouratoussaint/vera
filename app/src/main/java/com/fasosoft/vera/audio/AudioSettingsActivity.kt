@@ -7,8 +7,6 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import android.widget.LinearLayout
-import androidx.activity.ComponentActivity
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -25,6 +23,8 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
+import com.fasosoft.vera.ui.VeraActivity
+import com.fasosoft.vera.ui.themeColor
 import kotlinx.coroutines.launch
 
 /**
@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
  *
  * Sert à trouver le canal que l'autoradio fait vraiment entendre.
  */
-class AudioSettingsActivity : ComponentActivity() {
+class AudioSettingsActivity : VeraActivity() {
     private lateinit var binding: ActivityAudioSettingsBinding
     private lateinit var audio: AudioManager
     private val cards = mutableMapOf<AudioChannel, ItemAudioChannelBinding>()
@@ -129,8 +129,8 @@ class AudioSettingsActivity : ComponentActivity() {
 
     private fun showVoiceStatus(status: VoiceStatus) {
         binding.voiceStatus.setText(status.label())
-        val color = if (status == VoiceStatus.READY) R.color.vera_cyan else R.color.vera_amber
-        binding.voiceStatus.setTextColor(ContextCompat.getColor(this, color))
+        val color = if (status == VoiceStatus.READY) R.attr.veraPositive else R.attr.veraWarning
+        binding.voiceStatus.setTextColor(themeColor(color))
     }
 
     private fun sensitivityButtons() = listOf(

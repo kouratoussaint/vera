@@ -10,9 +10,7 @@ import android.speech.tts.TextToSpeech
 import android.view.KeyEvent
 import android.view.View
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -35,12 +33,15 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
+import com.fasosoft.vera.ui.ThemeSettingsActivity
+import com.fasosoft.vera.ui.VeraActivity
+import com.fasosoft.vera.ui.themeColor
 import java.time.LocalDateTime
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /** Écran d'accueil : salutation, heure, vitesse en direct, état de la voix, prénom et alerte. */
-class MainActivity : ComponentActivity() {
+class MainActivity : VeraActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var preferences: VeraPreferences
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
@@ -67,6 +68,8 @@ class MainActivity : ComponentActivity() {
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.talk.setOnClickListener { ListeningActivity.open(this) }
         binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
+        binding.themeButton.text = getString(R.string.theme_card_button, getString(preferences.theme.label))
+        binding.themeButton.setOnClickListener { startActivity(Intent(this, ThemeSettingsActivity::class.java)) }
         binding.speedProfile.setOnClickListener { nextProfile() }
         binding.alert.alertChangeProfile.setOnClickListener { nextProfile() }
         binding.version.text = getString(R.string.version_label, BuildConfig.VERSION_NAME)
@@ -132,11 +135,11 @@ class MainActivity : ComponentActivity() {
         val speed = live.speedKmh ?: 0
         binding.speedBar.progress = (speed * PERCENT / profile.limitKmh).coerceAtMost(PERCENT)
         val barColor = when {
-            speed > profile.limitKmh + settings.toleranceKmh -> R.color.vera_red
-            speed > profile.limitKmh -> R.color.vera_amber
-            else -> R.color.vera_cyan
+            speed > profile.limitKmh + settings.toleranceKmh -> R.attr.veraDanger
+            speed > profile.limitKmh -> R.attr.veraWarning
+            else -> R.attr.veraPositive
         }
-        binding.speedBar.progressTintList = ColorStateList.valueOf(ContextCompat.getColor(this, barColor))
+        binding.speedBar.progressTintList = ColorStateList.valueOf(themeColor(barColor))
 
         val status = when {
             live.gps == GpsStatus.NO_PERMISSION -> R.string.speed_no_permission
@@ -201,14 +204,14 @@ class MainActivity : ComponentActivity() {
         }
         binding.wakeStatus.visibility = if (text == null) View.GONE else View.VISIBLE
         text?.let(binding.wakeStatus::setText)
-        val color = if (active) R.color.vera_cyan else R.color.vera_text_secondary
-        binding.wakeStatus.setTextColor(ContextCompat.getColor(this, color))
+        val color = if (active) R.attr.veraPositive else R.attr.veraTextSecondary
+        binding.wakeStatus.setTextColor(themeColor(color))
     }
 
     private fun showVoiceStatus(status: VoiceStatus) {
         binding.voiceStatus.setText(status.label())
-        val color = if (status == VoiceStatus.READY) R.color.vera_cyan else R.color.vera_amber
-        binding.voiceStatus.setTextColor(ContextCompat.getColor(this, color))
+        val color = if (status == VoiceStatus.READY) R.attr.veraPositive else R.attr.veraWarning
+        binding.voiceStatus.setTextColor(themeColor(color))
         if (status == VoiceStatus.MISSING_FRENCH_VOICE) {
             binding.voiceAction.setText(R.string.voice_install)
             binding.voiceAction.setOnClickListener {

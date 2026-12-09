@@ -28,6 +28,7 @@ Vera est une assistante vocale en français, entièrement hors ligne, installée
 | F10 | Suivi du carburant et calcul de la consommation | Could | v0.6 |
 | F11 | Lecture OBD-II (codes défaut, température moteur) via boîtier ELM327 Bluetooth | Could | v0.7 |
 | F12 | Petites conversations scriptées : encouragements, salutations de fin de trajet | Could | v0.7 |
+| F14 | Trois thèmes au choix : Aurore (par défaut), Carbone, Harmattan | Should | v0.8 |
 
 ### Détail de F13, alerte de vitesse
 
@@ -82,10 +83,40 @@ Valeurs par défaut proposées, toutes modifiables :
 | v0.5 Suivi | F08, F09 | Rappels au bon kilométrage et à la bonne date sur un scénario de test |
 | v0.6 Carburant | F10 | Consommation identique au calcul manuel sur 5 pleins |
 | v0.7 OBD-II | F11, F12 | Codes défaut lus et expliqués avec un boîtier ELM327 réel |
-| v1.0 Publique | Stabilisation | 2 semaines d'usage quotidien sans plantage, README complet |
+| v0.8 Thèmes | F14 | Les 3 thèmes appliqués à tous les écrans, lisibles sur l'autoradio de jour et de nuit |
+| v1.0 Publique | Stabilisation, F32, F33 | 2 semaines d'usage quotidien sans plantage, README complet |
+| v1.1 Véhicule | F15 à F18, F20, F21, F24 à F28, F34 | Fiche du véhicule remplie par l'OBD en moins d'une minute sur l'autoradio de référence |
+| v1.2 Pro | F19, F22, F23, F29 à F31 | Rapport garagiste et sauvegarde restaurée sur un second appareil |
+
+### Évolutions validées pour après la v0.8
+
+Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. Toutes fonctionnent sans internet.
+
+| ID | Fonctionnalité | Source | Priorité | Version |
+| --- | --- | --- | --- | --- |
+| F15 | Assistant de premier démarrage : lecture du VIN, du protocole, du carburant et des capteurs disponibles par l'OBD | OBD | Must | v1.1 |
+| F16 | Décodage du VIN hors ligne : constructeur, pays, année modèle (table locale) | Local | Should | v1.1 |
+| F17 | Compléter la fiche à la voix (« le compteur affiche 148 320 ») | Voix | Should | v1.1 |
+| F18 | Kilométrage lu par l'OBD quand la voiture le fournit, sinon GPS recalé au plein | OBD + GPS | Could | v1.1 |
+| F19 | Plusieurs véhicules et conducteurs : profils, seuils et carnets séparés | Local | Could | v1.2 |
+| F20 | Import et export de la fiche par QR code ou fichier | Local | Should | v1.1 |
+| F21 | Données moteur complétées : charge et consommation instantanée | OBD | Should | v1.1 |
+| F22 | Score de santé du véhicule sur 100, calculé au démarrage | Local | Could | v1.2 |
+| F23 | Éco-conduite : accélérations et freinages brusques, conseil en fin de trajet | GPS + OBD | Could | v1.2 |
+| F24 | Surveillance de la batterie : alerte sous 12 V à l'arrêt ou 13,2 V moteur tournant | OBD | Should | v1.1 |
+| F25 | Vitesse OBD en renfort du GPS (ville, tunnels, démarrage) | OBD | Should | v1.1 |
+| F26 | Bilan de fin de trajet complété : consommation et coût en F CFA, sans garder les positions | GPS + OBD | Should | v1.1 |
+| F27 | Mode conduite : écran simplifié au-dessus de 10 km/h | GPS | Should | v1.1 |
+| F28 | Variante jour et nuit automatique de chaque thème (soleil calculé hors ligne) | GPS | Could | v1.1 |
+| F29 | Rapport pour le garagiste : carnet, codes et kilométrage en PDF ou QR code | Local | Should | v1.2 |
+| F30 | Sauvegarde automatique chiffrée sur clé USB ou carte SD | Local | Should | v1.2 |
+| F31 | Écran de veille horloge à l'arrêt | Local | Could | v1.2 |
+| F32 | Journal de diagnostic exportable pour les tickets GitHub | Local | Must | v1.0 |
+| F33 | Mise à jour par clé USB, signature vérifiée | Local | Could | v1.0 |
+| F34 | Assistant de compatibilité au premier lancement : micro, son, GPS, Bluetooth, commande au volant | Local | Should | v1.1 |
 
 ## Identité
 
 - **Nom et mot de réveil** : Vera. Voix féminine, tutoiement, phrases courtes.
 - **Logo, palette, typographie** : [docs/brand](brand/README.md).
-- **Direction artistique des écrans** : fond bleu nuit, cyan pour l'action, ambre pour ce qui approche, rouge pour le danger ; grands chiffres en Roboto fine ; zones tactiles ≥ 64 dp.
+- **Direction artistique des écrans** : trois thèmes (ADR 0008). Aurore par défaut : fond nuit profonde, cyan pour l'action ; Carbone : noir mat, ambre ; Harmattan : brun terre, terracotta. Dans tous : ambre ou jaune pour ce qui approche, rouge pour le danger, zones tactiles ≥ 64 dp.

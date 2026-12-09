@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/vera_ripple_light">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/veraRipple">
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@android:color/transparent" />
-            <stroke android:width="2dp" android:color="@color/vera_outline" />
-            <corners android:radius="32dp" />
+            <stroke android:width="2dp" android:color="?attr/veraOutline" />
+            <corners android:radius="?attr/veraRadiusButton" />
         </shape>
     </item>
 </ripple>

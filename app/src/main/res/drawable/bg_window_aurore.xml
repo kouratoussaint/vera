@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond du thème Aurore : nuit profonde et deux halos lumineux discrets (cyan au centre, violet en bas à droite).
+     Dégradés statiques dessinés une seule fois : aucun coût d'animation sur l'autoradio. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/aurore_background" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.55"
+                android:centerY="0.4"
+                android:endColor="#00070B1A"
+                android:gradientRadius="55%p"
+                android:startColor="@color/aurore_glow_cyan"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.9"
+                android:centerY="1.0"
+                android:endColor="#00070B1A"
+                android:gradientRadius="45%p"
+                android:startColor="@color/aurore_glow_violet"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

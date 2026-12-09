@@ -21,7 +21,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
-            android:textColor="@color/vera_text"
+            android:textColor="?attr/veraText"
             android:textSize="26sp" />
 
         <TextView
@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
             android:text="@string/settings_active"
-            android:textColor="@color/vera_cyan"
+            android:textColor="?attr/veraAccent"
             android:textSize="16sp" />
     </LinearLayout>
 
@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-light"
             android:includeFontPadding="false"
-            android:textColor="@color/vera_text"
+            android:textColor="?attr/veraText"
             android:textSize="72sp" />
 
         <TextView
@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/speed_unit"
-            android:textColor="@color/vera_text_secondary"
+            android:textColor="?attr/veraTextSecondary"
             android:textSize="22sp" />
     </LinearLayout>
 

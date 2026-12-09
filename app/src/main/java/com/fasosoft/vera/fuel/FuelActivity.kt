@@ -5,7 +5,6 @@ import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
-import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -20,6 +19,7 @@ import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.VeraActivity
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
  * Carburant (F10) : pleins notés à l'arrêt, consommation calculée de plein complet à plein
  * complet, coût aux 100 km et dépenses du mois.
  */
-class FuelActivity : ComponentActivity() {
+class FuelActivity : VeraActivity() {
     private lateinit var binding: ActivityFuelBinding
     private val repository get() = VeraState.followUp
     private val numbers = NumberFormat.getIntegerInstance(Locale.FRENCH)

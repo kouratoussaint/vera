@@ -14,7 +14,7 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
 
-> **Statut : v0.7, OBD-II.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi, rappelle les entretiens et les échéances, calcule la consommation, lit les codes défaut et la température du moteur par un boîtier ELM327, propose des pauses, et répond à la voix, au bouton ou au mot de réveil « Vera » ou « Véra » : heure, date, vitesse, kilométrage, prochain entretien, consommation, dépenses, codes défaut, température du moteur, batterie, changement de profil, aide.
+> **Statut : v0.8, Thèmes.** Vera démarre avec l'appareil, salue le conducteur, l'alerte quand il dépasse la vitesse du profil choisi, rappelle les entretiens et les échéances, calcule la consommation, lit les codes défaut et la température du moteur par un boîtier ELM327, propose des pauses, et répond à la voix, au bouton ou au mot de réveil « Vera » ou « Véra » : heure, date, vitesse, kilométrage, prochain entretien, consommation, dépenses, codes défaut, température du moteur, batterie, changement de profil, aide. Trois thèmes au choix : Aurore (par défaut), Carbone et Harmattan.
 
 ## Feuille de route
 
@@ -28,7 +28,9 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
 | v0.5 Suivi | Carnet d'entretien, assurance, visite technique |
 | v0.6 Carburant | Suivi des pleins et de la consommation |
 | v0.7 OBD-II | Codes défaut via un boîtier ELM327 Bluetooth |
+| v0.8 Thèmes | Aurore (par défaut), Carbone et Harmattan au choix |
 | v1.0 Publique | Stabilisation et documentation |
+| v1.1 et v1.2 | Fiche véhicule par OBD, diagnostic enrichi, conduite, outils pro (voir le cahier des charges) |
 
 Une déclinaison « lanceur » (Vera comme écran d'accueil de l'autoradio) suivra l'application. Détails : [cahier des charges](docs/cahier-des-charges.md).
 

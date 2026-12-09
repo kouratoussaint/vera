@@ -41,10 +41,10 @@
                     android:minHeight="64dp"
                     android:switchPadding="16dp"
                     android:text="@string/settings_enabled"
-                    android:textColor="@color/vera_text"
+                    android:textColor="?attr/veraText"
                     android:textSize="22sp"
-                    android:thumbTint="@color/vera_text"
-                    android:trackTint="@color/vera_cyan" />
+                    android:thumbTint="?attr/veraText"
+                    android:trackTint="?attr/veraAccent" />
             </LinearLayout>
 
             <TextView
