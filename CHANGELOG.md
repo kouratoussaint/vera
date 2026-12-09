@@ -4,6 +4,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.13.1] — APK signé de test
+
+### Ajouté
+
+- Workflow **APK signé de test** : à chaque fusion dans `main` (ou à la main depuis l'onglet Actions), compile l'APK signé par la clé de publication, vérifie sa signature et le dépose dans les artefacts, sans publier de version. Un message clair indique le secret en cause en cas d'échec.
+- `scripts/verifier-signature.sh` : refuse un APK qui n'est pas signé par la clé de Vera (empreinte du certificat dans `gradle.properties`). Utilisé aussi par la publication.
+
+### Changé
+
+- `actions/cache` passe en v5 (fin de Node 20 sur GitHub Actions).
+- Guide de publication : un seul mot de passe avec le JDK 17, empreinte de la clé, test de la signature.
+
 ## [0.13.0] — Maquettes du Labo
 
 ### Ajouté

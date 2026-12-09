@@ -1,0 +1,100 @@
+name: APK signé de test
+
+# Compile l'APK signé par la clé de publication, vérifie sa signature et le met
+# à disposition dans les artefacts, sans rien publier dans Releases.
+# Se lance à chaque fusion dans main, ou à la main : onglet Actions › APK signé de test › Run workflow.
+on:
+  push:
+    branches: [main]
+  # Une pull request qui touche à la signature la teste avant la fusion
+  pull_request:
+    paths:
+      - .github/workflows/apk-signe.yml
+      - scripts/verifier-signature.sh
+      - app/build.gradle.kts
+      - gradle.properties
+  workflow_dispatch:
+
+concurrency:
+  group: apk-signe-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk-signe:
+    name: APK signé et vérifié
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Cache du modèle vocal (vérifié par SHA-256 à la compilation)
+        uses: actions/cache@v5
+        with:
+          path: models
+          key: vosk-model-small-fr-0.22
+
+      - name: Vérifier la présence des 4 secrets
+        env:
+          VERA_KEYSTORE_BASE64: ${{ secrets.VERA_KEYSTORE_BASE64 }}
+          VERA_KEYSTORE_PASSWORD: ${{ secrets.VERA_KEYSTORE_PASSWORD }}
+          VERA_KEY_ALIAS: ${{ secrets.VERA_KEY_ALIAS }}
+          VERA_KEY_PASSWORD: ${{ secrets.VERA_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for name in VERA_KEYSTORE_BASE64 VERA_KEYSTORE_PASSWORD VERA_KEY_ALIAS VERA_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "Secret $name absent ou vide : voir docs/publication.md"; missing=1; else echo "Secret $name : présent"; fi
+          done
+          exit $missing
+
+      - name: Restaurer la clé de signature
+        env:
+          VERA_KEYSTORE_BASE64: ${{ secrets.VERA_KEYSTORE_BASE64 }}
+          VERA_KEYSTORE_PASSWORD: ${{ secrets.VERA_KEYSTORE_PASSWORD }}
+          VERA_KEY_ALIAS: ${{ secrets.VERA_KEY_ALIAS }}
+        run: |
+          printf '%s' "$VERA_KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/vera.jks" \
+            || { echo "VERA_KEYSTORE_BASE64 n'est pas du base64 valide : recopie tout le fichier vera-publication-base64.txt"; exit 1; }
+          keytool -list -keystore "$RUNNER_TEMP/vera.jks" -storepass:env VERA_KEYSTORE_PASSWORD -alias "$VERA_KEY_ALIAS" > /dev/null \
+            || { echo "La clé ne s'ouvre pas : vérifie VERA_KEYSTORE_PASSWORD et VERA_KEY_ALIAS (vera)"; exit 1; }
+          echo "VERA_KEYSTORE_PATH=$RUNNER_TEMP/vera.jks" >> "$GITHUB_ENV"
+
+      - name: Compilation signée
+        env:
+          VERA_KEYSTORE_PASSWORD: ${{ secrets.VERA_KEYSTORE_PASSWORD }}
+          VERA_KEY_ALIAS: ${{ secrets.VERA_KEY_ALIAS }}
+          VERA_KEY_PASSWORD: ${{ secrets.VERA_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease --stacktrace
+          test -f app/build/outputs/apk/release/app-release.apk || { echo "APK signé introuvable : vérifier VERA_KEY_PASSWORD"; exit 1; }
+
+      - name: Vérifier la signature
+        run: scripts/verifier-signature.sh app/build/outputs/apk/release/app-release.apk
+
+      - name: Nommer l'APK
+        run: |
+          VERSION=$(grep '^vera.versionName=' gradle.properties | cut -d= -f2)
+          echo "APK_NAME=vera-${VERSION}-signe-${GITHUB_SHA::7}.apk" >> "$GITHUB_ENV"
+
+      - name: Préparer l'APK
+        run: cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+
+      - name: APK signé de test
+        uses: actions/upload-artifact@v7
+        with:
+          name: vera-apk-signe
+          path: ${{ env.APK_NAME }}
+          retention-days: 30
+
+      - name: Effacer la clé du runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/vera.jks"
