@@ -34,7 +34,16 @@ class ObdClientTest {
         assertTrue(obd.initialize())
         assertEquals(listOf("ATZ", "ATE0", "ATL0", "ATS0", "ATH0", "ATSP0", "0100"), sent)
         assertEquals(EngineReadings(coolantC = 83, rpm = 850, speedKmh = 0, voltage = 14.1), obd.readings())
-        assertEquals(MonitorStatus(milOn = true, codeCount = 2), obd.status())
+        val ready = Readiness.Monitor.entries.map { Readiness(it, complete = true) }
+            .sortedBy {
+                listOf(
+                    Readiness.Monitor.CATALYST,
+                    Readiness.Monitor.OXYGEN_SENSOR,
+                    Readiness.Monitor.MISFIRE,
+                    Readiness.Monitor.EVAP,
+                ).indexOf(it.monitor)
+            }
+        assertEquals(MonitorStatus(milOn = true, codeCount = 2, readiness = ready), obd.status())
         assertEquals(listOf("P0301", "P0420"), obd.storedCodes())
         assertEquals(emptyList<String>(), obd.pendingCodes())
         assertTrue(obd.clearCodes())
@@ -48,5 +57,33 @@ class ObdClientTest {
         assertNull(obd.status())
         assertNull(obd.storedCodes())
         assertFalse(obd.clearCodes())
+    }
+
+    @Test
+    fun `fuel level, outside and intake air only when the car announces them`() {
+        val answers = car + mapOf("012F" to "412F9E\r\r>", "0146" to "414647\r\r>", "010F" to "410F51\r\r>")
+        val all = client(answers).readings(setOf(0x05, 0x0C, 0x0D, 0x2F, 0x46, 0x0F))
+        assertEquals(61, all.fuelLevelPercent)
+        assertEquals(31, all.ambientC)
+        assertEquals(41, all.intakeC)
+        sent.clear()
+        val none = client(answers).readings()
+        assertEquals(null, none.fuelLevelPercent)
+        assertTrue("012F" !in sent && "0146" !in sent && "010F" !in sent)
+    }
+
+    @Test
+    fun `readiness of a petrol engine, none for a diesel`() {
+        // B : raté d'allumage disponible et pas terminé ; C : catalyseur et EVAP ; D : EVAP pas terminé
+        assertEquals(
+            listOf(
+                Readiness(Readiness.Monitor.CATALYST, true),
+                Readiness(Readiness.Monitor.MISFIRE, false),
+                Readiness(Readiness.Monitor.EVAP, false),
+            ),
+            readiness(listOf(0x00, 0x11, 0x05, 0x04)),
+        )
+        assertEquals(emptyList<Readiness>(), readiness(listOf(0x00, 0x08, 0xFF, 0x00)))
+        assertEquals(emptyList<Readiness>(), readiness(listOf(0x00)))
     }
 }

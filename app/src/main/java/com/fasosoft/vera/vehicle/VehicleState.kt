@@ -18,6 +18,10 @@ object VehicleState {
     private lateinit var appContext: Context
     private var vehicleId = Garage.FIRST_ID
 
+    /** Durée de la dernière lecture de la fiche par l'OBD, en secondes (critère de la v1.1). */
+    @Volatile
+    var readSeconds: Int? = null
+
     /** `null` tant que la fiche n'a été ni lue par l'OBD ni importée. */
     val vehicle: StateFlow<VehicleSheet?> = sheet.asStateFlow()
 

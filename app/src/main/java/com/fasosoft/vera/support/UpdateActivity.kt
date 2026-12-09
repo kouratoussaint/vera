@@ -17,7 +17,7 @@ import com.fasosoft.vera.core.support.UpdateDecision
 import com.fasosoft.vera.databinding.ActivityUpdateBinding
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
@@ -46,7 +46,7 @@ class UpdateActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityUpdateBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.installed.text = getString(R.string.update_installed, BuildConfig.VERSION_NAME)
         binding.choose.setOnClickListener { pickApk.launch(arrayOf("application/vnd.android.package-archive", "*/*")) }
         binding.install.setOnClickListener { install() }

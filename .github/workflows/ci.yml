@@ -46,6 +46,14 @@ jobs:
             **/build/test-results/
           retention-days: 14
 
+      - name: Captures des maquettes (Roborazzi, 1280 × 800, de nuit)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: captures-maquettes
+          path: app/build/outputs/roborazzi/**/*.png
+          retention-days: 30
+
       - name: APK de test
         uses: actions/upload-artifact@v7
         with:

@@ -1,5 +1,6 @@
 package com.fasosoft.vera.followup
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.lifecycle.Lifecycle
@@ -17,10 +18,11 @@ import com.fasosoft.vera.feature.followup.FollowUpPlanner
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.vehicle.Garages
+import com.fasosoft.vera.vehicle.VehicleHealthActivity
 import java.time.LocalDate
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -42,7 +44,9 @@ class FollowUpActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFollowUpBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.FOLLOW_UP)
+        binding.dock.bind(this, DockView.Destination.FOLLOW_UP)
+        // Le score de santé mène à « Mon véhicule », santé (maquette FasoVehicule)
+        binding.health.setOnClickListener { startActivity(Intent(this, VehicleHealthActivity::class.java)) }
         binding.odometerEdit.setOnClickListener {
             dialogs.odometer(repository.snapshot.value?.followUp?.odometer?.estimateKm) { km ->
                 repository.setOdometer(km, LocalDate.now())

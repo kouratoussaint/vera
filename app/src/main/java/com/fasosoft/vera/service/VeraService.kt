@@ -153,6 +153,7 @@ class VeraService : Service() {
             }
             ACTION_CANCEL_LISTENING -> voiceSession.cancelCommand()
             ACTION_TEST_VOICE -> testVoice()
+            ACTION_SAY -> intent.getStringExtra(EXTRA_TEXT)?.let(voice::speak)
             ACTION_OBD -> intent.getStringExtra(EXTRA_REQUEST)
                 ?.let { name -> ObdMonitor.Request.entries.firstOrNull { it.name == name } }
                 ?.let(obd::request)
@@ -216,10 +217,13 @@ class VeraService : Service() {
             // F28 : passage au thème de jour ou de nuit au lever et au coucher du soleil
             DayNight.refresh(this@VeraService)
             val speed = VeraState.speed.value.speedKmh?.toDouble()
-            trip.onTick(SystemClock.elapsedRealtime(), speed)?.let { event ->
+            val now = SystemClock.elapsedRealtime()
+            val event = trip.onTick(now, speed)
+            VeraState.tripState.value = trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar) }
+            event?.let { ended ->
                 // F23 : conseil d'éco-conduite à l'arrivée
-                val tip = (event as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }
-                voice.speak(listOfNotNull(talk.event(event, Garages.firstName), tip).joinToString(" "))
+                val tip = (ended as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }
+                voice.speak(listOfNotNull(talk.event(ended, Garages.firstName), tip).joinToString(" "))
             }
         }
     }
@@ -310,6 +314,8 @@ class VeraService : Service() {
         private const val ACTION_CANCEL_LISTENING = "com.fasosoft.vera.action.CANCEL_LISTENING"
         private const val ACTION_SET_WAKE_WORD = "com.fasosoft.vera.action.SET_WAKE_WORD"
         private const val ACTION_TEST_VOICE = "com.fasosoft.vera.action.TEST_VOICE"
+        private const val ACTION_SAY = "com.fasosoft.vera.action.SAY"
+        private const val EXTRA_TEXT = "text"
         private const val ACTION_OBD = "com.fasosoft.vera.action.OBD"
         private const val EXTRA_REQUEST = "request"
         private const val TRIP_TICK_MS = 15_000L
@@ -332,6 +338,9 @@ class VeraService : Service() {
 
         /** Fait dire une phrase de test sur le canal audio choisi. */
         fun testVoice(context: Context) = send(context, ACTION_TEST_VOICE)
+
+        /** Fait dire une phrase par Vera (explication d'un code défaut depuis l'écran Moteur). */
+        fun say(context: Context, text: String) = send(context, ACTION_SAY) { putExtra(EXTRA_TEXT, text) }
 
         /** Active ou coupe l'écoute du mot de réveil « Vera ». */
         fun setWakeWord(context: Context, enabled: Boolean) = send(context, ACTION_SET_WAKE_WORD) {

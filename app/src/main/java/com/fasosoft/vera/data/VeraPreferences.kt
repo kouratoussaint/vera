@@ -6,6 +6,7 @@ import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.service.ObdTarget
+import com.fasosoft.vera.service.Sensor
 import com.fasosoft.vera.ui.DayNightMode
 import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
@@ -78,6 +79,13 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_DRIVING_MODE, true)
         set(value) = prefs.edit { putBoolean(KEY_DRIVING_MODE, value) }
 
+    /** Capteurs de l'écran Moteur, dans l'ordre ; par défaut ceux de la maquette puis les autres. */
+    var engineSensors: List<Sensor>
+        get() = prefs.getString(KEY_ENGINE_SENSORS, null)?.split(',')
+            ?.mapNotNull { name -> Sensor.entries.firstOrNull { it.name == name } }
+            ?: Sensor.entries
+        set(value) = prefs.edit { putString(KEY_ENGINE_SENSORS, value.joinToString(",") { it.name }) }
+
     /** Écran de veille horloge (F31) : à l'arrêt, après deux minutes sans toucher l'écran. Activé par défaut. */
     var screenSaver: Boolean
         get() = prefs.getBoolean(KEY_SCREEN_SAVER, true)
@@ -124,6 +132,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_COMPATIBILITY = "compatibility_done"
         private const val KEY_HEALTH_DAY = "health_day"
         private const val KEY_SCREEN_SAVER = "screen_saver"
+        private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val NEVER = -1L
     }
 }

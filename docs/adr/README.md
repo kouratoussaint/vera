@@ -16,5 +16,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0010](0010-obd-wifi.md) | Boîtier OBD-II en Wi-Fi | Acceptée |
 | [0011](0011-vehicule-jour-nuit.md) | Fiche du véhicule, mode conduite et thèmes de jour | Acceptée |
 | [0012](0012-garage-et-sauvegarde.md) | Plusieurs véhicules, rapport garagiste et sauvegarde chiffrée | Acceptée |
+| [0013](0013-maquettes-du-labo.md) | Reproduire les maquettes du Labo Vera | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

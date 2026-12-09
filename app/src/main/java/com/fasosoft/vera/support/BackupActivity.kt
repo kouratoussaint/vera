@@ -19,7 +19,7 @@ import com.fasosoft.vera.databinding.ActivityBackupBinding
 import com.fasosoft.vera.databinding.DialogPasswordBinding
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import java.io.File
 import java.io.IOException
@@ -50,7 +50,7 @@ class BackupActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBackupBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.password.setOnClickListener { choosePassword() }
         binding.backupNow.setOnClickListener { backup { Backups.toRemovable(this) } }
         binding.backupElsewhere.setOnClickListener {

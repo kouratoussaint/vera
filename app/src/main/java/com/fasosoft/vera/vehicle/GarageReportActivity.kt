@@ -18,7 +18,7 @@ import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.QrCodes
 import com.fasosoft.vera.ui.VeraActivity
 import java.io.IOException
@@ -44,7 +44,7 @@ class GarageReportActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGarageReportBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.savePdf.setOnClickListener {
             val name = Garages.garage.value.vehicle.name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
             savePdf.launch("rapport-$name-${LocalDate.now()}.pdf")

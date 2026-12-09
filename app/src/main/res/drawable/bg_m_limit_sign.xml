@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panneau de limitation de la maquette Aurore : fond blanc, cercle rouge de 5 dp -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="?attr/veraLimitSign" />
+    <stroke android:width="5dp" android:color="?attr/veraDanger" />
+</shape>

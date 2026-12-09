@@ -9,7 +9,7 @@
     </item>
     <item
         android:gravity="top|fill_horizontal"
-        android:height="6dp">
+        android:height="10dp">
         <bitmap
             android:src="@drawable/harmattan_band_tile"
             android:tileModeX="repeat"

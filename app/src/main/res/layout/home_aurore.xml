@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accueil Aurore : maquette project/Main.dc.html du Labo, 1 px = 1 dp sur 1280 × 800.
+     Même logique pour les trois thèmes (HomeScreen) ; seuls la mise en page et le dessin changent. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/veraBackground"
+    tools:ignore="Overdraw">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="28dp">
+
+        <!-- En-tête : logo, puces d'état, heure -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="@string/home_logo"
+                android:src="@drawable/logo_aurore" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="?attr/veraFontBrand"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.02"
+                android:text="@string/app_name"
+                android:textColor="?attr/veraText"
+                android:textSize="26sp" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/homeChipObd"
+                style="@style/Vera.M.Chip">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_m_obd"
+                    android:tint="?attr/veraAccent" />
+
+                <TextView
+                    android:id="@+id/homeChipObdText"
+                    style="@style/Vera.M.ChipText"
+                    android:text="@string/home_chip_obd" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/homeChipEngine"
+                style="@style/Vera.M.Chip"
+                android:layout_marginStart="10dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_m_thermometer"
+                    android:tint="?attr/veraPositiveStrong" />
+
+                <TextView
+                    android:id="@+id/homeChipEngineText"
+                    style="@style/Vera.M.ChipText" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/homeChipOutside"
+                style="@style/Vera.M.Chip"
+                android:layout_marginStart="10dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_m_sun"
+                    android:tint="?attr/veraWarning" />
+
+                <TextView
+                    android:id="@+id/homeChipOutsideText"
+                    style="@style/Vera.M.ChipText" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_marginBottom="-4dp"
+                    android:layout_marginTop="-4dp"
+                    android:id="@+id/homeTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/veraFontDisplay"
+                    android:includeFontPadding="false"
+                    android:textColor="?attr/veraText"
+                    android:textSize="34sp" />
+
+                <TextView
+                    android:id="@+id/homeDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="?attr/veraFontBody"
+                    android:includeFontPadding="false"
+                    android:textColor="?attr/veraTextSecondary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="22dp"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <!-- Colonne gauche : vitesse et trajet -->
+            <LinearLayout
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_m_panel"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.13"
+                        android:text="@string/home_speed"
+                        android:textAllCaps="true"
+                        android:textColor="?attr/veraTextSecondary"
+                        android:textSize="15sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:layout_marginBottom="-23dp"
+                        android:layout_marginTop="-23dp"
+                        android:id="@+id/homeSpeed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="?attr/veraFontNumbers"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.03"
+                        android:textColor="?attr/veraText"
+                        android:textSize="128sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:includeFontPadding="false"
+                        android:text="@string/home_unit"
+                        android:textColor="?attr/veraTextSecondary"
+                        android:textSize="20sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/homeLimit"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:background="@drawable/bg_m_limit_sign"
+                            android:fontFamily="?attr/veraFontBrand"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textColor="?attr/veraOnLimitSign"
+                            android:textSize="24sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/homeProfile"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="?attr/veraFontStrong"
+                                android:textColor="?attr/veraText"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:id="@+id/homeAlertAt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="?attr/veraFontBody"
+                                android:textColor="?attr/veraTextSecondary"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/homeTripPanel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_m_chip"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="16dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:text="@string/home_trip"
+                        android:textColor="?attr/veraTextSecondary"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/homeTripValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:textColor="?attr/veraText"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Centre : orbe vocal et salutation -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <com.fasosoft.vera.ui.views.OrbView
+                    android:id="@+id/homeOrb"
+                    android:layout_width="300dp"
+                    android:layout_height="300dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/home_orb_description"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/homeGreeting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:fontFamily="?attr/veraFontDisplay"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:textColor="?attr/veraText"
+                    android:textSize="44sp" />
+
+                <TextView
+                    android:id="@+id/homeMessage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="?attr/veraFontBody"
+                    android:gravity="center"
+                    android:minHeight="64dp"
+                    android:textColor="?attr/veraTextSecondary"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Colonne droite : carburant, entretien, moteur -->
+            <LinearLayout
+                android:layout_width="320dp"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/homeFuelPanel"
+                    style="@style/Vera.M.Card">
+
+                    <LinearLayout style="@style/Vera.M.CardHeader">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_m_fuel"
+                            android:tint="?attr/veraAccent" />
+
+                        <TextView
+                            style="@style/Vera.M.CardHeaderText"
+                            android:text="@string/home_fuel" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:baselineAligned="true"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/homeFuelValue"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="?attr/veraFontDisplay"
+                            android:textColor="?attr/veraText"
+                            android:textSize="36sp" />
+
+                        <TextView
+                            android:id="@+id/homeFuelDetail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="?attr/veraFontBody"
+                            android:textColor="?attr/veraTextSoft"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/homeFuelTrack"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_m_track"
+                        android:orientation="horizontal"
+                        android:weightSum="100">
+
+                        <View
+                            android:id="@+id/homeFuelBar"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0"
+                            android:background="@drawable/bg_m_bar_accent" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/homeMaintenancePanel"
+                    style="@style/Vera.M.Card"
+                    android:layout_marginTop="14dp">
+
+                    <LinearLayout style="@style/Vera.M.CardHeader">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_m_wrench"
+                            android:tint="?attr/veraWarning" />
+
+                        <TextView
+                            style="@style/Vera.M.CardHeaderText"
+                            android:text="@string/home_next_maintenance" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/homeMaintenanceName"
+                        style="@style/Vera.M.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/homeMaintenanceDetail"
+                        style="@style/Vera.M.CardDetail"
+                        android:textColor="?attr/veraWarning" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/homeEnginePanel"
+                    style="@style/Vera.M.Card"
+                    android:layout_marginTop="14dp">
+
+                    <LinearLayout style="@style/Vera.M.CardHeader">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_m_shield"
+                            android:tint="?attr/veraPositiveStrong" />
+
+                        <TextView
+                            style="@style/Vera.M.CardHeaderText"
+                            android:text="@string/home_engine_health" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/homeEngineTitle"
+                        style="@style/Vera.M.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/homeEngineDetail"
+                        style="@style/Vera.M.CardDetail" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.fasosoft.vera.ui.DockView
+            android:id="@+id/dock"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/veraDockHeight"
+            android:layout_marginTop="22dp" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/driving"
+        layout="@layout/layout_driving" />
+
+    <include
+        android:id="@+id/clock"
+        layout="@layout/layout_clock" />
+
+    <include
+        android:id="@+id/alert"
+        layout="@layout/layout_speed_alert" />
+</FrameLayout>

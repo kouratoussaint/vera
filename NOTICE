@@ -1,0 +1,19 @@
+Vera
+Copyright 2026 les contributeurs de Vera (github.com/kouratoussaint/vera)
+
+Ce produit est distribué sous licence Apache 2.0 (voir LICENSE).
+
+Polices embarquées (app/src/main/res/font/), sous SIL Open Font License 1.1.
+Graisses statiques et sous-ensemble latin générés avec fontTools depuis les
+polices variables de github.com/google/fonts.
+
+- Sora : Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+  Licence : docs/licences/OFL-sora.txt
+- Inter : Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+  Licence : docs/licences/OFL-inter.txt
+- Barlow Condensed : Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+  Licence : docs/licences/OFL-barlowcondensed.txt
+- Space Grotesk : Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+  Licence : docs/licences/OFL-spacegrotesk.txt
+- DM Sans : Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  Licence : docs/licences/OFL-dmsans.txt

@@ -24,7 +24,7 @@ class ThemeSettingsActivity : VeraActivity() {
         binding = ActivityThemeSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         preferences = VeraPreferences(this)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
 
         val current = preferences.theme
         VeraTheme.entries.forEachIndexed { index, theme ->

@@ -64,7 +64,7 @@ Valeurs par défaut proposées, toutes modifiables :
 | Confidentialité | Aucun enregistrement audio ni trajet GPS conservé | Aucun fichier audio ni historique de positions |
 | Fiabilité | Redémarrage seul après un arrêt forcé | 0 plantage bloquant |
 | Compatibilité | Android 8.0 et plus, ARM 32 et 64 bits | API 26+, armeabi-v7a et arm64-v8a |
-| Lisibilité | Thème sombre, écran 1280 × 800 | Boutons ≥ 64 dp, texte ≥ 20 sp |
+| Lisibilité | Thème sombre, écran 1280 × 800 | Boutons ≥ 64 dp, texte ≥ 20 sp ; exception : les petits libellés des maquettes du Labo (14 à 16 sp) sur les écrans consultés à l'arrêt (ADR 0013). Ce qui se lit en roulant garde les grandes tailles. |
 
 ## Matériel
 

@@ -31,7 +31,7 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
 - **Rapport pour le garagiste** : carnet, échéances, codes défaut expliqués et kilométrage, en PDF ou en QR code.
 - **Sauvegarde** : chiffrée par ton mot de passe, chaque jour sur la clé USB ou la carte SD branchée ; restaurable sur un autre autoradio.
 - **Compagnon de route** : propose une pause après deux heures de conduite et salue la fin du trajet.
-- **Apparence** : trois thèmes, Aurore (par défaut), Carbone et Harmattan, chacun en version de nuit et de jour, automatique selon le soleil.
+- **Apparence** : trois thèmes, Aurore (par défaut), Carbone et Harmattan, chacun avec son accueil, sa barre de navigation en bas et ses polices, en version de nuit et de jour, automatique selon le soleil.
 - **Entretien de l'appli** : journal de diagnostic à joindre à un ticket, mise à jour par clé USB avec vérification de la signature.
 
 Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture. L'accès réseau demandé par Android sert uniquement à joindre un boîtier OBD Wi-Fi sur son réseau local.
@@ -41,7 +41,7 @@ Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture.
 1. Sur un ordinateur, télécharge le dernier fichier `vera-vX.Y.Z.apk` depuis la page [Releases](https://github.com/kouratoussaint/vera/releases).
 2. Copie-le sur une clé USB, branche-la sur l'autoradio, ouvre le fichier avec le gestionnaire de fichiers et accepte l'installation d'applis de cette source.
 3. Ouvre Vera une première fois et accepte les autorisations : localisation (vitesse), notifications, et micro si tu veux le mot de réveil.
-4. Sur l'accueil, touche **Régler le son** et essaie chaque canal : garde celui où tu entends la phrase de test. Si tu n'entends rien sur aucun, choisis Vera comme application de navigation (ou active le mixage GPS) dans les réglages de l'autoradio.
+4. Dans **Réglages › Son et mot de réveil**, essaie chaque canal : garde celui où tu entends la phrase de test. Si tu n'entends rien sur aucun, choisis Vera comme application de navigation (ou active le mixage GPS) dans les réglages de l'autoradio.
 5. Au premier lancement, l'assistant de compatibilité vérifie le son, le micro, le GPS, le Bluetooth et la touche du volant.
 6. Écris ton prénom, puis renseigne le kilométrage et tes échéances dans **Suivi**. Avec un boîtier OBD, la fiche du véhicule se remplit toute seule.
 
@@ -60,7 +60,7 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 | Moteur | « codes défaut », « voyant moteur », « température du moteur », « état de la batterie » |
 | Véhicules | « qui conduit », « change de conducteur », « quelle voiture », « change de voiture » |
 | Santé, conduite | « comment va la voiture », « score de santé », « comment je conduis » |
-| Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre latérale › **Réglages** › Apparence) |
+| Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre du bas › **Réglages** › Apparence) |
 | Conversation | « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi » |
 | Contrôle | « répète », « tais-toi », « aide » |
 
@@ -145,4 +145,4 @@ Les contributions sont bienvenues, en particulier les **rapports de compatibilit
 
 ## Licence
 
-[Apache 2.0](LICENSE). Le logo et l'identité visuelle sont décrits dans [docs/brand](docs/brand/README.md).
+[Apache 2.0](LICENSE). Les polices embarquées sont sous licence OFL 1.1 (voir [NOTICE](NOTICE)). Le logo et l'identité visuelle sont décrits dans [docs/brand](docs/brand/README.md).

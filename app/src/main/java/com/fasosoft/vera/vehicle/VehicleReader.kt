@@ -25,7 +25,18 @@ object VehicleReader {
             "Fiche lue en $seconds s : ${sheet.make ?: "constructeur inconnu"}, ${sheet.supportedPids.size} PID",
         )
         withContext(Dispatchers.Main) {
-            VehicleState.update(sheet)
+            VehicleState.readSeconds = seconds.toInt()
+            // Les saisies du conducteur (réservoir, plaque, huile…) restent après une relecture
+            val typed = VehicleState.vehicle.value
+            VehicleState.update(
+                sheet.copy(
+                    plate = typed?.plate,
+                    tankLiters = typed?.tankLiters,
+                    displacement = typed?.displacement,
+                    oil = typed?.oil,
+                    tires = typed?.tires,
+                ),
+            )
             // F18 : le compteur de la voiture remplace l'estimation par le GPS
             reading.odometerKm?.let { VeraState.followUp.setOdometer(it, LocalDate.now()) }
         }

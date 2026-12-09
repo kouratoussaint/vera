@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Choix du véhicule (Harmattan) : bouton plein de la couleur de navigation active -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/veraRippleOnAccent">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/veraNavActive" />
+            <corners android:radius="?attr/veraRadiusBack" />
+        </shape>
+    </item>
+</ripple>

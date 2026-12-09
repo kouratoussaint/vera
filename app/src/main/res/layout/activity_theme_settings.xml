@@ -3,98 +3,109 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:baselineAligned="false"
-    android:orientation="horizontal">
+    android:orientation="vertical">
 
-    <include
-        android:id="@+id/rail"
-        layout="@layout/view_nav_rail" />
-
-    <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="28dp">
-
-            <TextView
-                style="@style/TextAppearance.Vera.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/theme_title" />
-
-            <TextView
-                style="@style/TextAppearance.Vera.Secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/theme_subtitle" />
-
-            <LinearLayout
-                android:id="@+id/choices"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal" />
-
-            <TextView
-                style="@style/TextAppearance.Vera.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:text="@string/day_night_title" />
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fillViewport="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:padding="28dp">
 
-                <Button
-                    android:id="@+id/dayNightAuto"
-                    style="@style/Widget.Vera.Button"
-                    android:layout_width="0dp"
+                <TextView
+                    style="@style/TextAppearance.Vera.Title"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_profile_card"
-                    android:text="@string/day_night_auto"
-                    android:textColor="?attr/veraText" />
+                    android:text="@string/theme_title" />
 
-                <Button
-                    android:id="@+id/dayNightNight"
-                    style="@style/Widget.Vera.Button"
-                    android:layout_width="0dp"
+                <TextView
+                    style="@style/TextAppearance.Vera.Secondary"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_profile_card"
-                    android:text="@string/day_night_night"
-                    android:textColor="?attr/veraText" />
+                    android:layout_marginTop="8dp"
+                    android:text="@string/theme_subtitle" />
 
-                <Button
-                    android:id="@+id/dayNightDay"
-                    style="@style/Widget.Vera.Button"
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:id="@+id/choices"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_profile_card"
-                    android:text="@string/day_night_day"
-                    android:textColor="?attr/veraText" />
+                    android:layout_marginTop="24dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    style="@style/TextAppearance.Vera.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:text="@string/day_night_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/dayNightAuto"
+                        style="@style/Widget.Vera.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_profile_card"
+                        android:text="@string/day_night_auto"
+                        android:textColor="?attr/veraText" />
+
+                    <Button
+                        android:id="@+id/dayNightNight"
+                        style="@style/Widget.Vera.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_profile_card"
+                        android:text="@string/day_night_night"
+                        android:textColor="?attr/veraText" />
+
+                    <Button
+                        android:id="@+id/dayNightDay"
+                        style="@style/Widget.Vera.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_profile_card"
+                        android:text="@string/day_night_day"
+                        android:textColor="?attr/veraText" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/TextAppearance.Vera.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/day_night_hint" />
             </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
 
-            <TextView
-                style="@style/TextAppearance.Vera.Secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/day_night_hint" />
-        </LinearLayout>
-    </ScrollView>
+    <!-- Barre du bas des maquettes (DockView) -->
+    <com.fasosoft.vera.ui.DockView
+        android:id="@+id/dock"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/veraDockHeight"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="?attr/veraPagePaddingBottom" />
 </LinearLayout>

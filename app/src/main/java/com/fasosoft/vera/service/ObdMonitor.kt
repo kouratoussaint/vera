@@ -85,6 +85,9 @@ class ObdMonitor(
         job = null
     }
 
+    /** Litres mesurés par l'OBD depuis le début du trajet, sans remise à zéro (accueil). */
+    val tripLitersSoFar: Double? get() = watch.litersSoFar
+
     /** Litres consommés depuis le dernier bilan de trajet, mesurés par l'OBD (F26). */
     fun takeTripLiters(): Double? = watch.takeLiters()
 
@@ -132,7 +135,7 @@ class ObdMonitor(
         while (scope.isActive && silentPolls < MAX_SILENT_POLLS) {
             val readings = client.readings(supported)
             silentPolls = if (readings.coolantC == null && readings.rpm == null) silentPolls + 1 else 0
-            VeraState.updateObd { it.copy(snapshot = it.snapshot.copy(connected = true, readings = readings)) }
+            VeraState.updateObd { it.withReadings(readings) }
             withContext(Dispatchers.Main) { onReadings(readings) }
             watch.onReadings(readings, SystemClock.elapsedRealtime()).forEach { alert -> say(alert) }
             var request = requests.tryReceive().getOrNull()
@@ -171,6 +174,7 @@ class ObdMonitor(
             it.copy(
                 snapshot = it.snapshot.copy(connected = true, codes = stored, milOn = status?.milOn == true),
                 pendingCodes = pending,
+                readiness = status?.readiness.orEmpty(),
             )
         }
         val fresh = stored.orEmpty().filter { it !in announced }

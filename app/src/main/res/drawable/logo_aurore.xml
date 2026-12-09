@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo Vera de la maquette Aurore : cercle et onde -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M4,24a20,20 0,1 0,40 0a20,20 0,1 0,-40 0"
+        android:strokeWidth="3.5"
+        android:strokeColor="?attr/veraAccent" />
+    <path
+        android:pathData="M14 24v0 M18 19v10 M22 14v20 M26 17v14 M30 21v6 M34 24v0"
+        android:strokeWidth="3"
+        android:strokeColor="?attr/veraAccent2"
+        android:strokeLineCap="round" />
+</vector>

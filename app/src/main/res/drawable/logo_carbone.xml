@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo Vera de la maquette Carbone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M4,24a20,20 0,1 0,40 0a20,20 0,1 0,-40 0"
+        android:strokeWidth="3"
+        android:strokeColor="?attr/veraAccent" />
+    <path
+        android:pathData="M18 20v8 M22 15v18 M26 18v12 M30 22v4"
+        android:strokeWidth="3"
+        android:strokeColor="?attr/veraAccent2"
+        android:strokeLineCap="round" />
+</vector>

@@ -19,7 +19,7 @@ import com.fasosoft.vera.feature.followup.renameDriver
 import com.fasosoft.vera.feature.followup.selectDriver
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
-import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
 import kotlinx.coroutines.launch
@@ -38,7 +38,7 @@ class GarageActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGarageBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        NavRail.bind(this, binding.rail, NavRail.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.addVehicle.setOnClickListener {
             ask(R.string.garage_add_vehicle, "") { name ->
                 val fallback = getString(R.string.garage_vehicle_number, Garages.garage.value.vehicles.size + 1)
