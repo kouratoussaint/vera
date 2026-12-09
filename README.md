@@ -32,6 +32,7 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
 - **Sauvegarde** : chiffrée par ton mot de passe, chaque jour sur la clé USB ou la carte SD branchée ; restaurable sur un autre autoradio.
 - **Compagnon de route** : propose une pause après deux heures de conduite et salue la fin du trajet.
 - **Apparence** : trois thèmes, Aurore (par défaut), Carbone et Harmattan, chacun avec son accueil, sa barre de navigation en bas et ses polices, en version de nuit et de jour, automatique selon le soleil.
+- **Lanceur** (sur option) : Vera devient l'écran d'accueil de l'autoradio, avec la musique en cours, la navigation, le véhicule, huit raccourcis et toutes les applis. **Réglages › Écran d'accueil de l'autoradio**, puis « Utiliser Vera comme écran d'accueil ». « Revenir au lanceur d'origine » rend la main à l'autre lanceur.
 - **Entretien de l'appli** : journal de diagnostic à joindre à un ticket, mise à jour par clé USB avec vérification de la signature.
 
 Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture. L'accès réseau demandé par Android sert uniquement à joindre un boîtier OBD Wi-Fi sur son réseau local.
@@ -88,9 +89,10 @@ Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aus
 | v0.11 | Contenu de la v1.1 « Véhicule » : fiche par OBD, kilométrage à la voix, batterie, vitesse OBD, mode conduite, jour et nuit, assistant de compatibilité |
 | v0.12 | Contenu de la v1.2 « Pro » : plusieurs véhicules et conducteurs, score de santé, éco-conduite, rapport pour le garagiste, sauvegarde chiffrée, écran de veille |
 | v1.0 Publique | Deux semaines d'usage quotidien sans plantage, première version signée |
-| Lanceur | Déclinaison de Vera en écran d'accueil de l'autoradio |
+| v0.13 | Écrans reproduits d'après les maquettes du Labo |
+| v0.14 | Lanceur : Vera comme écran d'accueil de l'autoradio, sur option |
 
-Une déclinaison « lanceur » (Vera comme écran d'accueil de l'autoradio) suivra l'application. Détails : [cahier des charges](docs/cahier-des-charges.md).
+Détails : [cahier des charges](docs/cahier-des-charges.md).
 
 ## Pour les développeurs
 

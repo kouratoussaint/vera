@@ -4,6 +4,20 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.14.0] — Lanceur
+
+### Ajouté
+
+- Lanceur (ADR 0014) : Vera peut devenir l'écran d'accueil de l'autoradio, sur option (**Réglages › Écran d'accueil de l'autoradio**). D'après les maquettes Lanceur* du Labo, dans les trois thèmes : bloc Vera (salutation, vitesse, micro), musique en cours avec ses commandes, navigation et véhicule (ou données moteur dans Carbone), huit raccourcis et barre du bas.
+- Toutes les applis : recherche, filtres (En roulant, Musique et vidéo, Voiture, Outils) ; un appui long met une appli en raccourci.
+- Personnaliser l'accueil : blocs, raccourcis 1 à 7, thème, mot de réveil, retour à l'accueil après 30 s d'arrêt sur une autre appli, applis peu utilisées masquées, retour au lanceur d'origine.
+- Bloc média : titre, artiste, pochette et avancement de la musique en cours, avec l'accès accordé par le conducteur ; rien n'est enregistré.
+- Liste des applis installées dans le journal de diagnostic. Module `feature:launcher` et ses tests.
+
+### Changé
+
+- L'ADR 0004 (lanceur en appli séparée) est remplacée par l'ADR 0014 (lanceur intégré, sur option).
+
 ## [0.13.1] — APK signé de test
 
 ### Ajouté

@@ -2,6 +2,7 @@ package com.fasosoft.vera.launcher
 
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -25,6 +26,8 @@ import com.fasosoft.vera.ui.expandTouch
 import com.fasosoft.vera.ui.panel
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.themeFont
+import com.fasosoft.vera.ui.views.Glow
+import com.fasosoft.vera.ui.views.GlowDrawable
 
 /**
  * Toutes les applis (maquette LanceurApplis) : filtres, recherche, grille de six colonnes.
@@ -40,6 +43,14 @@ class LauncherAppsActivity : VeraActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_launcher_apps)
+        // Maquette LanceurApplis : un seul halo cyan, en haut au centre (Aurore)
+        val glow = themeColor(R.attr.veraGlow1)
+        if (Color.alpha(glow) > 0) {
+            findViewById<View>(R.id.appsRoot).background = GlowDrawable(
+                themeColor(R.attr.veraBackground),
+                listOf(Glow(GLOW_X, GLOW_Y, dp(GLOW_RX), dp(GLOW_RY), glow)),
+            )
+        }
         store = LauncherStore(this)
         targets = LauncherTargets(this, InstalledApps(this))
         picker = ShortcutPicker(this, targets, store, LauncherActivity.styleOf(VeraPreferences(this).theme))
@@ -170,6 +181,10 @@ class LauncherAppsActivity : VeraActivity() {
 
     private companion object {
         const val COLUMNS = 6
+        const val GLOW_X = 0.5f
+        const val GLOW_Y = 0f
+        const val GLOW_RX = 700f
+        const val GLOW_RY = 400f
         const val GAP = 14f
         const val TILE_RADIUS = 20f
         const val FILTER_SP = 16f

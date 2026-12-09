@@ -55,7 +55,7 @@ object AppCatalog {
     private val DRIVING = setOf(ShortcutKind.MUSIC, ShortcutKind.RADIO, ShortcutKind.NAVIGATION, ShortcutKind.PHONE)
     private val CAR_KINDS = setOf(ShortcutKind.RADIO, ShortcutKind.MIRROR)
     private val MEDIA_CATEGORIES = setOf(AppCategory.AUDIO, AppCategory.VIDEO, AppCategory.IMAGE)
-    private val MEDIA_WORDS = listOf("galerie", "gallery", "photo", "image")
+    private val MEDIA_WORDS = listOf("galerie", "gallery", "photo", "image", "fichiers", "files", "explorateur")
     private val CAR_WORDS = listOf(
         "camera", "recul", "dvr", "egaliseur", "equalizer", "volant", "steering", "tpms", "avin", "canbus",
         "voiture", "vehicle", "car settings", "obd",

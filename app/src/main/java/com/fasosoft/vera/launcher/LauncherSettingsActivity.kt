@@ -2,6 +2,7 @@ package com.fasosoft.vera.launcher
 
 import android.Manifest
 import android.app.AlertDialog
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -42,6 +43,10 @@ class LauncherSettingsActivity : VeraActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_launcher_settings)
+        // Maquette LanceurReglages : fond uni, sans les halos d'Aurore (le liseré d'Harmattan reste)
+        if (Color.alpha(themeColor(R.attr.veraGlow1)) > 0) {
+            findViewById<View>(R.id.settingsRoot).setBackgroundColor(themeColor(R.attr.veraBackground))
+        }
         preferences = VeraPreferences(this)
         store = LauncherStore(this)
         targets = LauncherTargets(this, InstalledApps(this))
@@ -173,13 +178,16 @@ class LauncherSettingsActivity : VeraActivity() {
             setText(if (enabled) R.string.launcher_revert else R.string.launcher_enable)
             setTextColor(color)
         }
-        findViewById<TextView>(R.id.settingsModeHint).setText(
-            when {
-                !enabled -> R.string.launcher_mode_off
-                LauncherMode.isDefault(this) -> R.string.launcher_mode_on
-                else -> R.string.launcher_mode_pending
-            },
-        )
+        // Une ligne d'aide seulement quand il reste quelque chose à faire
+        val hint = when {
+            !enabled -> R.string.launcher_mode_off
+            LauncherMode.isDefault(this) -> null
+            else -> R.string.launcher_mode_pending
+        }
+        findViewById<TextView>(R.id.settingsModeHint).apply {
+            visibility = if (hint == null) View.GONE else View.VISIBLE
+            hint?.let(::setText)
+        }
         button.setOnClickListener {
             if (enabled) LauncherMode.disable(this) else LauncherMode.enable(this)
             mode()

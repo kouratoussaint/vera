@@ -46,8 +46,16 @@ Valeurs par défaut proposées, toutes modifiables :
 - Conversation libre par modèle de langage (2 Go de RAM ne suffisent pas).
 - Langues locales (mooré, dioula) : pas de modèle vocal hors ligne fiable aujourd'hui.
 - Détection automatique des limitations (panneaux, cartes) : envisageable après la v1.0 avec OpenStreetMap hors ligne.
-- Mode lanceur : déclinaison séparée, développée après l'application (voir [ADR 0004](adr/0004-mode-lanceur-differe.md)).
 - Appels, SMS, navigation GPS et toute fonction qui exige internet.
+
+### Lanceur (v0.14, ADR 0014)
+
+Vera peut devenir l'écran d'accueil de l'autoradio, sur option (désactivée par défaut) et dans la même appli. D'après les maquettes Lanceur* du Labo :
+
+- Accueil propre à chaque thème : bloc Vera (salutation, vitesse, micro), bloc média (source en cours, titre, artiste, avancement, commandes), bloc de droite (navigation et véhicule), huit raccourcis et barre du bas (Accueil, Navigation, Vera, Musique ou Radio, Applis).
+- Toutes les applis de l'autoradio, avec recherche et filtres (En roulant, Musique et vidéo, Voiture, Outils) ; un appui long met une appli en raccourci.
+- Personnaliser l'accueil : contenu des blocs et des raccourcis 1 à 7, thème, mot de réveil, retour à l'accueil après 30 s d'arrêt sur une autre appli, applis peu utilisées masquées, retour au lanceur d'origine.
+- Le bloc média lit les sessions média d'Android grâce à l'« accès aux notifications », accordé par le conducteur ; aucune notification n'est lue, rien n'est enregistré.
 
 ## Exigences non fonctionnelles
 

@@ -15,6 +15,7 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import com.fasosoft.vera.core.voice.VoiceStatus
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.MaintenanceTask
@@ -149,7 +150,7 @@ class LanceurScreenshotTest {
     @Test
     fun applis() = VeraTheme.entries.forEach { theme ->
         install()
-        VeraState.updateTheme(theme)
+        useTheme(theme)
         val controller = Robolectric.buildActivity(LauncherAppsActivity::class.java).setup()
         controller.get().window.decorView.capture("applis_${theme.name.lowercase()}.png")
         controller.pause().stop().destroy()
@@ -158,7 +159,7 @@ class LanceurScreenshotTest {
     @Test
     fun reglages() = VeraTheme.entries.forEach { theme ->
         install()
-        VeraState.updateTheme(theme)
+        useTheme(theme)
         val app = RuntimeEnvironment.getApplication()
         app.packageManager.setComponentEnabledSetting(
             ComponentName(app, "com.fasosoft.vera.launcher.HomeAlias"),
@@ -168,6 +169,15 @@ class LanceurScreenshotTest {
         val controller = Robolectric.buildActivity(LauncherSettingsActivity::class.java).setup()
         controller.get().window.decorView.capture("reglages_${theme.name.lowercase()}.png")
         controller.pause().stop().destroy()
+    }
+
+    /**
+     * Thème des écrans ouverts : dans les préférences de l'appli de ce test et dans l'état partagé
+     * (un objet Kotlin qui survit d'un test à l'autre), sinon l'écran se redessinerait sans fin.
+     */
+    private fun useTheme(theme: VeraTheme) {
+        VeraPreferences(RuntimeEnvironment.getApplication()).theme = theme
+        VeraState.updateTheme(theme)
     }
 
     private fun homeUi() = HomeUi(
