@@ -18,7 +18,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityObdBinding
+import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.obd.DtcCatalog
+import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
@@ -31,6 +33,7 @@ import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.vehicle.VehicleActivity
 import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.launch
@@ -77,6 +80,7 @@ class ObdActivity : VeraActivity() {
         }
         binding.readCodes.setOnClickListener { VeraService.obdRequest(this, ObdMonitor.Request.READ_CODES) }
         binding.clearCodes.setOnClickListener { confirmClear() }
+        binding.vehicle.setOnClickListener { startActivity(Intent(this, VehicleActivity::class.java)) }
         showDevice()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { VeraState.obd.collect(::render) }
@@ -101,12 +105,7 @@ class ObdActivity : VeraActivity() {
         binding.status.setText(text)
         binding.status.setTextColor(themeColor(color))
 
-        val readings = state.snapshot.readings.takeIf { state.status == ObdStatus.CONNECTED }
-        val unknown = getString(R.string.obd_value_unknown)
-        binding.coolant.text = readings?.coolantC?.let { getString(R.string.obd_value_coolant, it) } ?: unknown
-        binding.rpm.text = readings?.rpm?.let { getString(R.string.obd_value_rpm, numbers.format(it)) } ?: unknown
-        binding.voltage.text = readings?.voltage
-            ?.let { getString(R.string.obd_value_voltage, String.format(Locale.FRENCH, "%.1f", it)) } ?: unknown
+        showReadings(state.snapshot.readings.takeIf { state.status == ObdStatus.CONNECTED })
 
         binding.codes.text = codesText(state)
         val pending = state.pendingCodes.orEmpty()
@@ -115,6 +114,18 @@ class ObdActivity : VeraActivity() {
         val connected = state.status == ObdStatus.CONNECTED
         binding.readCodes.isEnabled = connected
         binding.clearCodes.isEnabled = connected && !state.snapshot.codes.isNullOrEmpty()
+    }
+
+    private fun showReadings(readings: EngineReadings?) {
+        val unknown = getString(R.string.obd_value_unknown)
+        binding.coolant.text = readings?.coolantC?.let { getString(R.string.obd_value_coolant, it) } ?: unknown
+        binding.rpm.text = readings?.rpm?.let { getString(R.string.obd_value_rpm, numbers.format(it)) } ?: unknown
+        binding.voltage.text = readings?.voltage
+            ?.let { getString(R.string.obd_value_voltage, String.format(Locale.FRENCH, "%.1f", it)) } ?: unknown
+        binding.load.text = readings?.loadPercent?.let { getString(R.string.obd_value_load, it) } ?: unknown
+        binding.instant.text =
+            readings?.instantL100?.let { getString(R.string.obd_value_instant, FuelSpeech.decimal(it)) }
+                ?: readings?.fuelRateLh?.let { getString(R.string.obd_value_rate, FuelSpeech.decimal(it)) } ?: unknown
     }
 
     private fun codesText(state: ObdUiState): CharSequence {

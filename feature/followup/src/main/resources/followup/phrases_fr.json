@@ -30,5 +30,7 @@
   "aucunPlein": "Aucun plein noté pour l'instant. Ajoute-les sur l'écran Carburant.",
   "depensesMois": "Ce mois-ci, tu as mis {litres} litres de carburant, pour {montant} francs.",
   "litresMois": "Ce mois-ci, tu as mis {litres} litres de carburant.",
-  "aucunPleinMois": "Aucun plein noté ce mois-ci."
+  "aucunPleinMois": "Aucun plein noté ce mois-ci.",
+  "compteurNote": "C'est noté : le compteur affiche {km} kilomètres.",
+  "compteurIncompris": "Je n'ai pas compris le kilométrage. Dis par exemple : le compteur affiche cent quarante-huit mille."
 }

@@ -31,8 +31,10 @@ import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -95,7 +97,9 @@ class VeraService : Service() {
         cues = ListeningCues(this)
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
         gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, speedAlerts))
-        obd = ObdMonitor(this, scope, ObdSpeech.french(), voice)
+        obd = ObdMonitor(this, scope, ObdSpeech.french(), voice) { kmh ->
+            speedAlerts.onObdSpeed(kmh, SystemClock.elapsedRealtime())
+        }
         startTripCompanion()
         ContextCompat.registerReceiver(
             this,
@@ -176,10 +180,12 @@ class VeraService : Service() {
         }
     }
 
-    /** F12 : propose une pause après deux heures de route et salue la fin du trajet. */
+    /** F12 : propose une pause après deux heures de route et salue la fin du trajet ; F28 : jour et nuit. */
     private fun startTripCompanion() = scope.launch {
         while (true) {
             delay(TRIP_TICK_MS)
+            // F28 : passage au thème de jour ou de nuit au lever et au coucher du soleil
+            DayNight.refresh(this@VeraService)
             val speed = VeraState.speed.value.speedKmh?.toDouble()
             trip.onTick(SystemClock.elapsedRealtime(), speed)?.let {
                 voice.speak(talk.event(it, preferences.firstName))
@@ -229,6 +235,10 @@ class VeraService : Service() {
                 reply.text?.let(voice::speak)
             }
             is AssistantReply.Action.SetTheme -> setTheme(action.themeId)
+            is AssistantReply.Action.SetOdometer -> {
+                VeraState.followUp.setOdometer(action.km, LocalDate.now())
+                reply.text?.let(voice::speak)
+            }
             AssistantReply.Action.None -> reply.text?.let(voice::speak)
         }
     }

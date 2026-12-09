@@ -81,8 +81,8 @@ class ObdSpeech(private val phrases: ObdPhrases, private val catalog: DtcCatalog
 
     companion object {
         const val COLD_C = 60
-        const val BATTERY_LOW_V = 12.0
-        const val CHARGING_MIN_V = 13.0
+        const val BATTERY_LOW_V = BatteryMonitor.LOW_OFF_V
+        const val CHARGING_MIN_V = BatteryMonitor.LOW_RUNNING_V
 
         fun french() = ObdSpeech(ObdPhrases.loadFrench(), DtcCatalog.loadFrench())
 

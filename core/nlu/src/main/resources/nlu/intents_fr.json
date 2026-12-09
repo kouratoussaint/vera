@@ -137,6 +137,10 @@
       "phrases": ["change de thème", "change d'apparence", "thème suivant", "autre thème"]
     },
     {
+      "intention": "ODOMETER_SET",
+      "phrases": ["le compteur affiche", "le compteur indique", "kilométrage actuel"]
+    },
+    {
       "intention": "REPEAT",
       "phrases": ["répète", "tu peux répéter", "répéter", "redis", "pardon"]
     },

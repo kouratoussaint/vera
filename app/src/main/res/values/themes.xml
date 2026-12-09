@@ -100,6 +100,96 @@
         <item name="veraFontNumbers">sans-serif-light</item>
     </style>
 
+    <!-- Aurore de jour (F28) -->
+    <style name="Theme.Vera.Aurore.Jour">
+        <item name="android:colorPrimary">@color/aurore_day_accent</item>
+        <item name="android:colorAccent">@color/aurore_day_accent</item>
+        <item name="android:windowBackground">@color/aurore_day_background</item>
+        <item name="android:statusBarColor">@color/aurore_day_background</item>
+        <item name="android:navigationBarColor">@color/aurore_day_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/aurore_day_text</item>
+        <item name="android:textColorSecondary">@color/aurore_day_text_secondary</item>
+        <item name="android:textColorHint">@color/aurore_day_text_secondary</item>
+        <item name="android:colorControlNormal">@color/aurore_day_text_secondary</item>
+        <item name="veraBackground">@color/aurore_day_background</item>
+        <item name="veraSurface">@color/aurore_day_surface</item>
+        <item name="veraTrack">@color/aurore_day_track</item>
+        <item name="veraOutline">@color/aurore_day_outline</item>
+        <item name="veraAccent">@color/aurore_day_accent</item>
+        <item name="veraAccentSoft">@color/aurore_day_accent_soft</item>
+        <item name="veraAccentFaint">@color/aurore_day_accent_faint</item>
+        <item name="veraAccentRing">@color/aurore_day_accent_ring</item>
+        <item name="veraOnAccent">@color/aurore_day_on_accent</item>
+        <item name="veraText">@color/aurore_day_text</item>
+        <item name="veraTextSecondary">@color/aurore_day_text_secondary</item>
+        <item name="veraPositive">@color/aurore_day_positive</item>
+        <item name="veraWarning">@color/aurore_day_warning</item>
+        <item name="veraDanger">@color/aurore_day_danger</item>
+        <item name="veraDangerSoft">@color/aurore_day_danger_soft</item>
+        <item name="veraRipple">@color/vera_ripple_dark</item>
+    </style>
+
+    <!-- Carbone de jour (F28) -->
+    <style name="Theme.Vera.Carbone.Jour">
+        <item name="android:colorPrimary">@color/carbone_day_accent</item>
+        <item name="android:colorAccent">@color/carbone_day_accent</item>
+        <item name="android:windowBackground">@color/carbone_day_background</item>
+        <item name="android:statusBarColor">@color/carbone_day_background</item>
+        <item name="android:navigationBarColor">@color/carbone_day_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/carbone_day_text</item>
+        <item name="android:textColorSecondary">@color/carbone_day_text_secondary</item>
+        <item name="android:textColorHint">@color/carbone_day_text_secondary</item>
+        <item name="android:colorControlNormal">@color/carbone_day_text_secondary</item>
+        <item name="veraBackground">@color/carbone_day_background</item>
+        <item name="veraSurface">@color/carbone_day_surface</item>
+        <item name="veraTrack">@color/carbone_day_track</item>
+        <item name="veraOutline">@color/carbone_day_outline</item>
+        <item name="veraAccent">@color/carbone_day_accent</item>
+        <item name="veraAccentSoft">@color/carbone_day_accent_soft</item>
+        <item name="veraAccentFaint">@color/carbone_day_accent_faint</item>
+        <item name="veraAccentRing">@color/carbone_day_accent_ring</item>
+        <item name="veraOnAccent">@color/carbone_day_on_accent</item>
+        <item name="veraText">@color/carbone_day_text</item>
+        <item name="veraTextSecondary">@color/carbone_day_text_secondary</item>
+        <item name="veraPositive">@color/carbone_day_positive</item>
+        <item name="veraWarning">@color/carbone_day_warning</item>
+        <item name="veraDanger">@color/carbone_day_danger</item>
+        <item name="veraDangerSoft">@color/carbone_day_danger_soft</item>
+        <item name="veraRipple">@color/vera_ripple_dark</item>
+    </style>
+
+    <!-- Harmattan de jour (F28) -->
+    <style name="Theme.Vera.Harmattan.Jour">
+        <item name="android:colorPrimary">@color/harmattan_day_accent</item>
+        <item name="android:colorAccent">@color/harmattan_day_accent</item>
+        <item name="android:windowBackground">@color/harmattan_day_background</item>
+        <item name="android:statusBarColor">@color/harmattan_day_background</item>
+        <item name="android:navigationBarColor">@color/harmattan_day_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/harmattan_day_text</item>
+        <item name="android:textColorSecondary">@color/harmattan_day_text_secondary</item>
+        <item name="android:textColorHint">@color/harmattan_day_text_secondary</item>
+        <item name="android:colorControlNormal">@color/harmattan_day_text_secondary</item>
+        <item name="veraBackground">@color/harmattan_day_background</item>
+        <item name="veraSurface">@color/harmattan_day_surface</item>
+        <item name="veraTrack">@color/harmattan_day_track</item>
+        <item name="veraOutline">@color/harmattan_day_outline</item>
+        <item name="veraAccent">@color/harmattan_day_accent</item>
+        <item name="veraAccentSoft">@color/harmattan_day_accent_soft</item>
+        <item name="veraAccentFaint">@color/harmattan_day_accent_faint</item>
+        <item name="veraAccentRing">@color/harmattan_day_accent_ring</item>
+        <item name="veraOnAccent">@color/harmattan_day_on_accent</item>
+        <item name="veraText">@color/harmattan_day_text</item>
+        <item name="veraTextSecondary">@color/harmattan_day_text_secondary</item>
+        <item name="veraPositive">@color/harmattan_day_positive</item>
+        <item name="veraWarning">@color/harmattan_day_warning</item>
+        <item name="veraDanger">@color/harmattan_day_danger</item>
+        <item name="veraDangerSoft">@color/harmattan_day_danger_soft</item>
+        <item name="veraRipple">@color/vera_ripple_dark</item>
+    </style>
+
     <!-- Textes : 20 sp minimum pour la lecture en conduite (cahier des charges) -->
     <!-- Fenêtres de dialogue : couleurs lues dans le thème de l'écran qui les ouvre (ADR 0008) -->
     <style name="ThemeOverlay.Vera.Dialog" parent="android:Theme.Material.Dialog.Alert">

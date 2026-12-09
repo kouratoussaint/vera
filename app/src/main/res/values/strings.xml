@@ -18,6 +18,11 @@
     <string name="settings_hub_log">Journal de diagnostic</string>
     <string name="settings_hub_log_value">À joindre à un ticket quand quelque chose ne va pas.</string>
     <string name="settings_hub_update">Mise à jour par clé USB</string>
+    <string name="settings_hub_vehicle_value">VIN, constructeur, année, carburant, export par QR code.</string>
+    <string name="settings_hub_driving">Mode conduite</string>
+    <string name="settings_hub_driving_on">Activé : écran simplifié au-dessus de 10 km/h. Touche pour le désactiver.</string>
+    <string name="settings_hub_driving_off">Désactivé. Touche pour l\'activer.</string>
+    <string name="settings_hub_compat_value">Vérifie le son, le micro, le GPS, le Bluetooth et la commande au volant.</string>
     <string name="settings_hub_update_value">Version installée : %1$s.</string>
 
     <!-- Voix -->
@@ -237,6 +242,11 @@
     <string name="obd_value_rpm">%1$s tr/min</string>
     <string name="obd_value_voltage">%1$s V</string>
     <string name="obd_value_unknown">—</string>
+    <string name="obd_load">Charge</string>
+    <string name="obd_instant">Consommation</string>
+    <string name="obd_value_load">%1$d %%</string>
+    <string name="obd_value_instant">%1$s L/100</string>
+    <string name="obd_value_rate">%1$s L/h</string>
     <string name="obd_codes">Codes défaut</string>
     <string name="obd_codes_unknown">Pas encore lus.</string>
     <string name="obd_codes_none">Aucun code défaut enregistré.</string>
@@ -286,6 +296,60 @@
     <string name="update_channel">Mises à jour</string>
     <string name="update_found_title">Mise à jour de Vera trouvée sur la clé</string>
 
+    <!-- Fiche du véhicule (v1.1) -->
+    <string name="vehicle_open">Fiche du véhicule</string>
+    <string name="vehicle_title">Fiche du véhicule</string>
+    <string name="vehicle_empty">Fiche vide</string>
+    <string name="vehicle_empty_hint">Connecte le boîtier OBD dans l\'écran Moteur : la fiche se remplit toute seule au premier branchement. Tu peux aussi importer un fichier.</string>
+    <string name="vehicle_unknown">inconnu</string>
+    <string name="vehicle_vin">VIN : %1$s</string>
+    <string name="vehicle_country">Pays de fabrication : %1$s</string>
+    <string name="vehicle_fuel">Carburant : %1$s</string>
+    <string name="vehicle_protocol">Protocole OBD : %1$s</string>
+    <string name="vehicle_sensors">Capteurs disponibles : %1$d</string>
+    <string name="vehicle_odometer_obd">Kilométrage : lu par l\'OBD</string>
+    <string name="vehicle_odometer_gps">Kilométrage : estimé par le GPS, recalé à chaque plein ou à la voix</string>
+    <string name="vehicle_read">Lire par l\'OBD</string>
+    <string name="vehicle_reading">Lecture en cours…</string>
+    <string name="vehicle_read_in">Fiche lue en %1$d s</string>
+    <string name="vehicle_need_obd">Connecte d\'abord le boîtier OBD (écran Moteur).</string>
+    <string name="vehicle_share">Partager la fiche</string>
+    <string name="vehicle_export">Enregistrer dans un fichier</string>
+    <string name="vehicle_import">Importer un fichier</string>
+    <string name="vehicle_exported">Fiche enregistrée</string>
+    <string name="vehicle_imported">Fiche importée</string>
+    <string name="vehicle_file_error">Fichier illisible ou impossible à écrire</string>
+    <string name="cd_vehicle_qr">QR code de la fiche du véhicule</string>
+    <string name="driving_unit">km/h</string>
+    <string name="driving_hint">Écran de conduite : il disparaît quand la voiture est à l\'arrêt.</string>
+    <string name="speed_from_obd">Vitesse lue par l\'OBD, le GPS ne capte pas</string>
+
+    <!-- Assistant de compatibilité (v1.1) -->
+    <string name="compat_title">Assistant de compatibilité</string>
+    <string name="compat_intro">Vérifions ensemble que l\'autoradio convient à Vera. Règle ce qui est en ambre ou en rouge, puis touche Terminer.</string>
+    <string name="compat_done">Terminer</string>
+    <string name="compat_test">Tester</string>
+    <string name="compat_allow">Autoriser</string>
+    <string name="compat_open">Ouvrir</string>
+    <string name="compat_sound">Son</string>
+    <string name="compat_sound_ok">Voix française prête. Touche Tester : tu dois entendre un bip puis une phrase.</string>
+    <string name="compat_mic">Micro</string>
+    <string name="compat_mic_ok">Micro autorisé</string>
+    <string name="compat_mic_missing">Micro non autorisé : pas de commandes vocales</string>
+    <string name="compat_gps">GPS</string>
+    <string name="compat_gps_ok">Signal reçu</string>
+    <string name="compat_gps_searching">Recherche du signal… (plus rapide dehors)</string>
+    <string name="compat_bluetooth">Bluetooth</string>
+    <string name="compat_bluetooth_ok">Présent : boîtier OBD Bluetooth possible</string>
+    <string name="compat_bluetooth_missing">Absent : utilise un boîtier OBD Wi-Fi</string>
+    <string name="compat_steering">Commande au volant</string>
+    <string name="compat_steering_wait">Appuie sur la touche vocale ou de recherche du volant…</string>
+    <string name="compat_steering_ok">Touche vocale reçue : elle lance l\'écoute de Vera.</string>
+    <string name="compat_steering_other">Touche reçue, mais ce n\'est pas une touche vocale : %1$s. Note ce code pour un ticket.</string>
+    <string name="compat_vehicle">Fiche du véhicule</string>
+    <string name="compat_vehicle_ok">Remplie : %1$s</string>
+    <string name="compat_vehicle_missing">Vide : connecte le boîtier OBD pour la remplir</string>
+
     <plurals name="follow_up_days">
         <item quantity="one">%d jour</item>
         <item quantity="many">%d jours</item>
@@ -301,6 +365,11 @@
     <!-- Apparence (thèmes, ADR 0008) -->
     <string name="theme_title">Apparence</string>
     <string name="theme_spoken">Thème %1$s.</string>
+    <string name="day_night_title">Jour et nuit</string>
+    <string name="day_night_auto">Automatique</string>
+    <string name="day_night_night">Toujours nuit</string>
+    <string name="day_night_day">Toujours jour</string>
+    <string name="day_night_hint">Automatique : version claire du thème entre le lever et le coucher du soleil, calculés sans internet.</string>
     <string name="theme_subtitle">Choisis le style de Vera. Il s\'applique tout de suite à tous les écrans.</string>
     <string name="theme_aurore">Aurore</string>
     <string name="theme_aurore_description">Verre et lumière, cyan et violet sur fond de nuit.</string>

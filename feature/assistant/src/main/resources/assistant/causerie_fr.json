@@ -23,5 +23,7 @@
       "Courage, on avance bien.",
       "Garde ta concentration, chaque kilomètre compte."
     ]
-  }
+  },
+  "trajetCarburant": "Environ {litres} litres de carburant.",
+  "trajetCarburantCout": "Environ {litres} litres de carburant, soit {montant} francs."
 }

@@ -13,6 +13,7 @@ enum class Intent {
     PROFILE,
     FOLLOW_UP,
     ODOMETER,
+    ODOMETER_SET,
     MAINTENANCE_DONE,
     FUEL,
     OBD,
@@ -53,7 +54,10 @@ class IntentMatcher(private val catalog: IntentCatalog) {
      * Toutes les formulations connues, pour restreindre la reconnaissance vocale à ce vocabulaire
      * (bien plus fiable avec un petit modèle hors ligne).
      */
-    fun grammar(): List<String> = (catalog.intentions.flatMap { it.phrases } + catalog.motDeReveil)
+    fun grammar(): List<String> = (
+        catalog.intentions.flatMap { it.phrases } + catalog.motDeReveil +
+            FrenchNumbers.vocabulary
+        )
         .map { it.lowercase(Locale.FRENCH) }
         .distinct()
 

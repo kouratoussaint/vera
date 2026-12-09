@@ -32,12 +32,15 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.ui.CompatibilityActivity
+import com.fasosoft.vera.ui.DrivingScreen
 import com.fasosoft.vera.ui.NavRail
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.ThemeSettingsActivity
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
 import java.time.LocalDateTime
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -45,6 +48,7 @@ import kotlinx.coroutines.launch
 class MainActivity : VeraActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var preferences: VeraPreferences
+    private lateinit var driving: DrivingScreen
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private val speedPhrases by lazy { SpeedPhrases.loadFrench() }
 
@@ -68,6 +72,7 @@ class MainActivity : VeraActivity() {
         binding.firstName.setText(preferences.firstName)
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.talk.setOnClickListener { ListeningActivity.open(this) }
+        driving = DrivingScreen(binding.driving) { ListeningActivity.open(this) }
         binding.voiceSound.setOnClickListener { startActivity(Intent(this, AudioSettingsActivity::class.java)) }
         binding.themeButton.text = getString(R.string.theme_card_button, getString(preferences.theme.label))
         binding.themeButton.setOnClickListener { startActivity(Intent(this, ThemeSettingsActivity::class.java)) }
@@ -83,6 +88,10 @@ class MainActivity : VeraActivity() {
         if (!LocationPermissions.hasPrecise(this)) locationPermission.launch(LocationPermissions.FOREGROUND)
         VeraService.start(this)
         observeState()
+        // F34 : au premier lancement, l'assistant vérifie que l'autoradio convient
+        if (!preferences.compatibilityDone && savedInstanceState == null) {
+            startActivity(Intent(this, CompatibilityActivity::class.java))
+        }
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
@@ -106,7 +115,15 @@ class MainActivity : VeraActivity() {
                 launch {
                     combine(VeraState.speed, VeraState.speedSettings, ::Pair).collect { (live, settings) ->
                         showSpeed(live, settings)
+                        driving.render(live, settings, preferences.drivingMode)
                         showAlert(live, settings)
+                    }
+                }
+                // Sans nouvelle vitesse (GPS perdu), l'écran de conduite doit pouvoir se refermer
+                launch {
+                    while (true) {
+                        delay(DRIVING_CHECK_MS)
+                        driving.render(VeraState.speed.value, VeraState.speedSettings.value, preferences.drivingMode)
                     }
                 }
             }
@@ -147,6 +164,7 @@ class MainActivity : VeraActivity() {
         val status = when {
             live.gps == GpsStatus.NO_PERMISSION -> R.string.speed_no_permission
             live.gps == GpsStatus.DISABLED -> R.string.speed_gps_disabled
+            live.fromObd -> R.string.speed_from_obd
             live.gps == GpsStatus.SEARCHING -> R.string.speed_searching
             !settings.enabled -> R.string.speed_alerts_off
             else -> null
@@ -227,6 +245,7 @@ class MainActivity : VeraActivity() {
     }
 
     private companion object {
+        const val DRIVING_CHECK_MS = 5_000L
         const val PERCENT = 100
     }
 }

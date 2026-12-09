@@ -5,6 +5,7 @@ import android.os.Build
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.vehicle.VehicleState
 
 class VeraApplication : Application() {
     override fun onCreate() {
@@ -16,5 +17,6 @@ class VeraApplication : Application() {
                 "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
         )
         VeraState.init(this)
+        VehicleState.init(this)
     }
 }

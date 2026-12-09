@@ -40,6 +40,8 @@ data class FollowUpPhrases(
     val depensesMois: String,
     val litresMois: String,
     val aucunPleinMois: String,
+    val compteurNote: String,
+    val compteurIncompris: String,
 ) {
     companion object {
         fun loadFrench(): FollowUpPhrases = Json.decodeFromString(serializer(), resource("/followup/phrases_fr.json"))
@@ -50,7 +52,7 @@ data class FollowUpPhrases(
 data class Reminders(val text: String?, val ids: List<String>)
 
 /** Ce que Vera dit du suivi : rappels au démarrage, réponses aux questions, confirmations. */
-class FollowUpSpeech(private val phrases: FollowUpPhrases) {
+class FollowUpSpeech(internal val phrases: FollowUpPhrases) {
     /**
      * Rappels du démarrage : au plus [max] éléments bientôt dus ou en retard, chacun au plus une
      * fois par jour, les plus pressants d'abord.
@@ -153,3 +155,7 @@ internal fun FollowUpPhrases.dayCount(days: Long): String {
 }
 
 private fun capitalized(text: String) = text.replaceFirstChar { it.uppercaseChar() }
+
+/** Réponse à « le compteur affiche … » (F17) ; [km] `null` si le nombre n'a pas été compris. */
+fun FollowUpSpeech.odometerSet(km: Int?): String =
+    km?.let { phrases.compteurNote.replace("{km}", it.toString()) } ?: phrases.compteurIncompris

@@ -60,4 +60,24 @@ class TripCompanionTest {
         assertEquals("Courage, on avance bien.", speech.smallTalk("encourage", 4))
         assertNull(speech.smallTalk("inconnu", 0))
     }
+
+    @Test
+    fun `arrival with fuel`() {
+        assertEquals(
+            "Fin du trajet : 25 kilomètres en 30 minutes. À bientôt ! Environ 2 litres de carburant, soit 1700 francs.",
+            speech.event(
+                TripCompanion.Event.Arrived(25, 30),
+                "",
+                com.fasosoft.vera.feature.followup.TripFuel(2.0, 1_700),
+            ),
+        )
+        assertEquals(
+            "Fin du trajet : 25 kilomètres en 30 minutes. À bientôt ! Environ 1,5 litres de carburant.",
+            speech.event(
+                TripCompanion.Event.Arrived(25, 30),
+                "",
+                com.fasosoft.vera.feature.followup.TripFuel(1.5, null),
+            ),
+        )
+    }
 }
