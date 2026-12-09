@@ -44,7 +44,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "vera-${GITHUB_REF_NAME}.apk"
 
       - name: Publier la version
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: vera-${{ github.ref_name }}.apk
           generate_release_notes: true
