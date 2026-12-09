@@ -3,7 +3,9 @@ package com.fasosoft.vera.ui
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.data.VeraPreferences
@@ -33,6 +35,13 @@ abstract class VeraActivity : ComponentActivity() {
         appliedDay = DayNight.isDay.value
         setTheme(if (appliedDay) appliedTheme.dayStyle else appliedTheme.style)
         super.onCreate(savedInstanceState)
+        lifecycle.addObserver(
+            object : DefaultLifecycleObserver {
+                override fun onStart(owner: LifecycleOwner) = AppForeground.onStart()
+
+                override fun onStop(owner: LifecycleOwner) = AppForeground.onStop()
+            },
+        )
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 DayNight.refresh(this@VeraActivity)

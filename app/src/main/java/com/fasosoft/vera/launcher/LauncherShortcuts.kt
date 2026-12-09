@@ -1,0 +1,82 @@
+package com.fasosoft.vera.launcher
+
+import android.content.res.ColorStateList
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import com.fasosoft.vera.R
+import com.fasosoft.vera.feature.launcher.LauncherConfig
+import com.fasosoft.vera.ui.dp
+import com.fasosoft.vera.ui.home.HomeViews
+import com.fasosoft.vera.ui.panel
+import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.ui.themeResource
+
+/* Lanceur : les huit raccourcis, dessinés par la mise en page de raccourci du thème. */
+
+internal fun HomeViews.shortcutViews(container: LinearLayout, buttons: List<ShortcutButton>, actions: LauncherActions) {
+    container.removeAllViews()
+    val inflater = LayoutInflater.from(context)
+    val layout = context.themeResource(R.attr.veraShortcutLayout)
+    buttons.forEachIndexed { index, button ->
+        val item = inflater.inflate(layout, container, false)
+        if (index > 0) {
+            (item.layoutParams as LinearLayout.LayoutParams).marginStart =
+                context.dp(item.tagValue("gap")?.toFloatOrNull() ?: 0f).toInt()
+        }
+        if (item.tagValue("divider") != null && index < buttons.lastIndex) {
+            item.background = context.getDrawable(R.drawable.bg_l_rule_end)
+        }
+        fill(item, button)
+        item.setOnClickListener { actions.shortcut(index) }
+        if (index < LauncherConfig.SETTABLE) {
+            item.setOnLongClickListener {
+                actions.pickShortcut(index)
+                true
+            }
+        }
+        container.addView(item)
+    }
+}
+
+private fun HomeViews.fill(item: View, button: ShortcutButton) {
+    val icons = listOf(
+        R.attr.veraShortcutAllIcon,
+        R.attr.veraShortcutIcon1,
+        R.attr.veraShortcutIcon2,
+        R.attr.veraShortcutIcon3,
+        R.attr.veraShortcutIcon4,
+    )
+    val tints = listOf(
+        R.attr.veraShortcutAllTint,
+        R.attr.veraShortcutTint1,
+        R.attr.veraShortcutTint2,
+        R.attr.veraShortcutTint3,
+        R.attr.veraShortcutTint4,
+    )
+    val tile = item.findViewById<View>(R.id.shortcutTile)
+    tile.tagValue("radius")?.toFloatOrNull()?.let { radius ->
+        tile.background = context.panel(
+            context.themeColor(tints[button.group]),
+            context.dp(radius),
+            context.themeColor(R.attr.veraPanelStroke),
+        )
+    }
+    item.findViewById<ImageView>(R.id.shortcutIcon).apply {
+        if (button.appIcon != null) {
+            setImageDrawable(button.appIcon)
+            imageTintList = null
+        } else {
+            setImageResource(button.icon)
+            imageTintList = ColorStateList.valueOf(context.themeColor(icons[button.group]))
+        }
+        alpha = if (button.missing) MISSING_ALPHA else 1f
+    }
+    val label = if (item.tagValue("short") != null) button.shortLabel else button.label
+    item.findViewById<TextView>(R.id.shortcutLabel).text = label
+    item.contentDescription = label
+}
+
+private const val MISSING_ALPHA = 0.45f

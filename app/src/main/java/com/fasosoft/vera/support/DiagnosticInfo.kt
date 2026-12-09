@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Build
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.launcher.InstalledApps
+import com.fasosoft.vera.launcher.LauncherMode
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.vehicle.Garages
 
@@ -26,8 +28,24 @@ object DiagnosticInfo {
             "Thème" to preferences.theme.name,
             "GPS" to VeraState.speed.value.gps.name,
             "OBD" to VeraState.obd.value.status.name,
+            "Lanceur" to launcher(context),
+            "Applis installées" to apps(context),
         )
     }
+
+    private fun launcher(context: Context): String = when {
+        !LauncherMode.enabled(context) -> "désactivé"
+        LauncherMode.isDefault(context) -> "écran d'accueil"
+        else -> "activé, pas encore choisi comme écran d'accueil"
+    }
+
+    /**
+     * Nom et paquet des applis qu'on peut ouvrir, pour régler les raccourcis du lanceur selon
+     * l'autoradio. Aucune donnée de ces applis n'est lue.
+     */
+    private fun apps(context: Context): String = InstalledApps(context).load()
+        .sortedBy { it.label.lowercase() }
+        .joinToString("\n  ", prefix = "\n  ") { "${it.label} (${it.packageName})" }
 
     /** Ce qui ne doit pas quitter l'appareil en clair : prénoms, véhicules, VIN et nom du boîtier OBD. */
     fun secrets(context: Context): List<String> = Garages.names() + listOfNotNull(VeraPreferences(context).obdName)

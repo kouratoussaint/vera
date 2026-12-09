@@ -1,0 +1,168 @@
+package com.fasosoft.vera.launcher
+
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.media.MediaMetadata
+import android.media.session.MediaController
+import android.media.session.MediaSessionManager
+import android.media.session.PlaybackState
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.provider.Settings
+import android.service.notification.NotificationListenerService
+import androidx.core.app.NotificationManagerCompat
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+/** Ce qui joue : source (nom de l'appli), titre, artiste, pochette et avancement. Rien n'est gardé. */
+data class MediaNow(
+    val packageName: String,
+    val source: String,
+    val title: String?,
+    val subtitle: String?,
+    val art: Bitmap?,
+    val playing: Boolean,
+    val position: Long,
+    val positionAt: Long,
+    val speed: Float,
+    val duration: Long,
+) {
+    /** Avancement de 0 à 1 à l'instant [now] (horloge depuis le démarrage), ou null sans durée connue. */
+    fun progress(now: Long = SystemClock.elapsedRealtime()): Float? {
+        if (duration <= 0) return null
+        val current = if (playing) position + ((now - positionAt) * speed).toLong() else position
+        return (current.toFloat() / duration).coerceIn(0f, 1f)
+    }
+}
+
+/**
+ * Bloc média du lanceur : lit les sessions média d'Android. Android ne les montre qu'aux applis
+ * qui ont l'« accès aux notifications » (accordé par le conducteur) ; Vera ne lit aucune
+ * notification, seulement la musique en cours, et n'enregistre rien.
+ */
+object MediaState {
+    private val state = MutableStateFlow<MediaNow?>(null)
+    val now: StateFlow<MediaNow?> = state
+
+    private var manager: MediaSessionManager? = null
+    private var controller: MediaController? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private val sessions = MediaSessionManager.OnActiveSessionsChangedListener { list -> choose(list.orEmpty()) }
+    private val callback = object : MediaController.Callback() {
+        override fun onMetadataChanged(metadata: MediaMetadata?) = publish()
+
+        override fun onPlaybackStateChanged(state: PlaybackState?) = publish()
+
+        override fun onSessionDestroyed() = choose(manager?.getActiveSessions(listener)?.toList().orEmpty())
+    }
+    private var appContext: Context? = null
+    private lateinit var listener: ComponentName
+
+    fun hasAccess(context: Context): Boolean =
+        context.packageName in NotificationManagerCompat.getEnabledListenerPackages(context)
+
+    /** Réglage d'Android où le conducteur accorde l'accès. */
+    fun accessSettings(): Intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+
+    /** Appelé quand Android relie le service d'écoute : on suit les sessions média. */
+    fun attach(context: Context) {
+        val app = context.applicationContext
+        appContext = app
+        listener = ComponentName(app, MediaListener::class.java)
+        val msm = app.getSystemService(MediaSessionManager::class.java) ?: return
+        manager = msm
+        runCatching {
+            msm.addOnActiveSessionsChangedListener(sessions, listener, handler)
+            choose(msm.getActiveSessions(listener))
+        }
+    }
+
+    fun detach() {
+        runCatching { manager?.removeOnActiveSessionsChangedListener(sessions) }
+        controller?.unregisterCallback(callback)
+        controller = null
+        manager = null
+        state.value = null
+    }
+
+    fun playPause() {
+        val c = controller ?: return
+        if (c.playbackState?.state ==
+            PlaybackState.STATE_PLAYING
+        ) {
+            c.transportControls.pause()
+        } else {
+            c.transportControls.play()
+        }
+    }
+
+    fun previous() {
+        controller?.transportControls?.skipToPrevious()
+    }
+
+    fun next() {
+        controller?.transportControls?.skipToNext()
+    }
+
+    /** La session qui joue, sinon la première ; celle de Vera (voix) est ignorée. */
+    private fun choose(list: List<MediaController>) {
+        val own = appContext?.packageName
+        val candidates = list.filter { it.packageName != own }
+        val chosen = candidates.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }
+            ?: candidates.firstOrNull()
+        if (chosen?.sessionToken != controller?.sessionToken) {
+            controller?.unregisterCallback(callback)
+            controller = chosen
+            chosen?.registerCallback(callback, handler)
+        }
+        publish()
+    }
+
+    private fun publish() {
+        val c = controller
+        val context = appContext
+        if (c == null || context == null) {
+            state.value = null
+            return
+        }
+        val metadata = c.metadata
+        val playback = c.playbackState
+        state.value = MediaNow(
+            packageName = c.packageName,
+            source = label(context, c.packageName),
+            title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
+                ?: metadata?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE),
+            subtitle = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
+                ?: metadata?.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE),
+            art = metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART),
+            playing = playback?.state == PlaybackState.STATE_PLAYING,
+            position = playback?.position ?: 0,
+            positionAt = playback?.lastPositionUpdateTime ?: SystemClock.elapsedRealtime(),
+            speed = playback?.playbackSpeed ?: 1f,
+            duration = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0,
+        )
+    }
+
+    private fun label(context: Context, packageName: String): String = try {
+        val pm = context.packageManager
+        pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
+    } catch (_: PackageManager.NameNotFoundException) {
+        packageName
+    }
+}
+
+/** Service d'écoute exigé par Android pour lire les sessions média ; les notifications sont ignorées. */
+class MediaListener : NotificationListenerService() {
+    override fun onListenerConnected() {
+        MediaState.attach(this)
+    }
+
+    override fun onListenerDisconnected() {
+        MediaState.detach()
+    }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Personnaliser : « Utiliser Vera comme écran d'accueil » -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/veraAccent" />
+    <corners android:radius="32dp" />
+</shape>

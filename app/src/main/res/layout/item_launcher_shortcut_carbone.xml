@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raccourci du lanceur Carbone : case de la barre, icône de 32 dp et nom en capitales, filet à droite -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:tag="gap:0;divider;short">
+
+    <FrameLayout
+        android:id="@+id/shortcutTile"
+        android:layout_width="32dp"
+        android:layout_height="32dp">
+
+        <ImageView
+            android:id="@+id/shortcutIcon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/shortcutLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:ellipsize="end"
+        android:fontFamily="?attr/veraFontBody"
+        android:letterSpacing="0.115"
+        android:maxLines="1"
+        android:textAllCaps="true"
+        android:textColor="?attr/veraTextSoft"
+        android:textSize="13sp" />
+</LinearLayout>

@@ -227,4 +227,28 @@
     <color name="harmattan_day_on_nav_active">#F6EDDF</color>
     <color name="harmattan_day_glow1">#00000000</color>
     <color name="harmattan_day_glow2">#00000000</color>
+
+    <!-- Lanceur (ADR 0014) : fonds teintés des raccourcis et des applis -->
+    <color name="aurore_tint_glass">#0FFFFFFF</color>
+    <color name="aurore_day_tint_glass">#0F0B1220</color>
+    <color name="aurore_tint_all">#2422D3EE</color>
+    <color name="aurore_day_tint_all">#2422D3EE</color>
+    <color name="aurore_violet_light">#C4B5FD</color>
+    <color name="aurore_day_violet_light">#C4B5FD</color>
+    <color name="aurore_violet_tint">#29A78BFA</color>
+    <color name="aurore_day_violet_tint">#29A78BFA</color>
+    <color name="aurore_amber_tint">#24FBBF24</color>
+    <color name="aurore_day_amber_tint">#24FBBF24</color>
+    <color name="carbone_tint_glass">#00000000</color>
+    <color name="carbone_day_tint_glass">#00000000</color>
+    <color name="carbone_tint_all">#00000000</color>
+    <color name="carbone_day_tint_all">#00000000</color>
+    <color name="carbone_white_tint">#14FFFFFF</color>
+    <color name="carbone_day_white_tint">#14000000</color>
+    <color name="harmattan_tint_terracotta">#26E2673A</color>
+    <color name="harmattan_day_tint_terracotta">#26E2673A</color>
+    <color name="harmattan_tint_green">#294CAF6A</color>
+    <color name="harmattan_day_tint_green">#294CAF6A</color>
+    <color name="harmattan_tint_ochre">#26E9B44C</color>
+    <color name="harmattan_day_tint_ochre">#26E9B44C</color>
 </resources>
