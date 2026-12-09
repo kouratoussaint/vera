@@ -1,9 +1,13 @@
 package com.fasosoft.vera.feature.assistant
 
+import com.fasosoft.vera.feature.assistant.pro.EcoSummary
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpCatalog
 import com.fasosoft.vera.feature.followup.FuelFill
+import com.fasosoft.vera.feature.followup.Garage
 import com.fasosoft.vera.feature.followup.Odometer
+import com.fasosoft.vera.feature.followup.addDriver
+import com.fasosoft.vera.feature.followup.selectDriver
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.ObdSnapshot
 import com.fasosoft.vera.feature.speed.SpeedPhrases
@@ -147,5 +151,54 @@ class AssistantTest {
         val noNumber = reply("le compteur affiche")
         assertEquals(AssistantReply.Action.None, noNumber.action)
         assertEquals(true, noNumber.text?.startsWith("Je n'ai pas compris le kilométrage"))
+    }
+}
+
+class AssistantProTest {
+    private val assistant = Assistant.french()
+    private val garage = Garage.initial("Corolla", "Awa").addVehicle("Hilux").addDriver("Issa").selectDriver(1)
+    private val context = AssistantContext(
+        now = LocalDateTime.of(2026, 12, 9, 19, 30),
+        firstName = "Awa",
+        speedKmh = 72,
+        speedSettings = SpeedSettings.defaults(SpeedPhrases.loadFrench()),
+        lastSpoken = null,
+        garage = garage,
+    )
+
+    private fun reply(heard: String, ctx: AssistantContext = context) = assistant.respond(heard, ctx)
+
+    @Test
+    fun `drivers and vehicles by voice`() {
+        assertEquals(AssistantReply("C'est Awa qui conduit."), reply("vera qui conduit"))
+        assertEquals(
+            AssistantReply("Bonjour Issa, je prends tes réglages de vitesse.", AssistantReply.Action.NextDriver),
+            reply("change de conducteur"),
+        )
+        assertEquals(AssistantReply("Tu es dans Hilux."), reply("quelle voiture"))
+        assertEquals(
+            AssistantReply("Je passe au carnet de Corolla.", AssistantReply.Action.NextVehicle),
+            reply("change de voiture"),
+        )
+    }
+
+    @Test
+    fun `a single driver or vehicle cannot be switched`() {
+        val alone = context.copy(garage = Garage.initial("Corolla", ""))
+        assertEquals(AssistantReply.Action.None, reply("conducteur suivant", alone).action)
+        assertEquals(
+            "Il n'y a qu'un véhicule. Ajoute-en dans Réglages, Véhicules et conducteurs.",
+            reply("voiture suivante", alone).text,
+        )
+        assertEquals("Le conducteur n'a pas encore donné son prénom.", reply("qui conduit", alone).text)
+    }
+
+    @Test
+    fun `health and eco driving`() {
+        assertEquals("Santé de la voiture : 100 sur 100, rien à signaler.", reply("comment va la voiture").text)
+        assertEquals(
+            "Depuis le départ, un freinage brusque : en anticipant un peu plus, tu ménages les freins et le carburant.",
+            reply("comment je conduis", context.copy(eco = EcoSummary(hardBrakings = 1))).text,
+        )
     }
 }

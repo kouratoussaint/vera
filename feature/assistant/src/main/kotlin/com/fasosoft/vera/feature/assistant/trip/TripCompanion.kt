@@ -22,6 +22,9 @@ class TripCompanion {
     private var meters = 0.0
     private var nextBreakAt: Long? = null
 
+    /** Vrai entre le départ et la fin du trajet. */
+    val inProgress: Boolean get() = startedAt != null
+
     /** Distance parcourue depuis l'appel précédent, mesurée par le GPS. */
     fun onMoved(distanceMeters: Double) {
         if (startedAt != null) meters += distanceMeters

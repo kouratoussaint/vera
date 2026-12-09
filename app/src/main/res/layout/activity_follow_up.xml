@@ -27,6 +27,14 @@
                 android:layout_height="wrap_content"
                 android:text="@string/follow_up_title" />
 
+            <!-- F19, F22 : véhicule actif et score de santé -->
+            <TextView
+                android:id="@+id/health"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="20sp" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -17,6 +17,7 @@ import com.fasosoft.vera.audio.AudioSettingsActivity
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityMainBinding
+import com.fasosoft.vera.feature.followup.renameDriver
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.speed.SpeedPhrases
@@ -39,9 +40,12 @@ import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.ThemeSettingsActivity
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.vehicle.Garages
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** Écran d'accueil : salutation, heure, vitesse en direct, état de la voix, prénom et alerte. */
@@ -69,7 +73,7 @@ class MainActivity : VeraActivity() {
         preferences = VeraPreferences(this)
         NavRail.bind(this, binding.rail, NavRail.Destination.HOME)
 
-        binding.firstName.setText(preferences.firstName)
+        binding.firstName.setText(Garages.firstName)
         binding.saveFirstName.setOnClickListener { saveFirstName() }
         binding.talk.setOnClickListener { ListeningActivity.open(this) }
         driving = DrivingScreen(binding.driving) { ListeningActivity.open(this) }
@@ -112,6 +116,13 @@ class MainActivity : VeraActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { VeraState.voice.collect(::showVoiceStatus) }
                 launch { VeraState.wakeWordActive.collect(::showWakeWord) }
+                // F19 : un autre conducteur, c'est un autre prénom
+                launch {
+                    Garages.garage.map { it.driver }.distinctUntilChanged().collect { driver ->
+                        binding.firstName.setText(driver.firstName)
+                        refreshHeader()
+                    }
+                }
                 launch {
                     combine(VeraState.speed, VeraState.speedSettings, ::Pair).collect { (live, settings) ->
                         showSpeed(live, settings)
@@ -134,12 +145,13 @@ class MainActivity : VeraActivity() {
 
     private fun refreshHeader() {
         val now = LocalDateTime.now()
-        binding.greetingTitle.text = greetings.title(preferences.firstName, now)
+        binding.greetingTitle.text = greetings.title(Garages.firstName, now)
         binding.dateLine.text = greetings.dateWords(now.toLocalDate()).replaceFirstChar(Char::titlecase)
     }
 
     private fun saveFirstName() {
-        preferences.firstName = binding.firstName.text.toString()
+        val name = binding.firstName.text.toString()
+        Garages.update { it.renameDriver(it.activeDriverId, name) }
         refreshHeader()
         Toast.makeText(this, R.string.first_name_saved, Toast.LENGTH_SHORT).show()
     }

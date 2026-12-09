@@ -384,4 +384,30 @@
     <string name="theme_preview_speed">72</string>
     <string name="theme_card_title">Apparence</string>
     <string name="theme_card_button">Thème : %1$s</string>
+    <string name="follow_up_health">%1$s · %2$s</string>
+
+    <!-- F19 : véhicules et conducteurs -->
+    <string name="garage_title">Véhicules et conducteurs</string>
+    <string name="garage_intro">Chaque véhicule a son carnet, son compteur et sa fiche. Chaque conducteur a son prénom et ses seuils de vitesse. Branché, le boîtier OBD reconnaît la voiture à son VIN.</string>
+    <string name="garage_vehicles">Véhicules</string>
+    <string name="garage_drivers">Conducteurs</string>
+    <string name="garage_add_vehicle">Ajouter un véhicule</string>
+    <string name="garage_add_driver">Ajouter un conducteur</string>
+    <string name="garage_rename">Renommer</string>
+    <string name="garage_remove">Retirer</string>
+    <string name="garage_rename_vehicle">Nom du véhicule</string>
+    <string name="garage_rename_driver">Prénom du conducteur</string>
+    <string name="garage_active">Actif</string>
+    <string name="garage_choose">Toucher pour choisir</string>
+    <string name="garage_vin">VIN %1$s</string>
+    <string name="garage_no_vin">VIN pas encore lu</string>
+    <string name="garage_default_vehicle">Ma voiture</string>
+    <string name="garage_vehicle_number">Voiture %1$d</string>
+    <string name="garage_driver_number">Conducteur %1$d</string>
+    <string name="garage_remove_vehicle_confirm">Retirer « %1$s » ? Son carnet, ses pleins, son compteur et sa fiche seront effacés.</string>
+    <string name="garage_remove_driver_confirm">Retirer « %1$s » ? Ses seuils de vitesse seront effacés.</string>
+    <string name="garage_unknown_car">Je ne connais pas cette voiture. Ajoute-la dans Réglages, Véhicules et conducteurs, puis lis sa fiche.</string>
+    <string name="garage_car_recognized">J\'ai reconnu %1$s. Je passe à son carnet.</string>
+    <string name="settings_hub_garage_value">%1$s, conduite par %2$s. Touche pour changer ou en ajouter.</string>
+    <string name="settings_hub_no_name">conducteur sans prénom</string>
 </resources>

@@ -2,15 +2,19 @@ package com.fasosoft.vera.data.followup
 
 import android.content.Context
 import androidx.core.content.edit
+import com.fasosoft.vera.data.GarageFiles
 import com.fasosoft.vera.feature.followup.Odometer
 import java.time.LocalDate
 
 /**
- * Garde le compteur estimé : dernier relevé et distance GPS depuis. La distance arrive une fois par
+ * Garde le compteur estimé d'un véhicule : dernier relevé et distance GPS depuis. La distance arrive une fois par
  * seconde en roulant ; elle n'est écrite qu'à chaque [SAVE_EVERY_METERS] pour ménager la mémoire flash.
  */
-class OdometerStore(context: Context) {
-    private val prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+class OdometerStore(context: Context, vehicleId: Int) {
+    private val prefs = context.applicationContext.getSharedPreferences(
+        GarageFiles.odometer(vehicleId),
+        Context.MODE_PRIVATE,
+    )
     private var unsavedMeters = 0.0
 
     fun load(): Odometer = Odometer(
@@ -34,7 +38,6 @@ class OdometerStore(context: Context) {
     }
 
     private companion object {
-        const val FILE = "vera_odometer"
         const val KEY_KM = "reading_km"
         const val KEY_DAY = "reading_day"
         const val KEY_GPS = "gps_meters"

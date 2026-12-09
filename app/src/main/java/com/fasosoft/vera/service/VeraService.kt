@@ -17,13 +17,19 @@ import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.data.followup.flush
+import com.fasosoft.vera.data.followup.setOdometer
 import com.fasosoft.vera.feature.assistant.Assistant
 import com.fasosoft.vera.feature.assistant.AssistantContext
 import com.fasosoft.vera.feature.assistant.AssistantReply
+import com.fasosoft.vera.feature.assistant.pro.EcoDriving
+import com.fasosoft.vera.feature.assistant.pro.HealthScore
+import com.fasosoft.vera.feature.assistant.pro.ProSpeech
 import com.fasosoft.vera.feature.assistant.trip.TalkSpeech
 import com.fasosoft.vera.feature.assistant.trip.TripCompanion
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpSpeech
+import com.fasosoft.vera.feature.followup.nextDriver
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.greeting.GreetingPolicy
@@ -33,6 +39,7 @@ import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.ui.VeraTheme
+import com.fasosoft.vera.vehicle.Garages
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -64,6 +71,8 @@ class VeraService : Service() {
     private lateinit var cues: ListeningCues
     private lateinit var obd: ObdMonitor
     private val trip = TripCompanion()
+    private val eco = EcoDriving()
+    private val pro by lazy { ProSpeech.french() }
     private val talk by lazy { TalkSpeech.french() }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val policy = GreetingPolicy()
@@ -96,9 +105,10 @@ class VeraService : Service() {
         tts.speakingListener = voiceSession::onSpeakingChanged
         cues = ListeningCues(this)
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
-        gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, speedAlerts))
-        obd = ObdMonitor(this, scope, ObdSpeech.french(), voice) { kmh ->
-            speedAlerts.onObdSpeed(kmh, SystemClock.elapsedRealtime())
+        gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, eco, speedAlerts))
+        obd = ObdMonitor(this, scope, ObdSpeech.french(), voice) { readings ->
+            readings.speedKmh?.let { speedAlerts.onObdSpeed(it, SystemClock.elapsedRealtime()) }
+            eco.onRpm(readings.rpm)
         }
         startTripCompanion()
         ContextCompat.registerReceiver(
@@ -161,15 +171,26 @@ class VeraService : Service() {
         if (policy.shouldGreet(preferences.lastGreeting, Instant.now())) greet()
     }
 
-    /** Salutation, suivie des rappels d'entretien et d'échéances du jour (au plus deux). */
+    /**
+     * Salutation, suivie des rappels d'entretien et d'échéances du jour (au plus deux) et, à la
+     * première salutation du jour, du score de santé du véhicule (F22).
+     */
     private fun greet() {
         preferences.lastGreeting = Instant.now()
         val now = LocalDateTime.now()
-        val greeting = greetings.spoken(preferences.firstName, now)
+        val greeting = greetings.spoken(Garages.firstName, now)
         scope.launch {
             val snapshot = VeraState.followUp.snapshot.filterNotNull().first()
             val reminders = followUpSpeech.reminders(snapshot.followUp, now.toLocalDate(), snapshot.remindedOn)
-            voice.speak(listOfNotNull(greeting, reminders.text).joinToString(" "))
+            val health = if (preferences.lastHealthDay != now.toLocalDate()) {
+                preferences.lastHealthDay = now.toLocalDate()
+                val report = HealthScore.compute(snapshot.followUp, VeraState.obd.value.snapshot, now.toLocalDate())
+                DiagnosticLog.info(Area.SUIVI, "Score de santé : ${report.score}")
+                pro.health(report)
+            } else {
+                null
+            }
+            voice.speak(listOfNotNull(greeting, reminders.text, health).joinToString(" "))
             if (reminders.ids.isNotEmpty()) {
                 DiagnosticLog.info(
                     Area.SUIVI,
@@ -187,8 +208,10 @@ class VeraService : Service() {
             // F28 : passage au thème de jour ou de nuit au lever et au coucher du soleil
             DayNight.refresh(this@VeraService)
             val speed = VeraState.speed.value.speedKmh?.toDouble()
-            trip.onTick(SystemClock.elapsedRealtime(), speed)?.let {
-                voice.speak(talk.event(it, preferences.firstName))
+            trip.onTick(SystemClock.elapsedRealtime(), speed)?.let { event ->
+                // F23 : conseil d'éco-conduite à l'arrivée
+                val tip = (event as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }
+                voice.speak(listOfNotNull(talk.event(event, Garages.firstName), tip).joinToString(" "))
             }
         }
     }
@@ -210,22 +233,26 @@ class VeraService : Service() {
     }
 
     private fun handleCommand(heard: String) {
-        val settings = VeraState.speedSettings.value
         val context = AssistantContext(
             now = LocalDateTime.now(),
-            firstName = preferences.firstName,
+            firstName = Garages.firstName,
             speedKmh = VeraState.speed.value.speedKmh,
-            speedSettings = settings,
+            speedSettings = VeraState.speedSettings.value,
             lastSpoken = voice.lastSpoken,
             followUp = VeraState.followUp.snapshot.value?.followUp ?: FollowUp(),
             obd = VeraState.obd.value.snapshot,
+            garage = Garages.garage.value,
+            eco = eco.current.takeIf { trip.inProgress },
         )
-        val reply = assistant.respond(heard, context)
+        perform(assistant.respond(heard, context))
+    }
+
+    private fun perform(reply: AssistantReply) {
         when (val action = reply.action) {
             AssistantReply.Action.Stop -> voice.stop()
             // Un nouveau profil est confirmé à voix haute par SpeedAlertController
             is AssistantReply.Action.SetSpeedProfile ->
-                if (settings.activeProfileId != action.profileId) {
+                if (VeraState.speedSettings.value.activeProfileId != action.profileId) {
                     VeraState.updateSpeedSettings { it.withActiveProfile(action.profileId) }
                 } else {
                     reply.text?.let(voice::speak)
@@ -237,6 +264,10 @@ class VeraService : Service() {
             is AssistantReply.Action.SetTheme -> setTheme(action.themeId)
             is AssistantReply.Action.SetOdometer -> {
                 VeraState.followUp.setOdometer(action.km, LocalDate.now())
+                reply.text?.let(voice::speak)
+            }
+            AssistantReply.Action.NextDriver, AssistantReply.Action.NextVehicle -> {
+                Garages.update { if (action == AssistantReply.Action.NextDriver) it.nextDriver() else it.nextVehicle() }
                 reply.text?.let(voice::speak)
             }
             AssistantReply.Action.None -> reply.text?.let(voice::speak)

@@ -9,13 +9,20 @@ import com.fasosoft.vera.feature.followup.MaintenanceTask
 import com.fasosoft.vera.feature.followup.Odometer
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Le suivi tel qu'il est enregistré, avec le jour du dernier rappel de chaque élément. */
 data class FollowUpSnapshot(val followUp: FollowUp, val remindedOn: Map<String, LocalDate>)
@@ -23,93 +30,168 @@ data class FollowUpSnapshot(val followUp: FollowUp, val remindedOn: Map<String, 
 /** Une ligne du carnet, prête à afficher. */
 data class LogEntry(val taskName: String, val km: Int?, val date: LocalDate)
 
-/** Accès au suivi de la voiture : catalogue par défaut, base Room et compteur estimé. */
-class FollowUpRepository(context: Context, private val scope: CoroutineScope) {
-    private val catalog = FollowUpCatalog.loadFrench()
-    private val database = FollowUpDatabase.open(context)
-    private val dao = database.dao()
-    private val fuelDao = database.fuelDao()
-    private val odometerStore = OdometerStore(context)
-    private val odometer = MutableStateFlow(odometerStore.load())
+/** Base et compteur d'un véhicule du garage (F19). */
+internal class VehicleStore(context: Context, val vehicleId: Int) {
+    val database = FollowUpDatabase.open(context, vehicleId)
+    val dao = database.dao()
+    val fuelDao = database.fuelDao()
+    val odometerStore = OdometerStore(context, vehicleId)
+    val odometer = MutableStateFlow(odometerStore.load())
 
     /** Compteur arrondi au kilomètre : évite de tout recalculer à chaque position GPS. */
-    private val odometerKm = MutableStateFlow(odometer.value)
+    val odometerKm = MutableStateFlow(odometer.value)
 
-    /** `null` tant que la base n'est pas lue. */
-    val snapshot: StateFlow<FollowUpSnapshot?> =
-        combine(dao.tasks(), dao.deadlines(), fuelDao.fuel(), odometerKm) { tasks, deadlines, fuel, odo ->
-            catalog.merge(tasks, deadlines, odo).let { snapshot ->
-                snapshot.copy(followUp = snapshot.followUp.copy(fuel = fuel.map { it.toFill() }))
-            }
-        }.stateIn(scope, SharingStarted.Eagerly, null)
-
-    val log: StateFlow<List<LogEntry>> = dao.log(LOG_SIZE)
-        .map { rows -> rows.map { LogEntry(catalog.taskName(it.taskId), it.km, LocalDate.ofEpochDay(it.day)) } }
-        .stateIn(scope, SharingStarted.Eagerly, emptyList())
-
-    fun recordDone(taskId: String, km: Int?, date: LocalDate) = scope.launch {
-        val current = dao.task(taskId) ?: catalog.defaultRow(taskId) ?: return@launch
-        dao.upsert(current.copy(lastKm = km, lastDay = date.toEpochDay()))
-        dao.insert(LogRow(taskId = taskId, km = km, day = date.toEpochDay()))
-    }
-
-    fun updateTask(task: MaintenanceTask) = scope.launch {
-        val reminded = dao.task(task.id)?.remindedDay
-        dao.upsert(
-            TaskRow(task.id, task.intervalKm, task.intervalMonths, task.lastKm, task.lastDate?.toEpochDay(), reminded),
-        )
-    }
-
-    /** Nouveau plein ; s'il est daté d'aujourd'hui, son kilométrage corrige aussi le compteur. */
-    fun addFuel(fill: FuelFill) = scope.launch {
-        fuelDao.insert(FuelRow(0, fill.date.toEpochDay(), fill.km, fill.liters, fill.amount, fill.full))
-        if (fill.date == LocalDate.now()) setOdometer(fill.km, fill.date)
-    }
-
-    fun deleteFuel(id: Long) = scope.launch { fuelDao.deleteFuel(id) }
-
-    fun setDeadline(id: String, date: LocalDate?) = scope.launch {
-        dao.upsert(DeadlineRow(id, date?.toEpochDay(), dao.deadline(id)?.remindedDay))
-    }
-
-    fun markReminded(ids: List<String>, date: LocalDate) = scope.launch {
-        ids.forEach { id ->
-            val day = date.toEpochDay()
-            when {
-                catalog.entretiens.any { it.id == id } ->
-                    (dao.task(id) ?: catalog.defaultRow(id))?.let { dao.upsert(it.copy(remindedDay = day)) }
-                else -> dao.upsert(DeadlineRow(id, dao.deadline(id)?.dueDay, day))
-            }
-        }
-    }
-
-    /** Nouveau relevé du compteur saisi par le conducteur. */
-    fun setOdometer(km: Int, date: LocalDate) {
-        publish(odometer.value.corrected(km, date))
-        odometerStore.save(odometer.value)
-    }
-
-    /** Distance mesurée par le GPS ; sans relevé de départ, elle est ignorée. */
-    fun addDistance(meters: Double) {
-        if (odometer.value.readingKm == null) return
-        odometerStore.added(meters)
-        publish(odometer.value.plus(meters))
-        odometerStore.save(odometer.value, force = false)
-    }
-
-    fun flush() = odometerStore.save(odometer.value)
-
-    private fun publish(value: Odometer) {
+    fun publish(value: Odometer) {
         odometer.value = value
         if (value.estimateKm != odometerKm.value.estimateKm || value.readingDate != odometerKm.value.readingDate) {
             odometerKm.value = value
         }
     }
 
+    fun flush() = odometerStore.save(odometer.value)
+}
+
+/**
+ * Accès au suivi du véhicule actif : catalogue par défaut, base Room et compteur estimé.
+ * [switchTo] passe à un autre véhicule du garage ; les flux suivent tout seuls.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class FollowUpRepository(context: Context, private val scope: CoroutineScope, vehicleId: Int) {
+    private val appContext = context.applicationContext
+    private val catalog = FollowUpCatalog.loadFrench()
+    private val current = MutableStateFlow(VehicleStore(appContext, vehicleId))
+    internal val store get() = current.value
+    private val dao get() = store.dao
+
+    /** `null` tant que la base du véhicule actif n'est pas lue. */
+    val snapshot: StateFlow<FollowUpSnapshot?> = current.flatMapLatest { vehicle ->
+        flow {
+            emit(null)
+            emitAll(
+                combine(vehicle.dao.tasks(), vehicle.dao.deadlines(), vehicle.fuelDao.fuel(), vehicle.odometerKm) {
+                        tasks,
+                        deadlines,
+                        fuel,
+                        odo,
+                    ->
+                    catalog.merge(tasks, deadlines, odo).let { snapshot ->
+                        snapshot.copy(followUp = snapshot.followUp.copy(fuel = fuel.map { it.toFill() }))
+                    }
+                },
+            )
+        }
+    }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    /** Carnet du véhicule actif, du plus récent au plus ancien. */
+    val log: StateFlow<List<LogEntry>> = current.flatMapLatest { it.dao.log(LOG_SIZE) }
+        .map { rows -> rows.map { LogEntry(catalog.taskName(it.taskId), it.km, LocalDate.ofEpochDay(it.day)) } }
+        .stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+    /**
+     * Passe au véhicule [vehicleId]. L'ancienne base est fermée un peu plus tard, une fois ses
+     * lectures en cours terminées ; [onClosed] s'exécute ensuite (effacement d'un véhicule retiré).
+     */
+    fun switchTo(vehicleId: Int, onClosed: (Int) -> Unit = {}) {
+        val previous = store
+        if (previous.vehicleId == vehicleId) return
+        previous.flush()
+        current.value = VehicleStore(appContext, vehicleId)
+        scope.launch {
+            delay(CLOSE_DELAY_MS)
+            withContext(Dispatchers.IO) { previous.database.close() }
+            onClosed(previous.vehicleId)
+        }
+    }
+
+    /** Vide le journal de la base du véhicule actif dans son fichier, avant une sauvegarde (F30). */
+    suspend fun checkpoint() = withContext(Dispatchers.IO) {
+        store.flush()
+        store.database.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
+    }
+
+    fun recordDone(taskId: String, km: Int?, date: LocalDate) {
+        val dao = dao
+        scope.launch {
+            val current = dao.task(taskId) ?: catalog.defaultRow(taskId) ?: return@launch
+            dao.upsert(current.copy(lastKm = km, lastDay = date.toEpochDay()))
+            dao.insert(LogRow(taskId = taskId, km = km, day = date.toEpochDay()))
+        }
+    }
+
+    fun updateTask(task: MaintenanceTask) {
+        val dao = dao
+        scope.launch {
+            val reminded = dao.task(task.id)?.remindedDay
+            dao.upsert(
+                TaskRow(
+                    task.id,
+                    task.intervalKm,
+                    task.intervalMonths,
+                    task.lastKm,
+                    task.lastDate?.toEpochDay(),
+                    reminded,
+                ),
+            )
+        }
+    }
+
+    /** Nouveau plein ; s'il est daté d'aujourd'hui, son kilométrage corrige aussi le compteur. */
+    fun addFuel(fill: FuelFill) {
+        val fuelDao = store.fuelDao
+        scope.launch {
+            fuelDao.insert(FuelRow(0, fill.date.toEpochDay(), fill.km, fill.liters, fill.amount, fill.full))
+        }
+        if (fill.date == LocalDate.now()) setOdometer(fill.km, fill.date)
+    }
+
+    fun deleteFuel(id: Long) {
+        val fuelDao = store.fuelDao
+        scope.launch { fuelDao.deleteFuel(id) }
+    }
+
+    fun setDeadline(id: String, date: LocalDate?) {
+        val dao = dao
+        scope.launch { dao.upsert(DeadlineRow(id, date?.toEpochDay(), dao.deadline(id)?.remindedDay)) }
+    }
+
+    fun markReminded(ids: List<String>, date: LocalDate) {
+        val dao = dao
+        scope.launch {
+            ids.forEach { id ->
+                val day = date.toEpochDay()
+                when {
+                    catalog.entretiens.any { it.id == id } ->
+                        (dao.task(id) ?: catalog.defaultRow(id))?.let { dao.upsert(it.copy(remindedDay = day)) }
+                    else -> dao.upsert(DeadlineRow(id, dao.deadline(id)?.dueDay, day))
+                }
+            }
+        }
+    }
+
     private companion object {
-        const val LOG_SIZE = 8
+        const val LOG_SIZE = 200
+        const val CLOSE_DELAY_MS = 2_000L
     }
 }
+
+/** Nouveau relevé du compteur saisi, dicté ou lu par l'OBD. */
+fun FollowUpRepository.setOdometer(km: Int, date: LocalDate) {
+    val vehicle = store
+    vehicle.publish(vehicle.odometer.value.corrected(km, date))
+    vehicle.flush()
+}
+
+/** Distance mesurée par le GPS ; sans relevé de départ, elle est ignorée. */
+fun FollowUpRepository.addDistance(meters: Double) {
+    val vehicle = store
+    if (vehicle.odometer.value.readingKm == null) return
+    vehicle.odometerStore.added(meters)
+    vehicle.publish(vehicle.odometer.value.plus(meters))
+    vehicle.odometerStore.save(vehicle.odometer.value, force = false)
+}
+
+/** Enregistre le compteur du véhicule actif (arrêt du service). */
+fun FollowUpRepository.flush() = store.flush()
 
 private fun FollowUpCatalog.merge(tasks: List<TaskRow>, deadlines: List<DeadlineRow>, odo: Odometer): FollowUpSnapshot {
     val taskRows = tasks.associateBy { it.id }

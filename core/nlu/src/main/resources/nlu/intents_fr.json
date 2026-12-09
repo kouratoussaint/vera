@@ -137,6 +137,34 @@
       "phrases": ["change de thème", "change d'apparence", "thème suivant", "autre thème"]
     },
     {
+      "intention": "GARAGE",
+      "argument": "conducteur-suivant",
+      "phrases": ["change de conducteur", "changer de conducteur", "conducteur suivant", "autre conducteur", "c'est quelqu'un d'autre qui conduit"]
+    },
+    {
+      "intention": "GARAGE",
+      "argument": "qui-conduit",
+      "phrases": ["qui conduit", "quel conducteur", "c'est qui qui conduit"]
+    },
+    {
+      "intention": "GARAGE",
+      "argument": "vehicule-suivant",
+      "phrases": ["change de voiture", "changer de voiture", "voiture suivante", "véhicule suivant", "autre voiture", "change de véhicule"]
+    },
+    {
+      "intention": "GARAGE",
+      "argument": "quelle-voiture",
+      "phrases": ["quelle voiture", "quel véhicule", "dans quelle voiture"]
+    },
+    {
+      "intention": "HEALTH",
+      "phrases": ["santé de la voiture", "score de santé", "état de la voiture", "comment va la voiture", "la voiture va bien", "bilan de santé", "bilan de la voiture"]
+    },
+    {
+      "intention": "ECO",
+      "phrases": ["comment je conduis", "ma conduite", "conseil de conduite", "éco-conduite", "je conduis bien", "bilan de conduite"]
+    },
+    {
       "intention": "ODOMETER_SET",
       "phrases": ["le compteur affiche", "le compteur indique", "kilométrage actuel"]
     },

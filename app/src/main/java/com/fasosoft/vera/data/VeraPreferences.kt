@@ -9,14 +9,15 @@ import com.fasosoft.vera.service.ObdTarget
 import com.fasosoft.vera.ui.DayNightMode
 import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
+import java.time.LocalDate
 
 /** Réglages simples de Vera, conservés sur l'appareil. */
 class VeraPreferences(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    var firstName: String
+    /** Prénom saisi avant la v0.12 : il devient celui du premier conducteur du garage (F19). */
+    val legacyFirstName: String
         get() = prefs.getString(KEY_FIRST_NAME, "").orEmpty()
-        set(value) = prefs.edit { putString(KEY_FIRST_NAME, value.trim()) }
 
     /** Mot de réveil « Vera » : désactivé par défaut, le micro n'écoute qu'après accord du conducteur. */
     var wakeWordEnabled: Boolean
@@ -88,6 +89,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_COMPATIBILITY, false)
         set(value) = prefs.edit { putBoolean(KEY_COMPATIBILITY, value) }
 
+    /** Jour où le score de santé (F22) a été dit : une fois par jour, à la première salutation. */
+    var lastHealthDay: LocalDate?
+        get() = prefs.getLong(KEY_HEALTH_DAY, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
+        set(value) = prefs.edit { putLong(KEY_HEALTH_DAY, value?.toEpochDay() ?: NEVER) }
+
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
@@ -111,6 +117,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_DRIVING_MODE = "driving_mode"
         private const val KEY_DAY_NIGHT = "day_night"
         private const val KEY_COMPATIBILITY = "compatibility_done"
+        private const val KEY_HEALTH_DAY = "health_day"
         private const val NEVER = -1L
     }
 }

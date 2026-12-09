@@ -77,11 +77,12 @@ class FollowUpTexts(private val context: Context) {
         return StatusText(text, color(status.urgency))
     }
 
-    fun log(entries: List<LogEntry>): String = entries.takeIf { it.isNotEmpty() }?.joinToString("\n") { entry ->
-        val distance = entry.km?.let { context.getString(R.string.follow_up_odometer_value, km(it)) }
-            ?: context.getString(R.string.follow_up_km_unknown)
-        context.getString(R.string.follow_up_log_line, date(entry.date), entry.taskName, distance)
-    } ?: context.getString(R.string.follow_up_log_empty)
+    fun log(entries: List<LogEntry>): String =
+        entries.take(SHOWN_LOG).takeIf { it.isNotEmpty() }?.joinToString("\n") { entry ->
+            val distance = entry.km?.let { context.getString(R.string.follow_up_odometer_value, km(it)) }
+                ?: context.getString(R.string.follow_up_km_unknown)
+            context.getString(R.string.follow_up_log_line, date(entry.date), entry.taskName, distance)
+        } ?: context.getString(R.string.follow_up_log_empty)
 
     private fun days(count: Int) = context.resources.getQuantityString(R.plurals.follow_up_days, count, count)
 
@@ -95,3 +96,6 @@ private fun color(urgency: Urgency): Int = when (urgency) {
     Urgency.SOON -> R.attr.veraWarning
     Urgency.DUE -> R.attr.veraDanger
 }
+
+/** Lignes du carnet affichées à l'écran Suivi ; le rapport garagiste les donne toutes. */
+private const val SHOWN_LOG = 8

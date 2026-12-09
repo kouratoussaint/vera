@@ -63,13 +63,16 @@ class ObdClient(private val elm: (String) -> String) {
     fun vehicle(): VehicleReading {
         val supported = supportedPids()
         return VehicleReading(
-            vin = VinParser.parse(elm("0902")),
+            vin = vin(),
             protocolCode = ElmResponse.lines(elm("ATDPN")).firstOrNull(),
             fuelTypeCode = if (PID_FUEL_TYPE in supported) elm.pid("0151", "4151")?.get(0) else null,
             supportedPids = supported,
             odometerKm = if (PID_ODOMETER in supported) odometerKm() else null,
         )
     }
+
+    /** VIN seul (mode 09 02) : reconnaît la voiture branchée parmi celles du garage (F19). */
+    fun vin(): String? = VinParser.parse(elm("0902"))
 
     /** Compteur kilométrique de la voiture (PID 01 A6), sur les modèles récents qui le fournissent (F18). */
     fun odometerKm(): Int? = elm.pid("01A6", "41A6")?.takeIf { it.size >= ODOMETER_BYTES }
