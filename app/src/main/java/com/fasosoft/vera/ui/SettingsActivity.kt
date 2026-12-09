@@ -15,6 +15,7 @@ import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
 import com.fasosoft.vera.vehicle.GarageActivity
+import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.VehicleActivity
 
@@ -67,6 +68,11 @@ class SettingsActivity : VeraActivity() {
                 GarageActivity::class.java,
             ),
             screen(R.string.vehicle_title, getString(R.string.settings_hub_vehicle_value), VehicleActivity::class.java),
+            screen(
+                R.string.report_title,
+                getString(R.string.settings_hub_report_value),
+                GarageReportActivity::class.java,
+            ),
             SettingsEntry(R.string.settings_hub_driving, getString(driving)) {
                 preferences.drivingMode = !preferences.drivingMode
                 render()

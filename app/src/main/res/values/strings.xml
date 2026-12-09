@@ -410,4 +410,12 @@
     <string name="garage_car_recognized">J\'ai reconnu %1$s. Je passe à son carnet.</string>
     <string name="settings_hub_garage_value">%1$s, conduite par %2$s. Touche pour changer ou en ajouter.</string>
     <string name="settings_hub_no_name">conducteur sans prénom</string>
+
+    <!-- F29 : rapport pour le garagiste -->
+    <string name="report_title">Rapport pour le garagiste</string>
+    <string name="report_qr_description">QR code du rapport pour le garagiste</string>
+    <string name="report_qr_hint">Le garagiste scanne ce code avec son téléphone : le rapport s\'affiche, sans internet.</string>
+    <string name="report_save_pdf">Enregistrer en PDF</string>
+    <string name="report_saved">Rapport enregistré.</string>
+    <string name="settings_hub_report_value">Carnet, échéances, codes défaut et kilométrage, en PDF ou QR code.</string>
 </resources>

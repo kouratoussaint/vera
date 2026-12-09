@@ -113,6 +113,12 @@
             tools:ignore="DiscouragedApi" />
 
         <activity
+            android:name=".vehicle.GarageReportActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
             android:name=".ui.CompatibilityActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"
