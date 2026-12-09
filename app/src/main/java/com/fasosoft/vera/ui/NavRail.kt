@@ -3,12 +3,14 @@ package com.fasosoft.vera.ui
 import android.app.Activity
 import android.content.Intent
 import com.fasosoft.vera.MainActivity
+import com.fasosoft.vera.audio.AudioSettingsActivity
 import com.fasosoft.vera.databinding.ViewNavRailBinding
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 
 /** Barre latérale commune aux écrans (maquettes : Accueil, Vitesse). */
 object NavRail {
-    enum class Destination { HOME, SPEED }
+    /** [AUDIO] n'a pas de bouton : on y arrive depuis la carte « Voix de Vera ». */
+    enum class Destination { HOME, SPEED, AUDIO }
 
     fun bind(activity: Activity, rail: ViewNavRailBinding, current: Destination) {
         rail.navHome.isSelected = current == Destination.HOME
@@ -22,6 +24,7 @@ object NavRail {
         val screen = when (target) {
             Destination.HOME -> MainActivity::class.java
             Destination.SPEED -> SpeedSettingsActivity::class.java
+            Destination.AUDIO -> AudioSettingsActivity::class.java
         }
         activity.startActivity(Intent(activity, screen).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
     }

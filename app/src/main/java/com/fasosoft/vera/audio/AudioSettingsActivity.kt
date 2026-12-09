@@ -1,0 +1,133 @@
+package com.fasosoft.vera.audio
+
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.os.Bundle
+import android.view.KeyEvent
+import android.view.View
+import android.widget.LinearLayout
+import androidx.activity.ComponentActivity
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.fasosoft.vera.R
+import com.fasosoft.vera.core.voice.AudioChannel
+import com.fasosoft.vera.core.voice.VoiceStatus
+import com.fasosoft.vera.databinding.ActivityAudioSettingsBinding
+import com.fasosoft.vera.databinding.ItemAudioChannelBinding
+import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.listening.VoiceKeys
+import com.fasosoft.vera.service.VeraService
+import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.service.label
+import com.fasosoft.vera.ui.NavRail
+import com.fasosoft.vera.ui.SystemScreens
+import kotlinx.coroutines.launch
+
+/**
+ * « Son de Vera » : choix du canal audio de la voix, test, volume et moteur vocal.
+ *
+ * Sert à trouver le canal que l'autoradio fait vraiment entendre.
+ */
+class AudioSettingsActivity : ComponentActivity() {
+    private lateinit var binding: ActivityAudioSettingsBinding
+    private lateinit var audio: AudioManager
+    private val cards = mutableMapOf<AudioChannel, ItemAudioChannelBinding>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityAudioSettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        audio = getSystemService(AudioManager::class.java)
+        NavRail.bind(this, binding.rail, NavRail.Destination.AUDIO)
+
+        AudioChannel.entries.forEach { channel -> cards[channel] = createCard(channel) }
+        binding.test.setOnClickListener { VeraService.testVoice(this) }
+        binding.volumeDown.setOnClickListener { changeVolume(AudioManager.ADJUST_LOWER) }
+        binding.volumeUp.setOnClickListener { changeVolume(AudioManager.ADJUST_RAISE) }
+        binding.ttsSettings.setOnClickListener { SystemScreens.open(this, Intent(SystemScreens.TTS_SETTINGS)) }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { VeraState.audioChannel.collect(::showChannel) }
+                launch { VeraState.voiceEngine.collect(::showEngine) }
+                launch { VeraState.voice.collect(::showVoiceStatus) }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        showVolume()
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (VoiceKeys.isVoiceKey(keyCode)) {
+            ListeningActivity.open(this)
+            return true
+        }
+        // Les boutons de volume de l'appareil peuvent changer un autre canal : on rafraîchit l'affichage
+        binding.volume.post { showVolume() }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    private fun createCard(channel: AudioChannel): ItemAudioChannelBinding {
+        val card = ItemAudioChannelBinding.inflate(layoutInflater, binding.channels, false)
+        (card.root.layoutParams as LinearLayout.LayoutParams).topMargin =
+            resources.getDimensionPixelSize(R.dimen.card_gap)
+        val (name, description) = texts(channel)
+        card.name.setText(name)
+        card.description.setText(description)
+        card.root.setOnClickListener {
+            VeraState.updateAudioChannel(channel)
+            VeraService.testVoice(this)
+        }
+        binding.channels.addView(card.root)
+        return card
+    }
+
+    private fun showChannel(channel: AudioChannel) {
+        cards.forEach { (each, card) -> card.root.isActivated = each == channel }
+        showVolume()
+    }
+
+    private fun changeVolume(direction: Int) {
+        audio.adjustStreamVolume(VeraState.audioChannel.value.stream, direction, AudioManager.FLAG_SHOW_UI)
+        showVolume()
+    }
+
+    private fun showVolume() {
+        val stream = VeraState.audioChannel.value.stream
+        val volume = audio.getStreamVolume(stream)
+        binding.volume.text = getString(R.string.audio_volume_value, volume, audio.getStreamMaxVolume(stream))
+        binding.volumeZero.visibility = if (volume == 0) View.VISIBLE else View.GONE
+    }
+
+    private fun showEngine(packageName: String?) {
+        binding.engine.text = when (packageName) {
+            null -> getString(R.string.audio_engine_unknown)
+            else -> try {
+                val info = packageManager.getApplicationInfo(packageName, 0)
+                "${packageManager.getApplicationLabel(info)} ($packageName)"
+            } catch (_: PackageManager.NameNotFoundException) {
+                packageName
+            }
+        }
+    }
+
+    private fun showVoiceStatus(status: VoiceStatus) {
+        binding.voiceStatus.setText(status.label())
+        val color = if (status == VoiceStatus.READY) R.color.vera_cyan else R.color.vera_amber
+        binding.voiceStatus.setTextColor(ContextCompat.getColor(this, color))
+    }
+
+    private fun texts(channel: AudioChannel): Pair<Int, Int> = when (channel) {
+        AudioChannel.NAVIGATION -> R.string.audio_channel_navigation to R.string.audio_channel_navigation_desc
+        AudioChannel.MEDIA -> R.string.audio_channel_media to R.string.audio_channel_media_desc
+        AudioChannel.ALARM -> R.string.audio_channel_alarm to R.string.audio_channel_alarm_desc
+        AudioChannel.NOTIFICATION -> R.string.audio_channel_notification to R.string.audio_channel_notification_desc
+        AudioChannel.CALL -> R.string.audio_channel_call to R.string.audio_channel_call_desc
+    }
+}

@@ -1,9 +1,9 @@
 package com.fasosoft.vera.core.voice
 
 import android.content.Context
-import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -25,14 +25,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     private val audio = appContext.getSystemService(AudioManager::class.java)
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    private val attributes = AudioAttributes.Builder()
-        .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
-        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-        .build()
-
-    private val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-        .setAudioAttributes(attributes)
-        .build()
+    private var focusRequest = focusFor(AudioChannel.DEFAULT)
 
     private var engine: TextToSpeech? = null
     private var ready = false
@@ -42,6 +35,20 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     var status: VoiceStatus = VoiceStatus.STARTING
         private set
+
+    /** Canal de sortie ; un changement vaut pour la phrase suivante. */
+    var channel: AudioChannel = AudioChannel.DEFAULT
+        set(value) {
+            if (value == field) return
+            audio.abandonAudioFocusRequest(focusRequest)
+            field = value
+            focusRequest = focusFor(value)
+            if (ready) engine?.setAudioAttributes(value.attributes())
+        }
+
+    /** Paquet du moteur de synthèse utilisé, connu une fois le moteur démarré. */
+    val engineName: String?
+        get() = engine?.defaultEngine
 
     /** Prévenu quand Vera commence (`true`) ou finit (`false`) de parler. */
     var speakingListener: ((Boolean) -> Unit)? = null
@@ -77,7 +84,12 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         }
         if (priority == SpeechOutput.Priority.URGENT) urgentInProgress = true
         audio.requestAudioFocus(focusRequest)
-        tts.speak(text, queueMode, null, "${priority.name}-${System.nanoTime()}")
+        // Le flux et le volume sont aussi passés à l'ancienne : certains moteurs d'Android 8 ignorent les attributs
+        val params = Bundle().apply {
+            putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, channel.stream)
+            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f)
+        }
+        tts.speak(text, queueMode, params, "${priority.name}-${System.nanoTime()}")
         speakingListener?.invoke(true)
     }
 
@@ -114,7 +126,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     }
 
     private fun configure(tts: TextToSpeech) {
-        tts.setAudioAttributes(attributes)
+        tts.setAudioAttributes(channel.attributes())
         tts.setSpeechRate(SPEECH_RATE)
         tts.setOnUtteranceProgressListener(progressListener)
         ready = true
@@ -139,6 +151,11 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
             publish(VoiceStatus.NO_ENGINE)
         }
     }
+
+    private fun focusFor(channel: AudioChannel) =
+        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(channel.attributes())
+            .build()
 
     private fun publish(newStatus: VoiceStatus) {
         status = newStatus

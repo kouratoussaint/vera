@@ -15,6 +15,32 @@
     <string name="voice_no_engine">Aucun moteur vocal sur l\'appareil</string>
     <string name="voice_settings">Réglages de la voix</string>
     <string name="voice_install">Installer la voix française</string>
+    <string name="voice_sound">Régler le son</string>
+
+    <!-- Son de Vera -->
+    <string name="audio_title">Son de Vera</string>
+    <string name="audio_intro">Tu n\'entends pas Vera ? Touche chaque canal : elle fait un bip puis parle. Garde celui que tu entends.</string>
+    <string name="audio_channel_label">Canal de la voix</string>
+    <string name="audio_channel_navigation">Guidage GPS</string>
+    <string name="audio_channel_navigation_desc">Comme un GPS : baisse la musique pendant qu\'elle parle.</string>
+    <string name="audio_channel_media">Musique</string>
+    <string name="audio_channel_media_desc">Le même canal que la musique.</string>
+    <string name="audio_channel_alarm">Alarme</string>
+    <string name="audio_channel_alarm_desc">Passe souvent même quand la radio joue.</string>
+    <string name="audio_channel_notification">Notification</string>
+    <string name="audio_channel_notification_desc">Le canal des sons de notification.</string>
+    <string name="audio_channel_call">Appel</string>
+    <string name="audio_channel_call_desc">Le canal des appels Bluetooth, sur certains autoradios.</string>
+    <string name="audio_test">Tester la voix</string>
+    <string name="audio_test_phrase">Test de la voix. Si tu m\'entends, garde ce canal.</string>
+    <string name="audio_volume_label">Volume de ce canal</string>
+    <string name="audio_volume_value">%1$d / %2$d</string>
+    <string name="audio_volume_zero">Volume à zéro : monte-le avec +.</string>
+    <string name="audio_engine_label">Moteur vocal</string>
+    <string name="audio_engine_unknown">Pas encore démarré</string>
+    <string name="audio_tip">Sur beaucoup d\'autoradios, il faut aussi choisir Vera comme application de navigation, ou activer le mixage GPS, dans les réglages de l\'autoradio pour qu\'elle parle par-dessus la radio.</string>
+    <string name="cd_volume_down">Baisser le volume</string>
+    <string name="cd_volume_up">Monter le volume</string>
 
     <!-- Mot de réveil -->
     <string name="wake_word_switch">Mot de réveil « Vera »</string>

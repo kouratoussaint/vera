@@ -1,8 +1,10 @@
 package com.fasosoft.vera.service
 
 import android.content.Context
+import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.SpeedSettingsStore
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +44,9 @@ object VeraState {
     private val live = MutableStateFlow(LiveSpeed())
     private val listeningState = MutableStateFlow<ListeningState>(ListeningState.Idle)
     private val wakeListening = MutableStateFlow(false)
+    private val engine = MutableStateFlow<String?>(null)
+    private lateinit var preferences: VeraPreferences
+    private lateinit var channel: MutableStateFlow<AudioChannel>
     private lateinit var store: SpeedSettingsStore
     private lateinit var settings: MutableStateFlow<SpeedSettings>
 
@@ -53,9 +58,17 @@ object VeraState {
     val wakeWordActive: StateFlow<Boolean> = wakeListening.asStateFlow()
     val speedSettings: StateFlow<SpeedSettings> get() = settings.asStateFlow()
 
+    /** Canal audio de la voix de Vera. */
+    val audioChannel: StateFlow<AudioChannel> get() = channel.asStateFlow()
+
+    /** Paquet du moteur de synthèse vocale utilisé, une fois démarré. */
+    val voiceEngine: StateFlow<String?> = engine.asStateFlow()
+
     fun init(context: Context) {
         if (::settings.isInitialized) return
         store = SpeedSettingsStore(context)
+        preferences = VeraPreferences(context)
+        channel = MutableStateFlow(preferences.audioChannel)
         settings = MutableStateFlow(store.load(SpeedPhrases.loadFrench()))
     }
 
@@ -65,6 +78,16 @@ object VeraState {
         if (next == settings.value) return
         store.save(next)
         settings.value = next
+    }
+
+    /** Change le canal de la voix, l'enregistre et prévient le service. */
+    fun updateAudioChannel(value: AudioChannel) {
+        preferences.audioChannel = value
+        channel.value = value
+    }
+
+    internal fun updateVoiceEngine(value: String?) {
+        engine.value = value
     }
 
     internal fun updateVoice(status: VoiceStatus) {

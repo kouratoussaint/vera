@@ -8,7 +8,7 @@ import android.media.ToneGenerator
 import android.os.Handler
 import android.os.Looper
 
-/** Signaux d'une écoute de commande : musique en pause pendant l'écoute et bip de départ. */
+/** Signaux d'une écoute de commande : musique en pause pendant l'écoute et bip de départ, sur le canal de la voix. */
 class ListeningCues(context: Context) {
     private val audio = context.applicationContext.getSystemService(AudioManager::class.java)
     private val handler = Handler(Looper.getMainLooper())
@@ -24,7 +24,12 @@ class ListeningCues(context: Context) {
 
     fun begin() {
         audio.requestAudioFocus(focusRequest)
-        val tone = ToneGenerator(AudioManager.STREAM_MUSIC, BEEP_VOLUME)
+        beep()
+    }
+
+    /** Bip sur le canal de la voix : permet aussi de tester le son sans le moteur vocal. */
+    fun beep() {
+        val tone = ToneGenerator(VeraState.audioChannel.value.stream, BEEP_VOLUME)
         tone.startTone(ToneGenerator.TONE_PROP_BEEP, BEEP_MS)
         handler.postDelayed({ tone.release() }, BEEP_MS * 2L)
     }
@@ -34,7 +39,7 @@ class ListeningCues(context: Context) {
     }
 
     private companion object {
-        const val BEEP_VOLUME = 60
+        const val BEEP_VOLUME = 80
         const val BEEP_MS = 120
     }
 }

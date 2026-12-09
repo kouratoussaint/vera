@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.4.1] — Son
+
+### Corrigé
+
+- Voix muette sur certains autoradios : le canal audio de Vera se choisit maintenant dans le nouvel écran « Son de Vera » (Guidage GPS, Musique, Alarme, Notification, Appel). Le flux et le volume sont aussi transmis à l'ancienne, car certains moteurs vocaux d'Android 8 ignorent les attributs audio.
+
+### Ajouté
+
+- Écran « Son de Vera », ouvert depuis la carte « Voix de Vera » : toucher un canal le choisit et fait un bip puis une phrase de test ; volume du canal avec − et + ; moteur vocal utilisé et son état ; conseil sur le mixage GPS des autoradios.
+- Le bip d'écoute passe par le même canal que la voix.
+
 ## [0.4.0] — Réveil
 
 ### Ajouté

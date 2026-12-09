@@ -1,6 +1,7 @@
 package com.fasosoft.vera.data
 
 import android.content.Context
+import com.fasosoft.vera.core.voice.AudioChannel
 import java.time.Instant
 
 /** Réglages simples de Vera, conservés sur l'appareil. */
@@ -16,6 +17,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_WAKE_WORD, false)
         set(value) = prefs.edit().putBoolean(KEY_WAKE_WORD, value).apply()
 
+    /** Canal audio choisi par le conducteur depuis l'écran « Son de Vera ». */
+    var audioChannel: AudioChannel
+        get() = AudioChannel.fromName(prefs.getString(KEY_AUDIO_CHANNEL, null))
+        set(value) = prefs.edit().putString(KEY_AUDIO_CHANNEL, value.name).apply()
+
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit().putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER).apply()
@@ -25,6 +31,7 @@ class VeraPreferences(context: Context) {
         const val KEY_FIRST_NAME = "first_name"
         const val KEY_LAST_GREETING = "last_greeting"
         const val KEY_WAKE_WORD = "wake_word"
+        const val KEY_AUDIO_CHANNEL = "audio_channel"
         const val NEVER = -1L
     }
 }

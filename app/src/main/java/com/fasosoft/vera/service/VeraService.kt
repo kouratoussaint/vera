@@ -10,7 +10,9 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.fasosoft.vera.R
 import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
+import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.Assistant
@@ -43,6 +45,7 @@ class VeraService : Service() {
     private lateinit var gps: GpsSpeedSource
     private lateinit var speedAlerts: SpeedAlertController
     private lateinit var voiceSession: VoiceSession
+    private lateinit var cues: ListeningCues
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val policy = GreetingPolicy()
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
@@ -66,11 +69,13 @@ class VeraService : Service() {
         tts = AndroidTtsSpeechOutput(this) { status ->
             voiceStatus = status
             VeraState.updateVoice(status)
+            VeraState.updateVoiceEngine(tts.engineName)
             VeraNotifications.update(this, status)
         }
         voice = RememberingSpeech(tts)
         voiceSession = VoiceSession(this, onWake = ::openListeningScreen, onCommand = ::handleCommand)
         tts.speakingListener = voiceSession::onSpeakingChanged
+        cues = ListeningCues(this)
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
         gps = GpsSpeedSource(this, speedAlerts)
         ContextCompat.registerReceiver(
@@ -79,6 +84,7 @@ class VeraService : Service() {
             IntentFilter(Intent.ACTION_SCREEN_ON),
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
+        scope.launch { VeraState.audioChannel.collect { tts.channel = it } }
         scope.launch {
             var previous: SpeedSettings? = null
             VeraState.speedSettings.collect { settings ->
@@ -104,6 +110,7 @@ class VeraService : Service() {
                 voiceSession.startCommand()
             }
             ACTION_CANCEL_LISTENING -> voiceSession.cancelCommand()
+            ACTION_TEST_VOICE -> testVoice()
             ACTION_SET_WAKE_WORD -> Unit
             else -> greetIfDue()
         }
@@ -128,6 +135,13 @@ class VeraService : Service() {
     private fun greet() {
         preferences.lastGreeting = Instant.now()
         voice.speak(greetings.spoken(preferences.firstName, LocalDateTime.now()))
+    }
+
+    /** Bip puis phrase de test : le bip passe même si le moteur vocal est en panne. */
+    private fun testVoice() {
+        voice.stop()
+        cues.beep()
+        voice.speak(getString(R.string.audio_test_phrase), SpeechOutput.Priority.URGENT)
     }
 
     private fun handleCommand(heard: String) {
@@ -180,6 +194,7 @@ class VeraService : Service() {
         private const val ACTION_LISTEN = "com.fasosoft.vera.action.LISTEN"
         private const val ACTION_CANCEL_LISTENING = "com.fasosoft.vera.action.CANCEL_LISTENING"
         private const val ACTION_SET_WAKE_WORD = "com.fasosoft.vera.action.SET_WAKE_WORD"
+        private const val ACTION_TEST_VOICE = "com.fasosoft.vera.action.TEST_VOICE"
         private const val EXTRA_FROM_SCREEN = "from_screen"
         private const val EXTRA_ENABLED = "enabled"
 
@@ -190,6 +205,9 @@ class VeraService : Service() {
         fun listen(context: Context) = send(context, ACTION_LISTEN)
 
         fun cancelListening(context: Context) = send(context, ACTION_CANCEL_LISTENING)
+
+        /** Fait dire une phrase de test sur le canal audio choisi. */
+        fun testVoice(context: Context) = send(context, ACTION_TEST_VOICE)
 
         /** Active ou coupe l'écoute du mot de réveil « Vera ». */
         fun setWakeWord(context: Context, enabled: Boolean) = send(context, ACTION_SET_WAKE_WORD) {
