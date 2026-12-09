@@ -11,6 +11,17 @@ interface SpeechInput {
      */
     fun listen(grammar: List<String>, listener: Listener)
 
+    /**
+     * Écoute en continu, sans délai, jusqu'à ce que [isDetected] accepte un résultat
+     * (JSON de la reconnaissance avec le détail et la confiance de chaque mot) : mot de réveil (F07).
+     */
+    fun listenForKeyword(
+        grammar: List<String>,
+        isDetected: (String) -> Boolean,
+        onDetected: () -> Unit,
+        onError: () -> Unit,
+    )
+
     /** Arrête l'écoute en cours sans résultat. */
     fun cancel()
 

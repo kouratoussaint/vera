@@ -62,6 +62,31 @@ class VoskSpeechInput(context: Context) : SpeechInput {
         }
     }
 
+    override fun listenForKeyword(
+        grammar: List<String>,
+        isDetected: (String) -> Boolean,
+        onDetected: () -> Unit,
+        onError: () -> Unit,
+    ) {
+        cancel()
+        val loaded = model
+        if (loaded == null) {
+            onError()
+            return
+        }
+        try {
+            val newRecognizer = Recognizer(loaded, SAMPLE_RATE, JSONArray(grammar + UNKNOWN_WORD).toString())
+            newRecognizer.setWords(true)
+            recognizer = newRecognizer
+            service = SpeechService(newRecognizer, SAMPLE_RATE).also {
+                it.startListening(KeywordListener(isDetected, onDetected, onError))
+            }
+        } catch (_: IOException) {
+            release()
+            onError()
+        }
+    }
+
     override fun cancel() {
         service?.stop()
         release()
@@ -106,6 +131,29 @@ class VoskSpeechInput(context: Context) : SpeechInput {
             cancel()
             listener.onSilence()
         }
+    }
+
+    private inner class KeywordListener(
+        private val isDetected: (String) -> Boolean,
+        private val onDetected: () -> Unit,
+        private val onFailure: () -> Unit,
+    ) : RecognitionListener {
+        override fun onPartialResult(hypothesis: String?) = Unit
+
+        override fun onResult(hypothesis: String?) {
+            if (hypothesis == null || !isDetected(hypothesis)) return
+            cancel()
+            onDetected()
+        }
+
+        override fun onFinalResult(hypothesis: String?) = Unit
+
+        override fun onError(exception: Exception?) {
+            cancel()
+            onFailure()
+        }
+
+        override fun onTimeout() = Unit
     }
 
     private companion object {

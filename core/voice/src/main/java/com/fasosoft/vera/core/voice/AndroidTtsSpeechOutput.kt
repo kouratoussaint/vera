@@ -43,6 +43,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     var status: VoiceStatus = VoiceStatus.STARTING
         private set
 
+    /** Prévenu quand Vera commence (`true`) ou finit (`false`) de parler. */
+    var speakingListener: ((Boolean) -> Unit)? = null
+
     private val progressListener = object : UtteranceProgressListener() {
         override fun onStart(utteranceId: String?) = Unit
 
@@ -75,6 +78,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         if (priority == SpeechOutput.Priority.URGENT) urgentInProgress = true
         audio.requestAudioFocus(focusRequest)
         tts.speak(text, queueMode, null, "${priority.name}-${System.nanoTime()}")
+        speakingListener?.invoke(true)
     }
 
     override fun stop() {
@@ -82,6 +86,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         urgentInProgress = false
         engine?.stop()
         audio.abandonAudioFocusRequest(focusRequest)
+        speakingListener?.invoke(false)
     }
 
     /** Libère le moteur ; l'objet n'est plus utilisable ensuite. */
@@ -142,7 +147,10 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     private fun onUtteranceFinished(utteranceId: String?) {
         if (utteranceId?.startsWith(SpeechOutput.Priority.URGENT.name) == true) urgentInProgress = false
-        if (engine?.isSpeaking != true) audio.abandonAudioFocusRequest(focusRequest)
+        if (engine?.isSpeaking != true) {
+            audio.abandonAudioFocusRequest(focusRequest)
+            speakingListener?.invoke(false)
+        }
     }
 
     private companion object {
