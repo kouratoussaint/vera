@@ -20,12 +20,14 @@ import com.fasosoft.vera.ui.views.SpeedRingView
 internal fun HomeViews.speed(ui: HomeUi) {
     val speed = ui.speedKmh
     val profile = ui.settings.activeProfile
-    val color = when {
-        ui.alerting -> R.attr.veraDanger
-        speed != null && speed > ui.limitKmh -> R.attr.veraWarning
-        else -> R.attr.veraText
-    }
     root.findViewById<TextView>(R.id.homeSpeed)?.apply {
+        // v0.25 : posée sur le paysage d'Harmattan (tag « hero »), la vitesse prend la couleur du paysage
+        val color = when {
+            ui.alerting -> R.attr.veraDanger
+            speed != null && speed > ui.limitKmh -> R.attr.veraWarning
+            tag == HERO -> R.attr.veraOnHero
+            else -> R.attr.veraText
+        }
         text = speed?.toString() ?: context.getString(R.string.speed_no_value)
         setTextColor(context.themeColor(color))
     }
@@ -84,3 +86,6 @@ private const val PROFILE_LIMIT_SP = 20f
 private const val PROFILE_LINE = 1.2f
 private const val PROFILE_RADIUS = 18f
 private const val PROFILE_GAP = 8f
+
+/** Repère d'un texte posé sur le paysage d'Harmattan. */
+private const val HERO = "hero"
