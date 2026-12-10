@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône de notification : symbole Vera en blanc (Android le teinte) -->
+<!-- Icône de notification : jante, poignées et onde simplifiée, en blanc (Android la teinte) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="100"
     android:viewportHeight="100">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M50,10 A40,40 0 1,1 50,90 A40,40 0 1,1 50,10 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="9" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M34,40 a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -6,0 v-14 a3,3 0 0 1 3,-3 z M50,28 a3,3 0 0 1 3,3 v38 a3,3 0 0 1 -6,0 v-38 a3,3 0 0 1 3,-3 z M66,40 a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -6,0 v-14 a3,3 0 0 1 3,-3 z" />
+    <path android:pathData="M50,10 A40,40 0 1,1 50,90 A40,40 0 1,1 50,10 Z" android:strokeColor="#FFFFFFFF" android:strokeWidth="9" android:fillColor="#00000000" />
+    <path android:pathData="M13.75,66.9 A40,40 0 0,1 13.75,33.1 M86.25,33.1 A40,40 0 0,1 86.25,66.9" android:strokeColor="#FFFFFFFF" android:strokeWidth="13" android:strokeLineCap="butt" android:fillColor="#00000000" />
+    <path android:pathData="M34.0,39 a3.5,3.5 0 0 1 3.5,3.5 v15.0 a3.5,3.5 0 0 1 -3.5,3.5 a3.5,3.5 0 0 1 -3.5,-3.5 v-15.0 a3.5,3.5 0 0 1 3.5,-3.5 z M50.0,29 a3.5,3.5 0 0 1 3.5,3.5 v35.0 a3.5,3.5 0 0 1 -3.5,3.5 a3.5,3.5 0 0 1 -3.5,-3.5 v-35.0 a3.5,3.5 0 0 1 3.5,-3.5 z M66.0,39 a3.5,3.5 0 0 1 3.5,3.5 v15.0 a3.5,3.5 0 0 1 -3.5,3.5 a3.5,3.5 0 0 1 -3.5,-3.5 v-15.0 a3.5,3.5 0 0 1 3.5,-3.5 z" android:fillColor="#FFFFFFFF" />
 </vector>

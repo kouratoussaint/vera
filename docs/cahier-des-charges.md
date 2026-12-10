@@ -139,5 +139,5 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 ## Identité
 
 - **Nom et mot de réveil** : Vera. Voix féminine, tutoiement, phrases courtes.
-- **Logo, palette, typographie** : [docs/brand](brand/README.md).
+- **Logo** : « Poignées » (proposition D du Labo, v0.24) : volant à jante, deux poignées à 9 h et 3 h et trois branches, traversé d'une onde vocale de 7 barres ; cyan `#22D3EE` et blanc cassé sur bleu nuit `#0E1116`. Logo, palette, typographie : [docs/brand](brand/README.md).
 - **Direction artistique des écrans** : trois thèmes (ADR 0008). Aurore par défaut : fond nuit profonde, cyan pour l'action ; Carbone : noir mat, ambre ; Harmattan : brun terre, terracotta. Dans tous : ambre ou jaune pour ce qui approche, rouge pour le danger, zones tactiles ≥ 64 dp.

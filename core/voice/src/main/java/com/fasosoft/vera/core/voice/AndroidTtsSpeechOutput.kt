@@ -214,7 +214,8 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         engine?.shutdown()
         engine = null
         if (attempts < MAX_ATTEMPTS) {
-            mainHandler.postDelayed({ startEngine() }, RETRY_DELAY_MS)
+            // v0.24 : nouvel essai rapide d'abord (1 s, 2 s, 3 s…), le moteur se lance souvent tard au démarrage
+            mainHandler.postDelayed({ startEngine() }, RETRY_DELAY_MS * attempts)
         } else {
             publish(VoiceStatus.NO_ENGINE)
         }
@@ -243,8 +244,8 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     private companion object {
         const val WATCHDOG_BASE_MS = 4_000L
         const val WATCHDOG_PER_CHAR_MS = 120L
-        const val MAX_ATTEMPTS = 4
-        const val RETRY_DELAY_MS = 5_000L
+        const val MAX_ATTEMPTS = 6
+        const val RETRY_DELAY_MS = 1_000L
         const val SPEECH_RATE = 0.95f
     }
 }

@@ -4,10 +4,12 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.SpeechInput
 import com.fasosoft.vera.feature.assistant.wake.WakeWord
 import com.fasosoft.vera.feature.assistant.wake.WakeWordPolicy
 import com.fasosoft.vera.listening.VoiceRecognition
+import com.fasosoft.vera.support.DiagnosticLog
 
 /** Tour d'écoute : ouverture d'une conversation, tour suivant après une réponse, ou reprise après un silence. */
 enum class ListeningTurn { FIRST, NEXT, SILENT }
@@ -30,6 +32,9 @@ class VoiceSession(
     sounds: VeraSounds,
 ) {
     private enum class Mode { IDLE, WAKE, COMMAND }
+
+    /** v0.24 : le chargement du modèle n'est noté qu'une fois au journal. */
+    private var modelAnnounced = false
 
     private val appContext = context.applicationContext
     private val input = VoiceRecognition.get(appContext)
@@ -204,6 +209,10 @@ class VoiceSession(
             if (!ready) {
                 stopWake()
                 return@prepare
+            }
+            if (!modelAnnounced) {
+                modelAnnounced = true
+                DiagnosticLog.info(Area.MICRO, "Reconnaissance vocale prête (mot de réveil)")
             }
             val isWakeWord = { result: String ->
                 WakeWord.detectedIn(result, VeraState.wakeSensitivity.value.minConfidence)
