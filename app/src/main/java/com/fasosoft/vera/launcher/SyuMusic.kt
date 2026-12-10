@@ -106,7 +106,11 @@ object SyuMusic {
     }
 
     fun detach(context: Context) {
-        receiver?.let { runCatching { context.unregisterReceiver(it) } }
+        try {
+            receiver?.let(context::unregisterReceiver)
+        } catch (_: IllegalArgumentException) {
+            // Déjà désinscrit
+        }
         receiver = null
         onChange = {}
     }

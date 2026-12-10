@@ -5,8 +5,13 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /** Message du lecteur FYT (v0.32) : titre, artiste, état et position, rien d'autre. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class SyuMusicTest {
     private fun parse(vararg extras: Pair<String, Any?>) = SyuMusic.parse(SyuMusic.PACKAGE) { mapOf(*extras)[it] }
 
