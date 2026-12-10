@@ -11,10 +11,15 @@ Rendus automatiques des écrans reproduits d'après le Labo Vera, à 1280 × 800
 | Lanceur | ![](captures/lanceur_aurore.png) | ![](captures/lanceur_carbone.png) | ![](captures/lanceur_harmattan.png) |
 | Accueil, de jour | ![](captures/accueil_aurore_jour.png) | ![](captures/accueil_carbone_jour.png) | ![](captures/accueil_harmattan_jour.png) |
 | Lanceur, de jour | ![](captures/lanceur_aurore_jour.png) | ![](captures/lanceur_carbone_jour.png) | ![](captures/lanceur_harmattan_jour.png) |
+| Moteur, de jour | ![](captures/moteur_aurore_jour.png) | ![](captures/moteur_carbone_jour.png) | ![](captures/moteur_harmattan_jour.png) |
+| Réglages, de jour | ![](captures/ecran_reglages_aurore_jour.png) | ![](captures/ecran_reglages_carbone_jour.png) | ![](captures/ecran_reglages_harmattan_jour.png) |
+| Personnaliser l'accueil, de jour | ![](captures/reglages_aurore_jour.png) | ![](captures/reglages_carbone_jour.png) | ![](captures/reglages_harmattan_jour.png) |
 | Toutes les applis | ![](captures/applis_aurore.png) | ![](captures/applis_carbone.png) | ![](captures/applis_harmattan.png) |
 | Personnaliser l'accueil | ![](captures/reglages_aurore.png) | ![](captures/reglages_carbone.png) | ![](captures/reglages_harmattan.png) |
 
 Tests `MaquettesScreenshotTest` et `LanceurScreenshotTest`. Données d'exemple : celles des maquettes (72 km/h sur profil Route, 62 % de carburant, vidange dans 1 240 km, code P0171 sur l'écran Moteur).
+
+Depuis la v0.25, les thèmes de jour suivent P1 « Clair renforcé » (ADR 0018).
 
 ## Logo « Poignées » (v0.24)
 
