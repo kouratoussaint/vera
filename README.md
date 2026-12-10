@@ -98,6 +98,7 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | v0.15 | Conversation : Vera reste à l'écoute jusqu'à « c'est terminé » |
 | v0.16 | Sons et animations : signaux de Vera, voix réglable, orbe à trois états |
 | v0.17 | Voix et lanceur : applis et musique à la voix, carburant bas, suite de conversation |
+| v0.18 | Finitions : Réglages au style du Labo, fenêtres de choix au thème, variantes de jour lisibles |
 
 Détails : [cahier des charges](docs/cahier-des-charges.md).
 

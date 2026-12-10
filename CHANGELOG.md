@@ -4,6 +4,16 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.18.0] — Finitions de l'interface
+
+### Modifié
+
+- Réglages (F44) : même structure que Personnaliser l'accueil, deux panneaux (« La voiture et la conduite », « L'appli ») de lignes avec leur état, un bouton « Ouvrir » ou un interrupteur pour le mode conduite et l'écran de veille.
+- Fenêtres de choix (raccourci, bloc, voix, appli) : panneau arrondi aux couleurs du thème, lignes de 64 dp au moins, texte en 20 sp.
+- Retour visuel au toucher sur tous les écrans : léger enfoncement de ce qui se touche.
+- Lanceur : l'icône d'une appli que Vera ne range dans aucune sorte est posée dans une pastille neutre, à la taille des icônes au trait.
+- Variantes de jour : contrastes relevés à 4,5:1 au moins pour le texte discret et les couleurs d'état (danger, attention, positif) dans les trois thèmes ; test `JourContrasteTest` et captures de jour des écrans des maquettes.
+
 ## [0.17.0] — Voix et lanceur
 
 ### Ajouté

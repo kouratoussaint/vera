@@ -1,57 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Réglages (v0.18) : deux colonnes au style de Personnaliser l'accueil -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
-        <ScrollView
-            android:layout_width="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:fillViewport="true">
+            android:orientation="vertical"
+            android:paddingStart="28dp"
+            android:paddingTop="22dp"
+            android:paddingEnd="28dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                style="@style/Vera.M.Title"
+                android:layout_height="60dp"
+                android:gravity="center_vertical"
+                android:text="@string/settings_hub_title" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_weight="1"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_l_footer"
                 android:orientation="vertical"
-                android:padding="28dp">
+                android:paddingStart="22dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="22dp"
+                android:paddingBottom="12dp">
 
                 <TextView
-                    style="@style/TextAppearance.Vera.Title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/settings_hub_title" />
+                    style="@style/Vera.L.SectionTitle"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/settings_hub_car" />
 
-                <LinearLayout
+                <ScrollView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:scrollbars="none">
 
                     <LinearLayout
                         android:id="@+id/left"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:orientation="vertical" />
+                </ScrollView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+            android:layout_marginStart="20dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_l_footer"
+                android:orientation="vertical"
+                android:paddingStart="22dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="22dp"
+                android:paddingBottom="12dp">
+
+                <TextView
+                    style="@style/Vera.L.SectionTitle"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/settings_hub_app" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:scrollbars="none">
 
                     <LinearLayout
                         android:id="@+id/right"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="20dp"
-                        android:layout_weight="1"
                         android:orientation="vertical" />
-                </LinearLayout>
+                </ScrollView>
             </LinearLayout>
-        </ScrollView>
-    </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
 
     <!-- Barre du bas des maquettes (DockView) -->
     <com.fasosoft.vera.ui.DockView

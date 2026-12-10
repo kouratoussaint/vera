@@ -130,6 +130,7 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 | F41 | Suite de conversation : « et maintenant ? », « encore » reprennent le sujet précédent ; « et demain ? » | Local | Could | v0.17 |
 | F42 | Alerte de carburant bas : réservoir sous 15 % ou autonomie sous 50 km (OBD), une fois par réservoir | Local | Should | v0.17 |
 | F43 | Appui long sur la touche voix du volant : fin de la conversation ; première pause proposée après 1 h 30 de nuit (22 h à 6 h) | Local | Could | v0.17 |
+| F44 | Finitions d'interface : Réglages au style de Personnaliser l'accueil, fenêtres de choix au thème (lignes de 64 dp), retour visuel au toucher partout, icônes d'applis inconnues en pastille, variantes de jour à 4,5:1 au moins | Local | Should | v0.18 |
 | F38 | Animations utiles : orbe à trois états (écoute, réflexion, parole) et transitions courtes, rien de décoratif au-dessus de 10 km/h | Local | Could | v0.16 |
 
 ## Identité

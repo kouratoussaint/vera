@@ -741,6 +741,9 @@
     <string name="launcher_slots_title">Ce que montre l\'accueil</string>
     <string name="launcher_theme">Thème</string>
     <string name="launcher_change">Changer</string>
+    <string name="settings_open">Ouvrir</string>
+    <string name="settings_hub_car">La voiture et la conduite</string>
+    <string name="settings_hub_app">L\'appli</string>
     <string name="launcher_revert">Revenir au lanceur d\'origine</string>
     <string name="launcher_enable">Utiliser Vera comme écran d\'accueil</string>
     <string name="launcher_mode_on">Vera est l\'écran d\'accueil de l\'autoradio.</string>

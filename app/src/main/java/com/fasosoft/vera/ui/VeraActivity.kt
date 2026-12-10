@@ -59,6 +59,12 @@ abstract class VeraActivity : ComponentActivity() {
         }
     }
 
+    /** v0.18 : léger enfoncement à l'appui sur tout ce qui se touche, sur tous les écrans. */
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        Motion.pressableTree(window.decorView)
+    }
+
     /**
      * Touche voix du volant (F06), sur tous les écrans : appui court, parler à Vera ; appui long
      * ([VoiceKeys.LONG_PRESS_MS]), finir la conversation sans parler ni toucher l'écran (v0.17).

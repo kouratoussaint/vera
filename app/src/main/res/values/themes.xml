@@ -546,6 +546,17 @@
         <item name="android:textColorSecondary">?attr/veraTextSecondary</item>
         <item name="android:textColorHint">?attr/veraTextSecondary</item>
         <item name="android:textColorAlertDialogListItem">?attr/veraText</item>
+        <!-- v0.18 : panneau au style du thème, lignes de 64 dp au moins, texte lisible à bout de bras -->
+        <item name="android:windowBackground">@drawable/bg_dialog_panel</item>
+        <item name="android:listPreferredItemHeightSmall">64dp</item>
+        <item name="android:listPreferredItemHeight">72dp</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.Vera.DialogItem</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.Vera.DialogItem</item>
+    </style>
+
+    <style name="TextAppearance.Vera.DialogItem" parent="android:TextAppearance.Material.Subhead">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?attr/veraText</item>
     </style>
 
     <style name="TextAppearance.Vera.Title" parent="android:TextAppearance.Material">
