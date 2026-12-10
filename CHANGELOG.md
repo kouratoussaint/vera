@@ -4,6 +4,14 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.32.0] — Lecteur de l'autoradio
+
+### Corrigé
+
+- Bloc musique du lanceur (F55) : le titre et l'artiste du lecteur de l'autoradio (com.syu.music) s'affichent enfin. Ce lecteur ne publie ni session média ni titre dans sa notification ; il donne le morceau au lanceur par défaut, comme au lanceur d'origine. Vera reçoit maintenant ce message (titre, artiste, lecture ou pause, avancement) quand elle est le lanceur par défaut ; un morceau sans titre prend le nom de son fichier. Rien n'est enregistré.
+- Suivant, précédent et lecture/pause passent par les commandes du lecteur FYT lui-même, les touches média restant le secours.
+- Journal de diagnostic : « Musique : Vera est le lanceur par défaut… » au démarrage et « Musique : com.syu.music parle à Vera… » au premier message reçu.
+
 ## [0.31.0] — Fonds d'écran
 
 ### Ajouté

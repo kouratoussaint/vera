@@ -49,6 +49,8 @@
     <!-- Nécessaire pour trouver le moteur de synthèse vocale (Android 11 et plus) et, pour le
          lanceur (ADR 0014), les applis qu'on peut ouvrir et celles qui remplissent un rôle standard -->
     <queries>
+        <!-- v0.32 : lecteur de l'autoradio FYT, piloté par ses propres actions -->
+        <package android:name="com.syu.music" />
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
@@ -196,6 +198,18 @@
 
         <!-- Bloc média du lanceur : Android ne montre les sessions média qu'à un service d'écoute
              des notifications, accordé par le conducteur. Vera ne lit aucune notification. -->
+        <!-- v0.32 : démarré par le lecteur de l'autoradio FYT (com.syu.music), qui donne ainsi le
+             morceau en cours au lanceur par défaut. Exporté car le lecteur n'a aucune permission à
+             présenter ; seuls titre, artiste, état et position sont lus, rien n'est gardé. -->
+        <service
+            android:name=".launcher.SyuMusicService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="com.fyt.launcher.music" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".launcher.MediaListener"
             android:exported="true"
