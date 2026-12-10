@@ -9,6 +9,7 @@ import com.fasosoft.vera.feature.followup.MaintenanceTask
 import com.fasosoft.vera.feature.followup.Odometer
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripLog
+import com.fasosoft.vera.feature.followup.TripPurpose
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.math.roundToInt
@@ -61,7 +62,7 @@ internal class VehicleStore(context: Context, val vehicleId: Int) {
  * [switchTo] passe à un autre véhicule du garage ; les flux suivent tout seuls.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-class FollowUpRepository(context: Context, private val scope: CoroutineScope, vehicleId: Int) {
+class FollowUpRepository(context: Context, internal val scope: CoroutineScope, vehicleId: Int) {
     private val appContext = context.applicationContext
     private val catalog = FollowUpCatalog.loadFrench()
     private val current = MutableStateFlow(VehicleStore(appContext, vehicleId))
@@ -166,6 +167,7 @@ class FollowUpRepository(context: Context, private val scope: CoroutineScope, ve
                     meters = (trip.km * METERS_PER_KM).roundToInt(),
                     liters = trip.liters,
                     amount = trip.amount,
+                    purpose = trip.purpose?.name,
                 ),
             )
             tripDao.deleteBefore(TripLog.oldest(trip.date).toEpochDay())
@@ -253,6 +255,12 @@ private fun FollowUpCatalog.defaultRow(taskId: String): TaskRow? = entretiens.fi
 
 private fun FollowUpCatalog.taskName(id: String) = entretiens.firstOrNull { it.id == id }?.nom ?: id
 
+/** v0.29 : trajet marqué professionnel, personnel, ou sans motif. */
+fun FollowUpRepository.setTripPurpose(id: Long, purpose: TripPurpose?) {
+    val tripDao = store.tripDao
+    scope.launch { tripDao.setPurpose(id, purpose?.name) }
+}
+
 private fun FuelRow.toFill() = FuelFill(id, LocalDate.ofEpochDay(day), km, liters, amount, full)
 
 private const val SECONDS_PER_MINUTE = 60
@@ -266,4 +274,5 @@ private fun TripRow.toEntry() = TripEntry(
     km = meters / METERS_PER_KM,
     liters = liters,
     amount = amount,
+    purpose = TripPurpose.entries.firstOrNull { it.name == purpose },
 )

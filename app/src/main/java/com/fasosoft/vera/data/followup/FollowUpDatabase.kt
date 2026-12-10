@@ -97,6 +97,8 @@ data class TripRow(
     val meters: Int,
     val liters: Double?,
     val amount: Int?,
+    /** v0.29 : « PRO » ou « PERSO », null tant que le conducteur ne l'a pas dit. */
+    val purpose: String? = null,
 )
 
 /** Carnet de trajets (v0.19). */
@@ -111,19 +113,27 @@ interface TripDao {
     @Query("DELETE FROM trip WHERE id = :id")
     suspend fun delete(id: Long)
 
+    @Query("UPDATE trip SET purpose = :purpose WHERE id = :id")
+    suspend fun setPurpose(id: Long, purpose: String?)
+
     @Query("DELETE FROM trip WHERE day < :day")
     suspend fun deleteBefore(day: Long)
 }
 
 /**
  * Base locale du suivi de la voiture (ADR 0006). Rien ne quitte l'appareil. v2 : pleins de
- * carburant ; v3 : carnet de trajets (nouvelle table seulement, migration automatique).
+ * carburant ; v3 : carnet de trajets (nouvelle table seulement, migration automatique) ; v4 : motif
+ * des trajets, pro ou perso (nouvelle colonne, migration automatique).
  */
 @Database(
     entities = [TaskRow::class, DeadlineRow::class, LogRow::class, FuelRow::class, TripRow::class],
-    version = 3,
+    version = 4,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
+    ],
 )
 abstract class FollowUpDatabase : RoomDatabase() {
     abstract fun dao(): FollowUpDao

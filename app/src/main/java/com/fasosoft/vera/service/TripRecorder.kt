@@ -1,5 +1,6 @@
 package com.fasosoft.vera.service
 
+import android.os.SystemClock
 import com.fasosoft.vera.feature.assistant.trip.TripCompanion
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripFuel
@@ -9,27 +10,38 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 
 private const val MINUTE_MS = 60_000L
+private const val METERS_PER_KM = 1_000.0
 
 /**
  * Note un trajet terminé dans le carnet (v0.19) : départ, durée, distance et carburant (mesuré
  * par l'OBD pendant le trajet, sinon estimé par les pleins). [progress] : le trajet juste avant
  * l'arrivée, pour la distance au mètre près et les litres de l'OBD. Aucune position.
  */
-fun recordTrip(arrived: TripCompanion.Event.Arrived, progress: TripState?) {
-    val km = progress?.km ?: arrived.km.toDouble()
+fun recordTrip(ended: TripCompanion.Ended, progress: TripState?) {
+    // v0.29 : tous les trajets dès 100 m ; l'heure de départ part du dernier mouvement, même
+    // si la fin est constatée bien plus tard (autoradio en veille)
+    val km = ended.meters / METERS_PER_KM
     if (km < TripLog.MIN_KM) return
-    val stopMinutes = TripCompanion.ARRIVAL_STOP_MS / MINUTE_MS
-    val start = LocalDateTime.now().minusMinutes(stopMinutes + arrived.minutes).truncatedTo(ChronoUnit.MINUTES)
+    val start = LocalDateTime.now().minusMinutes(
+        ended.stoppedMs / MINUTE_MS + ended.minutes,
+    ).truncatedTo(ChronoUnit.MINUTES)
     val fills = VeraState.followUp.snapshot.value?.followUp?.fuel.orEmpty()
     val fuel = TripFuel.estimate(km.roundToInt(), progress?.liters, fills, start.toLocalDate())
     VeraState.followUp.addTrip(
         TripEntry(
             date = start.toLocalDate(),
             start = start.toLocalTime(),
-            minutes = arrived.minutes,
+            minutes = ended.minutes,
             km = km,
             liters = fuel?.liters,
             amount = fuel?.amount,
         ),
     )
+}
+
+/** v0.29 : écran éteint (contact coupé) : le trajet en cours se termine et va au carnet tout de suite. */
+fun endTripNow(trip: TripCompanion) {
+    trip.finish(SystemClock.elapsedRealtime())
+    trip.takeEnded()?.let { recordTrip(it, VeraState.tripState.value) }
+    VeraState.tripState.value = null
 }

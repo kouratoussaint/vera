@@ -6,6 +6,7 @@ import com.fasosoft.vera.core.support.SoundMode
 import com.fasosoft.vera.core.support.VoiceTuning
 import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
+import com.fasosoft.vera.feature.followup.TripSort
 import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.service.ObdTarget
 import com.fasosoft.vera.service.Sensor
@@ -119,6 +120,16 @@ class VeraPreferences(context: Context) {
         get() = TextSize.of(prefs.getString(KEY_TEXT_SIZE, null))
         set(value) = prefs.edit { putString(KEY_TEXT_SIZE, value.name) }
 
+    /** Tri du carnet de trajets (v0.29). */
+    var tripSort: TripSort
+        get() = TripSort.entries.firstOrNull { it.name == prefs.getString(KEY_TRIP_SORT, null) } ?: TripSort.RECENT
+        set(value) = prefs.edit { putString(KEY_TRIP_SORT, value.name) }
+
+    /** Carnet : trajets séparés par un arrêt court regroupés (v0.29). */
+    var tripMerge: Boolean
+        get() = prefs.getBoolean(KEY_TRIP_MERGE, false)
+        set(value) = prefs.edit { putBoolean(KEY_TRIP_MERGE, value) }
+
     /** Sons de Vera, vitesse de parole, douceur de nuit et voix choisie (v0.16). */
     var voiceTuning: VoiceTuning
         get() = VoiceTuning(
@@ -157,6 +168,8 @@ class VeraPreferences(context: Context) {
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val KEY_TEXT_SIZE = "text_size"
+        private const val KEY_TRIP_SORT = "trip_sort"
+        private const val KEY_TRIP_MERGE = "trip_merge"
         private const val KEY_SOUNDS = "sounds"
         private const val KEY_SPEECH_RATE = "speech_rate"
         private const val KEY_NIGHT_SOFT = "night_soft"
