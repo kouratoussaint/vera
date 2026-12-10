@@ -59,7 +59,7 @@
   "moisListe": "Ce mois-ci : {liste}.",
   "moisRien": "Rien à prévoir dans les 30 prochains jours.",
   "aideIci": {
-    "accueil": "Ici, tu peux dire par exemple : quelle heure est-il, mode route, ouvre le suivi, mon autonomie, mets la musique, ou c'est terminé.",
+    "accueil": "Ici, tu peux dire par exemple : quelle heure est-il, mode route, ouvre le suivi, mon autonomie, mets la musique, monte le son, station suivante, ou c'est terminé.",
     "suivi": "Sur le suivi, tu peux dire : quand expire mon assurance, mon assurance expire le trente et un mars, quand est la prochaine vidange, vidange faite, le compteur affiche cent cinquante mille, ou mes échéances du mois.",
     "carburant": "Sur le carburant, tu peux dire : j'ai fait le plein de quarante litres pour trente mille francs, ma consommation, mon dernier plein, combien j'ai dépensé ce mois, ou mon autonomie.",
     "trajets": "Sur le carnet de trajets, tu peux dire : mon dernier trajet, ce trajet était pro, mes trajets d'aujourd'hui, bilan de la semaine, ou bilan du mois.",

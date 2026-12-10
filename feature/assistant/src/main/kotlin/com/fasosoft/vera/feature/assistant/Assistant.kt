@@ -113,6 +113,12 @@ data class AssistantReply(val text: String?, val action: Action = Action.None, v
 
         /** Envoyer par Bluetooth (v0.30) : [what] « rapport », « carnet » ou « sauvegarde ». */
         data class Share(val what: String) : Action
+
+        /**
+         * Régler l'autoradio (v0.33) : [command] comme l'argument de l'intention (« volume-plus »,
+         * « radio-frequence »…), [value] le nombre dit (volume, fréquence en MHz). L'appli dit le résultat.
+         */
+        data class Device(val command: String, val value: Double? = null) : Action
     }
 }
 
@@ -162,7 +168,7 @@ class Assistant(
         Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE, Intent.SHARE,
         ->
             features.reply(command, context) ?: say(phrases.aide)
-        Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW -> launcherReply(command)
+        Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW, Intent.DEVICE -> launcherReply(command)
         Intent.TRIPS -> say(tripsText(command, context, phrases))
         Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
     }
@@ -386,7 +392,10 @@ private fun control(command: Command, context: AssistantContext, phrases: Assist
 
 /** Applis et musique : l'action est faite par l'appli, qui dit le résultat ([LauncherSpeech]). */
 private fun launcherReply(command: Command): AssistantReply = when (command.intent) {
-    Intent.OPEN_APP -> AssistantReply(null, AssistantReply.Action.OpenApp(command.argument ?: "ALL"))
+    // v0.33 : « mets la radio quatre-vingt-seize virgule quatre » règle la fréquence
+    Intent.OPEN_APP -> DeviceCommands.tuning(command)
+        ?: AssistantReply(null, AssistantReply.Action.OpenApp(command.argument ?: "ALL"))
+    Intent.DEVICE -> DeviceCommands.reply(command)
     Intent.MEDIA -> AssistantReply(null, AssistantReply.Action.Media(command.argument ?: "what"))
     else -> AssistantReply(null)
 }

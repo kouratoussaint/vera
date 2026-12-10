@@ -23,6 +23,7 @@ import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.data.followup.flush
 import com.fasosoft.vera.data.followup.setOdometer
+import com.fasosoft.vera.device.SyuToolkit
 import com.fasosoft.vera.feature.assistant.Assistant
 import com.fasosoft.vera.feature.assistant.AssistantContext
 import com.fasosoft.vera.feature.assistant.AssistantReply
@@ -155,12 +156,9 @@ class VeraService : Service() {
         }
         startTripCompanion()
         scope.autoBackups(this, BACKUP_CHECK_MS)
-        ContextCompat.registerReceiver(
-            this,
-            screenOnReceiver,
-            SCREEN_EVENTS,
-            ContextCompat.RECEIVER_NOT_EXPORTED,
-        )
+        ContextCompat.registerReceiver(this, screenOnReceiver, SCREEN_EVENTS, ContextCompat.RECEIVER_NOT_EXPORTED)
+        // v0.33 : service de l'autoradio FYT (son, radio, source, téléphone)
+        SyuToolkit.connect(this)
         scope.launch { VeraState.audioChannel.collect { tts.channel = it } }
         scope.launch { VoiceTuningState.current.collect(tts::tune) }
         // Lanceur (ADR 0014) : retour à l'accueil après 30 s d'arrêt sur une autre appli, si demandé
@@ -349,11 +347,12 @@ class VeraService : Service() {
                 Garages.update { if (action == AssistantReply.Action.NextDriver) it.nextDriver() else it.nextVehicle() }
                 reply.text?.let(voice::speak)
             }
-            // v0.17 : applis et musique ; la phrase est connue après coup
-            is AssistantReply.Action.OpenApp, is AssistantReply.Action.Media -> voiceApps.perform(action)?.let {
-                ConversationState.replied(it)
-                voice.speak(it)
-            }
+            // v0.17, v0.33 : applis, musique et réglages de l'autoradio ; la phrase est connue après coup
+            is AssistantReply.Action.OpenApp, is AssistantReply.Action.Media, is AssistantReply.Action.Device ->
+                voiceApps.perform(action)?.let {
+                    ConversationState.replied(it)
+                    voice.speak(it)
+                }
             // v0.27, v0.28 : écrans, réglages, échéances et pleins à la voix, puis la confirmation
             is AssistantReply.Action.OpenScreen, is AssistantReply.Action.ChangeSetting,
             is AssistantReply.Action.SetDeadline, is AssistantReply.Action.AddFuel,

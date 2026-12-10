@@ -21,6 +21,14 @@
         android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+    <!-- v0.33 : Wi-Fi allumé ou coupé à la voix ; luminosité réglée à la voix (autorisation
+         « Modifier les paramètres système », que le conducteur accorde lui-même) -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
     <!-- Boîtier OBD-II en Wi-Fi (v0.10, ADR 0010) : liaison avec le réseau local du boîtier
          uniquement ; Vera refuse toute adresse hors réseau local et n'utilise jamais internet -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -51,6 +59,8 @@
     <queries>
         <!-- v0.32 : lecteur de l'autoradio FYT, piloté par ses propres actions -->
         <package android:name="com.syu.music" />
+        <!-- v0.33 : service système de l'autoradio FYT (son, radio, source, téléphone) -->
+        <package android:name="com.syu.ms" />
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>

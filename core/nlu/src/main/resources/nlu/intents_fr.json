@@ -533,6 +533,106 @@
       "intention": "SHARE",
       "argument": "sauvegarde",
       "phrases": ["envoie la sauvegarde à mon téléphone", "envoie la sauvegarde par bluetooth", "envoie la sauvegarde", "sauvegarde sur mon téléphone"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "volume-plus",
+      "phrases": ["monte le son", "augmente le son", "monte le volume", "augmente le volume", "plus fort", "mets plus fort", "un peu plus fort"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "volume-moins",
+      "phrases": ["baisse le son", "baisse le volume", "diminue le son", "diminue le volume", "moins fort", "mets moins fort", "un peu moins fort"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "muet",
+      "phrases": ["coupe le son", "coupe le volume", "mets en sourdine", "sourdine", "mode muet"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "son-on",
+      "phrases": ["remets le son", "rallume le son", "réactive le son", "enlève la sourdine", "enlève le mode muet"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "volume",
+      "phrases": ["mets le volume à", "règle le volume à", "volume à", "mets le son à", "le son à"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "radio-frequence",
+      "phrases": ["mets la radio sur", "règle la radio sur", "mets la fréquence", "règle la fréquence", "fréquence"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "station-suivante",
+      "phrases": ["station suivante", "radio suivante", "change de station", "chaîne suivante", "autre station"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "station-precedente",
+      "phrases": ["station précédente", "radio précédente", "chaîne précédente", "reviens à la station d'avant"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "recherche-stations",
+      "phrases": ["cherche les stations", "recherche les stations", "cherche une station", "recherche une station", "scanne les stations"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "source-radio",
+      "phrases": ["passe sur la radio", "passe à la radio", "source radio"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "source-bluetooth",
+      "phrases": ["passe sur le bluetooth", "passe sur le téléphone", "mets la musique du téléphone", "musique du téléphone", "source bluetooth"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "source-musique",
+      "phrases": ["passe sur la clé usb", "mets la musique de la clé", "musique de la clé", "passe sur la clé", "source usb"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "luminosite-plus",
+      "phrases": ["augmente la luminosité", "monte la luminosité", "écran plus lumineux", "plus de lumière", "éclaire plus"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "luminosite-moins",
+      "phrases": ["baisse la luminosité", "diminue la luminosité", "écran moins lumineux", "moins de lumière", "l'écran éblouit"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "luminosite-max",
+      "phrases": ["luminosité au maximum", "luminosité maximale", "écran au maximum", "luminosité à fond"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "luminosite-min",
+      "phrases": ["luminosité au minimum", "luminosité minimale", "écran au minimum"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "wifi-on",
+      "phrases": ["allume le wifi", "active le wifi", "mets le wifi", "rallume le wifi"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "wifi-off",
+      "phrases": ["coupe le wifi", "éteins le wifi", "désactive le wifi", "arrête le wifi"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "bluetooth-on",
+      "phrases": ["allume le bluetooth", "active le bluetooth", "rallume le bluetooth"]
+    },
+    {
+      "intention": "DEVICE",
+      "argument": "bluetooth-off",
+      "phrases": ["coupe le bluetooth", "éteins le bluetooth", "désactive le bluetooth", "arrête le bluetooth"]
     }
   ]
 }
