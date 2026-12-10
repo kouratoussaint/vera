@@ -107,9 +107,9 @@
     <color name="harmattan_day_danger_soft">#14A31F18</color>
 
     <!-- Maquettes du Labo : couleurs complémentaires de chaque thème, de nuit et de jour -->
-    <color name="aurore_panel">#0DFFFFFF</color>
-    <color name="aurore_panel_stroke">#1FFFFFFF</color>
-    <color name="aurore_chip">#0FFFFFFF</color>
+    <color name="aurore_panel">#C70C1428</color>
+    <color name="aurore_panel_stroke">#38FFFFFF</color>
+    <color name="aurore_chip">#B30C1428</color>
     <color name="aurore_divider">#12FFFFFF</color>
     <color name="aurore_tick">#33FFFFFF</color>
     <color name="aurore_accent_light">#67E8F9</color>
@@ -229,7 +229,7 @@
     <color name="harmattan_day_glow2">#00000000</color>
 
     <!-- Lanceur (ADR 0014) : fonds teintés des raccourcis et des applis -->
-    <color name="aurore_tint_glass">#0FFFFFFF</color>
+    <color name="aurore_tint_glass">#B30C1428</color>
     <color name="aurore_day_tint_glass">#00000000</color>
     <color name="aurore_tint_all">#2422D3EE</color>
     <color name="aurore_day_tint_all">#00000000</color>
