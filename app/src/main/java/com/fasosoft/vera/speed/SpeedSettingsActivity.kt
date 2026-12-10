@@ -33,8 +33,18 @@ class SpeedSettingsActivity : VeraActivity() {
         }
         setUpStepper(binding.tolerance, R.string.settings_tolerance) { s, d -> s.withTolerance(s.toleranceKmh + d) }
         setUpStepper(binding.delay, R.string.settings_delay) { s, d -> s.withDelay(s.delaySeconds + d) }
-        setUpStepper(binding.reminder, R.string.settings_reminder) { s, d ->
-            s.withReminder(s.reminderSeconds + d * SpeedSettings.REMINDER_STEP_SECONDS)
+        // v0.38 : rappel de 5 en 5 et de 1 en 1
+        setUpStepper(binding.reminder, R.string.settings_reminder) { s, d -> s.withReminder(s.reminderSeconds + d) }
+        with(binding.reminder) {
+            minus.setText(R.string.step_minus_1)
+            plus.setText(R.string.step_plus_1)
+            minus5.visibility = View.VISIBLE
+            plus5.visibility = View.VISIBLE
+            val step = SpeedSettings.REMINDER_STEP_SECONDS
+            minus5.contentDescription = getString(R.string.cd_minus_5, getString(R.string.settings_reminder))
+            plus5.contentDescription = getString(R.string.cd_plus_5, getString(R.string.settings_reminder))
+            minus5.setOnClickListener { VeraState.updateSpeedSettings { it.withReminder(it.reminderSeconds - step) } }
+            plus5.setOnClickListener { VeraState.updateSpeedSettings { it.withReminder(it.reminderSeconds + step) } }
         }
 
         lifecycleScope.launch {
@@ -58,6 +68,21 @@ class SpeedSettingsActivity : VeraActivity() {
         binding.tolerance.value.text = getString(R.string.value_tolerance, signed(settings.toleranceKmh))
         binding.delay.value.text = getString(R.string.value_seconds, settings.delaySeconds)
         binding.reminder.value.text = getString(R.string.value_seconds, settings.reminderSeconds)
+        val loops = settings.profiles.joinToString(", ") {
+            getString(R.string.speed_loop_profile, it.name, duration(settings.alarmSeconds(it)))
+        }
+        binding.loopHint.text = getString(R.string.speed_loop_hint, loops, settings.reminderSeconds)
+    }
+
+    /** « 45 s », « 1 min », « 1 min 30 ». */
+    private fun duration(seconds: Int): String {
+        val minutes = seconds / SECONDS_PER_MINUTE
+        val rest = seconds % SECONDS_PER_MINUTE
+        return when {
+            minutes == 0 -> getString(R.string.duration_seconds, rest)
+            rest == 0 -> getString(R.string.duration_minutes, minutes)
+            else -> getString(R.string.duration_minutes_seconds, minutes, rest)
+        }
     }
 
     private fun createCard(id: String, name: String): ItemSpeedProfileBinding {
@@ -108,5 +133,6 @@ class SpeedSettingsActivity : VeraActivity() {
 
     private companion object {
         const val CARD_GAP_DP = 16
+        const val SECONDS_PER_MINUTE = 60
     }
 }

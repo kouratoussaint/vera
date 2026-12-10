@@ -37,13 +37,15 @@ class VeraSounds(context: Context) {
 
     /**
      * Joue [sound] si le réglage le permet et renvoie sa durée en millisecondes (0 si rien n'est
-     * joué). [duckMusic] : baisser la musique le temps du signal (inutile si elle est déjà en pause).
+     * joué). [duckMusic] : baisser la musique le temps du signal (inutile si elle est déjà en pause) ;
+     * [always] : jouer même si les sons de Vera sont coupés.
      */
-    fun play(sound: VeraSound, duckMusic: Boolean = true): Long {
+    fun play(sound: VeraSound, duckMusic: Boolean = true, always: Boolean = false): Long {
         val tuning = VoiceTuningState.current.value
         val channel = VeraState.audioChannel.value
         val soundPool = poolFor(channel)
-        val id = ids[sound]?.takeIf { SoundPolicy.plays(sound, tuning.sounds) } ?: return 0
+        // v0.38 : le signal en boucle de l'alerte de vitesse sonne même sons coupés ([always])
+        val id = ids[sound]?.takeIf { always || SoundPolicy.plays(sound, tuning.sounds) } ?: return 0
         val volume = SoundPolicy.signalVolume(sound, LocalTime.now().hour, tuning.nightSoft)
         if (duckMusic) duckFor(channel, sound.durationMs)
         if (id in loaded) {

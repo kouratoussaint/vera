@@ -36,7 +36,7 @@ class SpeedSettingsTest {
         assertEquals(10, defaults.withTolerance(99).toleranceKmh)
         assertEquals(-10, defaults.withTolerance(-99).toleranceKmh)
         assertEquals(1, defaults.withDelay(0).delaySeconds)
-        assertEquals(120, defaults.withReminder(1_000).reminderSeconds)
+        assertEquals(180, defaults.withReminder(1_000).reminderSeconds)
     }
 
     @Test
@@ -61,5 +61,15 @@ class SpeedSettingsTest {
     fun `phrases de l'alerte`() {
         assertEquals("Attention, 97 pour une limite de 90.", phrases.alert(97, 90))
         assertEquals("Mode ville : limite à 50.", phrases.profileChanged(defaults.profiles.first()))
+    }
+
+    @Test
+    fun `duree du signal en boucle par profil`() {
+        val defaults = SpeedSettings.defaults(SpeedPhrases.loadFrench())
+        assertEquals(45, defaults.alarmSeconds(defaults.profiles.first { it.id == "ville" }))
+        assertEquals(60, defaults.alarmSeconds(defaults.profiles.first { it.id == "route" }))
+        assertEquals(90, defaults.alarmSeconds(defaults.profiles.first { it.id == "autoroute" }))
+        assertEquals(60, defaults.alarmSeconds(SpeedProfile("piste", "Piste", 40)))
+        assertEquals(5, defaults.withReminder(2).reminderSeconds)
     }
 }

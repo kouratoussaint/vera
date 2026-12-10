@@ -25,6 +25,16 @@
             android:layout_marginTop="6dp" />
     </LinearLayout>
 
+    <!-- v0.38 : pas de 5, affiché seulement pour les réglages qui en ont besoin (rappel) -->
+    <Button
+        android:id="@+id/minus5"
+        style="@style/Widget.Vera.Button.Stepper"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="@string/step_minus_5"
+        android:visibility="gone" />
+
     <Button
         android:id="@+id/minus"
         style="@style/Widget.Vera.Button.Stepper"
@@ -39,4 +49,13 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:text="@string/stepper_plus" />
+
+    <Button
+        android:id="@+id/plus5"
+        style="@style/Widget.Vera.Button.Stepper"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="@string/step_plus_5"
+        android:visibility="gone" />
 </LinearLayout>

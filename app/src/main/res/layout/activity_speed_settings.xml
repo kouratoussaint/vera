@@ -100,14 +100,23 @@
                             android:layout_marginEnd="8dp"
                             android:layout_weight="1" />
 
+                        <!-- v0.38 : rappel réglable de 5 en 5 et de 1 en 1, plus large pour ses 4 boutons -->
                         <include
                             android:id="@+id/reminder"
                             layout="@layout/item_stepper"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:layout_weight="1" />
+                            android:layout_weight="1.6" />
                     </LinearLayout>
+
+                    <!-- v0.38 : le signal en boucle et ses durées par profil -->
+                    <TextView
+                        android:id="@+id/loopHint"
+                        style="@style/Vera.D.RowDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>
