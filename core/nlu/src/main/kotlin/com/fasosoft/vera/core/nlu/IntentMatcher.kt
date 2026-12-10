@@ -37,6 +37,9 @@ enum class Intent {
     /** Piloter la musique en cours (« suivant », « pause », « qu'est-ce qui joue ») ; argument : la commande. */
     MEDIA,
 
+    /** Carnet de trajets (v0.19) : bilan de la semaine ou du mois ; argument « semaine » ou « mois ». */
+    TRIPS,
+
     /** Suite de conversation (« et maintenant ? », « encore ») : Vera reprend le sujet précédent. */
     FOLLOW,
     UNKNOWN,

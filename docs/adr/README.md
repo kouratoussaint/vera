@@ -19,5 +19,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0013](0013-maquettes-du-labo.md) | Reproduire les maquettes du Labo Vera | Acceptée |
 | [0014](0014-lanceur-integre.md) | Lanceur intégré à Vera, sur option | Acceptée |
 | [0015](0015-sons-et-animations.md) | Sons et animations de Vera | Acceptée |
+| [0016](0016-direction-artistique-sans-maquette.md) | Direction artistique des écrans sans maquette | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

@@ -258,7 +258,10 @@ class VeraService : Service() {
             val speed = VeraState.speed.value.speedKmh?.toDouble()
             val now = SystemClock.elapsedRealtime()
             val event = trip.onTick(now, speed, SoundPolicy.isNight(LocalTime.now().hour))
+            val before = VeraState.tripState.value
             VeraState.tripState.value = trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar) }
+            // v0.19 : carnet de trajets
+            (event as? TripCompanion.Event.Arrived)?.let { recordTrip(it, before) }
             event?.let { ended ->
                 // F23 : conseil d'éco-conduite à l'arrivée
                 val tip = (ended as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }
@@ -295,6 +298,7 @@ class VeraService : Service() {
             obd = VeraState.obd.value.snapshot,
             garage = Garages.garage.value,
             eco = eco.current.takeIf { trip.inProgress },
+            trips = VeraState.followUp.trips.value,
         )
         val reply = assistant.respond(heard, context)
         // v0.17 : « ouvre ZLink » ne correspond à aucune demande connue, mais à une appli installée

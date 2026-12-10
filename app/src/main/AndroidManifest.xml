@@ -136,6 +136,11 @@
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".trips.TripsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
 
         <!-- Lanceur (ADR 0014) : l'écran d'accueil de Vera. L'entrée HOME est un alias désactivé
              par défaut ; « Utiliser Vera comme écran d'accueil » l'active, « Revenir au lanceur

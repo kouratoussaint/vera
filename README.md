@@ -64,6 +64,7 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | Véhicules | « qui conduit », « change de conducteur », « quelle voiture », « change de voiture » |
 | Santé, conduite | « comment va la voiture », « score de santé », « comment je conduis » |
 | Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre du bas › **Réglages** › Apparence) |
+| Trajets | « mes trajets », « bilan de la semaine », « bilan du mois » |
 | Applis | « ouvre la radio », « mets la navigation », « ouvre le téléphone », « ouvre ZLink » (nom d'une appli), « retour à l'accueil » |
 | Musique | « suivant », « précédent », « pause », « mets la musique », « qu'est-ce qui joue » (accès aux notifications requis) |
 | Conversation | « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi », « et maintenant ? », « encore », « et demain ? » |
@@ -99,6 +100,7 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | v0.16 | Sons et animations : signaux de Vera, voix réglable, orbe à trois états |
 | v0.17 | Voix et lanceur : applis et musique à la voix, carburant bas, suite de conversation |
 | v0.18 | Finitions : Réglages au style du Labo, fenêtres de choix au thème, variantes de jour lisibles |
+| v0.19 | Carnet de trajets : trajets notés sans position, bilan de la semaine et du mois |
 
 Détails : [cahier des charges](docs/cahier-des-charges.md).
 

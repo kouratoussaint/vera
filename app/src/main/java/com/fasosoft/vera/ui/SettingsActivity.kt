@@ -12,10 +12,12 @@ import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
 import com.fasosoft.vera.launcher.LauncherMode
 import com.fasosoft.vera.launcher.LauncherSettingsActivity
+import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.Garages
@@ -81,6 +83,11 @@ class SettingsActivity : VeraActivity() {
                 R.string.report_title,
                 getString(R.string.settings_hub_report_value),
                 GarageReportActivity::class.java,
+            ),
+            screen(
+                R.string.settings_hub_trips,
+                getString(R.string.settings_hub_trips_value, VeraState.followUp.trips.value.size),
+                TripsActivity::class.java,
             ),
             SettingsEntry(R.string.settings_hub_driving, getString(driving), toggle = preferences.drivingMode) {
                 preferences.drivingMode = !preferences.drivingMode

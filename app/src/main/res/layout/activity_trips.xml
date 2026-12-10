@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carnet de trajets (v0.19), dans la DA des écrans sans maquette (ADR 0016) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Vera.D.Page"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout style="@style/Vera.D.Header">
+
+            <ImageButton
+                android:id="@+id/back"
+                style="@style/Vera.M.Back" />
+
+            <TextView
+                style="@style/Vera.M.Title"
+                android:text="@string/trips_title" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout style="@style/Vera.M.Chip">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_m_shield"
+                    android:tint="?attr/veraPositive" />
+
+                <TextView
+                    style="@style/Vera.M.ChipText"
+                    android:text="@string/trips_private" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                style="@style/Vera.D.Panel"
+                android:layout_width="440dp"
+                android:layout_height="match_parent">
+
+                <TextView
+                    style="@style/Vera.D.Section"
+                    android:text="@string/trips_week" />
+
+                <LinearLayout
+                    android:id="@+id/weekRow1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal" />
+
+                <LinearLayout
+                    android:id="@+id/weekRow2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="?attr/veraDivider" />
+
+                <TextView
+                    style="@style/Vera.D.Section"
+                    android:text="@string/trips_month" />
+
+                <LinearLayout
+                    android:id="@+id/monthRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    style="@style/Vera.D.RowDetail"
+                    android:text="@string/trips_hint" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Vera.D.Panel"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="18dp"
+                android:layout_weight="1">
+
+                <TextView
+                    style="@style/Vera.D.Section"
+                    android:text="@string/trips_recent" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/tripList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </ScrollView>
+
+                <TextView
+                    android:id="@+id/tripEmpty"
+                    style="@style/Vera.D.RowDetail"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/trips_empty"
+                    android:textSize="18sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.fasosoft.vera.ui.DockView
+        android:id="@+id/dock"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/veraDockHeight"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="?attr/veraPagePaddingBottom" />
+</LinearLayout>
