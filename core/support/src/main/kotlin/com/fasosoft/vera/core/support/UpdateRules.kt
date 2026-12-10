@@ -62,6 +62,13 @@ object UpdateRules {
         .filter { it.startsWith("vera", ignoreCase = true) && it.endsWith(".apk", ignoreCase = true) }
         .sortedByDescending { it.lowercase() }
 
+    /**
+     * Racine d'un support à partir du dossier de Vera qu'Android y donne
+     * (`/storage/XXXX-XXXX/Android/data/com.fasosoft.vera/files` → `/storage/XXXX-XXXX`), ou null.
+     */
+    fun volumeRoot(appDir: String): String? = appDir.trimEnd('/').substringBefore("/Android/data/", "")
+        .takeIf { it.isNotEmpty() }
+
     /** Empreinte lisible d'un certificat : SHA-256 en hexadécimal, octets séparés par « : ». */
     fun fingerprint(sha256: ByteArray): String = sha256.joinToString(":") { "%02X".format(it) }
 }

@@ -315,6 +315,12 @@
     <string name="update_detection_unavailable">Sur cette version d\'Android, choisis le fichier toi-même.</string>
     <string name="update_detection_allow">Autoriser la lecture des clés</string>
     <string name="update_safety">Vera n\'installe que Vera, signée par la même clé que la version installée, et plus récente. Rien n\'est téléchargé.</string>
+    <string name="update_no_picker">Cet autoradio n\'a pas de sélecteur de fichiers. Branche la clé : Vera signalera la mise à jour par une notification.</string>
+    <string name="update_need_storage">Sans sélecteur de fichiers, Vera doit pouvoir lire la clé pour y chercher la mise à jour. Autorise la lecture des clés.</string>
+    <string name="update_searching">Recherche de vera…apk sur les clés et dans Téléchargements…</string>
+    <string name="update_none_found">Aucun fichier vera…apk trouvé à la racine des clés ni dans Téléchargements. Copie-le à la racine de la clé, puis réessaie.</string>
+    <string name="backup_no_picker">Cet autoradio n\'a pas de sélecteur de fichiers : place la sauvegarde dans le dossier de Vera sur la clé (Android/data/com.fasosoft.vera/files).</string>
+    <string name="vehicle_no_picker">Cet autoradio n\'a pas de sélecteur de fichiers : l\'import de fiche n\'est pas possible ici. Remplis la fiche à la main ou à la voix.</string>
     <string name="update_channel">Mises à jour</string>
     <string name="update_found_title">Mise à jour de Vera trouvée sur la clé</string>
 

@@ -1,13 +1,13 @@
 package com.fasosoft.vera.support
 
 import android.Manifest
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.BuildConfig
@@ -35,8 +35,15 @@ class UpdateActivity : VeraActivity() {
         uri?.let { source -> verify { UsbUpdater.copy(this, source) } }
     }
 
-    private val storagePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+    /** Vrai quand la lecture du stockage est demandée pour chercher l'APK faute de sélecteur. */
+    private var searchAfterPermission = false
+
+    private val storagePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         showDetection()
+        if (searchAfterPermission) {
+            searchAfterPermission = false
+            if (granted) searchStorage() else showResult(getString(R.string.update_need_storage), R.attr.veraWarning)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,7 +52,7 @@ class UpdateActivity : VeraActivity() {
         setContentView(binding.root)
         binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.installed.text = getString(R.string.update_installed, BuildConfig.VERSION_NAME)
-        binding.choose.setOnClickListener { pickApk.launch(arrayOf("application/vnd.android.package-archive", "*/*")) }
+        binding.choose.setOnClickListener { if (!pickApk.tryLaunch(APK_TYPES)) searchStorage() }
         binding.install.setOnClickListener { install() }
         binding.detection.setOnClickListener { storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE) }
         showDetection()
@@ -56,6 +63,35 @@ class UpdateActivity : VeraActivity() {
         super.onResume()
         // Retour des réglages « Sources inconnues » : on peut maintenant installer
         if (ready != null) binding.install.isEnabled = true
+    }
+
+    /** Pas de sélecteur de fichiers sur l'autoradio : Vera cherche elle-même sur les clés (v0.23). */
+    private fun searchStorage() {
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q ->
+                showResult(getString(R.string.update_no_picker), R.attr.veraWarning)
+            !canReadStorage(this) -> {
+                searchAfterPermission = true
+                storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+            }
+            else -> lifecycleScope.launch {
+                showResult(getString(R.string.update_searching), R.attr.veraTextSecondary)
+                offer(withContext(Dispatchers.IO) { apksOnStorage(this@UpdateActivity) })
+            }
+        }
+    }
+
+    private fun offer(found: List<File>) {
+        when (found.size) {
+            0 -> showResult(getString(R.string.update_none_found), R.attr.veraWarning)
+            1 -> verify { UsbUpdater.copy(found.first(), this) }
+            else -> AlertDialog.Builder(this)
+                .setTitle(R.string.update_choose)
+                .setItems(found.map(File::getName).toTypedArray()) { _, which ->
+                    verify { UsbUpdater.copy(found[which], this) }
+                }
+                .show()
+        }
     }
 
     private fun verify(copy: () -> File?) {
@@ -113,9 +149,7 @@ class UpdateActivity : VeraActivity() {
     /** Détection automatique des clés : seulement jusqu'à Android 9, avec la lecture du stockage. */
     private fun showDetection() {
         val possible = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
-        val granted = possible &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) ==
-            android.content.pm.PackageManager.PERMISSION_GRANTED
+        val granted = canReadStorage(this)
         binding.detection.visibility = if (possible && !granted) View.VISIBLE else View.GONE
         binding.detectionStatus.setText(
             when {
@@ -128,5 +162,6 @@ class UpdateActivity : VeraActivity() {
 
     companion object {
         const val EXTRA_FILE = "file"
+        private val APK_TYPES = arrayOf("application/vnd.android.package-archive", "*/*")
     }
 }

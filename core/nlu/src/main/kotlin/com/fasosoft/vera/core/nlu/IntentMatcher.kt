@@ -49,31 +49,33 @@ enum class Intent {
 data class Command(val intent: Intent, val argument: String? = null, val heard: String)
 
 /**
- * Comprend une phrase reconnue en cherchant, après normalisation, la formulation connue
- * la plus longue qu'elle contient. Les formulations viennent de `nlu/intents_fr.json`.
+ * Comprend une phrase reconnue : après normalisation, elle cherche la formulation connue
+ * qu'elle contient, mot pour mot ou par ses mots-clés dans n'importe quel ordre (voir
+ * [KeywordMatcher]). Les formulations viennent de `nlu/intents_fr.json`.
  *
- * « Vera, euh, quelle heure il est ? » → [Intent.TIME].
+ * « Vera, euh, quelle heure il est ? » → [Intent.TIME] ; « il est quelle heure maintenant » aussi.
  */
 class IntentMatcher(private val catalog: IntentCatalog) {
-    private data class Pattern(val words: String, val intent: Intent, val argument: String?)
-
     private val wakeWord = TextNormalizer.normalize(catalog.motDeReveil)
-    private val patterns = catalog.intentions
-        .flatMap { def -> def.phrases.map { Pattern(TextNormalizer.normalize(it), def.intention, def.argument) } }
-        .sortedByDescending { it.words.length }
+    private val keywords = KeywordMatcher(
+        catalog.intentions.flatMap { def ->
+            def.phrases.map { KeywordMatcher.Entry(TextNormalizer.normalize(it), def.intention, def.argument) }
+        },
+    )
 
     fun match(heard: String): Command {
-        val text = " ${withoutWakeWord(TextNormalizer.normalize(heard))} "
-        val found = patterns.firstOrNull { text.contains(" ${it.words} ") }
+        val found = keywords.best(withoutWakeWord(TextNormalizer.normalize(heard)))?.entry
         return Command(found?.intent ?: Intent.UNKNOWN, found?.argument, heard)
     }
 
     /**
      * Toutes les formulations connues, pour restreindre la reconnaissance vocale à ce vocabulaire
-     * (bien plus fiable avec un petit modèle hors ligne).
+     * (bien plus fiable avec un petit modèle hors ligne). Chaque mot y figure aussi seul, pour que
+     * la reconnaissance rende les mots connus dans l'ordre où ils sont dits (v0.23).
      */
     fun grammar(): List<String> = (
         catalog.intentions.flatMap { it.phrases } + catalog.motDeReveil +
+            catalog.intentions.flatMap { def -> def.phrases.flatMap { it.split(' ') } } +
             FrenchNumbers.vocabulary
         )
         .map { it.lowercase(Locale.FRENCH) }

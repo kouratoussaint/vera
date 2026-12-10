@@ -1,10 +1,12 @@
 package com.fasosoft.vera.support
 
 import android.app.AlertDialog
+import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.R
@@ -152,14 +154,14 @@ class BackupActivity : VeraActivity() {
     private fun chooseBackup() {
         val found = BackupRestore.found(this)
         if (found.isEmpty()) {
-            openBackup.launch(arrayOf("*/*"))
+            openBackup.orExplain(this)
             return
         }
         val labels = found.map(File::getName) + getString(R.string.backup_other_file)
         AlertDialog.Builder(this)
             .setTitle(R.string.backup_choose)
             .setItems(labels.toTypedArray()) { _, which ->
-                found.getOrNull(which)?.let { file -> load { file.readBytes() } } ?: openBackup.launch(arrayOf("*/*"))
+                found.getOrNull(which)?.let { file -> load { file.readBytes() } } ?: openBackup.orExplain(this)
             }
             .show()
     }
@@ -221,4 +223,9 @@ class BackupActivity : VeraActivity() {
     private companion object {
         val DATE_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy 'à' HH:mm", Locale.FRENCH)
     }
+}
+
+/** Sans sélecteur de fichiers (autoradio), seules les sauvegardes du dossier de Vera sont lisibles. */
+private fun ActivityResultLauncher<Array<String>>.orExplain(context: Context) {
+    if (!tryLaunch(arrayOf("*/*"))) Toast.makeText(context, R.string.backup_no_picker, Toast.LENGTH_LONG).show()
 }
