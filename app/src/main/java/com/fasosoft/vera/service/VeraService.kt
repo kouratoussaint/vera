@@ -141,10 +141,7 @@ class VeraService : Service() {
         // v0.16 : l'orbe bat à chaque mot ; voix plus douce la nuit si demandé
         tts.connect(voiceSession::onSpeakingChanged)
         cues = ListeningCues(this, sounds)
-        speedAlerts =
-            SpeedAlertController(signals.output(VeraSound.SPEED_ALERT) { it == SpeechOutput.Priority.URGENT }) {
-                VeraState.speedSettings.value
-            }
+        speedAlerts = SpeedAlertController(signals) { VeraState.speedSettings.value }
         gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, eco, speedAlerts))
         val obdSpeech = ObdSpeech.french()
         fuelAlerts = FuelAlerts(signals, obdSpeech)

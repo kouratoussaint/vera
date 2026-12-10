@@ -27,13 +27,13 @@ class SpeedAlertMonitorTest {
         // Ville 50, alerte 2 km/h avant la limite : elle part à 49 km/h, pas à 48
         val early = settings.withLimit("ville", 50).withActiveProfile("ville").withTolerance(-2)
         assertTrue(drive(48.0, 0, 10, early).isEmpty())
-        assertEquals(listOf(Event.Alert(49, 50, first = true)), drive(49.0, 11, 14, early))
+        assertEquals(listOf(Event.Alert(49, 50, first = true, loopSeconds = 45)), drive(49.0, 11, 14, early))
     }
 
     @Test
     fun `alerte apres 3 secondes de depassement`() {
         val events = drive(97.0, 0, 3)
-        assertEquals(listOf(Event.Alert(97, 90, first = true)), events)
+        assertEquals(listOf(Event.Alert(97, 90, first = true, loopSeconds = 60)), events)
     }
 
     @Test
@@ -44,16 +44,43 @@ class SpeedAlertMonitorTest {
     }
 
     @Test
-    fun `rappel toutes les 30 secondes tant que le depassement dure`() {
-        val events = drive(100.0, 0, 64)
+    fun `signal en boucle une minute sur route puis rappel toutes les 30 secondes`() {
+        // Dépassement dès 0 s, alerte à 3 s ; boucle jusqu'à 63 s ; rappels à 93 s et 123 s
+        val events = drive(100.0, 0, 130)
         assertEquals(
             listOf(
-                Event.Alert(100, 90, first = true),
+                Event.Alert(100, 90, first = true, loopSeconds = 60),
+                Event.LoopEnded,
                 Event.Alert(100, 90, first = false),
                 Event.Alert(100, 90, first = false),
             ),
             events,
         )
+    }
+
+    @Test
+    fun `la boucle dure 45 secondes en ville et 1 min 30 sur autoroute`() {
+        val city = settings.withActiveProfile("ville")
+        drive(70.0, 0, 3, city)
+        assertTrue(monitor.isLooping)
+        assertTrue(drive(70.0, 4, 47, city).isEmpty())
+        assertEquals(listOf(Event.LoopEnded), drive(70.0, 48, 48, city))
+        assertFalse(monitor.isLooping)
+        assertTrue(monitor.isAlerting)
+
+        monitor.reset()
+        val highway = settings.withActiveProfile("autoroute")
+        drive(130.0, 100, 103, highway)
+        assertTrue(drive(130.0, 104, 192, highway).isEmpty())
+        assertEquals(listOf(Event.LoopEnded), drive(130.0, 193, 193, highway))
+    }
+
+    @Test
+    fun `retour sous le seuil pendant la boucle arrete le signal`() {
+        drive(100.0, 0, 10)
+        assertTrue(monitor.isLooping)
+        assertEquals(listOf(Event.Cleared), drive(80.0, 11, 11))
+        assertFalse(monitor.isLooping)
     }
 
     @Test
@@ -67,7 +94,7 @@ class SpeedAlertMonitorTest {
     @Test
     fun `le profil ville abaisse la limite`() {
         val city = settings.withActiveProfile("ville")
-        assertEquals(listOf(Event.Alert(60, 50, first = true)), drive(60.0, 0, 3, city))
+        assertEquals(listOf(Event.Alert(60, 50, first = true, loopSeconds = 45)), drive(60.0, 0, 3, city))
     }
 
     @Test

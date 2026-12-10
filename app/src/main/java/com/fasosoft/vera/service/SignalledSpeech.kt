@@ -2,6 +2,7 @@ package com.fasosoft.vera.service
 
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import com.fasosoft.vera.core.support.VeraSound
 import com.fasosoft.vera.core.voice.SpeechOutput
 
@@ -31,7 +32,38 @@ class SignalledSpeech(private val voice: SpeechOutput, private val sounds: VeraS
             }
         }
 
+    /** Signal en boucle (v0.38) : sa propre file, pour qu'un « tais-toi » ne l'arrête pas en silence. */
+    private val loopHandler = Handler(Looper.getMainLooper())
+    private var loopSound: VeraSound? = null
+    private var loopUntil = 0L
+    private val loopTick = object : Runnable {
+        override fun run() {
+            val sound = loopSound ?: return
+            if (SystemClock.elapsedRealtime() >= loopUntil) return
+            val played = sounds.play(sound, always = true)
+            loopHandler.postDelayed(this, played.coerceAtLeast(MIN_BEEP_MS) + LOOP_GAP_MS)
+        }
+    }
+
+    /**
+     * Fait sonner [sound] en boucle, après [afterMillis] (le temps de la phrase d'alerte), jusqu'à
+     * [stopLoop] ou au plus [forMillis] après l'appel.
+     */
+    fun startLoop(sound: VeraSound, forMillis: Long, afterMillis: Long) {
+        loopHandler.removeCallbacks(loopTick)
+        loopSound = sound
+        loopUntil = SystemClock.elapsedRealtime() + forMillis
+        loopHandler.postDelayed(loopTick, afterMillis)
+    }
+
+    fun stopLoop() {
+        loopHandler.removeCallbacks(loopTick)
+        loopSound = null
+    }
+
     private companion object {
         const val GAP_MS = 60L
+        const val MIN_BEEP_MS = 300L
+        const val LOOP_GAP_MS = 450L
     }
 }

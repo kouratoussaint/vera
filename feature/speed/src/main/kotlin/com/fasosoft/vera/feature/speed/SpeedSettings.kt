@@ -3,9 +3,12 @@ package com.fasosoft.vera.feature.speed
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Un profil de vitesse nommé, par exemple « Ville », limité à 50 km/h. */
+/**
+ * Un profil de vitesse nommé, par exemple « Ville », limité à 50 km/h. [alarmSeconds] : durée
+ * maximale du signal en boucle (v0.38) ; absente, celle du profil d'usine ([SpeedSettings.alarmSeconds]).
+ */
 @Serializable
-data class SpeedProfile(val id: String, val name: String, val limitKmh: Int)
+data class SpeedProfile(val id: String, val name: String, val limitKmh: Int, val alarmSeconds: Int? = null)
 
 /**
  * Réglages de l'alerte de vitesse (F13). Toutes les valeurs sont bornées pour rester sûres.
@@ -25,6 +28,10 @@ data class SpeedSettings(
     }
 
     val activeProfile: SpeedProfile get() = profiles.first { it.id == activeProfileId }
+
+    /** Durée maximale du signal en boucle (v0.38) : 45 s en ville, 1 min sur route, 1 min 30 sur autoroute. */
+    fun alarmSeconds(profile: SpeedProfile = activeProfile): Int =
+        (profile.alarmSeconds ?: DEFAULT_ALARM_SECONDS[profile.id] ?: OTHER_ALARM_SECONDS).coerceIn(ALARM_RANGE)
 
     fun withEnabled(value: Boolean) = copy(enabled = value)
 
@@ -53,7 +60,9 @@ data class SpeedSettings(
 
         /** Grand pas des limites (v0.21) ; le petit pas est de 1 km/h. */
         const val LIMIT_STEP_KMH = 5
-        const val REMINDER_STEP_SECONDS = 10
+
+        /** Grand pas du rappel (v0.38) ; le petit pas est de 1 s. */
+        const val REMINDER_STEP_SECONDS = 5
         const val DEFAULT_TOLERANCE_KMH = 3
         const val DEFAULT_DELAY_SECONDS = 3
         const val DEFAULT_REMINDER_SECONDS = 30
@@ -62,7 +71,12 @@ data class SpeedSettings(
         /** Négatif (v0.21) : l'alerte part avant la limite, par exemple à 48 km/h pour 50. */
         val TOLERANCE_RANGE = -10..10
         val DELAY_RANGE = 1..10
-        val REMINDER_RANGE = 10..120
+        val REMINDER_RANGE = 5..180
+
+        /** Signal en boucle (v0.38), par profil d'usine. */
+        val DEFAULT_ALARM_SECONDS = mapOf("ville" to 45, "route" to 60, "autoroute" to 90)
+        const val OTHER_ALARM_SECONDS = 60
+        val ALARM_RANGE = 10..300
 
         private val json = Json { ignoreUnknownKeys = true }
 

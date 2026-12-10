@@ -134,7 +134,12 @@
     <string name="settings_active">ACTIF</string>
     <string name="settings_tolerance">Alerte par rapport à la limite</string>
     <string name="settings_delay">Délai avant alerte</string>
-    <string name="settings_reminder">Rappel</string>
+    <string name="settings_reminder">Rappel après le signal</string>
+    <string name="speed_loop_hint">Au dépassement, le signal sonne en boucle jusqu\'au retour sous le seuil, au plus le temps du profil (%1$s). Si tu dépasses encore, Vera te le rappelle ensuite toutes les %2$d secondes.</string>
+    <string name="speed_loop_profile">%1$s : %2$s</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_minutes_seconds">%1$d min %2$d</string>
     <string name="value_tolerance">%1$s km/h</string>
     <string name="value_seconds">%1$d s</string>
     <string name="stepper_minus" translatable="false">−</string>

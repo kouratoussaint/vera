@@ -97,17 +97,23 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:layout_marginEnd="8dp"
-                            android:layout_weight="1" />
-
-                        <include
-                            android:id="@+id/reminder"
-                            layout="@layout/item_stepper"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
                             android:layout_weight="1" />
                     </LinearLayout>
+
+                    <!-- v0.38 : signal en boucle, puis rappel réglable de 5 en 5 et de 1 en 1 -->
+                    <TextView
+                        android:id="@+id/loopHint"
+                        style="@style/Vera.D.RowDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp" />
+
+                    <include
+                        android:id="@+id/reminder"
+                        layout="@layout/item_stepper"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>

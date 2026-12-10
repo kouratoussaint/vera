@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.38.0] — Alerte de vitesse en boucle
+
+### Modifié
+
+- Alerte de vitesse (F61) : au dépassement, Vera dit l'alerte puis le signal sonne en boucle. Il s'arrête dès que la vitesse repasse sous le seuil, ou au plus tard après 45 s en mode ville, 1 min en mode route, 1 min 30 en mode autoroute. Si le dépassement dure encore, le rappel (signal et phrase) prend le relais à l'intervalle réglé. Le signal en boucle sonne même si les sons de Vera sont coupés.
+- Réglage du rappel de 5 en 5 et de 1 en 1 (de 5 à 180 s) ; l'écran Vitesse explique la boucle et ses durées.
+
 ## [0.37.0] — Appels annoncés, radio et musique du téléphone
 
 ### Ajouté
