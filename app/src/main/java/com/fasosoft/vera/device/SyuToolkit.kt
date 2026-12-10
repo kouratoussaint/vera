@@ -57,6 +57,8 @@ object SyuToolkit {
     /** Relie Vera au service, une fois ; sans service SYU, une ligne au journal et rien d'autre. */
     fun connect(context: Context) {
         if (bound) return
+        PhoneBook.watch() // v0.34 : répertoire du téléphone, en mémoire
+
         bound = try {
             context.applicationContext.bindService(
                 Intent().setClassName(PACKAGE, SERVICE),

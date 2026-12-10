@@ -119,6 +119,18 @@ data class AssistantReply(val text: String?, val action: Action = Action.None, v
          * « radio-frequence »…), [value] le nombre dit (volume, fréquence en MHz). L'appli dit le résultat.
          */
         data class Device(val command: String, val value: Double? = null) : Action
+
+        /**
+         * Téléphone (v0.34) : [command] « appeler », « composer », « rappeler », « decrocher »,
+         * « raccrocher », « refuser » ou « repertoire » ; [number] le numéro dicté, [name] le nom dit.
+         */
+        data class Phone(val command: String, val number: String? = null, val name: String? = null) : Action
+
+        /**
+         * Itinéraire (v0.34) : [query] la recherche confiée à l'appli de navigation, [spoken] le lieu
+         * à dire ; [nearby] pour un service proche (« la station la plus proche »).
+         */
+        data class Navigate(val query: String, val spoken: String, val nearby: Boolean) : Action
     }
 }
 
@@ -168,7 +180,8 @@ class Assistant(
         Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE, Intent.SHARE,
         ->
             features.reply(command, context) ?: say(phrases.aide)
-        Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW, Intent.DEVICE -> launcherReply(command)
+        Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW, Intent.DEVICE, Intent.PHONE, Intent.NAVIGATE ->
+            launcherReply(command)
         Intent.TRIPS -> say(tripsText(command, context, phrases))
         Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
     }
@@ -396,6 +409,8 @@ private fun launcherReply(command: Command): AssistantReply = when (command.inte
     Intent.OPEN_APP -> DeviceCommands.tuning(command)
         ?: AssistantReply(null, AssistantReply.Action.OpenApp(command.argument ?: "ALL"))
     Intent.DEVICE -> DeviceCommands.reply(command)
+    Intent.PHONE -> PhoneCommands.reply(command)
+    Intent.NAVIGATE -> NavigationCommands.reply(command)
     Intent.MEDIA -> AssistantReply(null, AssistantReply.Action.Media(command.argument ?: "what"))
     else -> AssistantReply(null)
 }

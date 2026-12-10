@@ -75,6 +75,15 @@ enum class Intent {
      * réglage (« volume-plus », « radio-frequence »…), la valeur éventuelle est lue dans la phrase.
      */
     DEVICE,
+
+    /**
+     * v0.34 : téléphone en Bluetooth (« appelle Moussa », « compose le 70 12 34 56 », « décroche ») ;
+     * argument = l'action, le nom ou le numéro sont lus dans la phrase.
+     */
+    PHONE,
+
+    /** v0.34 : itinéraire (« emmène-moi à Bobo-Dioulasso ») ou service proche ; argument = le service. */
+    NAVIGATE,
     UNKNOWN,
 }
 

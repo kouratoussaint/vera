@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.34.0] — Téléphone et navigation à la voix
+
+### Ajouté
+
+- Téléphone (F57), par le module Bluetooth de l'autoradio FYT : « appelle Moussa », « téléphone à maman », « compose le soixante-dix douze trente-quatre cinquante-six » (numéro dicté par paires), « rappelle », « décroche », « raccroche », « refuse l'appel », « mets à jour le répertoire ». Le répertoire du téléphone reste en mémoire, effacé à la déconnexion ; ni nom ni numéro au journal. Sans le service FYT, le clavier du téléphone s'ouvre avec le numéro.
+- Navigation : « emmène-moi à Bobo-Dioulasso » (villes du Burkina et capitales voisines), « emmène-moi à la maison / au bureau » (favoris de l'appli de navigation nommés ainsi), « la station la plus proche », « trouve un vulcanisateur », « une pharmacie », « un distributeur », « un hôpital », « un garage », « un parking »… La recherche part vers l'appli de navigation ; Vera ne garde ni lieu ni position.
+
 ## [0.33.0] — Son, radio et écran à la voix
 
 ### Ajouté

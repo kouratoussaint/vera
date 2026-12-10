@@ -633,6 +633,101 @@
       "intention": "DEVICE",
       "argument": "bluetooth-off",
       "phrases": ["coupe le bluetooth", "éteins le bluetooth", "désactive le bluetooth", "arrête le bluetooth"]
+    },
+    {
+      "intention": "PHONE",
+      "argument": "appeler",
+      "phrases": ["appelle", "téléphone à", "passe un appel à", "appelle le numéro", "fais le numéro"]
+    },
+    {
+      "intention": "PHONE",
+      "argument": "composer",
+      "phrases": ["compose le numéro", "compose le", "compose"]
+    },
+    {
+      "intention": "PHONE",
+      "argument": "rappeler",
+      "phrases": ["rappelle le dernier numéro", "rappelle le dernier appel", "rappelle"]
+    },
+    {
+      "intention": "PHONE",
+      "argument": "decrocher",
+      "phrases": ["décroche", "réponds", "prends l'appel", "réponds au téléphone"]
+    },
+    {
+      "intention": "PHONE",
+      "argument": "raccrocher",
+      "phrases": ["raccroche", "termine l'appel", "fin de l'appel", "coupe l'appel"]
+    },
+    {
+      "intention": "PHONE",
+      "argument": "refuser",
+      "phrases": ["refuse l'appel", "rejette l'appel", "ne réponds pas"]
+    },
+    {
+      "intention": "PHONE",
+      "argument": "repertoire",
+      "phrases": ["mets à jour le répertoire", "synchronise le répertoire", "recharge le répertoire", "télécharge les contacts"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "lieu",
+      "phrases": ["emmène-moi à", "emmène-moi au", "emmène-moi chez", "conduis-moi à", "conduis-moi au", "itinéraire vers", "itinéraire pour", "guide-moi vers", "on va à", "je vais à", "direction"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "station",
+      "phrases": ["la station la plus proche", "trouve une station", "station essence", "station-service", "où faire le plein"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "pharmacie",
+      "phrases": ["la pharmacie la plus proche", "trouve une pharmacie", "une pharmacie"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "hopital",
+      "phrases": ["l'hôpital le plus proche", "trouve un hôpital", "un hôpital", "les urgences"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "garage",
+      "phrases": ["trouve un garage", "le garage le plus proche", "un mécanicien", "trouve un mécanicien"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "vulcanisateur",
+      "phrases": ["un vulcanisateur", "trouve un vulcanisateur", "réparer un pneu", "j'ai crevé"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "police",
+      "phrases": ["la police la plus proche", "un commissariat", "la gendarmerie", "trouve la police"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "banque",
+      "phrases": ["un distributeur", "une banque", "retirer de l'argent", "guichet automatique"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "restaurant",
+      "phrases": ["un restaurant", "trouve un restaurant", "où manger"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "hotel",
+      "phrases": ["un hôtel", "trouve un hôtel", "où dormir"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "lavage",
+      "phrases": ["un lavage auto", "laver la voiture", "trouve un lavage"]
+    },
+    {
+      "intention": "NAVIGATE",
+      "argument": "parking",
+      "phrases": ["un parking", "où me garer", "trouve un parking"]
     }
   ]
 }

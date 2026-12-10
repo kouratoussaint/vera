@@ -24,5 +24,21 @@
   "bluetooth-on": "Bluetooth allumé.",
   "bluetooth-off": "Bluetooth coupé.",
   "bluetoothReglages": "Je ne peux pas le faire moi-même, je t'ouvre les réglages du Bluetooth.",
-  "injoignable": "Je n'arrive pas à joindre l'autoradio pour ça. Le journal de diagnostic dira pourquoi."
+  "injoignable": "Je n'arrive pas à joindre l'autoradio pour ça. Le journal de diagnostic dira pourquoi.",
+  "appelQui": "Qui veux-tu appeler ? Dis par exemple : appelle Moussa, ou compose le soixante-dix douze trente-quatre cinquante-six.",
+  "appel": "J'appelle {nom}.",
+  "appelNumero": "J'appelle le {numero}.",
+  "contactInconnu": "Je ne trouve pas {nom} dans le répertoire du téléphone. Dis : mets à jour le répertoire, ou dicte le numéro.",
+  "repertoireVide": "Le répertoire du téléphone n'est pas encore arrivé. Dis : mets à jour le répertoire, ou dicte le numéro.",
+  "pasDeTelephone": "Aucun téléphone n'est connecté à l'autoradio.",
+  "rappeler": "Je rappelle le dernier numéro.",
+  "decrocher": "",
+  "raccrocher": "",
+  "refuser": "",
+  "repertoire": "Je demande le répertoire au téléphone, ça prend un moment.",
+  "composeurOuvert": "Je ne peux pas appeler moi-même, je t'ouvre le clavier du téléphone.",
+  "itineraire": "Je lance l'itinéraire vers {lieu}.",
+  "recherche": "Je cherche {quoi} autour de toi.",
+  "lieuQuel": "Où veux-tu aller ? Dis par exemple : emmène-moi à Bobo-Dioulasso.",
+  "pasDeNavigation": "Aucune appli de navigation ne sait chercher un lieu sur l'autoradio."
 }

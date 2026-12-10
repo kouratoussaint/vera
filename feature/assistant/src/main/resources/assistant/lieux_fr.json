@@ -1,0 +1,52 @@
+{
+  "villes": [
+    "Ouagadougou", "Ouaga", "Bobo-Dioulasso", "Bobo", "Koudougou", "Ouahigouya", "Banfora", "Kaya",
+    "Tenkodogo", "Fada N'Gourma", "Dédougou", "Dori", "Gaoua", "Ziniaré", "Manga", "Pô", "Kombissiri", "Léo", "Réo",
+    "Yako", "Houndé", "Boromo", "Kongoussi", "Djibo", "Diébougou", "Nouna", "Tougan", "Koupéla", "Pouytenga",
+    "Orodara", "Sindou", "Gourcy", "Titao", "Boulsa", "Bogandé", "Diapaga", "Garango", "Zorgho", "Sapouy", "Sabou",
+    "Saponé", "Pabré", "Loumbila", "Koubri", "Laongo"
+  ],
+  "etranger": ["Niamey", "Bamako", "Abidjan", "Accra", "Lomé", "Cotonou"],
+  "lieux": {
+    "maison": "Maison",
+    "ouaga deux mille": "Ouaga 2000",
+    "la maison": "Maison",
+    "bureau": "Bureau",
+    "le bureau": "Bureau",
+    "travail": "Travail",
+    "boulot": "Travail",
+    "ecole": "École",
+    "marche": "Marché",
+    "grand marche": "Grand marché",
+    "aeroport": "Aéroport",
+    "gare": "Gare",
+    "universite": "Université",
+    "stade": "Stade"
+  },
+  "services": {
+    "station": "station-service",
+    "pharmacie": "pharmacie",
+    "hopital": "hôpital",
+    "garage": "garage automobile",
+    "vulcanisateur": "vulcanisateur",
+    "police": "police",
+    "banque": "distributeur de billets",
+    "restaurant": "restaurant",
+    "hotel": "hôtel",
+    "lavage": "lavage auto",
+    "parking": "parking"
+  },
+  "servicesDits": {
+    "station": "une station-service",
+    "pharmacie": "une pharmacie",
+    "hopital": "un hôpital",
+    "garage": "un garage",
+    "vulcanisateur": "un vulcanisateur",
+    "police": "la police",
+    "banque": "un distributeur",
+    "restaurant": "un restaurant",
+    "hotel": "un hôtel",
+    "lavage": "un lavage auto",
+    "parking": "un parking"
+  }
+}
