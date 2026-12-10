@@ -44,6 +44,8 @@ class ObdMonitor(
     private val scope: CoroutineScope,
     private val speech: ObdSpeech,
     private val voice: SpeechOutput,
+    /** Problèmes du véhicule (surchauffe, batterie, nouveaux codes) : précédés du signal « problème » (v0.16). */
+    private val alarm: SpeechOutput,
     /** Chaque relevé du moteur, sur le fil principal : vitesse en renfort du GPS, régime pour l'éco-conduite. */
     private val onReadings: (EngineReadings) -> Unit,
 ) {
@@ -180,21 +182,27 @@ class ObdMonitor(
         val fresh = stored.orEmpty().filter { it !in announced }
         if (fresh.isNotEmpty()) {
             announced.addAll(fresh)
-            say(speech.newCodes(fresh), SpeechOutput.Priority.NORMAL)
+            say(speech.newCodes(fresh), SpeechOutput.Priority.NORMAL, problem = true)
         }
         if (stored?.isEmpty() == true) announced.clear()
     }
 
     private suspend fun say(alert: EngineWatch.Alert) = when (alert) {
-        is EngineWatch.Alert.Overheating -> say(speech.overheating(alert.temperatureC), SpeechOutput.Priority.URGENT)
+        is EngineWatch.Alert.Overheating -> say(
+            speech.overheating(alert.temperatureC),
+            SpeechOutput.Priority.URGENT,
+            problem = true,
+        )
         is EngineWatch.Alert.Battery -> say(
             speech.battery(alert.volts, alert.rpm, connected = true),
             SpeechOutput.Priority.NORMAL,
+            problem = true,
         )
     }
 
-    private suspend fun say(text: String, priority: SpeechOutput.Priority) =
-        withContext(Dispatchers.Main) { voice.speak(text, priority) }
+    /** [problem] : un problème du véhicule, précédé de son signal. */
+    private suspend fun say(text: String, priority: SpeechOutput.Priority, problem: Boolean = false) =
+        withContext(Dispatchers.Main) { (if (problem) alarm else voice).speak(text, priority) }
 
     private companion object {
         const val POLL_MS = 5_000L

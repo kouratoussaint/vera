@@ -123,6 +123,9 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 | F33 | Mise à jour par clé USB, signature vérifiée | Local | Could | v1.0 |
 | F34 | Assistant de compatibilité au premier lancement : micro, son, GPS, Bluetooth, commande au volant | Local | Should | v1.1 |
 | F35 | Mode conversation : écoute relancée après chaque réponse jusqu'à « c'est terminé » ou au bouton Terminer, veille après 5 min de silence | Local | Should | v0.15 |
+| F36 | Sons de Vera : sept signaux courts (ouverture, à toi, pas compris, fin, alerte, rappel, problème), activés, discrets ou coupés ; musique atténuée ; plus doux la nuit | Local | Should | v0.16 |
+| F37 | Voix réglable : vitesse de 0,9 à 1,2, voix française hors ligne au choix, voix plus douce de 22 h à 6 h | Local | Should | v0.16 |
+| F38 | Animations utiles : orbe à trois états (écoute, réflexion, parole) et transitions courtes, rien de décoratif au-dessus de 10 km/h | Local | Could | v0.16 |
 
 ## Identité
 

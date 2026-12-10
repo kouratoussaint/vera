@@ -1,7 +1,6 @@
 package com.fasosoft.vera.ui
 
 import android.os.SystemClock
-import android.view.View
 import com.fasosoft.vera.R
 import com.fasosoft.vera.databinding.LayoutDrivingBinding
 import com.fasosoft.vera.feature.speed.DrivingMode
@@ -22,7 +21,7 @@ class DrivingScreen(private val binding: LayoutDrivingBinding, onTalk: () -> Uni
     /** Affiche ou referme l'écran de conduite ; renvoie vrai s'il est affiché. */
     fun render(live: LiveSpeed, settings: SpeedSettings, enabled: Boolean): Boolean {
         val driving = enabled && mode.onSpeed(live.speedKmh, SystemClock.elapsedRealtime())
-        binding.root.visibility = if (driving) View.VISIBLE else View.GONE
+        Motion.fade(binding.root, driving)
         if (!driving) return false
         val context = binding.root.context
         val profile = settings.activeProfile

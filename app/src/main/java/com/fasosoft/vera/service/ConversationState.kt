@@ -1,5 +1,6 @@
 package com.fasosoft.vera.service
 
+import java.util.concurrent.CopyOnWriteArraySet
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,6 +13,7 @@ object ConversationState {
     private val active = MutableStateFlow(false)
     private val answer = MutableStateFlow<String?>(null)
     private val talking = MutableStateFlow(false)
+    private val pulses = CopyOnWriteArraySet<() -> Unit>()
 
     val inProgress: StateFlow<Boolean> = active.asStateFlow()
     val reply: StateFlow<String?> = answer.asStateFlow()
@@ -30,5 +32,16 @@ object ConversationState {
 
     fun speaking(value: Boolean) {
         talking.value = value
+    }
+
+    /** Un mot entendu ou prononcé : fait battre les orbes affichés (sur le fil principal). */
+    fun pulse() = pulses.forEach { it() }
+
+    fun addPulseListener(listener: () -> Unit) {
+        pulses += listener
+    }
+
+    fun removePulseListener(listener: () -> Unit) {
+        pulses -= listener
     }
 }

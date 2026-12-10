@@ -44,7 +44,8 @@ class MainActivity : VeraActivity() {
         val root = layoutInflater.inflate(themeResource(R.attr.veraHomeLayout), null)
         setContentView(root)
         preferences = VeraPreferences(this)
-        home = HomeScreen(root, greetings, { ListeningActivity.open(this) }, notices::handle)
+        home =
+            HomeScreen(root, greetings, { ListeningActivity.open(this, findViewById(R.id.homeOrb)) }, notices::handle)
         root.findViewById<DockView>(R.id.dock).bind(this, DockView.Destination.HOME, withTalk = !home.hasTalkButton)
         overlays = HomeOverlays(root, greetings) { ListeningActivity.open(this) }
         links(root)

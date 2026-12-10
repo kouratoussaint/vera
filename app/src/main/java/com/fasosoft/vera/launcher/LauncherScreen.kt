@@ -7,6 +7,7 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.launcher.BigBlock
 import com.fasosoft.vera.feature.launcher.MediaBlock
+import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.home.HomeViews
 import com.fasosoft.vera.ui.themeColor
@@ -53,7 +54,12 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         }
         dock(root)
         clicks(root)
+        // v0.16 : léger enfoncement à l'appui sur les blocs et la barre du bas
+        Motion.pressableTree(root)
     }
+
+    /** Bloc média seul : la barre d'avancement suit la musique chaque seconde. */
+    fun renderMedia(ui: LauncherUi) = with(views) { media(ui) }
 
     fun render(ui: LauncherUi) = with(views) {
         header(ui)
@@ -61,7 +67,7 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         speedLine(ui)
         root.findViewById<CompactGaugeView>(R.id.launcherGauge)
             ?.setValues(ui.home.speedKmh, ui.home.limitKmh, ui.home.alerting)
-        root.findViewById<OrbView>(R.id.launcherOrb)?.listening = ui.home.listening
+        root.findViewById<OrbView>(R.id.launcherOrb)?.state = ui.home.orb
         veraLine()
         val withSpeed = ui.config.big == BigBlock.VERA_FULL
         show(R.id.launcherSpeedBlock, withSpeed)
@@ -70,7 +76,10 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         side(ui)
         if (ui.shortcuts != shortcuts) {
             shortcuts = ui.shortcuts
-            root.findViewById<LinearLayout>(R.id.launcherShortcuts)?.let { shortcutViews(it, ui.shortcuts, actions) }
+            root.findViewById<LinearLayout>(R.id.launcherShortcuts)?.let {
+                shortcutViews(it, ui.shortcuts, actions)
+                Motion.pressableTree(it)
+            }
         }
         widen(ui.config.media == MediaBlock.HIDDEN)
     }

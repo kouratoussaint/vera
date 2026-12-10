@@ -49,8 +49,11 @@ data class CarSpeech(
     val pro: ProSpeech = ProSpeech.french(),
 )
 
-/** Réponse de Vera : une phrase à dire (ou aucune) et une action éventuelle à exécuter. */
-data class AssistantReply(val text: String?, val action: Action = Action.None) {
+/**
+ * Réponse de Vera : une phrase à dire (ou aucune) et une action éventuelle à exécuter.
+ * [understood] est faux quand la phrase n'a été rattachée à aucune demande (signal « pas compris »).
+ */
+data class AssistantReply(val text: String?, val action: Action = Action.None, val understood: Boolean = true) {
     sealed interface Action {
         data object None : Action
 
@@ -111,7 +114,7 @@ class Assistant(
             Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
             Intent.END -> AssistantReply(phrases.fin, AssistantReply.Action.EndConversation)
             Intent.HELP -> say(phrases.aide)
-            Intent.UNKNOWN -> say(phrases.inconnu)
+            Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
         }
     }
 

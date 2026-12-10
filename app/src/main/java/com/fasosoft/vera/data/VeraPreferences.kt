@@ -2,6 +2,8 @@ package com.fasosoft.vera.data
 
 import android.content.Context
 import androidx.core.content.edit
+import com.fasosoft.vera.core.support.SoundMode
+import com.fasosoft.vera.core.support.VoiceTuning
 import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import com.fasosoft.vera.feature.obd.WifiAddress
@@ -111,6 +113,21 @@ class VeraPreferences(context: Context) {
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
 
+    /** Sons de Vera, vitesse de parole, douceur de nuit et voix choisie (v0.16). */
+    var voiceTuning: VoiceTuning
+        get() = VoiceTuning(
+            sounds = SoundMode.entries.firstOrNull { it.name == prefs.getString(KEY_SOUNDS, null) } ?: SoundMode.ON,
+            rate = VoiceTuning.rateOf(prefs.getFloat(KEY_SPEECH_RATE, VoiceTuning.DEFAULT_RATE)),
+            nightSoft = prefs.getBoolean(KEY_NIGHT_SOFT, true),
+            voiceName = prefs.getString(KEY_VOICE_NAME, null),
+        )
+        set(value) = prefs.edit {
+            putString(KEY_SOUNDS, value.sounds.name)
+            putFloat(KEY_SPEECH_RATE, value.rate)
+            putBoolean(KEY_NIGHT_SOFT, value.nightSoft)
+            putString(KEY_VOICE_NAME, value.voiceName)
+        }
+
     companion object {
         const val TRANSPORT_BLUETOOTH = "BLUETOOTH"
         const val TRANSPORT_WIFI = "WIFI"
@@ -133,6 +150,10 @@ class VeraPreferences(context: Context) {
         private const val KEY_HEALTH_DAY = "health_day"
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
+        private const val KEY_SOUNDS = "sounds"
+        private const val KEY_SPEECH_RATE = "speech_rate"
+        private const val KEY_NIGHT_SOFT = "night_soft"
+        private const val KEY_VOICE_NAME = "voice_name"
         private const val NEVER = -1L
     }
 }

@@ -3,10 +3,12 @@ package com.fasosoft.vera.launcher
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.StringRes
 import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.launcher.MediaBlock
 import com.fasosoft.vera.feature.launcher.normalize
+import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.home.HomeViews
 
 /* Lanceur : bloc média (B), d'après les sessions média d'Android. */
@@ -48,10 +50,17 @@ private fun HomeViews.playing(media: MediaNow) {
         else -> context.getString(R.string.launcher_media_paused, media.source)
     }
     text(R.id.launcherMediaSource, source)
-    text(R.id.launcherMediaTitle, media.title ?: media.source)
-    text(R.id.launcherMediaSubtitle, media.subtitle.orEmpty())
+    val title = media.title ?: media.source
+    val shown = root.findViewById<TextView>(R.id.launcherMediaTitle)?.text?.toString()
+    val details = {
+        text(R.id.launcherMediaTitle, title)
+        text(R.id.launcherMediaSubtitle, media.subtitle.orEmpty())
+        art(media)
+    }
+    // v0.16 : fondu enchaîné au changement de morceau
+    val block = root.findViewById<View>(R.id.launcherMedia)
+    if (block != null && !shown.isNullOrEmpty() && shown != title) Motion.crossfade(block, details) else details()
     show(R.id.launcherMediaControls, true)
-    art(media)
     val progress = media.progress()
     show(R.id.launcherMediaTrack, progress != null)
     progress?.let { weights(it) }

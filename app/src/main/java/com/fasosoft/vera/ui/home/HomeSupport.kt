@@ -10,12 +10,15 @@ import com.fasosoft.vera.databinding.LayoutSpeedAlertBinding
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.service.ConversationState
 import com.fasosoft.vera.service.ListeningState
 import com.fasosoft.vera.service.LiveSpeed
 import com.fasosoft.vera.service.LocationPermissions
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.ClockScreen
 import com.fasosoft.vera.ui.DrivingScreen
+import com.fasosoft.vera.ui.Motion
+import com.fasosoft.vera.ui.views.OrbState
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.VehicleState
 import java.time.LocalDateTime
@@ -41,8 +44,16 @@ fun homeUi(context: Context, preferences: VeraPreferences): HomeUi {
         voice = VeraState.voice.value,
         wakeWord = preferences.wakeWordEnabled,
         backgroundLocation = LocationPermissions.hasBackground(context),
-        listening = VeraState.listening.value is ListeningState.Listening,
+        orb = orbState(VeraState.listening.value, ConversationState.speaking.value),
     )
+}
+
+/** État de l'orbe (v0.16) : Vera parle, t'écoute, réfléchit à ce qu'elle a entendu, ou attend. */
+fun orbState(listening: ListeningState, speaking: Boolean): OrbState = when {
+    speaking -> OrbState.SPEAKING
+    listening is ListeningState.Listening || listening == ListeningState.Preparing -> OrbState.LISTENING
+    listening is ListeningState.Heard -> OrbState.THINKING
+    else -> OrbState.IDLE
 }
 
 /** Tout changement qui redessine l'accueil. */
@@ -54,6 +65,7 @@ fun homeChanges(): Flow<Unit> = merge(
     VeraState.followUp.snapshot.map { },
     VeraState.voice.map { },
     VeraState.listening.map { },
+    ConversationState.speaking.map { },
     Garages.garage.map { },
     VehicleState.vehicle.map { },
 )
@@ -86,7 +98,7 @@ class HomeOverlays(root: View, greetings: GreetingBuilder, onTalk: () -> Unit) {
     private fun showAlert(live: LiveSpeed, settings: SpeedSettings) {
         val speed = live.speedKmh
         val visible = live.alerting && settings.enabled && speed != null
-        alert.root.visibility = if (visible) View.VISIBLE else View.GONE
+        Motion.alert(alert.root, visible)
         if (!visible) return
         val profile = settings.activeProfile
         alert.alertSpeed.text = speed.toString()

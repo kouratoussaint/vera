@@ -27,12 +27,13 @@ class VoiceSession(
     private val onWake: () -> Unit,
     private val onCommand: (String) -> Unit,
     private val onAsleep: () -> Unit,
+    sounds: VeraSounds,
 ) {
     private enum class Mode { IDLE, WAKE, COMMAND }
 
     private val appContext = context.applicationContext
     private val input = VoiceRecognition.get(appContext)
-    private val cues = ListeningCues(appContext)
+    private val cues = ListeningCues(appContext, sounds)
     private val handler = Handler(Looper.getMainLooper())
     private var mode = Mode.IDLE
     private var wakeEnabled = false
@@ -43,6 +44,9 @@ class VoiceSession(
     private var conversation = false
     private var lastHeardAt = 0L
     private var errors = 0
+
+    /** Signal de fin à jouer quand Vera aura fini de prendre congé. */
+    private var endChimePending = false
 
     /** Tour suivant : quand Vera a fini de parler, l'écoute repart avec un signal discret. */
     private val nextTurn = Runnable {
@@ -58,6 +62,10 @@ class VoiceSession(
 
     fun onSpeakingChanged(value: Boolean) {
         speaking = value
+        if (!value && endChimePending) {
+            endChimePending = false
+            cues.finish()
+        }
         if (conversation) {
             handler.removeCallbacks(nextTurn)
             // Vera prend la parole (réponse, alerte de vitesse) : le micro se tait, puis reprend après elle
@@ -117,9 +125,15 @@ class VoiceSession(
     /** « C'est terminé », le bouton Terminer, ou trop longtemps sans parole : l'écoute s'arrête. */
     fun endConversation() {
         val wasListening = mode == Mode.COMMAND
+        val wasConversation = conversation
         conversation = false
         ConversationState.update(false)
         handler.removeCallbacks(nextTurn)
+        when {
+            !wasConversation -> Unit
+            speaking -> endChimePending = true
+            else -> cues.finish()
+        }
         if (wasListening) {
             input.cancel()
             finishCommand(ListeningState.Idle)
@@ -215,6 +229,9 @@ class VoiceSession(
 
     private inner class CommandListener : SpeechInput.Listener {
         override fun onPartial(text: String) {
+            val before = (VeraState.listening.value as? ListeningState.Listening)?.partial
+            // Ta voix fait battre l'orbe : un battement par mot entendu
+            if (text.isNotBlank() && text != before) ConversationState.pulse()
             VeraState.updateListening(ListeningState.Listening(text))
         }
 

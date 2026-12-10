@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
 import java.util.Locale
 
 /**
@@ -53,8 +54,33 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     /** Prévenu quand Vera commence (`true`) ou finit (`false`) de parler. */
     var speakingListener: ((Boolean) -> Unit)? = null
 
+    /** Prévenu à chaque mot prononcé, quand le moteur le signale (sur le fil principal). */
+    var wordListener: (() -> Unit)? = null
+
+    /** Volume de la phrase suivante (0 à 1), plus doux la nuit si demandé. */
+    var volumeProvider: () -> Float = { 1f }
+
+    /** Vitesse de parole (0,9 à 1,2) ; vaut pour la phrase suivante. */
+    var speechRate: Float = SPEECH_RATE
+        set(value) {
+            field = value
+            if (ready) engine?.setSpeechRate(value)
+        }
+
+    /** Nom de la voix française choisie par le conducteur, ou null pour le meilleur choix automatique. */
+    var preferredVoice: String? = null
+        set(value) {
+            if (value == field) return
+            field = value
+            engine?.takeIf { ready }?.let(::selectFrench)
+        }
+
     private val progressListener = object : UtteranceProgressListener() {
         override fun onStart(utteranceId: String?) = Unit
+
+        override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) {
+            mainHandler.post { wordListener?.invoke() }
+        }
 
         override fun onDone(utteranceId: String?) {
             mainHandler.post { onUtteranceFinished(utteranceId) }
@@ -87,7 +113,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         // Le flux et le volume sont aussi passés à l'ancienne : certains moteurs d'Android 8 ignorent les attributs
         val params = Bundle().apply {
             putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, channel.stream)
-            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f)
+            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volumeProvider().coerceIn(0f, 1f))
         }
         tts.speak(text, queueMode, params, "${priority.name}-${System.nanoTime()}")
         speakingListener?.invoke(true)
@@ -127,7 +153,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     private fun configure(tts: TextToSpeech) {
         tts.setAudioAttributes(channel.attributes())
-        tts.setSpeechRate(SPEECH_RATE)
+        tts.setSpeechRate(speechRate)
         tts.setOnUtteranceProgressListener(progressListener)
         ready = true
         publish(VoiceStatus.READY)
@@ -137,11 +163,14 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         }
     }
 
+    /** Voix françaises installées et utilisables sans internet (noms du moteur), pour le choix du conducteur. */
+    fun frenchVoices(): List<String> = offlineFrench(engine ?: return emptyList()).map { it.name }.sorted()
+
     /**
-     * Choisit une voix française installée et utilisable sans internet. Certains moteurs acceptent
-     * le français alors que la voix n'est pas téléchargée : ils le signalent sur chaque voix
-     * (« non installée », « réseau requis »). Les moteurs sans liste de voix (anciens) sont jugés
-     * sur la réponse à la langue.
+     * Choisit une voix française installée et utilisable sans internet : celle du conducteur si
+     * elle est là, sinon la meilleure. Certains moteurs acceptent le français alors que la voix
+     * n'est pas téléchargée : ils le signalent sur chaque voix (« non installée », « réseau
+     * requis »). Les moteurs sans liste de voix (anciens) sont jugés sur la réponse à la langue.
      */
     private fun selectFrench(tts: TextToSpeech): Boolean {
         val languageOk = listOf(Locale.FRANCE, Locale.FRENCH).any { locale ->
@@ -153,11 +182,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
                 Locale.FRENCH.language
         }
         if (french.isEmpty()) return languageOk
-        val offline = french.filter { voice ->
-            !voice.isNetworkConnectionRequired &&
-                TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in voice.features.orEmpty()
-        }
-        val best = offline.maxWithOrNull(compareBy({ it.locale.country == Locale.FRANCE.country }, { it.quality }))
+        val offline = offlineFrench(tts)
+        val best = offline.firstOrNull { it.name == preferredVoice }
+            ?: offline.maxWithOrNull(compareBy({ it.locale.country == Locale.FRANCE.country }, { it.quality }))
         return best != null && tts.setVoice(best) == TextToSpeech.SUCCESS
     }
 
@@ -170,11 +197,6 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
             publish(VoiceStatus.NO_ENGINE)
         }
     }
-
-    private fun focusFor(channel: AudioChannel) =
-        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(channel.attributes())
-            .build()
 
     private fun publish(newStatus: VoiceStatus) {
         status = newStatus
@@ -195,3 +217,15 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         const val SPEECH_RATE = 0.95f
     }
 }
+
+private fun focusFor(channel: AudioChannel) = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+    .setAudioAttributes(channel.attributes())
+    .build()
+
+/** Voix françaises installées et utilisables sans internet. */
+private fun offlineFrench(tts: TextToSpeech): List<Voice> =
+    runCatching { tts.voices }.getOrNull().orEmpty().filter { voice ->
+        voice.locale.language == Locale.FRENCH.language &&
+            !voice.isNetworkConnectionRequired &&
+            TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in voice.features.orEmpty()
+    }

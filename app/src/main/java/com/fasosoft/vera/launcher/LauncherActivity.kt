@@ -55,6 +55,7 @@ class LauncherActivity :
     private lateinit var screen: LauncherScreen
     private lateinit var overlays: HomeOverlays
     private val style by lazy { styleOf(preferences.theme) }
+    private var lastUi: LauncherUi? = null
 
     private val packages = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = reloadApps()
@@ -121,9 +122,16 @@ class LauncherActivity :
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { merge(homeChanges(), MediaState.now.map { }).collect { refresh() } }
                 launch {
+                    var seconds = 0L
                     while (true) {
-                        delay(TICK_MS)
-                        refresh()
+                        delay(MEDIA_TICK_MS)
+                        seconds += MEDIA_TICK_MS
+                        if (seconds % TICK_MS == 0L) {
+                            refresh()
+                        } else if (MediaState.now.value?.playing == true) {
+                            // v0.16 : la barre d'avancement de la musique avance chaque seconde
+                            lastUi?.let { screen.renderMedia(it.copy(media = MediaState.now.value)) }
+                        }
                     }
                 }
             }
@@ -141,20 +149,20 @@ class LauncherActivity :
         val config = store.config
         val ui = homeUi(this, preferences)
         home.render(ui)
-        screen.render(
-            LauncherUi(
-                home = ui,
-                config = config,
-                media = MediaState.now.value,
-                mediaAccess = MediaState.hasAccess(this),
-                phone = PhoneLink.connected(this),
-                shortcuts = config.shortcuts(style).map(targets::button),
-            ),
+        val launcherUi = LauncherUi(
+            home = ui,
+            config = config,
+            media = MediaState.now.value,
+            mediaAccess = MediaState.hasAccess(this),
+            phone = PhoneLink.connected(this),
+            shortcuts = config.shortcuts(style).map(targets::button),
         )
+        lastUi = launcherUi
+        screen.render(launcherUi)
         overlays.render(preferences)
     }
 
-    override fun talk() = ListeningActivity.open(this)
+    override fun talk() = ListeningActivity.open(this, findViewById(R.id.launcherOrb))
 
     override fun navigation() = openKind(ShortcutKind.NAVIGATION)
 
@@ -201,6 +209,7 @@ class LauncherActivity :
 
     companion object {
         private const val TICK_MS = 5_000L
+        private const val MEDIA_TICK_MS = 1_000L
 
         fun styleOf(theme: VeraTheme): LauncherStyle = when (theme) {
             VeraTheme.CARBONE -> LauncherStyle.CARBONE

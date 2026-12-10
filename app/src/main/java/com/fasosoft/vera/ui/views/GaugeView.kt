@@ -1,12 +1,15 @@
 package com.fasosoft.vera.ui.views
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import com.fasosoft.vera.R
+import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.themeColor
 import kotlin.math.cos
 import kotlin.math.min
@@ -27,14 +30,36 @@ class GaugeView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     private var cx = 0f
     private var cy = 0f
 
-    private var speed = 0
+    private var speed = 0f
+    private var glide: ValueAnimator? = null
     private var limitKmh: Int? = null
 
     fun setValues(speedKmh: Int?, limitKmh: Int?, alerting: Boolean) {
-        speed = (speedKmh ?: 0).coerceIn(0, MAX_KMH)
+        val target = (speedKmh ?: 0).coerceIn(0, MAX_KMH).toFloat()
+        glideTo(target)
         this.limitKmh = limitKmh?.coerceIn(0, MAX_KMH)
         progress.color = context.themeColor(if (alerting) R.attr.veraDanger else R.attr.veraAccent)
         invalidate()
+    }
+
+    /** L'arc glisse vers la nouvelle vitesse en 300 ms au lieu de sauter (v0.16). */
+    private fun glideTo(target: Float) {
+        if (target == speed && glide == null) return
+        glide?.cancel()
+        if (!Motion.enabled() || !isAttachedToWindow) {
+            glide = null
+            speed = target
+            return
+        }
+        glide = ValueAnimator.ofFloat(speed, target).apply {
+            duration = GLIDE_MS
+            interpolator = DecelerateInterpolator()
+            addUpdateListener {
+                speed = it.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -78,6 +103,7 @@ class GaugeView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
 
     companion object {
         const val MAX_KMH = 200
+        private const val GLIDE_MS = 300L
         private const val DESIGN_SIZE = 440f
         private const val START = 135f
         private const val SWEEP = 270f

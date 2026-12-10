@@ -47,6 +47,7 @@ import com.fasosoft.vera.ui.VeraTheme
 import com.fasosoft.vera.ui.home.HomeScreen
 import com.fasosoft.vera.ui.home.HomeUi
 import com.fasosoft.vera.ui.themeResource
+import com.fasosoft.vera.ui.views.OrbState
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -194,7 +195,7 @@ class LanceurScreenshotTest {
         voice = VoiceStatus.READY,
         wakeWord = true,
         backgroundLocation = true,
-        listening = false,
+        orb = OrbState.IDLE,
     )
 
     /** La source de chaque maquette : Bluetooth (Aurore), radio FM (Carbone), clé USB (Harmattan). */
