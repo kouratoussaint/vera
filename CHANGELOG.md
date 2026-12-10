@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.31.0] — Fonds d'écran
+
+### Ajouté
+
+- Réglage « Fond d'écran de l'accueil » dans Apparence (F54) : aucun, l'image du thème, ou ta photo. Sans sélecteur de fichiers, Vera prend `vera-fond.jpg` (ou `.png`) à la racine de la clé USB, dans Téléchargements ou parmi les fichiers reçus par Bluetooth, la réduit à la taille de l'écran et la garde.
+- Fonds de Carbone (route de nuit et ses traînées de phares ; autoroute grise le jour) et d'Harmattan (nuit de savane sous la lune ; ciel de poussière ocre le jour), sur l'accueil et le lanceur, avec le même fondu qu'Aurore.
+
 ## [0.30.0] — Bluetooth
 
 ### Ajouté

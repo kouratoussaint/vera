@@ -777,6 +777,13 @@
     <string name="trips_pro">PRO</string>
     <string name="trips_perso">PERSO</string>
     <string name="trips_month_pro">Dont %1$s km pro</string>
+    <string name="wallpaper_title">Fond d\'écran de l\'accueil</string>
+    <string name="wallpaper_off">Aucun</string>
+    <string name="wallpaper_theme">Image du thème</string>
+    <string name="wallpaper_photo">Ma photo</string>
+    <string name="wallpaper_hint">Pour ta photo, copie-la sous le nom vera-fond.jpg à la racine d\'une clé USB, ou envoie-la par Bluetooth, puis touche « Ma photo ».</string>
+    <string name="wallpaper_photo_missing">Aucune photo vera-fond.jpg trouvée sur la clé, dans Téléchargements ni parmi les fichiers Bluetooth.</string>
+    <string name="wallpaper_photo_done">Ta photo est en fond d\'écran.</string>
     <string name="share_preparing">Préparation du fichier…</string>
     <string name="share_bluetooth">Choisis ton téléphone dans la liste Bluetooth, puis accepte le fichier sur le téléphone.</string>
     <string name="share_key">Cet autoradio ne sait pas envoyer de fichiers par Bluetooth : le fichier est enregistré sur la clé USB, dans le dossier de Vera.</string>

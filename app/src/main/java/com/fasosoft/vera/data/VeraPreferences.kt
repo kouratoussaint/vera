@@ -13,6 +13,7 @@ import com.fasosoft.vera.service.Sensor
 import com.fasosoft.vera.ui.DayNightMode
 import com.fasosoft.vera.ui.TextSize
 import com.fasosoft.vera.ui.VeraTheme
+import com.fasosoft.vera.ui.WallpaperMode
 import java.time.Instant
 import java.time.LocalDate
 
@@ -120,6 +121,12 @@ class VeraPreferences(context: Context) {
         get() = TextSize.of(prefs.getString(KEY_TEXT_SIZE, null))
         set(value) = prefs.edit { putString(KEY_TEXT_SIZE, value.name) }
 
+    /** Fond d'écran de l'accueil et du lanceur (v0.31). */
+    var wallpaper: WallpaperMode
+        get() = WallpaperMode.entries.firstOrNull { it.name == prefs.getString(KEY_WALLPAPER, null) }
+            ?: WallpaperMode.THEME
+        set(value) = prefs.edit { putString(KEY_WALLPAPER, value.name) }
+
     /** Tri du carnet de trajets (v0.29). */
     var tripSort: TripSort
         get() = TripSort.entries.firstOrNull { it.name == prefs.getString(KEY_TRIP_SORT, null) } ?: TripSort.RECENT
@@ -168,6 +175,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val KEY_TEXT_SIZE = "text_size"
+        private const val KEY_WALLPAPER = "wallpaper"
         private const val KEY_TRIP_SORT = "trip_sort"
         private const val KEY_TRIP_MERGE = "trip_merge"
         private const val KEY_SOUNDS = "sounds"

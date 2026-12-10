@@ -133,6 +133,7 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 | F44 | Finitions d'interface : Réglages au style de Personnaliser l'accueil, fenêtres de choix au thème (lignes de 64 dp), retour visuel au toucher partout, icônes d'applis inconnues en pastille, variantes de jour à 4,5:1 au moins | Local | Should | v0.18 |
 | F45 | Carnet de trajets : chaque trajet de plus de 3 km noté à l'arrivée (date, heure, durée, distance, carburant mesuré ou estimé, coût), sans position, gardé 13 mois ; bilan de la semaine et du mois à l'écran et à la voix (« mes trajets ») | Local | Should | v0.19 |
 | F46 | Écrans sans maquette dans la direction artistique commune (ADR 0016) : écoute, mode conduite, alerte de vitesse, Vitesse, Suivi, Carburant, carnet de trajets | Local | Should | v0.20 |
+| F54 | Fond d'écran réglable (aucun, image du thème, photo du conducteur) et fonds de Carbone et d'Harmattan | Local | Could | v0.31 |
 | F53 | Bluetooth : envoi du rapport, du carnet et de la sauvegarde (repli sur la clé USB), réception d'une mise à jour ou d'une sauvegarde, envoi à la voix | Local | Should | v0.30 |
 | F52 | Carnet de trajets complet : tous les trajets dès 100 m, fin au contact coupé, regroupement par jour, tris, trajets pro ou perso, arrêts courts regroupés, graphique du mois | Local | Must | v0.29 |
 | F51 | Saisies à la voix : date d'une échéance, plein (litres, montant), entretien fait avec son kilométrage | Local | Should | v0.28 |

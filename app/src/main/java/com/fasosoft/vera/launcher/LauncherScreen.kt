@@ -31,9 +31,10 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
 
     init {
         val context = root.context
-        if (root.findViewById<View>(R.id.launcherOrb) != null) {
-            // Essai : image de fond sous un fondu, à la place des halos
-            root.background = WallpaperDrawable.forTheme(context) ?: GlowDrawable(
+        // v0.31 : fond d'écran dans les trois thèmes ; halos d'Aurore sans fond d'écran
+        WallpaperDrawable.forTheme(context)?.let { root.background = it }
+        if (root.background !is WallpaperDrawable && root.findViewById<View>(R.id.launcherOrb) != null) {
+            root.background = GlowDrawable(
                 context.themeColor(R.attr.veraBackground),
                 listOf(
                     Glow(

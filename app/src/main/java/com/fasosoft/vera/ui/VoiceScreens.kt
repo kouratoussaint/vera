@@ -131,6 +131,11 @@ object VoiceScreens {
         }
     }
 
+    /** Redessine tous les écrans ouverts (fond d'écran changé, v0.31). */
+    fun refreshAll() {
+        refreshes.value += 1
+    }
+
     private fun textSize(preferences: VeraPreferences, step: Int) {
         val sizes = TextSize.entries
         val next = sizes[(preferences.textSize.ordinal + step).coerceIn(0, sizes.lastIndex)]
