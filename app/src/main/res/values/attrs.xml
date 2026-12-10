@@ -63,6 +63,8 @@
     <attr name="veraGlow2" format="color" />
     <!-- v0.25, P1 « Clair renforcé » : vrai pour les thèmes de jour (états en pastilles pleines, orbe à plat) -->
     <attr name="veraPleinSoleil" format="boolean" />
+    <!-- Essai : image de fond de l'accueil et du lanceur, sous un fondu (Aurore) -->
+    <attr name="veraWallpaper" format="reference" />
     <!-- v0.25 : petit titre posé sur le paysage d'Harmattan (couleur secondaire lisible sur fond sombre) -->
     <attr name="veraOnHeroAccent" format="color" />
     <!-- v0.25 : épaisseur des bordures des cartes, puces et boutons secondaires (1 dp la nuit, 2 dp le jour) -->

@@ -17,6 +17,7 @@ import com.fasosoft.vera.ui.views.CompactGaugeView
 import com.fasosoft.vera.ui.views.Glow
 import com.fasosoft.vera.ui.views.GlowDrawable
 import com.fasosoft.vera.ui.views.OrbView
+import com.fasosoft.vera.ui.views.WallpaperDrawable
 
 /**
  * Accueil du lanceur (ADR 0014), pour les trois mises en page (`?attr/veraLauncherLayout`).
@@ -31,7 +32,8 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
     init {
         val context = root.context
         if (root.findViewById<View>(R.id.launcherOrb) != null) {
-            root.background = GlowDrawable(
+            // Essai : image de fond sous un fondu, à la place des halos
+            root.background = WallpaperDrawable.forTheme(context) ?: GlowDrawable(
                 context.themeColor(R.attr.veraBackground),
                 listOf(
                     Glow(

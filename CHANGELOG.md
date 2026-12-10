@@ -4,6 +4,16 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.26.0] — Fond d'écran d'Aurore
+
+### Ajouté
+
+- Fond d'écran d'Aurore sur l'accueil et le lanceur (F49) : ciel de nuit avec aurore cyan et violette, ciel d'aube de jour, horizon de savane, sous un fondu vers la couleur de fond (plus fort de jour, pour garder les contrastes du plein soleil). Images dessinées par `scripts/fonds/generer_fonds.py`.
+
+### Modifié
+
+- Aurore de nuit : panneaux, puces et raccourcis en verre fumé plus dense, bordure plus claire, pour que les blocs (Vera, média, navigation, véhicule) restent nets sur l'image.
+
 ## [0.25.0] — Plein soleil
 
 ### Modifié
