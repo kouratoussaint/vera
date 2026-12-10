@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.25.0] — Plein soleil
+
+### Modifié
+
+- Thèmes de jour lisibles en plein soleil, P1 « Clair renforcé » (F48, ADR 0018), validé dans le Labo. De jour seulement, dans les trois thèmes : couleurs plus sombres et plus franches (contraste d'au moins 7:1 sur les cartes), cartes et panneaux opaques sans halo ni teinte, bordures de 2 dp, chiffres en 500 et textes en 600, icônes au trait plus épais, états (tout va bien, bientôt, danger) en pastilles pleines à texte blanc, orbe d'Aurore à plat. La nuit ne change pas.
+
+### Ajouté
+
+- Police Sora Medium (500), pour les grands chiffres d'Aurore de jour.
+- Test `PleinSoleilContrasteTest` : contraste de chaque texte et état des thèmes de jour.
+
 ## [0.24.0] — Logo « Poignées », démarrage plus rapide
 
 ### Modifié

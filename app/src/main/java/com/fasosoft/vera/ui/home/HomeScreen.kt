@@ -15,7 +15,9 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.followup.Urgency
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.ui.Motion
+import com.fasosoft.vera.ui.clearState
 import com.fasosoft.vera.ui.dp
+import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.Glow
 import com.fasosoft.vera.ui.views.GlowDrawable
@@ -99,7 +101,7 @@ internal fun HomeViews.header(ui: HomeUi, onNotice: (HomeNotice) -> Unit) {
     message.text = notice?.let { context.getString(it.text()) } ?: calmMessage(ui)
     message.setOnClickListener(notice?.let { n -> View.OnClickListener { onNotice(n) } })
     message.isClickable = notice != null
-    if (notice != null) message.setTextColor(context.themeColor(R.attr.veraWarning))
+    if (notice != null) message.stateColor(R.attr.veraWarning) else message.clearState()
 }
 
 private fun HomeViews.calmMessage(ui: HomeUi): String {

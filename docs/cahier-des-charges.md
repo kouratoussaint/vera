@@ -133,6 +133,7 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 | F44 | Finitions d'interface : Réglages au style de Personnaliser l'accueil, fenêtres de choix au thème (lignes de 64 dp), retour visuel au toucher partout, icônes d'applis inconnues en pastille, variantes de jour à 4,5:1 au moins | Local | Should | v0.18 |
 | F45 | Carnet de trajets : chaque trajet de plus de 3 km noté à l'arrivée (date, heure, durée, distance, carburant mesuré ou estimé, coût), sans position, gardé 13 mois ; bilan de la semaine et du mois à l'écran et à la voix (« mes trajets ») | Local | Should | v0.19 |
 | F46 | Écrans sans maquette dans la direction artistique commune (ADR 0016) : écoute, mode conduite, alerte de vitesse, Vitesse, Suivi, Carburant, carnet de trajets | Local | Should | v0.20 |
+| F48 | Thèmes de jour lisibles en plein soleil (P1 « Clair renforcé », ADR 0018) : couleurs renforcées, cartes opaques à bordure de 2 dp, graisses plus fortes, icônes plus épaisses, états en pastilles pleines, contraste d'au moins 7:1 | Local | Must | v0.25 |
 | F47 | Compréhension souple (ADR 0017) : mots-clés d'une commande dans n'importe quel ordre, un mot mal reconnu toléré à partir de trois mots-clés, jamais pour une phrase négative | Local | Should | v0.23 |
 | F38 | Animations utiles : orbe à trois états (écoute, réflexion, parole) et transitions courtes, rien de décoratif au-dessus de 10 km/h | Local | Could | v0.16 |
 

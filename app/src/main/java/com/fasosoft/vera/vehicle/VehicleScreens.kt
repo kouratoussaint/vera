@@ -17,6 +17,7 @@ import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.panel
+import com.fasosoft.vera.ui.themeBoolean
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.CarTopView
 import com.fasosoft.vera.ui.views.ControlPoint
@@ -102,18 +103,25 @@ class VehicleSheetScreen(private val root: View, private val onRow: (SheetField)
             else -> context.getString(R.string.sheet_banner_offline) to false
         }
         val color = context.themeColor(if (ok) R.attr.veraPositiveStrong else R.attr.veraWarning)
-        root.findViewById<View>(R.id.sheetBanner).background = context.panel(
-            ColorUtils.setAlphaComponent(color, BANNER_FILL),
-            context.dp(BANNER_RADIUS),
-            ColorUtils.setAlphaComponent(color, BANNER_STROKE),
-        )
+        // v0.25, de jour (P1) : bandeau plein de la couleur de l'état, texte et icône blancs
+        val solid = context.themeBoolean(R.attr.veraPleinSoleil)
+        root.findViewById<View>(R.id.sheetBanner).background = if (solid) {
+            context.panel(color, context.dp(BANNER_RADIUS))
+        } else {
+            context.panel(
+                ColorUtils.setAlphaComponent(color, BANNER_FILL),
+                context.dp(BANNER_RADIUS),
+                ColorUtils.setAlphaComponent(color, BANNER_STROKE),
+            )
+        }
+        val ink = if (solid) Color.WHITE else color
         root.findViewById<ImageView>(R.id.sheetBannerIcon).apply {
             setImageResource(if (ok) R.drawable.ic_m_check else R.drawable.ic_m_alert)
-            imageTintList = ColorStateList.valueOf(color)
+            imageTintList = ColorStateList.valueOf(ink)
         }
         root.findViewById<TextView>(R.id.sheetBannerText).apply {
             this.text = text
-            setTextColor(color)
+            setTextColor(ink)
         }
     }
 

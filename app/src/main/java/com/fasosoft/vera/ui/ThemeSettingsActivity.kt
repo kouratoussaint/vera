@@ -91,7 +91,7 @@ class ThemeSettingsActivity : VeraActivity() {
         card.description.setText(theme.description)
         card.defaultBadge.visibility = if (theme == VeraTheme.DEFAULT) View.VISIBLE else View.GONE
         card.state.setText(if (selected) R.string.theme_active else R.string.theme_choose)
-        card.state.setTextColor(themeColor(if (selected) R.attr.veraPositive else R.attr.veraAccent))
+        card.state.stateColor(if (selected) R.attr.veraPositive else R.attr.veraAccent)
         card.root.isActivated = selected
         card.root.contentDescription = getString(R.string.theme_choose_a11y, name)
         card.root.setOnClickListener {

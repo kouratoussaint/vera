@@ -12,18 +12,24 @@ import androidx.annotation.ColorInt
 import androidx.core.content.res.ResourcesCompat
 import com.fasosoft.vera.R
 
-/** Fond arrondi des maquettes : couleur, bordure fine éventuelle et retour tactile. */
+/**
+ * Fond arrondi des maquettes : couleur, bordure éventuelle et retour tactile. Sans épaisseur donnée,
+ * la bordure prend celle du thème (`veraStroke` : 1 dp la nuit, 2 dp le jour, v0.25).
+ */
 fun Context.panel(
     @ColorInt fill: Int,
     radius: Float,
     @ColorInt stroke: Int? = null,
-    strokeDp: Float = 1f,
+    strokeDp: Float? = null,
     touchable: Boolean = false,
 ): android.graphics.drawable.Drawable {
     val shape = GradientDrawable().apply {
         cornerRadius = radius
         setColor(fill)
-        stroke?.let { setStroke(dp(strokeDp).toInt().coerceAtLeast(1), it) }
+        stroke?.let {
+            val width = strokeDp?.let(::dp) ?: themeDimension(R.attr.veraStroke)
+            setStroke(width.toInt().coerceAtLeast(1), it)
+        }
     }
     if (!touchable) return shape
     val mask = GradientDrawable().apply {

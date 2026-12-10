@@ -2,6 +2,6 @@
 <!-- Lanceur Harmattan : pilule bordée (navigation, barre du bas), 38 dp -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="?attr/veraSurface" />
-    <stroke android:width="1dp" android:color="?attr/veraOutline" />
+    <stroke android:width="?attr/veraStroke" android:color="?attr/veraOutline" />
     <corners android:radius="38dp" />
 </shape>

@@ -29,6 +29,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.VeraActivity
+import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.vehicle.VehicleActivity
 import java.text.NumberFormat
@@ -92,7 +93,7 @@ class ObdActivity : VeraActivity() {
             state.status.display()
         }
         binding.status.setText(text)
-        binding.status.setTextColor(themeColor(color))
+        binding.status.stateColor(color)
 
         showReadings(state.snapshot.readings.takeIf { state.status == ObdStatus.CONNECTED })
 

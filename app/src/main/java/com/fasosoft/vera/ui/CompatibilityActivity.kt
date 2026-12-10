@@ -167,7 +167,7 @@ class CompatibilityActivity : VeraActivity() {
     private fun show(key: Int, check: Check) {
         val row = rows[key] ?: return
         row.status.text = if (check.arg != null) getString(check.status, check.arg) else getString(check.status)
-        row.status.setTextColor(themeColor(check.color))
+        row.status.stateColor(check.color)
         row.action.visibility = if (check.action == null) View.GONE else View.VISIBLE
         check.actionLabel?.let(row.action::setText)
         row.action.setOnClickListener { check.action?.invoke() }

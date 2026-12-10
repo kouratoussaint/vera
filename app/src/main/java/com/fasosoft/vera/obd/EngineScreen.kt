@@ -22,6 +22,7 @@ import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.home.SpanSet
 import com.fasosoft.vera.ui.panel
+import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.themeDimension
 import com.fasosoft.vera.ui.themeFont
@@ -158,7 +159,7 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
         tile.findViewById<SparklineView>(R.id.sensorCurve).setValues(history, color)
         tile.findViewById<TextView>(R.id.sensorNote).apply {
             text = sensor.note
-            setTextColor(color)
+            stateColor(sensor.color)
             visibility = if (sensor.note.isEmpty()) View.INVISIBLE else View.VISIBLE
         }
     }
@@ -208,7 +209,7 @@ private class ReadinessCard(private val root: View) {
         text = value
         textSize = ROW_SP
         typeface = context.themeFont(font)
-        setTextColor(context.themeColor(color))
+        stateColor(color)
     }
 
     private companion object {

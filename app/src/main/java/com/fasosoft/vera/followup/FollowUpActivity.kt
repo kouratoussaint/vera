@@ -18,7 +18,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
-import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.VehicleHealthActivity
 import java.time.LocalDate
@@ -66,7 +66,7 @@ class FollowUpActivity : VeraActivity() {
         val report = HealthScore.compute(followUp, VeraState.obd.value.snapshot, today)
         binding.health.text =
             getString(R.string.follow_up_health, Garages.garage.value.vehicle.name, pro.health(report))
-        binding.health.setTextColor(themeColor(healthColor(report.score)))
+        binding.health.stateColor(healthColor(report.score))
         binding.odometer.text = texts.odometer(followUp.odometer)
         binding.odometerDetail.text = texts.odometerDetail(followUp.odometer)
 
@@ -75,7 +75,7 @@ class FollowUpActivity : VeraActivity() {
             row.name.text = status.deadline.name
             texts.deadline(status).let { (text, color) ->
                 row.status.text = text
-                row.status.setTextColor(themeColor(color))
+                row.status.stateColor(color)
             }
             row.date.setOnClickListener {
                 dialogs.date(status.deadline.dueDate) { repository.setDeadline(status.deadline.id, it) }
@@ -89,7 +89,7 @@ class FollowUpActivity : VeraActivity() {
             row.interval.text = texts.interval(task)
             texts.task(status).let { (text, color) ->
                 row.status.text = text
-                row.status.setTextColor(themeColor(color))
+                row.status.stateColor(color)
             }
             row.done.setOnClickListener {
                 val km = followUp.odometer.estimateKm

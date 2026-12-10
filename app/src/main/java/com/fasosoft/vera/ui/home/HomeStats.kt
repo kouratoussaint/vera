@@ -15,6 +15,7 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.panel
+import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.themeFont
 
@@ -132,7 +133,7 @@ internal fun HomeViews.tile(
     panel.findViewById<TextView>(R.id.tileNote).apply {
         text = note.orEmpty()
         visibility = if (note.isNullOrEmpty()) View.GONE else View.VISIBLE
-        setTextColor(color)
+        stateColor(tint)
     }
 }
 

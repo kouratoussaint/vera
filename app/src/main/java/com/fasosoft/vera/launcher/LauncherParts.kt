@@ -16,6 +16,7 @@ import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.home.HomeViews
 import com.fasosoft.vera.ui.home.remaining
+import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -103,7 +104,7 @@ private fun HomeViews.vehicleDetail(ui: LauncherUi) {
     val task = ui.home.maintenance
     if (task == null) {
         detail.text = context.getString(R.string.launcher_vehicle_ok)
-        detail.setTextColor(context.themeColor(R.attr.veraTextSecondary))
+        detail.stateColor(R.attr.veraTextSecondary)
         return
     }
     detail.text = if (task.urgency == Urgency.DUE) {
@@ -115,7 +116,7 @@ private fun HomeViews.vehicleDetail(ui: LauncherUi) {
             remaining(task.remainingKm, task.remainingDays),
         )
     }
-    detail.setTextColor(context.themeColor(if (task.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning))
+    detail.stateColor(if (task.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning)
 }
 
 /** Carbone : régime, moteur, carburant et prochain entretien ; une ligne sans donnée disparaît. */
@@ -158,7 +159,7 @@ private fun HomeViews.liveRow(@IdRes row: Int, @IdRes value: Int, text: String?,
     show(row, text != null)
     root.findViewById<TextView>(value)?.apply {
         this.text = text.orEmpty()
-        setTextColor(context.themeColor(color))
+        stateColor(color)
     }
 }
 

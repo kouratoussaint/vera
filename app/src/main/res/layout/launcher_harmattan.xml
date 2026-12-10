@@ -107,7 +107,7 @@
                                 style="@style/Vera.M.Caps"
                                 android:letterSpacing="0.07"
                                 android:text="@string/launcher_vera"
-                                android:textColor="?attr/veraAccent2"
+                                android:textColor="?attr/veraOnHeroAccent"
                                 android:textSize="15sp" />
 
                             <TextView
@@ -176,13 +176,14 @@
 
                             <TextView
                                 android:id="@+id/homeSpeed"
+                                android:tag="hero"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-12dp"
                                 android:layout_marginBottom="-12dp"
                                 android:fontFamily="?attr/veraFontNumbers"
                                 android:includeFontPadding="false"
-                                android:textColor="?attr/veraText"
+                                android:textColor="?attr/veraOnHero"
                                 android:textSize="64sp" />
 
                             <TextView
@@ -190,7 +191,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="?attr/veraFontBody"
-                                android:textColor="?attr/veraTextSoft"
+                                android:textColor="?attr/veraOnHeroSoft"
                                 android:textSize="15sp" />
                         </LinearLayout>
                     </FrameLayout>
