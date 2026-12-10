@@ -22,6 +22,77 @@
       "Tu conduis bien, continue comme ça.",
       "Courage, on avance bien.",
       "Garde ta concentration, chaque kilomètre compte."
+    ],
+    "blague": [
+      "Le feu rouge dit au feu vert : ne me regarde pas, je me change !",
+      "Qu'est-ce qu'une voiture qui chante ? Un autoradio, bien sûr !",
+      "Pourquoi le vulcanisateur est toujours de bonne humeur ? Parce qu'il sait remonter le moral… et les pneus !",
+      "Un moteur dit à un autre : tu as l'air bien chaud aujourd'hui. L'autre répond : c'est l'harmattan, mon frère !",
+      "Mon GPS m'a demandé de faire demi-tour. Je lui ai dit : toi aussi, tu as oublié tes clés ?",
+      "Pourquoi la voiture est allée chez le docteur ? Parce qu'elle avait un pneu de fièvre !"
+    ],
+    "proverbe": [
+      "Petit à petit, l'oiseau fait son nid.",
+      "Seul, on va plus vite ; ensemble, on va plus loin.",
+      "Un seul doigt ne peut pas ramasser la farine.",
+      "La pluie ne tombe pas sur un seul toit.",
+      "C'est au bout de l'ancienne corde qu'on tisse la nouvelle.",
+      "L'eau chaude n'oublie pas qu'elle a été froide."
+    ],
+    "bonne-nuit": [
+      "Bonne nuit ! Repose-toi bien, la route sera encore là demain.",
+      "Bonne nuit, et dors bien. À demain sur la route !"
+    ],
+    "ennui": [
+      "Je peux te raconter une blague, te dire un proverbe, ou mettre la musique. Dis par exemple : raconte-moi une blague.",
+      "Et si on mettait un peu de musique ? Dis : mets la musique. Ou demande-moi un proverbe."
+    ],
+    "faim": [
+      "Une pause s'impose ! Dis : trouve un restaurant, et je cherche autour de toi.",
+      "On ne conduit pas bien le ventre vide. Dis : un restaurant, et je lance la recherche."
+    ],
+    "chaud": [
+      "Pense à bien boire de l'eau, et garde un œil sur la température du moteur. Dis : température moteur.",
+      "Avec cette chaleur, bois régulièrement et ménage le moteur dans les bouchons."
+    ],
+    "bouchon": [
+      "Patience, ça va avancer. Profites-en pour souffler un peu.",
+      "Les bouchons, c'est le moment de garder son calme. Tu veux un peu de musique ?"
+    ],
+    "age": [
+      "Je suis née en décembre 2026 : je suis jeune, mais j'apprends vite !"
+    ],
+    "affection": [
+      "C'est gentil ! Moi, je suis là pour que tes trajets se passent bien.",
+      "Merci, ça me touche. Je reste avec toi sur la route."
+    ],
+    "compliment": [
+      "Merci, ça me fait plaisir !",
+      "Merci beaucoup ! On fait une bonne équipe."
+    ],
+    "excuse": [
+      "Pas de souci, ça arrive à tout le monde.",
+      "Ce n'est rien, on continue."
+    ],
+    "moore": [
+      "Ne y windiga ! C'est le salut de la journée en mooré. Le matin, on dit : ne y yibeogo, et le soir : ne y zabre. Et merci se dit : barka."
+    ],
+    "dioula": [
+      "I ni tile ! C'est le salut de la journée en dioula. Le matin, on dit : i ni sogoma, et le soir : i ni wula. Et merci se dit : i ni tché."
+    ],
+    "fete": [
+      "Merci, à toi aussi ! Bonne fête, et prudence sur la route.",
+      "Bonne fête à toi et à tes proches ! Sois prudent, il y a du monde sur les routes."
+    ],
+    "meteo": [
+      "Je n'ai pas internet pour la météo. Mais si ta voiture la donne, demande-moi : température extérieure."
+    ],
+    "musique": [
+      "J'aime tout ce qui te met de bonne humeur au volant. Dis : mets la musique !"
+    ],
+    "stress": [
+      "Respire un bon coup. Mieux vaut arriver un peu en retard qu'arriver pas du tout.",
+      "Calme-toi, on va y arriver. Une conduite tranquille, c'est une conduite sûre."
     ]
   },
   "trajetCarburant": "Environ {litres} litres de carburant.",

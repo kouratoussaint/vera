@@ -42,7 +42,7 @@ class FlexibleMatchTest {
     @Test
     fun `pas de comprehension souple pour un seul mot-cle`() {
         // « ça va » n'a qu'un mot-clé : il faut l'entendre tel quel
-        assertEquals(Intent.UNKNOWN to null, understood("il va pleuvoir"))
+        assertEquals(Intent.UNKNOWN to null, understood("il va neiger"))
     }
 
     @Test

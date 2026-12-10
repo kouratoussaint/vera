@@ -793,6 +793,91 @@
       "intention": "DAY",
       "argument": "calcul",
       "phrases": ["combien font", "combien fait", "calcule"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "blague",
+      "phrases": ["raconte-moi une blague", "raconte une blague", "dis-moi une blague", "une blague", "fais-moi rire", "une autre blague"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "proverbe",
+      "phrases": ["dis-moi un proverbe", "un proverbe", "un dicton", "une sagesse", "un autre proverbe"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "bonne-nuit",
+      "phrases": ["bonne nuit", "je vais dormir", "je vais me coucher"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "ennui",
+      "phrases": ["je m'ennuie", "je m'ennuie au volant", "raconte-moi quelque chose", "parle-moi"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "faim",
+      "phrases": ["j'ai faim", "j'ai soif", "je meurs de faim"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "chaud",
+      "phrases": ["il fait chaud", "j'ai chaud", "quelle chaleur", "il fait trop chaud"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "bouchon",
+      "phrases": ["il y a des bouchons", "ça bouchonne", "embouteillage", "on n'avance pas", "quelle circulation"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "age",
+      "phrases": ["quel âge as-tu", "tu as quel âge", "quel est ton âge"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "affection",
+      "phrases": ["je t'aime", "tu m'aimes", "tu es mon amie"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "compliment",
+      "phrases": ["tu es gentille", "tu es la meilleure", "bravo vera", "tu es forte", "tu es intelligente", "bien joué"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "excuse",
+      "phrases": ["excuse-moi", "désolé", "je suis désolé", "je me suis trompé"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "moore",
+      "phrases": ["bonjour en mooré", "dis bonjour en mooré", "parle mooré", "salue en mooré", "merci en mooré"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "dioula",
+      "phrases": ["bonjour en dioula", "dis bonjour en dioula", "parle dioula", "salue en dioula", "merci en dioula"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "fete",
+      "phrases": ["bonne année", "bonne fête", "joyeux noël", "bonne tabaski", "bonne fête de ramadan", "joyeuses fêtes"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "meteo",
+      "phrases": ["quel temps fait-il", "la météo", "il va pleuvoir", "quel temps il fait"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "musique",
+      "phrases": ["quelle musique tu aimes", "tu aimes la musique", "ta chanson préférée"]
+    },
+    {
+      "intention": "SMALL_TALK",
+      "argument": "stress",
+      "phrases": ["je suis stressé", "je suis énervé", "je suis en colère", "je suis en retard"]
     }
   ]
 }
