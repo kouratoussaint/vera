@@ -239,9 +239,9 @@ class DockView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
         const val UNDERLINE = 3f
         const val TILE_GAP = 6f
         const val ROW_GAP = 10f
-        const val ICON_TILES = 28f
-        const val ICON_BAR = 26f
-        const val ICON_PILLS = 24f
+        const val ICON_TILES = 32f
+        const val ICON_BAR = 30f
+        const val ICON_PILLS = 28f
         const val LABEL_TILES = 16f
         const val LABEL_TALK = 19f
         const val LABEL_ROW = 17f

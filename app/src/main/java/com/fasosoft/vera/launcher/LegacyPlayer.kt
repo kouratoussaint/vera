@@ -1,0 +1,115 @@
+package com.fasosoft.vera.launcher
+
+import android.app.Notification
+import android.content.Context
+import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.service.notification.StatusBarNotification
+import android.view.KeyEvent
+import com.fasosoft.vera.feature.launcher.AppCategory
+import com.fasosoft.vera.feature.launcher.ShortcutKind
+import com.fasosoft.vera.feature.launcher.ShortcutResolver
+
+/**
+ * Lecteurs sans session média (v0.21) : le lecteur audio de l'autoradio (com.syu.music) n'en
+ * publie pas, et le bloc musique restait vide. Vera lit alors seulement la notification des
+ * lecteurs de musique ou de radio (titre et artiste, rien d'autre, rien de gardé), sait si de la
+ * musique joue par Android, et pilote le lecteur par les touches média (lecture, pause, pistes).
+ */
+object LegacyPlayer {
+    private const val POLL_MS = 1_000L
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var appContext: Context? = null
+    private var players: Set<String> = emptySet()
+    private var defaultPlayer: String? = null
+    private var notified: Triple<String, String?, String?>? = null
+    private var active = false
+    private var onChange: () -> Unit = {}
+    private val poll = object : Runnable {
+        override fun run() {
+            val now = musicActive()
+            if (now != active) {
+                active = now
+                onChange()
+            }
+            handler.postDelayed(this, POLL_MS)
+        }
+    }
+
+    /** Relié avec le service d'écoute des notifications ; [changed] redessine le bloc musique. */
+    fun attach(context: Context, changed: () -> Unit) {
+        val app = context.applicationContext
+        appContext = app
+        onChange = changed
+        val apps = InstalledApps(app).load().filter { it.packageName != app.packageName }
+        players = apps.filter {
+            it.category == AppCategory.AUDIO ||
+                ShortcutResolver.kindOf(it) in setOf(ShortcutKind.MUSIC, ShortcutKind.RADIO)
+        }.map { it.packageName }.toSet()
+        defaultPlayer = ShortcutResolver.resolve(ShortcutKind.MUSIC, apps, app.packageName)?.packageName
+        handler.removeCallbacks(poll)
+        handler.post(poll)
+    }
+
+    fun detach() {
+        handler.removeCallbacks(poll)
+        notified = null
+        active = false
+    }
+
+    /** Notification publiée : seules celles des lecteurs comptent, seuls titre et artiste sont lus. */
+    fun posted(sbn: StatusBarNotification) {
+        if (sbn.packageName !in players) return
+        val extras = sbn.notification.extras
+        notified = Triple(
+            sbn.packageName,
+            extras.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
+            extras.getCharSequence(Notification.EXTRA_TEXT)?.toString(),
+        )
+        onChange()
+    }
+
+    fun removed(sbn: StatusBarNotification) {
+        if (notified?.first != sbn.packageName) return
+        notified = null
+        onChange()
+    }
+
+    /** Ce qui joue d'après la notification du lecteur et le son d'Android, ou null si rien. */
+    fun now(context: Context): MediaNow? {
+        val shown = notified
+        val packageName = shown?.first ?: defaultPlayer.takeIf { active } ?: return null
+        return MediaNow(
+            packageName = packageName,
+            source = label(context, packageName),
+            title = shown?.second,
+            subtitle = shown?.third,
+            art = null,
+            playing = active,
+            position = 0,
+            positionAt = SystemClock.elapsedRealtime(),
+            speed = 1f,
+            duration = 0,
+        )
+    }
+
+    /** Touche média envoyée au lecteur actif (KEYCODE_MEDIA_PLAY, _PAUSE, _NEXT…). */
+    fun key(code: Int) {
+        val audio = appContext?.getSystemService(AudioManager::class.java) ?: return
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+    }
+
+    private fun label(context: Context, packageName: String): String = try {
+        val pm = context.packageManager
+        pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
+    } catch (_: PackageManager.NameNotFoundException) {
+        packageName
+    }
+
+    private fun musicActive(): Boolean = appContext?.getSystemService(AudioManager::class.java)?.isMusicActive == true
+}

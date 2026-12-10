@@ -46,6 +46,9 @@
     <attr name="veraAccent2" format="color" />
     <attr name="veraAccent2Soft" format="color" />
     <attr name="veraTextSoft" format="color" />
+    <!-- Texte posé sur une image toujours sombre (paysage d'Harmattan), de jour comme de nuit (v0.21) -->
+    <attr name="veraOnHero" format="color" />
+    <attr name="veraOnHeroSoft" format="color" />
     <attr name="veraTextMuted" format="color" />
     <attr name="veraPositiveStrong" format="color" />
     <attr name="veraPositiveSoft" format="color" />

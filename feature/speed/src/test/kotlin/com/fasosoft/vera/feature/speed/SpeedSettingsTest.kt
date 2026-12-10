@@ -34,6 +34,7 @@ class SpeedSettingsTest {
         assertEquals(200, defaults.withLimit("route", 500).activeProfile.limitKmh)
         assertEquals(20, defaults.withLimit("route", 0).activeProfile.limitKmh)
         assertEquals(10, defaults.withTolerance(99).toleranceKmh)
+        assertEquals(-10, defaults.withTolerance(-99).toleranceKmh)
         assertEquals(1, defaults.withDelay(0).delaySeconds)
         assertEquals(120, defaults.withReminder(1_000).reminderSeconds)
     }

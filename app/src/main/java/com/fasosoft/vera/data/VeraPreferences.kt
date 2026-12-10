@@ -10,6 +10,7 @@ import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.service.ObdTarget
 import com.fasosoft.vera.service.Sensor
 import com.fasosoft.vera.ui.DayNightMode
+import com.fasosoft.vera.ui.TextSize
 import com.fasosoft.vera.ui.VeraTheme
 import java.time.Instant
 import java.time.LocalDate
@@ -113,6 +114,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
 
+    /** Taille du texte des écrans de Vera (v0.21). */
+    var textSize: TextSize
+        get() = TextSize.of(prefs.getString(KEY_TEXT_SIZE, null))
+        set(value) = prefs.edit { putString(KEY_TEXT_SIZE, value.name) }
+
     /** Sons de Vera, vitesse de parole, douceur de nuit et voix choisie (v0.16). */
     var voiceTuning: VoiceTuning
         get() = VoiceTuning(
@@ -150,6 +156,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_HEALTH_DAY = "health_day"
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
+        private const val KEY_TEXT_SIZE = "text_size"
         private const val KEY_SOUNDS = "sounds"
         private const val KEY_SPEECH_RATE = "speech_rate"
         private const val KEY_NIGHT_SOFT = "night_soft"

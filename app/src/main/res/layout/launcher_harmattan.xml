@@ -67,6 +67,8 @@
                         style="@style/Vera.L.StatusChip"
                         android:layout_marginStart="10dp"
                         android:text="@string/launcher_status_phone_linked" />
+
+                    <include layout="@layout/include_launcher_settings" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -114,7 +116,7 @@
                                 android:layout_marginBottom="-5dp"
                                 android:fontFamily="?attr/veraFontDisplay"
                                 android:lineSpacingMultiplier="0.823"
-                                android:textColor="?attr/veraText"
+                                android:textColor="?attr/veraOnHero"
                                 android:textSize="46sp" />
 
                             <TextView
@@ -124,7 +126,7 @@
                                 android:layout_marginTop="10dp"
                                 android:fontFamily="?attr/veraFontBody"
                                 android:lineSpacingMultiplier="1.075"
-                                android:textColor="?attr/veraTextSoft"
+                                android:textColor="?attr/veraOnHeroSoft"
                                 android:textSize="18sp" />
                         </LinearLayout>
 

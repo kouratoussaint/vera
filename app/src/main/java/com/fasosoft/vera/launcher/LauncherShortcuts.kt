@@ -16,17 +16,23 @@ import com.fasosoft.vera.ui.themeResource
 
 /* Lanceur : les huit raccourcis, dessinés par la mise en page de raccourci du thème. */
 
+/**
+ * « Toutes les applis » (le huitième) est dessiné en premier, à gauche, dans tous les thèmes
+ * (v0.21) ; [index] reste celui du raccourci, pour le toucher et pour le réglage.
+ */
 internal fun HomeViews.shortcutViews(container: LinearLayout, buttons: List<ShortcutButton>, actions: LauncherActions) {
     container.removeAllViews()
     val inflater = LayoutInflater.from(context)
     val layout = context.themeResource(R.attr.veraShortcutLayout)
-    buttons.forEachIndexed { index, button ->
+    val order = listOf(buttons.lastIndex) + (0 until buttons.lastIndex)
+    order.forEachIndexed { position, index ->
+        val button = buttons[index]
         val item = inflater.inflate(layout, container, false)
-        if (index > 0) {
+        if (position > 0) {
             (item.layoutParams as LinearLayout.LayoutParams).marginStart =
                 context.dp(item.tagValue("gap")?.toFloatOrNull() ?: 0f).toInt()
         }
-        if (item.tagValue("divider") != null && index < buttons.lastIndex) {
+        if (item.tagValue("divider") != null && position < buttons.lastIndex) {
             item.background = context.getDrawable(R.drawable.bg_l_rule_end)
         }
         fill(item, button)

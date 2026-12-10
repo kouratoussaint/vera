@@ -119,7 +119,7 @@
                         android:layout_marginTop="4dp"
                         android:fontFamily="?attr/veraFontDisplay"
                         android:includeFontPadding="false"
-                        android:textColor="?attr/veraText"
+                        android:textColor="?attr/veraOnHero"
                         android:textSize="52sp" />
 
                     <TextView
@@ -129,7 +129,7 @@
                         android:layout_marginTop="12dp"
                         android:fontFamily="?attr/veraFontBody"
                         android:lineSpacingMultiplier="1.1"
-                        android:textColor="?attr/veraTextSoft"
+                        android:textColor="?attr/veraOnHeroSoft"
                         android:textSize="20sp" />
 
                     <LinearLayout

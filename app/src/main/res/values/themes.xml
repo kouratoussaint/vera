@@ -2,6 +2,8 @@
 <resources>
     <!-- Thème de base = Aurore, le thème par défaut (ADR 0008). -->
     <style name="Theme.Vera" parent="android:Theme.Material.NoActionBar">
+        <item name="veraOnHero">?attr/veraText</item>
+        <item name="veraOnHeroSoft">?attr/veraTextSoft</item>
         <item name="android:colorPrimary">@color/aurore_accent</item>
         <item name="android:colorAccent">@color/aurore_accent</item>
         <item name="android:windowBackground">@drawable/bg_window_aurore</item>
@@ -452,6 +454,9 @@
 
     <!-- Harmattan de jour (F28) -->
     <style name="Theme.Vera.Harmattan.Jour">
+        <!-- Le paysage du bloc d'accueil reste sombre de jour : son texte reste clair (v0.21) -->
+        <item name="veraOnHero">@color/harmattan_text</item>
+        <item name="veraOnHeroSoft">@color/harmattan_text_soft</item>
         <item name="android:colorPrimary">@color/harmattan_day_accent</item>
         <item name="android:colorAccent">@color/harmattan_day_accent</item>
         <item name="android:windowBackground">@color/harmattan_day_background</item>

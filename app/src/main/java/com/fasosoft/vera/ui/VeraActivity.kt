@@ -33,7 +33,7 @@ abstract class VeraActivity : ComponentActivity() {
     /** Maquettes à l'échelle de l'écran (1 px = 1 dp sur 1280 × 800), fenêtres de saisie comprises. */
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
-        MockupScale.override(newBase)?.let(::applyOverrideConfiguration)
+        MockupScale.override(newBase, VeraPreferences(newBase).textSize.scale)?.let(::applyOverrideConfiguration)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

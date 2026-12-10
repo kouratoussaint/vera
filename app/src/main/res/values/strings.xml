@@ -132,13 +132,19 @@
     <string name="settings_profiles">Profils · touche une carte pour l\'activer</string>
     <string name="settings_trigger">Déclenchement de l\'alerte</string>
     <string name="settings_active">ACTIF</string>
-    <string name="settings_tolerance">Tolérance</string>
+    <string name="settings_tolerance">Alerte par rapport à la limite</string>
     <string name="settings_delay">Délai avant alerte</string>
     <string name="settings_reminder">Rappel</string>
-    <string name="value_tolerance">+%1$d km/h</string>
+    <string name="value_tolerance">%1$s km/h</string>
     <string name="value_seconds">%1$d s</string>
     <string name="stepper_minus" translatable="false">−</string>
     <string name="stepper_plus" translatable="false">+</string>
+    <string name="step_minus_5" translatable="false">−5</string>
+    <string name="step_minus_1" translatable="false">−1</string>
+    <string name="step_plus_1" translatable="false">+1</string>
+    <string name="step_plus_5" translatable="false">+5</string>
+    <string name="cd_minus_5">Diminuer de 5 : %1$s</string>
+    <string name="cd_plus_5">Augmenter de 5 : %1$s</string>
     <string name="cd_minus">Diminuer : %1$s</string>
     <string name="cd_plus">Augmenter : %1$s</string>
     <string name="cd_activate_profile">Activer le profil %1$s</string>
@@ -743,6 +749,11 @@
     <string name="launcher_change">Changer</string>
     <string name="settings_open">Ouvrir</string>
     <string name="driving_speed_label">Ta vitesse</string>
+    <string name="text_size_title">Taille du texte</string>
+    <string name="launcher_settings_cd">Réglages de Vera</string>
+    <string name="text_size_normal">Normale</string>
+    <string name="text_size_large">Grande</string>
+    <string name="text_size_extra_large">Très grande</string>
     <string name="listening_heard_label">Ce que j\'entends</string>
     <string name="trips_title">Carnet de trajets</string>
     <string name="trips_private">Aucune position gardée</string>
