@@ -280,6 +280,220 @@
     {
       "intention": "END",
       "phrases": ["c'est terminé", "terminé", "c'est fini", "fin de la conversation", "on a terminé", "au revoir", "à plus tard", "merci c'est tout", "c'est tout", "ce sera tout", "bonne route"]
+    },
+    {
+      "intention": "DEADLINE",
+      "argument": "assurance",
+      "phrases": ["quand expire mon assurance", "quand expire l'assurance", "mon assurance expire quand", "jusqu'à quand mon assurance", "date de l'assurance", "fin de l'assurance", "mon assurance", "l'assurance", "assurance"]
+    },
+    {
+      "intention": "DEADLINE",
+      "argument": "visite-technique",
+      "phrases": ["quand est la visite technique", "quand est ma visite technique", "quand expire la visite technique", "prochaine visite technique", "date de la visite technique", "ma visite technique", "la visite technique", "visite technique", "contrôle technique", "quand est ma visite"]
+    },
+    {
+      "intention": "DEADLINE",
+      "phrases": ["mes papiers", "quand expirent mes papiers", "mes échéances administratives", "mes dates limites"]
+    },
+    {
+      "intention": "TASK",
+      "argument": "vidange",
+      "phrases": ["quand est la prochaine vidange", "prochaine vidange", "quand faire la vidange", "la vidange c'est quand", "quand changer l'huile"]
+    },
+    {
+      "intention": "TASK",
+      "argument": "filtre-air",
+      "phrases": ["quand changer le filtre à air", "prochain filtre à air", "le filtre à air c'est quand"]
+    },
+    {
+      "intention": "TASK",
+      "argument": "plaquettes",
+      "phrases": ["quand changer les plaquettes", "prochaines plaquettes", "les plaquettes c'est quand", "quand changer les freins"]
+    },
+    {
+      "intention": "TASK",
+      "argument": "pneus",
+      "phrases": ["quand changer les pneus", "prochains pneus", "les pneus c'est quand"]
+    },
+    {
+      "intention": "TASK",
+      "argument": "courroie",
+      "phrases": ["quand changer la courroie", "prochaine courroie", "la courroie c'est quand"]
+    },
+    {
+      "intention": "TASK",
+      "argument": "refroidissement",
+      "phrases": ["quand changer le liquide de refroidissement", "prochain liquide de refroidissement"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "suivi",
+      "phrases": ["ouvre le suivi", "montre le suivi", "ouvre les entretiens", "écran suivi"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "carburant",
+      "phrases": ["ouvre le carburant", "ouvre les pleins", "écran carburant", "montre les pleins"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "trajets",
+      "phrases": ["ouvre le carnet de trajets", "ouvre le carnet", "ouvre mes trajets", "montre mes trajets", "montre le carnet"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "moteur",
+      "phrases": ["ouvre le moteur", "montre le moteur", "ouvre le diagnostic", "diagnostic en direct"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "obd",
+      "phrases": ["ouvre l'obd", "réglages obd", "ouvre le boîtier obd"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "sante",
+      "phrases": ["ouvre la santé", "ouvre la santé de la voiture", "montre la santé de la voiture", "écran santé"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "fiche",
+      "phrases": ["ouvre la fiche", "ouvre la fiche du véhicule", "montre la fiche du véhicule", "fiche du véhicule"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "vitesse",
+      "phrases": ["ouvre la vitesse", "réglages de vitesse", "ouvre les limites", "réglages de l'alerte"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "reglages",
+      "phrases": ["ouvre les réglages", "réglages de vera", "paramètres de vera", "ouvre les paramètres de vera"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "apparence",
+      "phrases": ["ouvre l'apparence", "réglages du thème", "choisir le thème"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "son",
+      "phrases": ["ouvre le son", "réglages du son", "réglages de la voix"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "garage",
+      "phrases": ["ouvre le garage", "mes véhicules", "véhicules et conducteurs"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "rapport",
+      "phrases": ["ouvre le rapport", "rapport pour le garagiste", "rapport garagiste"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "sauvegarde",
+      "phrases": ["ouvre la sauvegarde", "écran sauvegarde"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "journal",
+      "phrases": ["ouvre le journal", "journal de diagnostic"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "mise-a-jour",
+      "phrases": ["ouvre la mise à jour", "écran mise à jour"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "compatibilite",
+      "phrases": ["ouvre la compatibilité", "assistant de compatibilité"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "jour",
+      "phrases": ["mode jour", "passe en mode jour", "thème clair", "mets le mode jour"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "nuit",
+      "phrases": ["mode nuit", "passe en mode nuit", "thème sombre", "mets le mode nuit"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "auto",
+      "phrases": ["jour et nuit automatique", "mode jour automatique", "jour nuit automatique"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "lent",
+      "phrases": ["parle plus lentement", "parle moins vite", "plus lentement", "moins vite"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "rapide",
+      "phrases": ["parle plus vite", "parle plus rapidement", "plus vite"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "sons-off",
+      "phrases": ["coupe les sons", "sans les sons", "arrête les sons", "enlève les sons"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "sons-on",
+      "phrases": ["remets les sons", "active les sons", "mets les sons"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "sons-discrets",
+      "phrases": ["sons discrets", "baisse les sons"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "texte-plus",
+      "phrases": ["texte plus grand", "agrandis le texte", "écris plus gros", "plus gros"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "texte-moins",
+      "phrases": ["texte plus petit", "réduis le texte", "écris plus petit"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "conduite-on",
+      "phrases": ["active le mode conduite", "mets le mode conduite", "mode conduite"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "conduite-off",
+      "phrases": ["désactive le mode conduite", "enlève le mode conduite", "sans mode conduite"]
+    },
+    {
+      "intention": "REVIEW",
+      "argument": "autonomie",
+      "phrases": ["mon autonomie", "quelle est mon autonomie", "combien d'autonomie", "il me reste combien de kilomètres", "autonomie", "niveau de carburant", "niveau d'essence", "combien d'essence", "combien de carburant il reste"]
+    },
+    {
+      "intention": "REVIEW",
+      "argument": "dernier-trajet",
+      "phrases": ["mon dernier trajet", "dernier trajet", "le dernier trajet"]
+    },
+    {
+      "intention": "REVIEW",
+      "argument": "aujourdhui",
+      "phrases": ["mes trajets d'aujourd'hui", "trajets d'aujourd'hui", "trajets du jour", "combien j'ai roulé aujourd'hui"]
+    },
+    {
+      "intention": "REVIEW",
+      "argument": "echeances-mois",
+      "phrases": ["mes échéances du mois", "échéances du mois", "qu'est-ce qui arrive ce mois", "à faire ce mois"]
+    },
+    {
+      "intention": "HELP",
+      "argument": "ici",
+      "phrases": ["qu'est-ce que je peux dire ici", "que puis-je dire ici", "que puis-je dire", "qu'est-ce que je peux dire", "exemples de commandes", "aide ici", "aide sur cet écran"]
     }
   ]
 }
