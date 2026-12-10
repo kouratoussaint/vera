@@ -4,6 +4,15 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.28.0] — La voix pour enregistrer
+
+### Ajouté
+
+- Noter une échéance à la voix (F51) : « mon assurance expire le trente et un mars », « la visite technique est valable jusqu'au quinze juin deux mille vingt-sept » (sans année : la prochaine date à venir).
+- Noter un plein à la voix : « j'ai fait le plein de quarante litres pour trente mille francs », au kilométrage estimé.
+- Entretien fait avec son kilométrage : « vidange faite à cent quarante-huit mille ».
+- Grammaire de la reconnaissance : mois, « premier », litres et francs.
+
 ## [0.27.0] — La voix pour consulter et ouvrir
 
 ### Ajouté

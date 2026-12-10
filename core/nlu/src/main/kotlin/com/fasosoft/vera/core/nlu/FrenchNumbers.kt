@@ -47,6 +47,12 @@ object FrenchNumbers {
         return if (seen) total + current else null
     }
 
+    /** Vrai pour un mot qui fait partie d'un nombre dit (« trente », « et », « mille », « 148 »). */
+    fun isNumberWord(word: String): Boolean =
+        word in units || word in JOINERS || word.isNotEmpty() && word.all(Char::isDigit)
+
+    private val JOINERS = setOf("et", "cent", "cents", "mille")
+
     private const val HUNDRED = 100L
     private const val THOUSAND = 1_000L
     private const val VINGT = 20L

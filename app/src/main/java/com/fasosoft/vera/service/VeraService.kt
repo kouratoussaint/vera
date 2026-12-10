@@ -348,9 +348,11 @@ class VeraService : Service() {
                 ConversationState.replied(it)
                 voice.speak(it)
             }
-            // v0.27 : écrans et réglages de Vera à la voix, puis la confirmation
-            is AssistantReply.Action.OpenScreen, is AssistantReply.Action.ChangeSetting, AssistantReply.Action.None -> {
-                VoiceScreens.perform(this, action)
+            // v0.27, v0.28 : écrans, réglages, échéances et pleins à la voix, puis la confirmation
+            is AssistantReply.Action.OpenScreen, is AssistantReply.Action.ChangeSetting,
+            is AssistantReply.Action.SetDeadline, is AssistantReply.Action.AddFuel, AssistantReply.Action.None,
+            -> {
+                applyVoiceAction(this, action)
                 reply.text?.let(voice::speak)
             }
         }

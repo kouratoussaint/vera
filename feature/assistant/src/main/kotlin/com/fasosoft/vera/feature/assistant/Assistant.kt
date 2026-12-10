@@ -101,6 +101,12 @@ data class AssistantReply(val text: String?, val action: Action = Action.None, v
 
         /** Changer un réglage de Vera (v0.27) : [setting] « jour », « nuit », « lent », « sons-off »… */
         data class ChangeSetting(val setting: String) : Action
+
+        /** Noter la date d'une échéance dictée (v0.28). */
+        data class SetDeadline(val deadlineId: String, val date: LocalDate) : Action
+
+        /** Noter un plein dicté (v0.28), au kilométrage estimé [km]. */
+        data class AddFuel(val liters: Double, val amount: Int?, val km: Int) : Action
     }
 }
 
@@ -146,7 +152,9 @@ class Assistant(
         Intent.OBD, Intent.SMALL_TALK, Intent.THEME, Intent.GREETING, Intent.THANKS -> companion(command, context)
         Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
         Intent.REPEAT, Intent.STOP, Intent.END -> control(command, context, phrases)
-        Intent.HELP, Intent.DEADLINE, Intent.TASK, Intent.SCREEN, Intent.SETTING, Intent.REVIEW ->
+        Intent.HELP, Intent.DEADLINE, Intent.TASK, Intent.SCREEN, Intent.SETTING, Intent.REVIEW,
+        Intent.DEADLINE_SET, Intent.FUEL_ADD,
+        ->
             features.reply(command, context) ?: say(phrases.aide)
         Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW -> launcherReply(command)
         Intent.TRIPS -> say(tripsText(command, context, phrases))
@@ -170,7 +178,7 @@ class Assistant(
         Intent.FOLLOW_UP -> say(followUp.summary(context.followUp, context.now.toLocalDate()))
         Intent.ODOMETER, Intent.ODOMETER_SET -> odometer(command, context)
         Intent.FUEL -> say(fuelText(command.argument, context))
-        else -> maintenanceDone(command.argument, context)
+        else -> maintenanceDone(command.argument, command.heard, context)
     }
 
     /**
@@ -237,9 +245,11 @@ class Assistant(
         }
     }
 
-    private fun maintenanceDone(taskId: String?, context: AssistantContext): AssistantReply {
+    private fun maintenanceDone(taskId: String?, heard: String, context: AssistantContext): AssistantReply {
         val task = taskId?.let(context.followUp::task) ?: return say(phrases.inconnu)
-        val km = context.followUp.odometer.estimateKm
+        // v0.28 : « vidange faite à cent quarante-huit mille » ; sinon le compteur estimé
+        val km = FrenchNumbers.parse(heard)?.takeIf { it in MIN_DICTATED_KM..MAX_ODOMETER_KM }?.toInt()
+            ?: context.followUp.odometer.estimateKm
         val date = context.now.toLocalDate()
         return AssistantReply(followUp.done(task, km), AssistantReply.Action.RecordMaintenance(task.id, km, date))
     }
@@ -264,6 +274,7 @@ class Assistant(
         )
 
         private const val MAX_ODOMETER_KM = 2_000_000L
+        private const val MIN_DICTATED_KM = 1_000L
 
         /** Assemble l'assistant français avec toutes ses phrases. */
         fun french() = Assistant(

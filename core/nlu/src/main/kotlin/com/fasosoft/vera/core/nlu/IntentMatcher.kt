@@ -57,6 +57,12 @@ enum class Intent {
 
     /** v0.27 : bilans (autonomie, dernier trajet, trajets du jour, échéances du mois). */
     REVIEW,
+
+    /** v0.28 : noter la date d'une échéance (« mon assurance expire le 31 mars ») ; argument = son identifiant. */
+    DEADLINE_SET,
+
+    /** v0.28 : noter un plein (« j'ai fait le plein de 40 litres pour 30 000 francs »). */
+    FUEL_ADD,
     UNKNOWN,
 }
 
@@ -91,7 +97,7 @@ class IntentMatcher(private val catalog: IntentCatalog) {
     fun grammar(): List<String> = (
         catalog.intentions.flatMap { it.phrases } + catalog.motDeReveil +
             catalog.intentions.flatMap { def -> def.phrases.flatMap { it.split(' ') } } +
-            FrenchNumbers.vocabulary
+            FrenchNumbers.vocabulary + SpokenValues.vocabulary
         )
         .map { it.lowercase(Locale.FRENCH) }
         .distinct()

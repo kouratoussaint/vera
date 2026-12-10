@@ -60,13 +60,19 @@
   "moisRien": "Rien à prévoir dans les 30 prochains jours.",
   "aideIci": {
     "accueil": "Ici, tu peux dire par exemple : quelle heure est-il, mode route, ouvre le suivi, mon autonomie, mets la musique, ou c'est terminé.",
-    "suivi": "Sur le suivi, tu peux dire : quand expire mon assurance, quand est la prochaine vidange, vidange faite, le compteur affiche cent cinquante mille, ou mes échéances du mois.",
-    "carburant": "Sur le carburant, tu peux dire : ma consommation, mon dernier plein, combien j'ai dépensé ce mois, ou mon autonomie.",
+    "suivi": "Sur le suivi, tu peux dire : quand expire mon assurance, mon assurance expire le trente et un mars, quand est la prochaine vidange, vidange faite, le compteur affiche cent cinquante mille, ou mes échéances du mois.",
+    "carburant": "Sur le carburant, tu peux dire : j'ai fait le plein de quarante litres pour trente mille francs, ma consommation, mon dernier plein, combien j'ai dépensé ce mois, ou mon autonomie.",
     "trajets": "Sur le carnet de trajets, tu peux dire : mon dernier trajet, mes trajets d'aujourd'hui, bilan de la semaine, ou bilan du mois.",
     "moteur": "Sur le moteur, tu peux dire : codes défaut, température du moteur, batterie, ou santé de la voiture.",
     "vitesse": "Sur la vitesse, tu peux dire : mode ville, mode route, mode autoroute, ou quelle est ma vitesse.",
     "reglages": "Dans les réglages, tu peux dire : mode jour, mode nuit, parle plus lentement, coupe les sons, texte plus grand, ou thème carbone.",
     "sante": "Sur la santé, tu peux dire : santé de la voiture, quand expire mon assurance, ou codes défaut."
   },
-  "aideGenerale": "Tu peux me demander l'heure, ta vitesse, ton autonomie, quand expire ton assurance, la prochaine vidange, ton dernier trajet, ouvrir un écran comme le suivi ou le carnet de trajets, ou régler le mode jour, le mode nuit et la vitesse de ma voix."
+  "aideGenerale": "Tu peux me demander l'heure, ta vitesse, ton autonomie, quand expire ton assurance, la prochaine vidange, ton dernier trajet, ouvrir un écran comme le suivi ou le carnet de trajets, ou régler le mode jour, le mode nuit et la vitesse de ma voix.",
+  "echeanceNotee": "C'est noté : {quoi} expire le {date}.",
+  "echeanceDateIncomprise": "Je n'ai pas compris la date. Dis par exemple : mon assurance expire le trente et un mars.",
+  "pleinNote": "C'est noté : un plein de {litres} litres{montant}, à {km} kilomètres.",
+  "pleinMontant": " pour {montant} francs",
+  "pleinLitresIncompris": "Combien de litres ? Dis par exemple : j'ai fait le plein de quarante litres pour trente mille francs.",
+  "pleinSansCompteur": "Je ne connais pas encore ton kilométrage. Dis d'abord, par exemple : le compteur affiche cent quarante-huit mille."
 }
