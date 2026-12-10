@@ -36,7 +36,7 @@ object SyuToolkit {
     /** Mises à jour suivies, par module (codes du firmware). */
     private val WATCHED = mapOf(
         MAIN to intArrayOf(Syu.U_APP_ID),
-        RADIO to intArrayOf(Syu.U_RADIO_FREQ),
+        RADIO to intArrayOf(Syu.U_RADIO_FREQ, Syu.U_RADIO_PS),
         SOUND to intArrayOf(Syu.U_SOUND_VOL, Syu.U_SOUND_MUTE),
     )
 
@@ -58,6 +58,8 @@ object SyuToolkit {
     fun connect(context: Context) {
         if (bound) return
         PhoneBook.watch() // v0.34 : répertoire du téléphone, en mémoire
+        CallAnnouncer.watch(context) // v0.37 : appels entrants annoncés
+        UnitMedia.watch() // v0.37 : radio et musique du téléphone dans le bloc musique
 
         bound = try {
             context.applicationContext.bindService(
@@ -121,7 +123,10 @@ object SyuToolkit {
         val found = MODULES.filter { modules[it] != null }
         DiagnosticLog.info(Area.APP, "Autoradio : service $PACKAGE relié, modules $found")
         WATCHED.forEach { (module, codes) -> codes.forEach { register(module, it) } }
-        listOf(Syu.U_PHONE_STATE, Syu.U_BOOK, Syu.U_PHONE_NAME).forEach { register(BT, it) }
+        listOf(
+            Syu.U_PHONE_STATE, Syu.U_BOOK, Syu.U_PHONE_NAME, Syu.U_PHONE_NUMBER,
+            Syu.U_BT_TITLE, Syu.U_BT_ARTIST, Syu.U_BT_TOTAL, Syu.U_BT_STATE, Syu.U_BT_TIME,
+        ).forEach { register(BT, it) }
     }
 
     /** IRemoteToolkit.getRemoteModule(code). */
@@ -208,6 +213,7 @@ object Syu {
     const val C_RADIO_SEARCH = 22
     const val RADIO_SEARCH_AUTO = 2
     const val U_RADIO_FREQ = 1
+    const val U_RADIO_PS = 26
 
     // Son : volume (0 à 40) ; -5 bascule la sourdine, comme la touche du firmware
     const val C_SOUND_VOL = 0
@@ -216,7 +222,19 @@ object Syu {
     const val U_SOUND_MUTE = 3
 
     // Bluetooth : musique et téléphone
+    const val C_BT_PREVIOUS = 0
+    const val C_BT_NEXT = 1
+    const val C_BT_PLAY_PAUSE = 2
+    const val C_BT_PAUSE = 3
     const val C_BT_PLAY = 27
+    const val U_BT_TITLE = 0
+    const val U_BT_ARTIST = 1
+    const val U_BT_TOTAL = 2
+    const val U_BT_STATE = 13
+    const val U_BT_TIME = 28
+    const val U_PHONE_NUMBER = 8
+    const val PHONE_DIALING = 3
+    const val PHONE_RING = 4
     const val C_DIAL = 7
     const val C_REDIAL = 8
     const val C_PICKUP = 9
@@ -226,4 +244,14 @@ object Syu {
     const val U_PHONE_NAME = 7
     const val U_PHONE_STATE = 9
     const val U_BOOK = 22
+
+    /**
+     * Texte d'une mise à jour ; certains services, prévus pour deux téléphones, mettent d'abord
+     * l'indice du téléphone (« 0 » ou « 1 »).
+     */
+    fun text(strings: Array<String?>?): String? {
+        val values = strings.orEmpty()
+        val indexed = values.size >= 2 && values[0]?.trim() in setOf("0", "1")
+        return values.getOrNull(if (indexed) 1 else 0)?.trim()?.takeIf { it.isNotEmpty() }
+    }
 }

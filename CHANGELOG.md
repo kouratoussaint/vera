@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.37.0] — Appels annoncés, radio et musique du téléphone
+
+### Ajouté
+
+- Appels entrants annoncés (F60) : « Moussa t'appelle. Dis : Vera, décroche, ou : Vera, refuse l'appel. » Le nom vient du répertoire du téléphone (en mémoire), sinon Vera dit le numéro par paires. Ni nom ni numéro au journal.
+- Bloc musique : la radio (nom de la station ou fréquence, « 96,4 FM ») et la musique du téléphone en Bluetooth (titre, artiste, avancement), d'après le service de l'autoradio FYT ; suivant et précédent changent de station ou de morceau.
+
 ## [0.36.0] — Conversation de tous les jours
 
 ### Ajouté

@@ -54,4 +54,10 @@ class SyuMusicTest {
         assertFalse(track.playingAt(now = 60_000L, active = false))
         assertTrue(track.playingAt(now = 60_000L, active = true))
     }
+
+    @Test
+    fun `steady state from the unit service keeps its value`() {
+        val track = PlayerTrack("com.syu.bt", "Yafa", "Floby", true, 0, 0, at = 1_000L, steady = true)
+        assertTrue(track.playingAt(now = 600_000L, active = false))
+    }
 }
