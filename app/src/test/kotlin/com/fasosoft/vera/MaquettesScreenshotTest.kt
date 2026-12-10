@@ -51,7 +51,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Captures des six écrans des maquettes du Labo, à 1280 × 800 (1 px = 1 dp), dans les trois
- * thèmes de nuit, avec les valeurs d'exemple des maquettes. Images dans
+ * thèmes, de nuit et de jour, avec les valeurs d'exemple des maquettes. Images dans
  * `app/build/outputs/roborazzi/`, à comparer aux maquettes.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -180,11 +180,11 @@ class MaquettesScreenshotTest {
         root
     }
 
-    /** Rend l'écran dans chaque thème de nuit et enregistre sa capture. */
+    /** Rend l'écran dans chaque thème, de nuit puis de jour (v0.18), et enregistre ses captures. */
     private fun each(name: String, build: (Context, ComponentActivity) -> View) {
-        VeraTheme.entries.forEach { theme ->
+        VeraTheme.entries.flatMap { listOf(it to false, it to true) }.forEach { (theme, day) ->
             val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
-            val context = ContextThemeWrapper(activity, theme.style)
+            val context = ContextThemeWrapper(activity, if (day) theme.dayStyle else theme.style)
             val frame = FrameLayout(context).apply { background = windowBackground(context) }
             frame.addView(build(context, activity))
             activity.setContentView(frame)
@@ -193,7 +193,8 @@ class MaquettesScreenshotTest {
                 View.MeasureSpec.makeMeasureSpec(HEIGHT, View.MeasureSpec.EXACTLY),
             )
             frame.layout(0, 0, WIDTH, HEIGHT)
-            frame.captureRoboImage("${name}_${theme.name.lowercase()}.png")
+            val suffix = if (day) "_jour" else ""
+            frame.captureRoboImage("${name}_${theme.name.lowercase()}$suffix.png")
         }
     }
 

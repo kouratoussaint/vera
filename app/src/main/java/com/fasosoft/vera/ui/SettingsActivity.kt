@@ -2,6 +2,7 @@ package com.fasosoft.vera.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.LinearLayout
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.R
@@ -26,7 +27,8 @@ import java.time.format.DateTimeFormatter
 private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
 /** Une carte de l'écran Réglages : titre, état actuel et action au toucher. */
-private class SettingsEntry(val title: Int, val value: String, val onClick: () -> Unit)
+/** Une ligne : un écran à ouvrir, ou un réglage oui / non quand [toggle] n'est pas nul. */
+private class SettingsEntry(val title: Int, val value: String, val toggle: Boolean? = null, val onClick: () -> Unit)
 
 /** Réglages, toujours accessibles depuis la barre latérale : véhicules, apparence, son, journal… */
 class SettingsActivity : VeraActivity() {
@@ -80,14 +82,11 @@ class SettingsActivity : VeraActivity() {
                 getString(R.string.settings_hub_report_value),
                 GarageReportActivity::class.java,
             ),
-            SettingsEntry(R.string.settings_hub_driving, getString(driving)) {
+            SettingsEntry(R.string.settings_hub_driving, getString(driving), toggle = preferences.drivingMode) {
                 preferences.drivingMode = !preferences.drivingMode
                 render()
             },
-            SettingsEntry(
-                R.string.settings_hub_clock,
-                getString(clock),
-            ) {
+            SettingsEntry(R.string.settings_hub_clock, getString(clock), toggle = preferences.screenSaver) {
                 preferences.screenSaver = !preferences.screenSaver
                 render()
             },
@@ -148,7 +147,16 @@ class SettingsActivity : VeraActivity() {
             val row = ItemSettingsEntryBinding.inflate(layoutInflater, column, false)
             row.title.setText(entry.title)
             row.value.text = entry.value
+            row.root.contentDescription = "${getString(entry.title)}, ${entry.value}"
             row.root.setOnClickListener { entry.onClick() }
+            // Un réglage oui / non montre un interrupteur ; un écran, « Ouvrir »
+            row.open.visibility = if (entry.toggle == null) View.VISIBLE else View.GONE
+            row.toggle.visibility = if (entry.toggle == null) View.GONE else View.VISIBLE
+            entry.toggle?.let { on ->
+                row.toggle.isChecked = on
+                row.toggle.onChange = { entry.onClick() }
+            }
+            Motion.pressable(row.root)
             column.addView(row.root)
         }
     }

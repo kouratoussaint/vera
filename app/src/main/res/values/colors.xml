@@ -72,8 +72,8 @@
     <color name="aurore_day_text">#0B1220</color>
     <color name="aurore_day_text_secondary">#4A5675</color>
     <color name="aurore_day_positive">#047857</color>
-    <color name="aurore_day_warning">#B45309</color>
-    <color name="aurore_day_danger">#DC2626</color>
+    <color name="aurore_day_warning">#B05108</color>
+    <color name="aurore_day_danger">#D32424</color>
     <color name="aurore_day_danger_soft">#14DC2626</color>
     <color name="carbone_day_background">#F4F4F2</color>
     <color name="carbone_day_surface">#FFFFFF</color>
@@ -86,9 +86,9 @@
     <color name="carbone_day_on_accent">#FFFFFF</color>
     <color name="carbone_day_text">#0A0A0A</color>
     <color name="carbone_day_text_secondary">#52525B</color>
-    <color name="carbone_day_positive">#15803D</color>
-    <color name="carbone_day_warning">#A16207</color>
-    <color name="carbone_day_danger">#DC2626</color>
+    <color name="carbone_day_positive">#147D3B</color>
+    <color name="carbone_day_warning">#9D6006</color>
+    <color name="carbone_day_danger">#D32424</color>
     <color name="carbone_day_danger_soft">#14DC2626</color>
     <color name="harmattan_day_background">#F6EDDF</color>
     <color name="harmattan_day_surface">#FFF9F0</color>
@@ -101,9 +101,9 @@
     <color name="harmattan_day_on_accent">#FFFFFF</color>
     <color name="harmattan_day_text">#2A1C12</color>
     <color name="harmattan_day_text_secondary">#6B5440</color>
-    <color name="harmattan_day_positive">#2F7D4A</color>
-    <color name="harmattan_day_warning">#A86F12</color>
-    <color name="harmattan_day_danger">#C8322A</color>
+    <color name="harmattan_day_positive">#2D7847</color>
+    <color name="harmattan_day_warning">#905F0F</color>
+    <color name="harmattan_day_danger">#C43129</color>
     <color name="harmattan_day_danger_soft">#14C8322A</color>
 
     <!-- Maquettes du Labo : couleurs complémentaires de chaque thème, de nuit et de jour -->
@@ -176,7 +176,7 @@
     <color name="aurore_day_accent2">#6D28D9</color>
     <color name="aurore_day_accent2_soft">#266D28D9</color>
     <color name="aurore_day_text_soft">#2E3A55</color>
-    <color name="aurore_day_text_muted">#6B7695</color>
+    <color name="aurore_day_text_muted">#626C89</color>
     <color name="aurore_day_positive_strong">#059669</color>
     <color name="aurore_day_positive_soft">#1F047857</color>
     <color name="aurore_day_warning_soft">#1FB45309</color>
@@ -196,7 +196,7 @@
     <color name="carbone_day_accent2">#0A0A0A</color>
     <color name="carbone_day_accent2_soft">#140A0A0A</color>
     <color name="carbone_day_text_soft">#3F3F46</color>
-    <color name="carbone_day_text_muted">#71717A</color>
+    <color name="carbone_day_text_muted">#6C6C75</color>
     <color name="carbone_day_positive_strong">#16A34A</color>
     <color name="carbone_day_positive_soft">#1F15803D</color>
     <color name="carbone_day_warning_soft">#1FA16207</color>
@@ -216,7 +216,7 @@
     <color name="harmattan_day_accent2">#A86F12</color>
     <color name="harmattan_day_accent2_soft">#26A86F12</color>
     <color name="harmattan_day_text_soft">#4A3626</color>
-    <color name="harmattan_day_text_muted">#8F7A5E</color>
+    <color name="harmattan_day_text_muted">#7A6850</color>
     <color name="harmattan_day_positive_strong">#2F7D4A</color>
     <color name="harmattan_day_positive_soft">#1F2F7D4A</color>
     <color name="harmattan_day_warning_soft">#26A86F12</color>

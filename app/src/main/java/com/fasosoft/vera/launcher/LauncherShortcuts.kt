@@ -68,9 +68,16 @@ private fun HomeViews.fill(item: View, button: ShortcutButton) {
         if (button.appIcon != null) {
             setImageDrawable(button.appIcon)
             imageTintList = null
+            // v0.18 : l'icône d'une appli inconnue tient dans une pastille neutre, comme les icônes au trait
+            val size = layoutParams?.width?.takeIf { it > 0 } ?: context.dp(PASTILLE_FALLBACK).toInt()
+            background = context.panel(context.themeColor(R.attr.veraChip), size / 2f)
+            val inset = (size * PASTILLE_INSET).toInt()
+            setPadding(inset, inset, inset, inset)
         } else {
             setImageResource(button.icon)
             imageTintList = ColorStateList.valueOf(context.themeColor(icons[button.group]))
+            background = null
+            setPadding(0, 0, 0, 0)
         }
         alpha = if (button.missing) MISSING_ALPHA else 1f
     }
@@ -80,3 +87,6 @@ private fun HomeViews.fill(item: View, button: ShortcutButton) {
 }
 
 private const val MISSING_ALPHA = 0.45f
+
+private const val PASTILLE_INSET = 0.16f
+private const val PASTILLE_FALLBACK = 40f
