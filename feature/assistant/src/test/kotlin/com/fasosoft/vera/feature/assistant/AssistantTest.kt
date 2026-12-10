@@ -6,6 +6,7 @@ import com.fasosoft.vera.feature.followup.FollowUpCatalog
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.Garage
 import com.fasosoft.vera.feature.followup.Odometer
+import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.addDriver
 import com.fasosoft.vera.feature.followup.selectDriver
 import com.fasosoft.vera.feature.obd.EngineReadings
@@ -14,6 +15,7 @@ import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -36,6 +38,28 @@ class AssistantTest {
         assertEquals("Il est 19 heures 30.", reply("Vera, quelle heure est-il ?").text)
         assertEquals("Nous sommes mercredi 9 décembre.", reply("on est quel jour").text)
         assertEquals("Demain, nous serons jeudi 10 décembre.", reply("et demain ?").text)
+    }
+
+    @Test
+    fun `carnet de trajets`() {
+        val trips = listOf(
+            TripEntry(1, LocalDate.of(2026, 12, 7), LocalTime.of(8, 5), 25, 12.4, null, null),
+            TripEntry(2, LocalDate.of(2026, 12, 9), LocalTime.of(7, 30), 170, 141.0, 9.5, 7_000),
+            TripEntry(3, LocalDate.of(2026, 11, 20), LocalTime.of(7, 30), 60, 40.0, null, null),
+        )
+        val withTrips = context.copy(trips = trips)
+        assertEquals(
+            "Cette semaine : 2 trajets, 153 kilomètres et 3 heures 15 de route, pour environ 9,5 litres.",
+            assistant.respond("mes trajets", withTrips).text,
+        )
+        assertEquals("Aucun trajet noté cette semaine.", assistant.respond("bilan de la semaine", context).text)
+        assertEquals(
+            "Ce mois-ci : 2 trajets, 153 kilomètres et 3 heures 15 de route, pour environ 9,5 litres.",
+            assistant.respond("bilan du mois", withTrips).text,
+        )
+        assertEquals("45 minutes", hoursAndMinutes(45))
+        assertEquals("1 heure", hoursAndMinutes(60))
+        assertEquals("2 heures 5", hoursAndMinutes(125))
     }
 
     @Test

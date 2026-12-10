@@ -12,6 +12,8 @@ import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpSpeech
 import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.followup.Garage
+import com.fasosoft.vera.feature.followup.TripEntry
+import com.fasosoft.vera.feature.followup.TripLog
 import com.fasosoft.vera.feature.followup.nextDriver
 import com.fasosoft.vera.feature.followup.odometerSet
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
@@ -22,6 +24,7 @@ import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import java.time.LocalDate
 import java.time.LocalDateTime
+import kotlin.math.roundToInt
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -38,6 +41,8 @@ data class AssistantContext(
     val garage: Garage = Garage.initial("", firstName),
     /** Éco-conduite du trajet en cours (F23), `null` hors trajet. */
     val eco: EcoSummary? = null,
+    /** Carnet de trajets du véhicule actif (v0.19). */
+    val trips: List<TripEntry> = emptyList(),
 )
 
 /** Phrases du suivi de la voiture, du carburant, du moteur, des petites conversations et de la v1.2. */
@@ -129,6 +134,7 @@ class Assistant(
         Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
         Intent.REPEAT, Intent.STOP, Intent.END, Intent.HELP -> control(command, context, phrases)
         Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW -> launcherReply(command)
+        Intent.TRIPS -> say(tripsText(command, context, phrases))
         Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
     }
 
@@ -236,6 +242,7 @@ class Assistant(
             Intent.GARAGE,
             Intent.HEALTH,
             Intent.ECO,
+            Intent.TRIPS,
         )
 
         private const val MAX_ODOMETER_KM = 2_000_000L
@@ -272,6 +279,12 @@ data class AssistantPhrases(
     val musiqueEnCours: String,
     val musiqueEnCoursTitre: String,
     val musiqueAcces: String,
+    val trajetsSemaine: String,
+    val trajetsMois: String,
+    val trajetsBilan: String,
+    val trajetsCarburant: String,
+    val trajetsAucunSemaine: String,
+    val trajetsAucunMois: String,
 ) {
     companion object {
         private const val FRENCH_RESOURCE = "/assistant/phrases_fr.json"
@@ -299,6 +312,33 @@ private fun dateText(
     val day = context.now.toLocalDate().let { if (tomorrow) it.plusDays(1) else it }
     return (if (tomorrow) phrases.demain else phrases.date).replace("{date}", greetings.dateWords(day))
 }
+
+/** « Mes trajets » : bilan de la semaine (ou du mois) du carnet. */
+private fun tripsText(command: Command, context: AssistantContext, phrases: AssistantPhrases): String {
+    val month = command.argument == "mois"
+    val today = context.now.toLocalDate()
+    val totals = if (month) TripLog.month(context.trips, today) else TripLog.week(context.trips, today)
+    if (totals.count == 0) return if (month) phrases.trajetsAucunMois else phrases.trajetsAucunSemaine
+    val count = if (totals.count == 1) "1 trajet" else "${totals.count} trajets"
+    val fuel = totals.liters?.let { phrases.trajetsCarburant.replace("{litres}", FuelSpeech.decimal(it)) }.orEmpty()
+    val bilan = phrases.trajetsBilan.replace("{n}", count)
+        .replace("{km}", totals.km.roundToInt().toString())
+        .replace("{duree}", hoursAndMinutes(totals.minutes)) + fuel
+    return (if (month) phrases.trajetsMois else phrases.trajetsSemaine).replace("{bilan}", bilan)
+}
+
+/** « 3 heures 10 », « 1 heure », « 45 minutes ». */
+internal fun hoursAndMinutes(minutes: Int): String {
+    val hours = minutes / MINUTES_PER_HOUR
+    val rest = minutes % MINUTES_PER_HOUR
+    return when {
+        hours == 0 -> "$rest minute" + if (rest > 1) "s" else ""
+        rest == 0 -> "$hours heure" + if (hours > 1) "s" else ""
+        else -> "$hours heure" + (if (hours > 1) "s " else " ") + rest
+    }
+}
+
+private const val MINUTES_PER_HOUR = 60
 
 /** Répéter, se taire, finir la conversation, aide. */
 private fun control(command: Command, context: AssistantContext, phrases: AssistantPhrases): AssistantReply =

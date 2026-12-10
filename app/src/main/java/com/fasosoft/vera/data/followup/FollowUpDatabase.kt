@@ -87,17 +87,50 @@ interface FuelDao {
     suspend fun deleteFuel(id: Long)
 }
 
-/** Base locale du suivi de la voiture (ADR 0006). Rien ne quitte l'appareil. v2 : pleins de carburant. */
+/** Un trajet du carnet (v0.19) : jour, minute de départ, durée, mètres, carburant. Aucune position. */
+@Entity(tableName = "trip")
+data class TripRow(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val day: Long,
+    val startMinute: Int,
+    val minutes: Int,
+    val meters: Int,
+    val liters: Double?,
+    val amount: Int?,
+)
+
+/** Carnet de trajets (v0.19). */
+@Dao
+interface TripDao {
+    @Query("SELECT * FROM trip ORDER BY day DESC, startMinute DESC, id DESC")
+    fun trips(): Flow<List<TripRow>>
+
+    @Insert
+    suspend fun insert(row: TripRow)
+
+    @Query("DELETE FROM trip WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("DELETE FROM trip WHERE day < :day")
+    suspend fun deleteBefore(day: Long)
+}
+
+/**
+ * Base locale du suivi de la voiture (ADR 0006). Rien ne quitte l'appareil. v2 : pleins de
+ * carburant ; v3 : carnet de trajets (nouvelle table seulement, migration automatique).
+ */
 @Database(
-    entities = [TaskRow::class, DeadlineRow::class, LogRow::class, FuelRow::class],
-    version = 2,
+    entities = [TaskRow::class, DeadlineRow::class, LogRow::class, FuelRow::class, TripRow::class],
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class FollowUpDatabase : RoomDatabase() {
     abstract fun dao(): FollowUpDao
 
     abstract fun fuelDao(): FuelDao
+
+    abstract fun tripDao(): TripDao
 
     companion object {
         /** Une base par véhicule (F19) ; le premier garde `vera-suivi.db`. */

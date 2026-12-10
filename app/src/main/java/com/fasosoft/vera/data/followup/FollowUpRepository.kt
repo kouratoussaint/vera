@@ -7,7 +7,11 @@ import com.fasosoft.vera.feature.followup.FollowUpCatalog
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.MaintenanceTask
 import com.fasosoft.vera.feature.followup.Odometer
+import com.fasosoft.vera.feature.followup.TripEntry
+import com.fasosoft.vera.feature.followup.TripLog
 import java.time.LocalDate
+import java.time.LocalTime
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,6 +39,7 @@ internal class VehicleStore(context: Context, val vehicleId: Int) {
     val database = FollowUpDatabase.open(context, vehicleId)
     val dao = database.dao()
     val fuelDao = database.fuelDao()
+    val tripDao = database.tripDao()
     val odometerStore = OdometerStore(context, vehicleId)
     val odometer = MutableStateFlow(odometerStore.load())
 
@@ -81,6 +86,11 @@ class FollowUpRepository(context: Context, private val scope: CoroutineScope, ve
             )
         }
     }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    /** Carnet de trajets du véhicule actif (v0.19), du plus récent au plus ancien. */
+    val trips: StateFlow<List<TripEntry>> = current.flatMapLatest { it.tripDao.trips() }
+        .map { rows -> rows.map { it.toEntry() } }
+        .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     /** Carnet du véhicule actif, du plus récent au plus ancien. */
     val log: StateFlow<List<LogEntry>> = current.flatMapLatest { it.dao.log(LOG_SIZE) }
@@ -142,6 +152,29 @@ class FollowUpRepository(context: Context, private val scope: CoroutineScope, ve
             fuelDao.insert(FuelRow(0, fill.date.toEpochDay(), fill.km, fill.liters, fill.amount, fill.full))
         }
         if (fill.date == LocalDate.now()) setOdometer(fill.km, fill.date)
+    }
+
+    /** Note un trajet terminé ; efface au passage ceux de plus de treize mois. */
+    fun addTrip(trip: TripEntry) {
+        val tripDao = store.tripDao
+        scope.launch {
+            tripDao.insert(
+                TripRow(
+                    day = trip.date.toEpochDay(),
+                    startMinute = trip.start.toSecondOfDay() / SECONDS_PER_MINUTE,
+                    minutes = trip.minutes,
+                    meters = (trip.km * METERS_PER_KM).roundToInt(),
+                    liters = trip.liters,
+                    amount = trip.amount,
+                ),
+            )
+            tripDao.deleteBefore(TripLog.oldest(trip.date).toEpochDay())
+        }
+    }
+
+    fun deleteTrip(id: Long) {
+        val tripDao = store.tripDao
+        scope.launch { tripDao.delete(id) }
     }
 
     fun deleteFuel(id: Long) {
@@ -221,3 +254,16 @@ private fun FollowUpCatalog.defaultRow(taskId: String): TaskRow? = entretiens.fi
 private fun FollowUpCatalog.taskName(id: String) = entretiens.firstOrNull { it.id == id }?.nom ?: id
 
 private fun FuelRow.toFill() = FuelFill(id, LocalDate.ofEpochDay(day), km, liters, amount, full)
+
+private const val SECONDS_PER_MINUTE = 60
+private const val METERS_PER_KM = 1_000.0
+
+private fun TripRow.toEntry() = TripEntry(
+    id = id,
+    date = LocalDate.ofEpochDay(day),
+    start = LocalTime.ofSecondOfDay(startMinute.toLong() * SECONDS_PER_MINUTE),
+    minutes = minutes,
+    km = meters / METERS_PER_KM,
+    liters = liters,
+    amount = amount,
+)

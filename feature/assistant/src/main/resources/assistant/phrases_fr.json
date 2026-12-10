@@ -3,7 +3,7 @@
   "date": "Nous sommes {date}.",
   "vitesse": "Tu roules à {vitesse} kilomètres heure. La limite est de {limite}.",
   "vitesseInconnue": "Je n'ai pas encore de signal GPS.",
-  "aide": "Tu peux me demander l'heure, la date, ta vitesse, ton kilométrage, ta consommation, le prochain entretien, les codes défaut ou la température du moteur, la santé de la voiture, comment tu conduis, qui conduit, me dire mode ville, mode route ou mode autoroute, change de conducteur, thème carbone, vidange faite, ouvre la radio, mets la navigation, morceau suivant, qu'est-ce qui joue, tais-toi, ou c'est terminé pour finir la conversation.",
+  "aide": "Tu peux me demander l'heure, la date, ta vitesse, ton kilométrage, ta consommation, le prochain entretien, les codes défaut ou la température du moteur, la santé de la voiture, comment tu conduis, qui conduit, me dire mode ville, mode route ou mode autoroute, change de conducteur, thème carbone, vidange faite, ouvre la radio, mets la navigation, mes trajets, morceau suivant, qu'est-ce qui joue, tais-toi, ou c'est terminé pour finir la conversation.",
   "rienARepeter": "Je n'ai encore rien dit.",
   "salutation": "{titre} !",
   "merci": "Avec plaisir.",
@@ -16,5 +16,11 @@
   "musiqueAucune": "Aucune musique n'est en cours.",
   "musiqueEnCours": "C'est « {titre} », de {artiste}, sur {source}.",
   "musiqueEnCoursTitre": "C'est « {titre} », sur {source}.",
+  "trajetsSemaine": "Cette semaine : {bilan}.",
+  "trajetsMois": "Ce mois-ci : {bilan}.",
+  "trajetsBilan": "{n}, {km} kilomètres et {duree} de route",
+  "trajetsCarburant": ", pour environ {litres} litres",
+  "trajetsAucunSemaine": "Aucun trajet noté cette semaine.",
+  "trajetsAucunMois": "Aucun trajet noté ce mois-ci.",
   "musiqueAcces": "Pour piloter la musique, accorde-moi l'accès aux notifications depuis le bloc musique de l'accueil."
 }

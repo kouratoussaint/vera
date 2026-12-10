@@ -4,6 +4,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.19.0] — Carnet de trajets
+
+### Ajouté
+
+- Carnet de trajets (F45) : chaque trajet de plus de 3 km est noté à l'arrivée, avec la date, l'heure de départ, la durée, la distance, le carburant (mesuré par l'OBD ou estimé par les pleins) et son coût. Aucune position n'est gardée ; les trajets de plus de 13 mois sont effacés. Écran **Réglages › Carnet de trajets** : bilan de la semaine et du mois, derniers trajets (appui long pour en effacer un).
+- À la voix : « mes trajets », « bilan de la semaine », « bilan du mois ».
+- Direction artistique des écrans sans maquette (ADR 0016) : styles `Vera.D.*`, appliqués d'abord au carnet.
+
+### Technique
+
+- Base du suivi en version 3 : nouvelle table `trip`, migration automatique (aucune donnée existante touchée).
+
 ## [0.18.0] — Finitions de l'interface
 
 ### Modifié

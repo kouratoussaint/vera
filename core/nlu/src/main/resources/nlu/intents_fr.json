@@ -259,6 +259,16 @@
       "phrases": ["qu'est-ce qui joue", "c'est quoi cette chanson", "quelle est cette chanson", "quel est ce morceau", "c'est quoi ce morceau", "qui chante"]
     },
     {
+      "intention": "TRIPS",
+      "argument": "semaine",
+      "phrases": ["mes trajets", "carnet de trajets", "bilan de la semaine", "mes trajets de la semaine", "combien de kilomètres cette semaine", "combien j'ai roulé cette semaine", "bilan des trajets"]
+    },
+    {
+      "intention": "TRIPS",
+      "argument": "mois",
+      "phrases": ["bilan du mois", "mes trajets du mois", "combien de kilomètres ce mois", "combien j'ai roulé ce mois"]
+    },
+    {
       "intention": "FOLLOW",
       "phrases": ["et maintenant", "encore", "la même chose", "redis-moi ça", "et là", "à nouveau"]
     },
