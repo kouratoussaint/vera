@@ -728,6 +728,71 @@
       "intention": "NAVIGATE",
       "argument": "parking",
       "phrases": ["un parking", "où me garer", "trouve un parking"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "regime",
+      "phrases": ["régime moteur", "le régime du moteur", "combien de tours", "tours minute", "compte-tours"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "carburant",
+      "phrases": ["niveau du réservoir", "pourcentage de carburant", "le réservoir est à combien", "combien de gasoil il reste"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "exterieur",
+      "phrases": ["température extérieure", "il fait combien dehors", "quelle température fait-il dehors", "température dehors"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "admission",
+      "phrases": ["température d'admission", "température de l'air d'admission"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "charge",
+      "phrases": ["charge moteur", "charge du moteur"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "instantanee",
+      "phrases": ["consommation instantanée", "consommation en ce moment", "je consomme combien en ce moment"]
+    },
+    {
+      "intention": "OBD",
+      "argument": "bilan",
+      "phrases": ["tout va bien avec le moteur", "comment va le moteur", "bilan moteur", "bilan du moteur", "état du moteur"]
+    },
+    {
+      "intention": "DAY",
+      "argument": "ferie",
+      "phrases": ["prochain jour férié", "le prochain férié", "quand est le prochain jour férié", "jours fériés", "prochain congé"]
+    },
+    {
+      "intention": "DAY",
+      "argument": "ferie-aujourdhui",
+      "phrases": ["c'est férié aujourd'hui", "aujourd'hui c'est férié", "est-ce un jour férié", "c'est un jour férié"]
+    },
+    {
+      "intention": "DAY",
+      "argument": "compte",
+      "phrases": ["dans combien de jours", "combien de jours avant", "combien de jours jusqu'à", "il reste combien de jours avant", "c'est dans combien de jours", "quand tombe", "quand est"]
+    },
+    {
+      "intention": "DAY",
+      "argument": "jour-de",
+      "phrases": ["quel jour tombe", "ça tombe quel jour", "c'est quel jour le", "quel jour sera le", "quel jour de la semaine"]
+    },
+    {
+      "intention": "DAY",
+      "argument": "semaine",
+      "phrases": ["quelle semaine", "numéro de la semaine", "on est quelle semaine", "quelle semaine sommes-nous"]
+    },
+    {
+      "intention": "DAY",
+      "argument": "calcul",
+      "phrases": ["combien font", "combien fait", "calcule"]
     }
   ]
 }
