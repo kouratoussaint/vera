@@ -112,4 +112,20 @@ class FeaturesTest {
             say("que puis-je dire", context.copy(screen = null)).text.orEmpty().startsWith("Tu peux me demander"),
         )
     }
+
+    @Test
+    fun `saisies a la voix`() {
+        val insurance = say("mon assurance expire le trente et un mars")
+        assertEquals("C'est noté : l'assurance expire le mercredi 31 mars.", insurance.text)
+        assertEquals(AssistantReply.Action.SetDeadline("assurance", LocalDate.of(2027, 3, 31)), insurance.action)
+        assertEquals(
+            "Je n'ai pas compris la date. Dis par exemple : mon assurance expire le trente et un mars.",
+            say("mon assurance expire le").text,
+        )
+        val fill = say("j'ai fait le plein de quarante litres pour trente mille francs")
+        assertEquals("C'est noté : un plein de 40 litres pour 30 000 francs, à 147 000 kilomètres.", fill.text)
+        assertEquals(AssistantReply.Action.AddFuel(40.0, 30_000, 147_000), fill.action)
+        val done = say("vidange faite à cent quarante-huit mille")
+        assertEquals(AssistantReply.Action.RecordMaintenance("vidange", 148_000, today), done.action)
+    }
 }

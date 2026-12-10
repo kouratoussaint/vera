@@ -2,6 +2,7 @@ package com.fasosoft.vera.feature.assistant
 
 import com.fasosoft.vera.core.nlu.Command
 import com.fasosoft.vera.core.nlu.Intent
+import com.fasosoft.vera.core.nlu.SpokenValues
 import com.fasosoft.vera.feature.followup.DeadlineStatus
 import com.fasosoft.vera.feature.followup.FollowUpPlanner
 import com.fasosoft.vera.feature.followup.FuelSpeech
@@ -24,6 +25,7 @@ import kotlinx.serialization.json.Json
  */
 internal class Features(private val phrases: FeaturePhrases, private val greetings: GreetingBuilder) {
     private val reviews = FeatureReviews(phrases, greetings)
+    private val entries = FeatureEntries(phrases, greetings)
 
     /** Réponse, ou null pour l'aide générale (« aide » sans « ici ») que donne [Assistant]. */
     fun reply(command: Command, context: AssistantContext): AssistantReply? = when (command.intent) {
@@ -32,6 +34,7 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
         Intent.SCREEN -> screen(command.argument)
         Intent.SETTING -> setting(command.argument)
         Intent.REVIEW -> AssistantReply(reviews.review(command.argument, context))
+        Intent.DEADLINE_SET, Intent.FUEL_ADD -> entries.reply(command, context)
         else -> if (command.argument ==
             HELP_HERE
         ) {
@@ -103,6 +106,51 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
 
     private companion object {
         const val HELP_HERE = "ici"
+    }
+}
+
+/** Saisies à la voix (v0.28) : date d'une échéance, plein de carburant. */
+internal class FeatureEntries(private val phrases: FeaturePhrases, private val greetings: GreetingBuilder) {
+    fun reply(command: Command, context: AssistantContext): AssistantReply =
+        if (command.intent == Intent.DEADLINE_SET) deadline(command, context) else fuel(command, context)
+
+    private fun deadline(command: Command, context: AssistantContext): AssistantReply {
+        val deadline = context.followUp.deadlines.firstOrNull { it.id == command.argument }
+        val date = SpokenValues.date(command.heard, context.now.toLocalDate())
+        if (deadline == null || date == null) return AssistantReply(phrases.echeanceDateIncomprise)
+        val text = phrases.echeanceNotee.replace("{quoi}", deadline.spoken).replace("{date}", greetings.dateWords(date))
+        return AssistantReply(capitalized(text), AssistantReply.Action.SetDeadline(deadline.id, date))
+    }
+
+    private fun fuel(command: Command, context: AssistantContext): AssistantReply {
+        val liters = SpokenValues.numberBefore(command.heard, LITERS)?.takeIf { it in 1..MAX_LITERS }
+        val km = context.followUp.odometer.estimateKm
+        return when {
+            liters == null -> AssistantReply(phrases.pleinLitresIncompris)
+            km == null -> AssistantReply(phrases.pleinSansCompteur)
+            else -> fill(
+                liters,
+                km,
+                SpokenValues.numberBefore(command.heard, FRANCS)?.takeIf {
+                    it in 1..MAX_AMOUNT
+                }?.toInt(),
+            )
+        }
+    }
+
+    private fun fill(liters: Long, km: Int, amount: Int?): AssistantReply {
+        val text = phrases.pleinNote
+            .replace("{litres}", liters.toString())
+            .replace("{montant}", amount?.let { phrases.pleinMontant.replace("{montant}", thousands(it)) }.orEmpty())
+            .replace("{km}", thousands(km))
+        return AssistantReply(text, AssistantReply.Action.AddFuel(liters.toDouble(), amount, km))
+    }
+
+    private companion object {
+        val LITERS = setOf("litre", "litres")
+        val FRANCS = setOf("franc", "francs", "fcfa", "cfa")
+        const val MAX_LITERS = 300L
+        const val MAX_AMOUNT = 2_000_000L
     }
 }
 
@@ -248,6 +296,12 @@ data class FeaturePhrases(
     val moisRien: String,
     val aideIci: Map<String, String>,
     val aideGenerale: String,
+    val echeanceNotee: String,
+    val echeanceDateIncomprise: String,
+    val pleinNote: String,
+    val pleinMontant: String,
+    val pleinLitresIncompris: String,
+    val pleinSansCompteur: String,
 ) {
     companion object {
         private const val FRENCH_RESOURCE = "/assistant/fonctions_fr.json"

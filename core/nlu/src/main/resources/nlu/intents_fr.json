@@ -494,6 +494,20 @@
       "intention": "HELP",
       "argument": "ici",
       "phrases": ["qu'est-ce que je peux dire ici", "que puis-je dire ici", "que puis-je dire", "qu'est-ce que je peux dire", "exemples de commandes", "aide ici", "aide sur cet écran"]
+    },
+    {
+      "intention": "DEADLINE_SET",
+      "argument": "assurance",
+      "phrases": ["mon assurance expire le", "l'assurance expire le", "assurance jusqu'au", "mon assurance est valable jusqu'au", "nouvelle assurance jusqu'au", "l'assurance est payée jusqu'au"]
+    },
+    {
+      "intention": "DEADLINE_SET",
+      "argument": "visite-technique",
+      "phrases": ["la visite technique expire le", "visite technique jusqu'au", "la visite technique est valable jusqu'au", "prochaine visite technique le", "visite technique faite valable jusqu'au"]
+    },
+    {
+      "intention": "FUEL_ADD",
+      "phrases": ["j'ai fait le plein", "fait le plein de", "plein de litres", "j'ai mis litres", "j'ai mis de l'essence", "j'ai pris de l'essence", "litres pour francs"]
     }
   ]
 }
