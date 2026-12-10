@@ -66,6 +66,9 @@ enum class Intent {
 
     /** v0.29 : marquer le dernier trajet pro ou perso ; argument « pro » ou « perso ». */
     TRIP_PURPOSE,
+
+    /** v0.30 : envoyer par Bluetooth ; argument « rapport », « carnet » ou « sauvegarde ». */
+    SHARE,
     UNKNOWN,
 }
 

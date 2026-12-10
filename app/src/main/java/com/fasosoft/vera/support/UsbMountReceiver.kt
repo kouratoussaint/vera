@@ -47,39 +47,38 @@ class UsbMountReceiver : BroadcastReceiver() {
         }?.let(::File)
         val found = root?.let { UpdateRules.candidates(it.list()?.toList().orEmpty()).firstOrNull() } ?: return
         DiagnosticLog.info(Area.MAJ, "APK trouvé sur une clé : $found")
-        notify(context, File(root, found))
+        notifyUpdate(context, File(root, found))
     }
+}
 
-    private fun notify(context: Context, apk: File) {
-        val manager = context.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(
-            NotificationChannel(
-                CHANNEL,
-                context.getString(R.string.update_channel),
-                NotificationManager.IMPORTANCE_DEFAULT,
-            ),
-        )
-        val open = Intent(context, UpdateActivity::class.java)
-            .putExtra(UpdateActivity.EXTRA_FILE, apk.path)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        val pending = PendingIntent.getActivity(
-            context,
-            0,
-            open,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-        val notification = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.drawable.ic_stat_vera)
-            .setContentTitle(context.getString(R.string.update_found_title))
-            .setContentText(apk.name)
-            .setContentIntent(pending)
-            .setAutoCancel(true)
-            .build()
-        manager.notify(NOTIFICATION_ID, notification)
-    }
+private const val CHANNEL = "updates"
+private const val NOTIFICATION_ID = 33
 
-    private companion object {
-        const val CHANNEL = "updates"
-        const val NOTIFICATION_ID = 33
-    }
+/** Notification « mise à jour trouvée » qui ouvre l'écran de mise à jour sur [apk] (clé USB ou Bluetooth). */
+internal fun notifyUpdate(context: Context, apk: File, title: Int = R.string.update_found_title) {
+    val manager = context.getSystemService(NotificationManager::class.java)
+    manager.createNotificationChannel(
+        NotificationChannel(
+            CHANNEL,
+            context.getString(R.string.update_channel),
+            NotificationManager.IMPORTANCE_DEFAULT,
+        ),
+    )
+    val open = Intent(context, UpdateActivity::class.java)
+        .putExtra(UpdateActivity.EXTRA_FILE, apk.path)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val pending = PendingIntent.getActivity(
+        context,
+        0,
+        open,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+    val notification = NotificationCompat.Builder(context, CHANNEL)
+        .setSmallIcon(R.drawable.ic_stat_vera)
+        .setContentTitle(context.getString(title))
+        .setContentText(apk.name)
+        .setContentIntent(pending)
+        .setAutoCancel(true)
+        .build()
+    manager.notify(NOTIFICATION_ID, notification)
 }

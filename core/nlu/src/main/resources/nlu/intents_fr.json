@@ -518,6 +518,21 @@
       "intention": "TRIP_PURPOSE",
       "argument": "perso",
       "phrases": ["ce trajet était perso", "trajet perso", "dernier trajet perso", "c'était un trajet perso", "trajet personnel"]
+    },
+    {
+      "intention": "SHARE",
+      "argument": "rapport",
+      "phrases": ["envoie le rapport à mon téléphone", "envoie le rapport par bluetooth", "envoie le rapport", "partage le rapport", "envoie le rapport au téléphone"]
+    },
+    {
+      "intention": "SHARE",
+      "argument": "carnet",
+      "phrases": ["envoie le carnet de trajets", "envoie mes trajets", "envoie le carnet par bluetooth", "partage le carnet", "envoie le carnet à mon téléphone"]
+    },
+    {
+      "intention": "SHARE",
+      "argument": "sauvegarde",
+      "phrases": ["envoie la sauvegarde à mon téléphone", "envoie la sauvegarde par bluetooth", "envoie la sauvegarde", "sauvegarde sur mon téléphone"]
     }
   ]
 }

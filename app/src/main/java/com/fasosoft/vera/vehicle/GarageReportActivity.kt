@@ -15,6 +15,9 @@ import com.fasosoft.vera.feature.assistant.pro.ReportLog
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.support.ShareKind
+import com.fasosoft.vera.support.share
+import com.fasosoft.vera.support.tryLaunch
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.QrCodes
 import com.fasosoft.vera.ui.VeraActivity
@@ -44,29 +47,18 @@ class GarageReportActivity : VeraActivity() {
         binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.savePdf.setOnClickListener {
             val name = Garages.garage.value.vehicle.name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
-            savePdf.launch("rapport-$name-${LocalDate.now()}.pdf")
+            // v0.30 : sans sélecteur de fichiers (autoradio), le rapport part par Bluetooth ou sur la clé
+            if (!savePdf.tryLaunch("rapport-$name-${LocalDate.now()}.pdf")) share(this, ShareKind.REPORT)
         }
+        binding.sendBluetooth.setOnClickListener { share(this, ShareKind.REPORT) }
     }
 
     override fun onResume() {
         super.onResume()
-        val current = builder.build(input())
+        val current = builder.build(reportInput())
         report = current
         binding.report.text = current.toText()
         binding.qr.setImageBitmap(QrCodes.bitmap(builder.qrText(current), QR_SIZE))
-    }
-
-    private fun input(): ReportInput {
-        val obd = VeraState.obd.value
-        return ReportInput(
-            vehicleName = Garages.garage.value.vehicle.name,
-            sheet = VehicleState.vehicle.value,
-            followUp = VeraState.followUp.snapshot.value?.followUp ?: FollowUp(),
-            log = VeraState.followUp.log.value.map { ReportLog(it.date, it.taskName, it.km) },
-            obd = obd.snapshot,
-            pendingCodes = obd.pendingCodes,
-            today = LocalDate.now(),
-        )
     }
 
     private fun write(uri: Uri) {
@@ -92,4 +84,18 @@ class GarageReportActivity : VeraActivity() {
     private companion object {
         const val QR_SIZE = 640
     }
+}
+
+/** Ce que lit le rapport : véhicule, fiche, suivi, carnet d'entretien et OBD du moment. */
+fun reportInput(): ReportInput {
+    val obd = VeraState.obd.value
+    return ReportInput(
+        vehicleName = Garages.garage.value.vehicle.name,
+        sheet = VehicleState.vehicle.value,
+        followUp = VeraState.followUp.snapshot.value?.followUp ?: FollowUp(),
+        log = VeraState.followUp.log.value.map { ReportLog(it.date, it.taskName, it.km) },
+        obd = obd.snapshot,
+        pendingCodes = obd.pendingCodes,
+        today = LocalDate.now(),
+    )
 }

@@ -52,12 +52,14 @@ class BackupActivity : VeraActivity() {
         binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.password.setOnClickListener { choosePassword() }
         binding.backupNow.setOnClickListener { backup { Backups.toRemovable(this) } }
+        binding.backupSend.setOnClickListener { share(this, ShareKind.BACKUP) }
         binding.backupElsewhere.setOnClickListener {
             if (BackupKeys.isSet(
                     this,
                 )
             ) {
-                saveElsewhere.launch(BackupFiles.name(LocalDate.now()))
+                // v0.30 : sans sélecteur de fichiers, sauvegarde sur la clé
+                if (!saveElsewhere.tryLaunch(BackupFiles.name(LocalDate.now()))) backup { Backups.toRemovable(this) }
             } else {
                 toast(R.string.backup_no_password)
             }

@@ -24,6 +24,16 @@ fun ActivityResultLauncher<Array<String>>.tryLaunch(types: Array<String>): Boole
     false
 }
 
+/** Même chose pour enregistrer un fichier nommé [name] (v0.30) : faux sans sélecteur. */
+@JvmName("tryLaunchCreate")
+fun ActivityResultLauncher<String>.tryLaunch(name: String): Boolean = try {
+    launch(name)
+    true
+} catch (missing: ActivityNotFoundException) {
+    DiagnosticLog.warn(Area.APP, "Pas de sélecteur de fichiers pour enregistrer : ${missing.message}")
+    false
+}
+
 /**
  * Fichiers `vera…apk` posés à la racine des clés et cartes branchées, ou dans Téléchargements,
  * le plus récent d'abord. Demande la lecture du stockage (jusqu'à Android 9).
@@ -31,7 +41,8 @@ fun ActivityResultLauncher<Array<String>>.tryLaunch(types: Array<String>): Boole
 fun apksOnStorage(context: Context): List<File> {
     val roots = Backups.removableDirs(context).mapNotNull { UpdateRules.volumeRoot(it.path) }.map(::File) +
         Environment.getExternalStorageDirectory() +
-        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) +
+        BluetoothInbox.folders(context)
     return roots.distinct().flatMap { root ->
         UpdateRules.candidates(root.list()?.toList().orEmpty()).map { File(root, it) }
     }.sortedByDescending { it.name.lowercase() }

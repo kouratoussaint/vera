@@ -83,7 +83,9 @@ class DiagnosticActivity : VeraActivity() {
     /** Fenêtre « Enregistrer sous » d'Android ; à défaut, dossier de Vera sur le stockage de l'appareil. */
     private fun save() {
         try {
-            saveReport.launch(fileName())
+            if (!saveReport.tryLaunch(fileName())) {
+                Toast.makeText(this, R.string.share_no_picker, Toast.LENGTH_LONG).show()
+            }
         } catch (_: ActivityNotFoundException) {
             val folder = getExternalFilesDir(null) ?: filesDir
             val file = File(folder, fileName())

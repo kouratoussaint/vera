@@ -33,6 +33,9 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
         Intent.TASK -> AssistantReply(task(command.argument, context))
         Intent.SCREEN -> screen(command.argument)
         Intent.SETTING -> setting(command.argument)
+        Intent.SHARE -> phrases.envois[command.argument]?.let {
+            AssistantReply(it, AssistantReply.Action.Share(command.argument.orEmpty()))
+        } ?: AssistantReply(phrases.aideGenerale)
         Intent.REVIEW -> AssistantReply(reviews.review(command.argument, context))
         Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE -> entries.reply(command, context)
         else -> if (command.argument ==
@@ -317,6 +320,7 @@ data class FeaturePhrases(
     val pleinSansCompteur: String,
     val trajetPro: String,
     val trajetPerso: String,
+    val envois: Map<String, String>,
 ) {
     companion object {
         private const val FRENCH_RESOURCE = "/assistant/fonctions_fr.json"
