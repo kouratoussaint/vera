@@ -4,6 +4,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.30.0] — Bluetooth
+
+### Ajouté
+
+- Envoi par Bluetooth (F53) : rapport pour le garagiste (PDF), carnet de trajets (CSV pour un tableur) et sauvegarde, depuis leurs écrans ou à la voix (« envoie le rapport à mon téléphone »). Vera confie le fichier à l'appli Bluetooth d'Android ; si l'autoradio ne sait pas envoyer de fichiers, elle l'enregistre sur la clé USB et le dit.
+- Réception par Bluetooth : une mise à jour `vera…apk` ou une sauvegarde envoyée depuis le téléphone est signalée par une notification (vérifié chaque minute), et proposée dans Mise à jour et Restaurer.
+
+### Corrigé
+
+- Enregistrer le rapport en PDF, une sauvegarde « ailleurs », la fiche du véhicule ou le journal plantait sans sélecteur de fichiers : le rapport part par Bluetooth ou sur la clé, la sauvegarde va sur la clé, sinon un message explique quoi faire.
+- Carnet de trajets : graphique plus haut ; « Envoyer le carnet » en haut de l'écran.
+
 ## [0.29.0] — Carnet de trajets complet
 
 ### Modifié

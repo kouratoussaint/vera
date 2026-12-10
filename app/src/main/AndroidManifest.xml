@@ -81,6 +81,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Vera">
 
+        <!-- v0.30 : envoi de fichiers par Bluetooth, sans accès à d'autres fichiers -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.partage"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/partage" />
+        </provider>
+
         <!-- Paysage voulu : l'écran de l'autoradio est en 1280 × 800 (cahier des charges) -->
         <activity
             android:name=".MainActivity"

@@ -44,6 +44,7 @@ import com.fasosoft.vera.launcher.VoiceApps
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceRecognition
 import com.fasosoft.vera.support.Backups
+import com.fasosoft.vera.support.BluetoothInbox
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.ui.VeraTheme
@@ -62,6 +63,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Service permanent de Vera.
@@ -355,9 +357,9 @@ class VeraService : Service() {
             // v0.27, v0.28 : écrans, réglages, échéances et pleins à la voix, puis la confirmation
             is AssistantReply.Action.OpenScreen, is AssistantReply.Action.ChangeSetting,
             is AssistantReply.Action.SetDeadline, is AssistantReply.Action.AddFuel,
-            is AssistantReply.Action.SetTripPurpose, AssistantReply.Action.None,
+            is AssistantReply.Action.SetTripPurpose, is AssistantReply.Action.Share, AssistantReply.Action.None,
             -> {
-                applyVoiceAction(this, action)
+                applyVoiceAction(this, action, scope) { voice.speak(it) }
                 reply.text?.let(voice::speak)
             }
         }
@@ -437,13 +439,26 @@ class VeraService : Service() {
     }
 }
 
-/** F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les [periodMs]. */
-private fun CoroutineScope.autoBackups(context: Context, periodMs: Long) = launch {
-    while (true) {
-        Backups.autoIfDue(context)
-        delay(periodMs)
+/**
+ * F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les [periodMs] ;
+ * v0.30 : fichiers reçus par Bluetooth (mise à jour, sauvegarde), vérifiés chaque minute.
+ */
+private fun CoroutineScope.autoBackups(context: Context, periodMs: Long) {
+    launch {
+        while (true) {
+            Backups.autoIfDue(context)
+            delay(periodMs)
+        }
+    }
+    launch {
+        while (true) {
+            withContext(Dispatchers.IO) { runCatching { BluetoothInbox.check(context) } }
+            delay(INBOX_CHECK_MS)
+        }
     }
 }
+
+private const val INBOX_CHECK_MS = 60_000L
 
 /** Écran allumé (salutation) et éteint (fin du trajet en cours, v0.29). */
 private val SCREEN_EVENTS = IntentFilter().apply {

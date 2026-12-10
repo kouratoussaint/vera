@@ -76,5 +76,10 @@
   "pleinLitresIncompris": "Combien de litres ? Dis par exemple : j'ai fait le plein de quarante litres pour trente mille francs.",
   "pleinSansCompteur": "Je ne connais pas encore ton kilométrage. Dis d'abord, par exemple : le compteur affiche cent quarante-huit mille.",
   "trajetPro": "C'est noté : ton dernier trajet est professionnel.",
-  "trajetPerso": "C'est noté : ton dernier trajet est personnel."
+  "trajetPerso": "C'est noté : ton dernier trajet est personnel.",
+  "envois": {
+    "rapport": "Je prépare le rapport pour ton téléphone. Choisis-le dans la liste Bluetooth.",
+    "carnet": "Je prépare le carnet de trajets pour ton téléphone. Choisis-le dans la liste Bluetooth.",
+    "sauvegarde": "Je prépare la sauvegarde pour ton téléphone. Choisis-le dans la liste Bluetooth."
+  }
 }

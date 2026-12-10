@@ -17,6 +17,8 @@ import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripLog
 import com.fasosoft.vera.feature.followup.TripPurpose
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.support.ShareKind
+import com.fasosoft.vera.support.share
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.VeraActivity
@@ -47,6 +49,7 @@ class TripsActivity : VeraActivity() {
             expandTouch()
         }
         findViewById<DockView>(R.id.dock).bind(this, DockView.Destination.FOLLOW_UP)
+        findViewById<View>(R.id.tripsSend).setOnClickListener { share(this, ShareKind.TRIPS) }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 VeraState.followUp.trips.collect {
@@ -62,13 +65,8 @@ class TripsActivity : VeraActivity() {
         val week = TripLog.week(trips, today)
         val month = TripLog.month(trips, today)
         figures(R.id.weekRow1, listOf(week.count.toString() to R.string.trips_count, km(week.km) to R.string.trips_km))
-        figures(
-            R.id.weekRow2,
-            listOf(
-                duration(week.minutes) to R.string.trips_time,
-                fuel(week.liters) to R.string.trips_fuel,
-            ),
-        )
+        findViewById<TextView>(R.id.weekMore).text =
+            getString(R.string.trips_week_more, duration(week.minutes), fuel(week.liters))
         figures(
             R.id.monthRow,
             listOf(month.count.toString() to R.string.trips_count, km(month.km) to R.string.trips_km),

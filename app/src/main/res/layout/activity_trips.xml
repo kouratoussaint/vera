@@ -27,6 +27,14 @@
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
+            <Button
+                android:id="@+id/tripsSend"
+                style="@style/Widget.Vera.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:layout_marginEnd="12dp"
+                android:text="@string/trips_send" />
+
             <LinearLayout style="@style/Vera.M.Chip">
 
                 <ImageView
@@ -67,12 +75,9 @@
                     android:baselineAligned="false"
                     android:orientation="horizontal" />
 
-                <LinearLayout
-                    android:id="@+id/weekRow2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal" />
+                <TextView
+                    android:id="@+id/weekMore"
+                    style="@style/Vera.D.RowDetail" />
 
                 <View
                     android:layout_width="match_parent"
@@ -107,12 +112,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:minHeight="90dp" />
+                    android:minHeight="120dp" />
 
                 <TextView
                     style="@style/Vera.D.RowDetail"
                     android:layout_marginTop="10dp"
                     android:text="@string/trips_hint" />
+
             </LinearLayout>
 
             <LinearLayout

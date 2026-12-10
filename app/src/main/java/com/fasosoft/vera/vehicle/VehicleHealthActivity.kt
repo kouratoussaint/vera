@@ -16,6 +16,7 @@ import com.fasosoft.vera.service.ObdMonitor
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.support.tryLaunch
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.expandTouch
 import java.io.IOException
@@ -59,7 +60,16 @@ class VehicleHealthActivity : VeraActivity() {
             }
         }
         findViewById<View>(R.id.healthDictate).setOnClickListener { ListeningActivity.open(this) }
-        findViewById<View>(R.id.healthExport).setOnClickListener { editor.showQr { exportFile.launch(FILE_NAME) } }
+        findViewById<View>(R.id.healthExport).setOnClickListener {
+            editor.showQr {
+                if (!exportFile.tryLaunch(
+                        FILE_NAME,
+                    )
+                ) {
+                    Toast.makeText(this, R.string.share_no_picker, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 merge(

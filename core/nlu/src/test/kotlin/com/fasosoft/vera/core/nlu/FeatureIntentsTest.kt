@@ -62,4 +62,13 @@ class FeatureIntentsTest {
         check("c'était un trajet perso", Intent.TRIP_PURPOSE, "perso")
         check("mon dernier trajet", Intent.REVIEW, "dernier-trajet")
     }
+
+    @Test
+    fun `envois par bluetooth`() {
+        check("envoie le rapport à mon téléphone", Intent.SHARE, "rapport")
+        check("envoie le carnet de trajets", Intent.SHARE, "carnet")
+        check("ouvre le carnet de trajets", Intent.SCREEN, "trajets")
+        check("envoie la sauvegarde par bluetooth", Intent.SHARE, "sauvegarde")
+        check("ouvre le rapport", Intent.SCREEN, "rapport")
+    }
 }

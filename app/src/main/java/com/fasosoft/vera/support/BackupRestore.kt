@@ -22,9 +22,13 @@ object BackupRestore {
     private const val READY = "prete"
     private const val RESTART_DELAY_MS = 1_000L
 
-    /** Sauvegardes trouvées dans le dossier de Vera sur les clés et cartes branchées, la plus récente d'abord. */
-    fun found(context: Context): List<File> = Backups.removableDirs(context)
+    /**
+     * Sauvegardes trouvées dans le dossier de Vera sur les clés et cartes branchées, et reçues par
+     * Bluetooth (v0.30), la plus récente d'abord.
+     */
+    fun found(context: Context): List<File> = (Backups.removableDirs(context) + BluetoothInbox.folders(context))
         .flatMap { dir -> dir.listFiles().orEmpty().filter { BackupFiles.isBackup(it.name) } }
+        .distinctBy { it.path }
         .sortedByDescending { it.name }
 
     /** Pose les fichiers relus, déjà vérifiés par [BackupFormat.decrypt], en attendant le redémarrage. */

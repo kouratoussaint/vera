@@ -1,0 +1,113 @@
+package com.fasosoft.vera.support
+
+import android.content.Context
+import android.content.Intent
+import androidx.core.content.FileProvider
+import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.BackupFiles
+import com.fasosoft.vera.feature.assistant.pro.GarageReportBuilder
+import com.fasosoft.vera.feature.followup.TripEntry
+import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.vehicle.Garages
+import com.fasosoft.vera.vehicle.ReportPdf
+import com.fasosoft.vera.vehicle.reportInput
+import java.io.File
+import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Ce que Vera peut envoyer (v0.30). */
+enum class ShareKind(val mime: String) {
+    REPORT("application/pdf"),
+    TRIPS("text/csv"),
+    BACKUP("application/octet-stream"),
+}
+
+/** Issue d'un envoi : par Bluetooth, sur la clé faute de Bluetooth, ou rien. */
+enum class ShareOutcome { BLUETOOTH, KEY, NOTHING, NO_PASSWORD }
+
+/**
+ * Envoi par Bluetooth (v0.30) : le fichier est préparé dans le cache de Vera, puis confié à
+ * l'appli Bluetooth d'Android (choix du téléphone à l'écran). Beaucoup d'autoradios n'ont que
+ * le Bluetooth mains libres : Vera enregistre alors le fichier sur la clé USB.
+ */
+object Sharing {
+    /** Prépare [kind], l'envoie par Bluetooth, sinon l'enregistre sur la clé. */
+    suspend fun send(context: Context, kind: ShareKind): ShareOutcome {
+        val file = withContext(Dispatchers.IO) { prepare(context, kind) } ?: return ShareOutcome.NO_PASSWORD
+        return when {
+            bluetooth(context, file, kind.mime) -> ShareOutcome.BLUETOOTH
+            withContext(Dispatchers.IO) { toKey(context, file) } != null -> ShareOutcome.KEY
+            else -> ShareOutcome.NOTHING
+        }
+    }
+
+    /** Confie [file] à l'appli Bluetooth d'Android ; faux si l'autoradio ne sait pas envoyer de fichiers. */
+    fun bluetooth(context: Context, file: File, mime: String): Boolean {
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.partage", file)
+        val send = Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        val targets = context.packageManager.queryIntentActivities(send, 0)
+        DiagnosticLog.info(
+            Area.APP,
+            "Partage : ${targets.joinToString {
+                it.activityInfo.packageName
+            }.ifEmpty { "aucune appli" }}",
+        )
+        val target = targets.firstOrNull { it.activityInfo.packageName.contains(BLUETOOTH, ignoreCase = true) }
+            ?.activityInfo ?: return false
+        send.setClassName(target.packageName, target.name)
+        context.grantUriPermission(target.packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        return runCatching { context.startActivity(send) }
+            .onFailure { DiagnosticLog.warn(Area.APP, "Envoi Bluetooth impossible : ${it.message}") }
+            .isSuccess
+    }
+
+    /** Copie [file] dans le dossier de Vera sur la première clé ou carte ; null sans clé. */
+    fun toKey(context: Context, file: File): File? = Backups.removableDirs(context).firstOrNull()?.let { dir ->
+        runCatching { file.copyTo(File(dir, file.name), overwrite = true) }.getOrNull()
+    }
+
+    private suspend fun prepare(context: Context, kind: ShareKind): File? {
+        val dir = File(context.cacheDir, FOLDER).apply { mkdirs() }
+        val vehicle = Garages.garage.value.vehicle.name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
+        val today = LocalDate.now()
+        return when (kind) {
+            ShareKind.REPORT -> File(dir, "rapport-$vehicle-$today.pdf").also { file ->
+                val report = GarageReportBuilder.french().build(reportInput())
+                file.outputStream().use { ReportPdf(report).write(it) }
+            }
+            ShareKind.TRIPS -> File(dir, "carnet-$vehicle-$today.csv").also {
+                it.writeText(tripsCsv(VeraState.followUp.trips.value))
+            }
+            ShareKind.BACKUP -> File(dir, BackupFiles.name(today)).takeIf { file ->
+                file.outputStream().use { Backups.toStream(context, it, "Bluetooth") } == BackupResult.DONE
+            }
+        }
+    }
+
+    private const val FOLDER = "partage"
+    private const val BLUETOOTH = "bluetooth"
+}
+
+/** Carnet en CSV (séparateur « ; » pour un tableur français), du plus ancien au plus récent. */
+internal fun tripsCsv(trips: List<TripEntry>): String = buildString {
+    appendLine("date;depart;arrivee;duree_min;km;litres;montant_f;motif")
+    trips.sortedWith(compareBy<TripEntry> { it.date }.thenBy { it.start }).forEach { trip ->
+        val km = String.format(java.util.Locale.FRENCH, "%.1f", trip.km)
+        val liters = trip.liters?.let { String.format(java.util.Locale.FRENCH, "%.1f", it) }.orEmpty()
+        appendLine(
+            listOf(
+                trip.date,
+                trip.start,
+                trip.end,
+                trip.minutes,
+                km,
+                liters,
+                trip.amount ?: "",
+                trip.purpose?.name?.lowercase() ?: "",
+            )
+                .joinToString(";"),
+        )
+    }
+}
