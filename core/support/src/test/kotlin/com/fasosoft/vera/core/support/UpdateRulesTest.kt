@@ -44,4 +44,13 @@ class UpdateRulesTest {
         )
         assertEquals("0A:FF", UpdateRules.fingerprint(byteArrayOf(0x0A, 0xFF.toByte())))
     }
+
+    @Test
+    fun `racine du support`() {
+        assertEquals(
+            "/storage/1A2B-3C4D",
+            UpdateRules.volumeRoot("/storage/1A2B-3C4D/Android/data/com.fasosoft.vera/files"),
+        )
+        assertEquals(null, UpdateRules.volumeRoot("/data/user/0/com.fasosoft.vera/files"))
+    }
 }

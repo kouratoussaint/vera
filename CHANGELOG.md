@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.23.0] — Compréhension souple
+
+### Ajouté
+
+- Compréhension souple des commandes (F47, ADR 0017) : Vera reconnaît une commande à ses mots-clés, dans n'importe quel ordre (« l'heure il est quelle », « demain c'est quel jour »), accepte un mot mal reconnu dans les commandes d'au moins trois mots-clés (« j'ai changé le … à air »), et ne confond plus « changé », « changée » ou « changés ». Une phrase négative (« ne mets pas la musique ») n'est jamais comprise de cette façon.
+
+### Corrigé
+
+- Mise à jour par clé : l'écran plantait sur les autoradios sans sélecteur de fichiers. Vera cherche maintenant elle-même les fichiers `vera…apk` à la racine des clés et dans Téléchargements, et propose de choisir s'il y en a plusieurs.
+- Restauration d'une sauvegarde et import de fiche véhicule : plus de plantage sans sélecteur de fichiers, un message explique quoi faire.
+
 ## [0.22.0] — Barre d'état, raccourcis, lecteur de l'autoradio
 
 ### Modifié

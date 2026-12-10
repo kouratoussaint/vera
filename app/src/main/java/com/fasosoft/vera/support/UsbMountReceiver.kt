@@ -1,16 +1,12 @@
 package com.fasosoft.vera.support
 
-import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.core.app.NotificationCompat
-import androidx.core.content.ContextCompat
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.UpdateRules
@@ -47,16 +43,12 @@ class UsbMountReceiver : BroadcastReceiver() {
 
     private fun lookForUpdate(context: Context, intent: Intent) {
         val root = intent.data?.path?.takeIf {
-            intent.action == Intent.ACTION_MEDIA_MOUNTED && canRead(context)
+            intent.action == Intent.ACTION_MEDIA_MOUNTED && canReadStorage(context)
         }?.let(::File)
         val found = root?.let { UpdateRules.candidates(it.list()?.toList().orEmpty()).firstOrNull() } ?: return
         DiagnosticLog.info(Area.MAJ, "APK trouvé sur une clé : $found")
         notify(context, File(root, found))
     }
-
-    private fun canRead(context: Context) = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
-        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) ==
-        PackageManager.PERMISSION_GRANTED
 
     private fun notify(context: Context, apk: File) {
         val manager = context.getSystemService(NotificationManager::class.java)

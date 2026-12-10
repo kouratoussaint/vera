@@ -15,6 +15,7 @@ import com.fasosoft.vera.feature.followup.Odometer
 import com.fasosoft.vera.feature.obd.VehicleSheet
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.support.tryLaunch
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.expandTouch
 import java.io.IOException
@@ -45,7 +46,9 @@ class VehicleActivity : VeraActivity() {
         }
         findViewById<View>(R.id.sheetDictate).setOnClickListener { ListeningActivity.open(this) }
         findViewById<View>(R.id.sheetImport).setOnClickListener {
-            importFile.launch(arrayOf("application/json", "text/plain", "*/*"))
+            if (!importFile.tryLaunch(arrayOf("application/json", "text/plain", "*/*"))) {
+                Toast.makeText(this, R.string.vehicle_no_picker, Toast.LENGTH_LONG).show()
+            }
         }
         findViewById<View>(R.id.sheetValidate).setOnClickListener {
             startActivity(Intent(this, VehicleHealthActivity::class.java))
