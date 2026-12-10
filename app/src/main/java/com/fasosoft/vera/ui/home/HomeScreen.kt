@@ -56,7 +56,9 @@ class HomeScreen(
         root.findViewById<View>(R.id.homeOrb)?.setOnClickListener { onTalk() }
         root.findViewById<View>(R.id.homeTalk)?.setOnClickListener { onTalk() }
         root.findViewById<View>(R.id.homeHero)?.clipToOutline = true
-        if (root.findViewById<View>(R.id.homeOrb) != null) root.background = auroraBackground(root.context)
+        // v0.31 : fond d'écran dans les trois thèmes ; halos d'Aurore sans fond d'écran
+        WallpaperDrawable.forTheme(root.context)?.let { root.background = it }
+            ?: run { if (root.findViewById<View>(R.id.homeOrb) != null) root.background = auroraGlows(root.context) }
         // v0.16 : léger enfoncement à l'appui sur les blocs touchables
         Motion.pressableTree(root)
     }
@@ -156,10 +158,6 @@ private fun HomeNotice.text(): Int = when (this) {
 }
 
 /** Fond d'Aurore : deux halos de la maquette (cyan au centre, violet en bas à droite). */
-private fun auroraBackground(context: Context): android.graphics.drawable.Drawable =
-    // Essai : image de fond sous un fondu, à la place des halos
-    WallpaperDrawable.forTheme(context) ?: auroraGlows(context)
-
 private fun auroraGlows(context: Context): android.graphics.drawable.Drawable {
     val glow1 = context.themeColor(R.attr.veraGlow1)
     val glow2 = context.themeColor(R.attr.veraGlow2)

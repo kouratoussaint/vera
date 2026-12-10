@@ -198,7 +198,7 @@
         <item name="veraTitleSize">38sp</item>
         <item name="veraTitleCaps">true</item>
         <item name="veraTitleSpacing">0.08</item>
-        <item name="veraWallpaper">@null</item>
+        <item name="veraWallpaper">@drawable/fond_carbone_nuit</item>
     </style>
 
     <!-- Harmattan : brun terre, sable, terracotta, liseré tissé inspiré du Faso Dan Fani -->
@@ -291,7 +291,7 @@
         <item name="veraTitleSize">36sp</item>
         <item name="veraTitleCaps">false</item>
         <item name="veraTitleSpacing">0</item>
-        <item name="veraWallpaper">@null</item>
+        <item name="veraWallpaper">@drawable/fond_harmattan_nuit</item>
     </style>
 
     <!-- Aurore de jour (F28) -->
@@ -473,6 +473,7 @@
         <item name="android:windowFullscreen">false</item>
         <!-- v0.25 : P1 « Clair renforcé », lisible en plein soleil -->
         <item name="veraFontTitle">@font/barlow_condensed_600</item>
+        <item name="veraWallpaper">@drawable/fond_carbone_jour</item>
         <item name="veraPleinSoleil">true</item>
         <item name="veraStroke">2dp</item>
         <item name="veraButtonStroke">?attr/veraOutline</item>
@@ -569,6 +570,7 @@
         <item name="android:windowFullscreen">false</item>
         <!-- v0.25 : P1 « Clair renforcé », lisible en plein soleil -->
         <item name="veraFontTitle">@font/space_grotesk_600</item>
+        <item name="veraWallpaper">@drawable/fond_harmattan_jour</item>
         <item name="veraPleinSoleil">true</item>
         <item name="veraStroke">2dp</item>
         <item name="veraButtonStroke">?attr/veraOutline</item>

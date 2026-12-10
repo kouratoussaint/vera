@@ -144,6 +144,60 @@
                         android:textColor="?attr/veraText" />
 
                 </LinearLayout>
+
+                <!-- Fond d'écran (v0.31) -->
+                <TextView
+                    style="@style/TextAppearance.Vera.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:text="@string/wallpaper_title" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/wallpaperOff"
+                        style="@style/Widget.Vera.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_profile_card"
+                        android:text="@string/wallpaper_off"
+                        android:textColor="?attr/veraText" />
+
+                    <Button
+                        android:id="@+id/wallpaperTheme"
+                        style="@style/Widget.Vera.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_profile_card"
+                        android:text="@string/wallpaper_theme"
+                        android:textColor="?attr/veraText" />
+
+                    <Button
+                        android:id="@+id/wallpaperPhoto"
+                        style="@style/Widget.Vera.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_profile_card"
+                        android:text="@string/wallpaper_photo"
+                        android:textColor="?attr/veraText" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/TextAppearance.Vera.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/wallpaper_hint" />
             </LinearLayout>
         </ScrollView>
     </LinearLayout>

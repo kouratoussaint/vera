@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Fonds d'écran d'Aurore (essai) : ciel de nuit avec aurore, ciel d'aube pour le jour.
+"""Fonds d'écran des thèmes (v0.26, v0.31) : Aurore (aurore la nuit, aube le jour), Carbone
+(route de nuit et ses traînées de phares, autoroute grise le jour), Harmattan (nuit de savane sous la
+lune, ciel de poussière ocre le jour).
 
 Images dessinées par ce script (aucune photo extérieure), 1280 × 800, JPEG.
 Lancer depuis la racine du dépôt : python3 scripts/fonds/generer_fonds.py
@@ -109,6 +111,75 @@ def dawn():
     return img
 
 
+def baobab(img, x, base, scale, color):
+    """Baobab : tronc large, quelques branches courtes et tordues."""
+    canvas = np.zeros((H, W), np.uint8)
+    top = int(base - 120 * scale)
+    pts = np.array([[x - 22 * scale, base], [x - 14 * scale, top], [x + 14 * scale, top], [x + 22 * scale, base]], np.int32)
+    cv2.fillPoly(canvas, [pts], 255, cv2.LINE_AA)
+    for dx, dy in ((-60, -40), (-30, -70), (5, -85), (40, -65), (70, -35)):
+        end = (int(x + dx * scale), int(top + dy * scale))
+        cv2.line(canvas, (int(x), top + 6), end, 255, max(2, int(7 * scale)), cv2.LINE_AA)
+        cv2.circle(canvas, end, max(2, int(9 * scale)), 255, -1, cv2.LINE_AA)
+    a = (canvas / 255.0)[..., None]
+    return img * (1 - a) + hexrgb(color) * a
+
+
+def carbone_night():
+    img = vertical([(0, "#050505"), (0.5, "#0B0B0D"), (0.62, "#1A1310"), (1, "#0A0A0A")])
+    # lueur de ville à l'horizon
+    img += np.exp(-((ys - 470) / 70) ** 2)[..., None] * hexrgb("#3A2410") * 0.8
+    # route en perspective : bas-côtés et traînées de phares orange et blanches
+    vx, vy = W * 0.5, 460
+    trails = np.zeros((H, W, 3), np.float32)
+    for x0, color, width in ((-200, "#F59E0B", 4), (180, "#F59E0B", 3), (520, "#FDE68A", 3), (900, "#FFFFFF", 3), (1480, "#F97316", 4)):
+        canvas = np.zeros((H, W), np.uint8)
+        cv2.line(canvas, (int(vx), vy), (x0, H), 255, width, cv2.LINE_AA)
+        trails += cv2.GaussianBlur(canvas.astype(np.float32) / 255, (0, 0), 2.5)[..., None] * hexrgb(color)
+    fade = np.clip((ys - vy) / (H - vy), 0, 1)[..., None]
+    img = 255 - (255 - img) * (1 - np.clip(trails * fade / 255, 0, 1))
+    road = np.abs(xs - vx) < (ys - vy) * 1.3
+    img[(ys > vy) & road] *= 0.55
+    return img
+
+
+def carbone_day():
+    img = vertical([(0, "#9CA3AF"), (0.45, "#D1D5DB"), (0.6, "#E5E7EB"), (1, "#B8BCC2")])
+    vx, vy = W * 0.5, 470
+    road = (ys > vy) & (np.abs(xs - vx) < (ys - vy) * 1.3)
+    img[road] = img[road] * 0.75 + hexrgb("#6B7280") * 0.25
+    canvas = np.zeros((H, W), np.uint8)
+    for x0 in (int(vx - 330), int(vx + 330)):
+        cv2.line(canvas, (int(vx), vy), (x0, H), 255, 3, cv2.LINE_AA)
+    for k in range(6):  # tirets du milieu
+        t0, t1 = 0.12 + k * 0.15, 0.18 + k * 0.15
+        cv2.line(canvas, (int(vx), int(vy + (H - vy) * t0)), (int(vx), int(vy + (H - vy) * t1)), 255, 2 + k, cv2.LINE_AA)
+    a = (canvas / 255.0)[..., None]
+    return img * (1 - a * 0.8) + hexrgb("#F9FAFB") * a * 0.8
+
+
+def harmattan_night():
+    img = vertical([(0, "#0E0A12"), (0.5, "#1C1218"), (0.75, "#2B1A14"), (1, "#1A100B")])
+    moon = np.exp(-(((xs - 980) / 60) ** 2 + ((ys - 190) / 60) ** 2))[..., None]
+    halo = np.exp(-(((xs - 980) / 260) ** 2 + ((ys - 190) / 220) ** 2))[..., None]
+    img = img + halo * hexrgb("#6B4A2E") * 0.6 + moon * hexrgb("#F6E7C8") * 0.9
+    img = land(img, horizon(640, 18, 0.005, 2.0), "#120B07")
+    for x, scale in ((240, 1.1), (620, 0.7), (1100, 0.9)):
+        img = baobab(img, x, 650, scale, "#0B0705")
+    return img
+
+
+def harmattan_day():
+    img = vertical([(0, "#C9A57A"), (0.4, "#E3C79F"), (0.7, "#F0DAB6"), (1, "#E6CBA0")])
+    sun = np.exp(-(((xs - 900) / 90) ** 2 + ((ys - 230) / 90) ** 2))[..., None]
+    haze = np.exp(-(((xs - 900) / 420) ** 2 + ((ys - 260) / 320) ** 2))[..., None]
+    img = img * (1 - haze * 0.25) + hexrgb("#FFF1D6") * haze * 0.25 + sun * hexrgb("#FFF8E8") * 0.5
+    img = land(img, horizon(650, 18, 0.005, 2.0), "#B48C62")
+    for x, scale in ((240, 1.1), (620, 0.7), (1100, 0.9)):
+        img = baobab(img, x, 660, scale, "#8A6A48")
+    return img
+
+
 def save(img, name):
     img = np.clip(img, 0, 255).astype(np.uint8)
     noise = rng.normal(0, 1.2, img.shape)  # léger grain contre les bandes du dégradé
@@ -120,4 +191,8 @@ def save(img, name):
 if __name__ == "__main__":
     save(night(), "fond_aurore_nuit.jpg")
     save(dawn(), "fond_aurore_jour.jpg")
-    print("Fonds d'Aurore générés.")
+    save(carbone_night(), "fond_carbone_nuit.jpg")
+    save(carbone_day(), "fond_carbone_jour.jpg")
+    save(harmattan_night(), "fond_harmattan_nuit.jpg")
+    save(harmattan_day(), "fond_harmattan_jour.jpg")
+    print("Fonds des thèmes générés.")

@@ -5,6 +5,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
+import androidx.activity.result.contract.ActivityResultContracts
 import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityThemeSettingsBinding
@@ -36,6 +37,12 @@ class ThemeSettingsActivity : VeraActivity() {
         }
         showDayNight()
         showTextSize()
+        showWallpaper(this, binding, preferences, pickPhoto)
+    }
+
+    /** v0.31 : photo de fond choisie avec le sélecteur de fichiers, quand l'appareil en a un. */
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let { photoChosen(this, preferences, WallpaperPhoto.importFromUri(this, it)) }
     }
 
     /** v0.21 : taille du texte ; l'écran se redessine aussitôt, les autres à leur ouverture. */
