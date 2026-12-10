@@ -108,7 +108,7 @@
                         android:includeFontPadding="false"
                         android:letterSpacing="0.06"
                         android:textAllCaps="true"
-                        android:textColor="?attr/veraAccent2"
+                        android:textColor="?attr/veraOnHeroAccent"
                         android:textSize="16sp" />
 
                     <TextView

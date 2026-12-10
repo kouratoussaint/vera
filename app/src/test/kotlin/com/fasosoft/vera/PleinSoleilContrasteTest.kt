@@ -60,7 +60,8 @@ class PleinSoleilContrasteTest {
     fun `cartes opaques sans halo ni teinte`() = forEachDay { name, context ->
         assertEquals("$name veraPanel opaque", OPAQUE, Color.alpha(color(context, R.attr.veraPanel)))
         assertEquals("$name veraPanel = surface", color(context, R.attr.veraSurface), color(context, R.attr.veraPanel))
-        listOf(R.attr.veraGlow1, R.attr.veraGlow2, R.attr.veraShortcutTint1, R.attr.veraShortcutAllTint).forEach {
+        // « Toutes les applis » d'Harmattan reste un bouton plein (veraShortcutAllTint) : ce n'est pas une teinte
+        listOf(R.attr.veraGlow1, R.attr.veraGlow2, R.attr.veraShortcutTint1, R.attr.veraShortcutTint4).forEach {
             assertEquals("$name ${entry(it)} transparent", 0, Color.alpha(color(context, it)))
         }
         assertTrue(

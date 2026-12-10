@@ -4,6 +4,7 @@
     <style name="Theme.Vera" parent="android:Theme.Material.NoActionBar">
         <item name="veraOnHero">?attr/veraText</item>
         <item name="veraOnHeroSoft">?attr/veraTextSoft</item>
+        <item name="veraOnHeroAccent">?attr/veraAccent2</item>
         <item name="android:colorPrimary">@color/aurore_accent</item>
         <item name="android:colorAccent">@color/aurore_accent</item>
         <item name="android:windowBackground">@drawable/bg_window_aurore</item>
@@ -100,6 +101,7 @@
         <!-- v0.25 : réglages P1, valeurs de nuit -->
         <item name="veraPleinSoleil">false</item>
         <item name="veraStroke">1dp</item>
+        <item name="veraButtonStroke">?attr/veraAccentRing</item>
         <item name="veraIconStroke">2</item>
     </style>
 
@@ -377,6 +379,7 @@
         <item name="veraFontTitle">@font/sora_600</item>
         <item name="veraPleinSoleil">true</item>
         <item name="veraStroke">2dp</item>
+        <item name="veraButtonStroke">?attr/veraOutline</item>
         <item name="veraIconStroke">2.6</item>
     </style>
 
@@ -468,6 +471,7 @@
         <item name="veraFontTitle">@font/barlow_condensed_600</item>
         <item name="veraPleinSoleil">true</item>
         <item name="veraStroke">2dp</item>
+        <item name="veraButtonStroke">?attr/veraOutline</item>
         <item name="veraIconStroke">2.6</item>
     </style>
 
@@ -476,6 +480,7 @@
         <!-- Le paysage du bloc d'accueil reste sombre de jour : son texte reste clair (v0.21) -->
         <item name="veraOnHero">@color/harmattan_text</item>
         <item name="veraOnHeroSoft">@color/harmattan_text_soft</item>
+        <item name="veraOnHeroAccent">@color/harmattan_accent2</item>
         <item name="android:colorPrimary">@color/harmattan_day_accent</item>
         <item name="android:colorAccent">@color/harmattan_day_accent</item>
         <item name="android:windowBackground">@color/harmattan_day_background</item>
@@ -562,6 +567,7 @@
         <item name="veraFontTitle">@font/space_grotesk_600</item>
         <item name="veraPleinSoleil">true</item>
         <item name="veraStroke">2dp</item>
+        <item name="veraButtonStroke">?attr/veraOutline</item>
         <item name="veraIconStroke">2.6</item>
     </style>
 
