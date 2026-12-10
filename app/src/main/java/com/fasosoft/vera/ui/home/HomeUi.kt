@@ -12,6 +12,7 @@ import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.ObdUiState
 import com.fasosoft.vera.service.TripState
+import com.fasosoft.vera.ui.views.OrbState
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
@@ -38,7 +39,7 @@ data class HomeUi(
     val voice: VoiceStatus,
     val wakeWord: Boolean,
     val backgroundLocation: Boolean,
-    val listening: Boolean,
+    val orb: OrbState,
 ) {
     val obdConnected: Boolean get() = obd.status == ObdStatus.CONNECTED
     val readings get() = obd.snapshot.readings?.takeIf { obdConnected }

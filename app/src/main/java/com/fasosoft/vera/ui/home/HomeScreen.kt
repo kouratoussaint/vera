@@ -14,6 +14,7 @@ import androidx.annotation.IdRes
 import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.followup.Urgency
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
+import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.Glow
@@ -53,6 +54,8 @@ class HomeScreen(
         root.findViewById<View>(R.id.homeTalk)?.setOnClickListener { onTalk() }
         root.findViewById<View>(R.id.homeHero)?.clipToOutline = true
         if (root.findViewById<View>(R.id.homeOrb) != null) root.background = auroraBackground(root.context)
+        // v0.16 : léger enfoncement à l'appui sur les blocs touchables
+        Motion.pressableTree(root)
     }
 
     /** Vrai si la mise en page porte son propre « Parler à Vera » (Harmattan) : la barre ne le répète pas. */
@@ -68,7 +71,7 @@ class HomeScreen(
         deadline(ui)
         engine(ui)
         stats(ui)
-        root.findViewById<OrbView>(R.id.homeOrb)?.listening = ui.listening
+        root.findViewById<OrbView>(R.id.homeOrb)?.state = ui.orb
     }
 }
 

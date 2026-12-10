@@ -34,6 +34,7 @@ import com.fasosoft.vera.ui.VeraTheme
 import com.fasosoft.vera.ui.home.HomeScreen
 import com.fasosoft.vera.ui.home.HomeUi
 import com.fasosoft.vera.ui.themeResource
+import com.fasosoft.vera.ui.views.OrbState
 import com.fasosoft.vera.vehicle.HealthScreen
 import com.fasosoft.vera.vehicle.HealthUi
 import com.fasosoft.vera.vehicle.SheetUi
@@ -147,7 +148,7 @@ class MaquettesScreenshotTest {
                 voice = VoiceStatus.READY,
                 wakeWord = true,
                 backgroundLocation = true,
-                listening = false,
+                orb = OrbState.IDLE,
             ),
         )
         root

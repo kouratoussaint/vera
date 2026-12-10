@@ -15,6 +15,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.VeraSound
 import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.core.voice.VoiceStatus
@@ -73,6 +74,8 @@ class VeraService : Service() {
     private lateinit var speedAlerts: SpeedAlertController
     private lateinit var voiceSession: VoiceSession
     private lateinit var cues: ListeningCues
+    private lateinit var sounds: VeraSounds
+    private lateinit var signals: SignalledSpeech
     private lateinit var obd: ObdMonitor
     private val trip = TripCompanion()
     private val eco = EcoDriving()
@@ -103,25 +106,31 @@ class VeraService : Service() {
             voiceStatus = status
             VeraState.updateVoice(status, tts.engineName)
             VeraNotifications.update(this, status)
+            if (status == VoiceStatus.READY) VoiceTuningState.publishVoices(tts.frenchVoices())
         }
         voice = RememberingSpeech(tts)
+        sounds = VeraSounds(this)
+        signals = SignalledSpeech(voice, sounds)
         voiceSession = VoiceSession(
             this,
             onWake = ::openListeningScreen,
             onCommand = ::handleCommand,
             onAsleep = { voice.speak(getString(R.string.conversation_asleep)) },
+            sounds = sounds,
         )
-        tts.speakingListener = { speaking ->
-            ConversationState.speaking(speaking)
-            voiceSession.onSpeakingChanged(speaking)
-        }
-        cues = ListeningCues(this)
-        speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
+        // v0.16 : l'orbe bat à chaque mot ; voix plus douce la nuit si demandé
+        tts.connect(voiceSession::onSpeakingChanged)
+        cues = ListeningCues(this, sounds)
+        speedAlerts =
+            SpeedAlertController(signals.output(VeraSound.SPEED_ALERT) { it == SpeechOutput.Priority.URGENT }) {
+                VeraState.speedSettings.value
+            }
         gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, eco, speedAlerts))
-        obd = ObdMonitor(this, scope, ObdSpeech.french(), voice) { readings ->
-            readings.speedKmh?.let { speedAlerts.onObdSpeed(it, SystemClock.elapsedRealtime()) }
-            eco.onRpm(readings.rpm)
-        }
+        obd =
+            ObdMonitor(this, scope, ObdSpeech.french(), voice, signals.output(VeraSound.VEHICLE_PROBLEM)) { readings ->
+                readings.speedKmh?.let { speedAlerts.onObdSpeed(it, SystemClock.elapsedRealtime()) }
+                eco.onRpm(readings.rpm)
+            }
         startTripCompanion()
         // F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les heures
         scope.launch {
@@ -137,6 +146,7 @@ class VeraService : Service() {
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         scope.launch { VeraState.audioChannel.collect { tts.channel = it } }
+        scope.launch { VoiceTuningState.current.collect(tts::tune) }
         // Lanceur (ADR 0014) : retour à l'accueil après 30 s d'arrêt sur une autre appli, si demandé
         scope.launch { LauncherReturn.watch(this@VeraService) }
         scope.launch {
@@ -155,6 +165,8 @@ class VeraService : Service() {
         }
         // Une autorisation (localisation, micro) a pu être accordée depuis le dernier démarrage
         goForeground()
+        // Un réglage de la voix vient peut-être de changer : il vaut pour la phrase de test
+        tts.tune(VoiceTuningState.current.value)
         speedAlerts.onGpsStarted(gps.start(), gps.isProviderEnabled())
         voiceSession.configure(preferences.wakeWordEnabled, microphoneForService())
         obd.configure(preferences.obdEnabled, preferences.obdTarget)
@@ -183,6 +195,7 @@ class VeraService : Service() {
         obd.stop()
         VeraState.followUp.flush()
         unregisterReceiver(screenOnReceiver)
+        sounds.release()
         tts.shutdown()
         super.onDestroy()
     }
@@ -212,7 +225,9 @@ class VeraService : Service() {
             } else {
                 null
             }
-            voice.speak(listOfNotNull(greeting, reminders.text, health).joinToString(" "))
+            val text = listOfNotNull(greeting, reminders.text, health).joinToString(" ")
+            // v0.16 : le carillon annonce un rappel d'entretien ou d'échéance
+            if (reminders.text != null) signals.say(VeraSound.REMINDER, text) else voice.speak(text)
             if (reminders.ids.isNotEmpty()) {
                 DiagnosticLog.info(
                     Area.SUIVI,
@@ -236,7 +251,8 @@ class VeraService : Service() {
             event?.let { ended ->
                 // F23 : conseil d'éco-conduite à l'arrivée
                 val tip = (ended as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }
-                voice.speak(listOfNotNull(talk.event(ended, Garages.firstName), tip).joinToString(" "))
+                val text = listOfNotNull(talk.event(ended, Garages.firstName), tip).joinToString(" ")
+                if (ended is TripCompanion.Event.Break) signals.say(VeraSound.REMINDER, text) else voice.speak(text)
             }
         }
     }
@@ -274,6 +290,10 @@ class VeraService : Service() {
 
     private fun perform(reply: AssistantReply) {
         ConversationState.replied(reply.text)
+        if (!reply.understood) {
+            reply.text?.let { signals.say(VeraSound.NOT_UNDERSTOOD, it) }
+            return
+        }
         when (val action = reply.action) {
             AssistantReply.Action.Stop -> voice.stop()
             // Après l'écoute en cours : Vera prend congé, puis le micro se ferme

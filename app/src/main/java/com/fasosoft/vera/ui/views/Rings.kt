@@ -1,12 +1,15 @@
 package com.fasosoft.vera.ui.views
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import com.fasosoft.vera.R
+import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.themeColor
 import kotlin.math.min
 
@@ -57,11 +60,28 @@ class ScoreRingView @JvmOverloads constructor(context: Context, attrs: Attribute
     }
     private val arc = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val oval = RectF()
-    private var score = 0
+    private var score = 0f
+    private var filled = false
 
+    /** À la première valeur, l'anneau se remplit en 600 ms (v0.16) ; ensuite il suit sans animation. */
     fun setScore(value: Int, colorAttr: Int) {
-        score = value.coerceIn(0, MAX)
+        val target = value.coerceIn(0, MAX).toFloat()
         arc.color = context.themeColor(colorAttr)
+        if (!filled && Motion.allowed()) {
+            filled = true
+            ValueAnimator.ofFloat(0f, target).apply {
+                duration = FILL_MS
+                interpolator = DecelerateInterpolator()
+                addUpdateListener {
+                    score = it.animatedValue as Float
+                    invalidate()
+                }
+                start()
+            }
+            return
+        }
+        filled = true
+        score = target
         invalidate()
     }
 
@@ -79,6 +99,7 @@ class ScoreRingView @JvmOverloads constructor(context: Context, attrs: Attribute
         const val DESIGN_SIZE = 110f
         const val WIDTH = 12f
         const val MAX = 100
+        const val FILL_MS = 600L
         const val FULL = 360f
         const val TOP = -90f
     }

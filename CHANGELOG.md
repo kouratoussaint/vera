@@ -4,6 +4,15 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.16.0] — Sons et animations
+
+### Ajouté
+
+- Sons de Vera (F36, ADR 0015) : sept signaux courts créés pour Vera (ouverture, à toi, pas compris, fin de conversation, alerte de vitesse, rappel, problème du véhicule) à la place du bip unique. La musique baisse un instant pendant un signal. **Réglages › Son et mot de réveil** : sons activés, discrets (ouverture, fin, alerte) ou coupés.
+- Voix réglable (F37) : vitesse de 0,9 à 1,2, choix parmi les voix françaises hors ligne installées (toucher une voix la fait entendre), voix et signaux plus doux de 22 h à 6 h (option active par défaut).
+- Orbe à trois états (F38) sur l'accueil d'Aurore, le lanceur et l'écran d'écoute : il bat avec ta voix pendant l'écoute, un arc tourne pendant que Vera réfléchit, et il pulse à chaque mot qu'elle prononce.
+- Animations courtes : enfoncement à l'appui, arc de vitesse qui glisse, alerte en fondu puis deux pulsations, anneau du score de santé qui se remplit, repère de la barre du bas, fondu enchaîné au changement de morceau (la barre d'avancement suit chaque seconde), fondu du mode conduite, orbe qui grandit vers l'écran d'écoute. Rien de décoratif au-dessus de 10 km/h, rien du tout si les animations d'Android sont coupées.
+
 ## [0.15.1] — Musique au retour sur l'accueil
 
 ### Corrigé

@@ -7,9 +7,13 @@ import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Handler
 import android.os.Looper
+import com.fasosoft.vera.core.support.VeraSound
 
-/** Signaux d'une écoute de commande : musique en pause pendant l'écoute et bip de départ, sur le canal de la voix. */
-class ListeningCues(context: Context) {
+/**
+ * Signaux d'une écoute de commande (v0.16) : musique en pause pendant l'écoute, signal
+ * d'ouverture, signal « à toi » des tours suivants et signal de fin, sur le canal de la voix.
+ */
+class ListeningCues(context: Context, private val sounds: VeraSounds) {
     private val audio = context.applicationContext.getSystemService(AudioManager::class.java)
     private val handler = Handler(Looper.getMainLooper())
 
@@ -24,10 +28,10 @@ class ListeningCues(context: Context) {
 
     fun begin() {
         audio.requestAudioFocus(focusRequest)
-        beep()
+        sounds.play(VeraSound.OPENING, duckMusic = false)
     }
 
-    /** Bip sur le canal de la voix : permet aussi de tester le son sans le moteur vocal. */
+    /** Bip standard sur le canal de la voix : teste le son sans le moteur vocal ni les fichiers de sons. */
     fun beep() {
         val tone = ToneGenerator(VeraState.audioChannel.value.stream, BEEP_VOLUME)
         tone.startTone(ToneGenerator.TONE_PROP_BEEP, BEEP_MS)
@@ -37,19 +41,20 @@ class ListeningCues(context: Context) {
     /** Tour suivant d'une conversation : un signal plus court et plus doux que l'ouverture. */
     fun turn() {
         audio.requestAudioFocus(focusRequest)
-        val tone = ToneGenerator(VeraState.audioChannel.value.stream, TURN_VOLUME)
-        tone.startTone(ToneGenerator.TONE_PROP_BEEP, TURN_MS)
-        handler.postDelayed({ tone.release() }, TURN_MS * 2L)
+        sounds.play(VeraSound.YOUR_TURN, duckMusic = false)
     }
 
     fun end() {
         audio.abandonAudioFocusRequest(focusRequest)
     }
 
+    /** Conversation terminée : trois notes descendantes, une fois la musique revenue. */
+    fun finish() {
+        sounds.play(VeraSound.END)
+    }
+
     private companion object {
         const val BEEP_VOLUME = 80
         const val BEEP_MS = 120
-        const val TURN_VOLUME = 45
-        const val TURN_MS = 70
     }
 }

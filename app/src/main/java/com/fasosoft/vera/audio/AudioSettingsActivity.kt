@@ -55,6 +55,7 @@ class AudioSettingsActivity : VeraActivity() {
         }
         binding.ttsSettings.setOnClickListener { SystemScreens.open(this, Intent(SystemScreens.TTS_SETTINGS)) }
         wake = WakeWordSwitch(this, binding.wakeWord, binding.wakeStatus)
+        VoiceTuningPanel(this, binding).observe(this)
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

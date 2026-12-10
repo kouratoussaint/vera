@@ -4,6 +4,7 @@ import android.app.Application
 import android.os.Build
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.service.VoiceTuningState
 import com.fasosoft.vera.support.BackupRestore
 import com.fasosoft.vera.support.DiagnosticLog
 
@@ -20,5 +21,6 @@ class VeraApplication : Application() {
                 "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
         )
         VeraState.init(this)
+        VoiceTuningState.init(this)
     }
 }

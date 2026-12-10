@@ -8,21 +8,31 @@ import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.LinearInterpolator
 import androidx.core.content.res.use
 import androidx.core.graphics.ColorUtils
 import com.fasosoft.vera.R
+import com.fasosoft.vera.service.ConversationState
 import com.fasosoft.vera.ui.themeColor
+import kotlin.math.abs
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
+/** Ce que montre l'orbe (v0.16) : repos, écoute, réflexion ou parole de Vera. */
+enum class OrbState { IDLE, LISTENING, THINKING, SPEAKING }
+
 /**
  * Orbe vocal d'Aurore : halo en dégradé radial (cyan puis violet), disque de verre et barres de
- * l'onde. Mesures de la maquette pour 300 dp. Statique ; les barres ne bougent que pendant
- * l'écoute ([listening]).
+ * l'onde. Mesures de la maquette pour 300 dp. Immobile au repos ; trois états animés (v0.16) :
+ * - écoute : les barres battent avec ta voix (un battement par mot entendu) ;
+ * - réflexion : un arc tourne lentement autour du disque, un tour en 1,2 s ;
+ * - parole : une impulsion des barres à chaque mot prononcé.
+ * Rien ne bouge si les animations d'Android sont désactivées.
  */
 class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
     /** Orbe de l'accueil (300 dp, 7 barres) ou orbe compact du lanceur (120 dp, 5 barres). */
@@ -38,18 +48,38 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         style = Paint.Style.STROKE
         color = ColorUtils.setAlphaComponent(Color.WHITE, RING_ALPHA)
     }
+    private val sweep = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+    }
     private val bar = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
+    private val arc = RectF()
     private var phase = 0f
+    private var energy = 0f
+    private var lastFrame = 0L
     private var animator: ValueAnimator? = null
+    private val onPulse: () -> Unit = { post(::pulse) }
 
-    /** Vrai pendant l'écoute : seule animation permise (2 Go de RAM). */
-    var listening: Boolean = false
+    var state: OrbState = OrbState.IDLE
         set(value) {
             if (field == value) return
             field = value
-            if (value) start() else stop()
+            if (value == OrbState.IDLE) stop() else start()
         }
+
+    /** Un mot entendu ou prononcé : les barres bondissent puis retombent. */
+    fun pulse() {
+        if (state == OrbState.IDLE) return
+        energy = 1f
+        invalidate()
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        ConversationState.addPulseListener(onPulse)
+        if (state != OrbState.IDLE) start()
+    }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         val size = min(w, h).toFloat()
@@ -71,6 +101,8 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
             Shader.TileMode.CLAMP,
         )
         ring.strokeWidth = size / shape.design
+        sweep.strokeWidth = SWEEP_WIDTH * size / shape.design
+        sweep.color = accent
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -81,12 +113,16 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         canvas.drawCircle(cx, cy, size / 2f, halo)
         canvas.drawCircle(cx, cy, shape.inner * unit, glass)
         canvas.drawCircle(cx, cy, shape.inner * unit - ring.strokeWidth / 2, ring)
+        if (state == OrbState.THINKING) {
+            val r = shape.inner * unit + sweep.strokeWidth * 2
+            arc.set(cx - r, cy - r, cx + r, cy + r)
+            canvas.drawArc(arc, Math.toDegrees(phase.toDouble()).toFloat(), SWEEP_DEGREES, false, sweep)
+        }
         val bars = shape.bars
         val total = bars.size * shape.bar + (bars.size - 1) * shape.bar
         var x = cx - total * unit / 2f
         bars.forEachIndexed { index, (height, color) ->
-            val wave = if (listening) (1f + WAVE * sin(phase + index * WAVE_STEP)) else 1f
-            val h = height * unit * wave
+            val h = height * unit * wave(index)
             bar.color = color
             rect.set(x, cy - h / 2f, x + shape.bar * unit, cy + h / 2f)
             canvas.drawRoundRect(rect, shape.bar / 2 * unit, shape.bar / 2 * unit, bar)
@@ -95,16 +131,33 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
     }
 
     override fun onDetachedFromWindow() {
+        ConversationState.removePulseListener(onPulse)
         stop()
         super.onDetachedFromWindow()
     }
 
+    /** Hauteur relative de la barre [index] selon l'état. */
+    private fun wave(index: Int): Float = when (state) {
+        OrbState.IDLE -> 1f
+        OrbState.THINKING -> THINKING_HEIGHT
+        OrbState.LISTENING -> 1f + (LISTEN_BASE + LISTEN_BOOST * energy) * sin(phase * LISTEN_SPEED + index * WAVE_STEP)
+        OrbState.SPEAKING -> SPEAK_REST + SPEAK_BOOST * energy * abs(sin(phase * SPEAK_SPEED + index * SPEAK_STEP))
+    }
+
     private fun start() {
+        if (animator != null || !isAttachedToWindow || !ValueAnimator.areAnimatorsEnabled()) {
+            invalidate()
+            return
+        }
+        lastFrame = SystemClock.uptimeMillis()
         animator = ValueAnimator.ofFloat(0f, TWO_PI).apply {
-            duration = WAVE_MS
+            duration = TURN_MS
             repeatCount = ValueAnimator.INFINITE
             interpolator = LinearInterpolator()
             addUpdateListener {
+                val now = SystemClock.uptimeMillis()
+                energy = max(0f, energy - (now - lastFrame) / DECAY_MS)
+                lastFrame = now
                 phase = it.animatedValue as Float
                 invalidate()
             }
@@ -116,6 +169,7 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         animator?.cancel()
         animator = null
         phase = 0f
+        energy = 0f
         invalidate()
     }
 
@@ -124,9 +178,19 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         const val CENTER_Y = 0.45f
         const val GLASS_ALPHA = 18
         const val RING_ALPHA = 71
-        const val WAVE = 0.35f
         const val WAVE_STEP = 0.9f
-        const val WAVE_MS = 900L
+        const val LISTEN_SPEED = 2f
+        const val SPEAK_SPEED = 3f
+        const val SPEAK_STEP = 1.3f
+        const val LISTEN_BASE = 0.12f
+        const val LISTEN_BOOST = 0.45f
+        const val SPEAK_REST = 0.8f
+        const val SPEAK_BOOST = 0.6f
+        const val THINKING_HEIGHT = 0.7f
+        const val SWEEP_DEGREES = 90f
+        const val SWEEP_WIDTH = 3f
+        const val DECAY_MS = 280f
+        const val TURN_MS = 1_200L
         const val TWO_PI = (2 * Math.PI).toFloat()
     }
 }

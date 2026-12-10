@@ -1,8 +1,7 @@
 package com.fasosoft.vera.listening
 
 import android.Manifest
-import android.animation.ObjectAnimator
-import android.animation.ValueAnimator
+import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -19,7 +18,9 @@ import com.fasosoft.vera.service.ListeningState
 import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.VeraActivity
+import com.fasosoft.vera.ui.home.orbState
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -30,7 +31,6 @@ import kotlinx.coroutines.launch
  */
 class ListeningActivity : VeraActivity() {
     private lateinit var binding: ActivityListeningBinding
-    private var pulse: ObjectAnimator? = null
     private var sawSession = false
 
     private val microphonePermission =
@@ -47,19 +47,16 @@ class ListeningActivity : VeraActivity() {
             finish()
         }
         binding.retry.setOnClickListener { listen() }
-        pulse = ObjectAnimator.ofFloat(binding.pulseRing, View.ALPHA, PULSE_MIN_ALPHA, 1f).apply {
-            duration = PULSE_MS
-            repeatMode = ValueAnimator.REVERSE
-            repeatCount = ValueAnimator.INFINITE
-        }
         if (savedInstanceState == null) listen()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                combine(VeraState.listening, ConversationState.inProgress, ConversationState.reply) {
-                        state,
-                        talking,
-                        reply,
-                    ->
+                combine(
+                    VeraState.listening,
+                    ConversationState.inProgress,
+                    ConversationState.reply,
+                    ConversationState.speaking,
+                ) { state, talking, reply, speaking ->
+                    binding.orb.state = orbState(state, speaking)
                     Triple(state, talking, reply)
                 }.collect { (state, talking, reply) -> render(state, talking, reply) }
             }
@@ -79,13 +76,7 @@ class ListeningActivity : VeraActivity() {
      * qui repart. Il se ferme quand la conversation se termine.
      */
     private fun render(state: ListeningState, talking: Boolean, reply: String?) {
-        val active = state is ListeningState.Preparing || state is ListeningState.Listening
-        if (active) {
-            sawSession = true
-            pulse?.takeUnless { it.isStarted }?.start()
-        } else {
-            stopPulse()
-        }
+        if (state is ListeningState.Preparing || state is ListeningState.Listening) sawSession = true
         conversation(talking, reply)
         when (state) {
             // En conversation, la reprise après un silence ne montre pas « Préparation »
@@ -126,11 +117,6 @@ class ListeningActivity : VeraActivity() {
         binding.heard.text = if (text.isEmpty()) "" else getString(R.string.listening_heard, text)
     }
 
-    private fun stopPulse() {
-        pulse?.cancel()
-        binding.pulseRing.alpha = 1f
-    }
-
     private fun showState(@StringRes title: Int, retry: Boolean) {
         binding.title.setText(title)
         binding.retry.visibility = if (retry) View.VISIBLE else View.GONE
@@ -138,14 +124,18 @@ class ListeningActivity : VeraActivity() {
     }
 
     companion object {
-        private const val PULSE_MS = 700L
-        private const val PULSE_MIN_ALPHA = 0.35f
         private const val CLOSE_DELAY_MS = 1_200L
 
-        fun open(context: Context) {
-            context.startActivity(
-                Intent(context, ListeningActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
+        /**
+         * Ouvre l'écran d'écoute. Depuis l'accueil, l'orbe [from] grandit jusqu'au centre de
+         * l'écran (250 ms, v0.16), à l'arrêt seulement.
+         */
+        fun open(context: Context, from: View? = null) {
+            val intent = Intent(context, ListeningActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val options = from?.takeIf { Motion.allowed() && it.width > 0 }?.let {
+                ActivityOptions.makeScaleUpAnimation(it, 0, 0, it.width, it.height).toBundle()
+            }
+            context.startActivity(intent, options)
         }
     }
 }

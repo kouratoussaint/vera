@@ -1,5 +1,6 @@
 package com.fasosoft.vera.ui
 
+import android.animation.ObjectAnimator
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -87,12 +88,17 @@ class DockView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
             gravity = Gravity.CENTER
             isClickable = true
             isFocusable = true
+            Motion.pressable(this)
             contentDescription = context.getString(destination.label)
             minimumHeight = context.dp(MIN_TOUCH).toInt()
             background = if (style == STYLE_BAR && !talk) {
                 underline(if (active) context.themeColor(R.attr.veraAccent) else Color.TRANSPARENT, radius)
             } else {
                 context.panel(fill, radius, stroke, touchable = true)
+            }
+            // v0.16 : le repère de la page active apparaît en 200 ms à l'arrivée sur la page
+            if (active && Motion.allowed()) {
+                ObjectAnimator.ofInt(background, "alpha", 0, OPAQUE).setDuration(Motion.FADE_MS).start()
             }
             val iconSize = context.dp(iconSize(talk)).toInt()
             addView(
@@ -221,6 +227,7 @@ class DockView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
 
     private companion object {
         const val STYLE_TILES = 0
+        const val OPAQUE = 255
         const val STYLE_BAR = 1
         const val STYLE_PILLS = 2
         const val MIN_TOUCH = 64f
