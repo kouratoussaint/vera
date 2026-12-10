@@ -61,6 +61,7 @@ data class LauncherConfig(
     val slots: List<ShortcutTarget?> = List(SETTABLE, { null }),
     val returnHome: Boolean = false,
     val hideUnused: Boolean = false,
+    val keepMusic: Boolean = true,
 ) {
     /** Les huit raccourcis affichés pour [style]. */
     fun shortcuts(style: LauncherStyle): List<ShortcutTarget> =

@@ -54,7 +54,7 @@ Vera peut devenir l'écran d'accueil de l'autoradio, sur option (désactivée pa
 
 - Accueil propre à chaque thème : bloc Vera (salutation, vitesse, micro), bloc média (source en cours, titre, artiste, avancement, commandes), bloc de droite (navigation et véhicule), huit raccourcis et barre du bas (Accueil, Navigation, Vera, Musique ou Radio, Applis).
 - Toutes les applis de l'autoradio, avec recherche et filtres (En roulant, Musique et vidéo, Voiture, Outils) ; un appui long met une appli en raccourci.
-- Personnaliser l'accueil : contenu des blocs et des raccourcis 1 à 7, thème, mot de réveil, retour à l'accueil après 30 s d'arrêt sur une autre appli, applis peu utilisées masquées, retour au lanceur d'origine.
+- Personnaliser l'accueil : contenu des blocs et des raccourcis 1 à 7, thème, mot de réveil, retour à l'accueil après 30 s d'arrêt sur une autre appli, applis peu utilisées masquées, musique gardée en lecture au retour sur l'accueil (active par défaut, v0.15.1), retour au lanceur d'origine.
 - Le bloc média lit les sessions média d'Android grâce à l'« accès aux notifications », accordé par le conducteur ; aucune notification n'est lue, rien n'est enregistré.
 
 ## Exigences non fonctionnelles

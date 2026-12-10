@@ -162,6 +162,9 @@ class LauncherSettingsActivity : VeraActivity() {
         toggleRow(container, R.string.launcher_toggle_hide, store.config.hideUnused) { on ->
             store.update { it.copy(hideUnused = on) }
         }
+        toggleRow(container, R.string.launcher_toggle_music, store.config.keepMusic) { on ->
+            store.update { it.copy(keepMusic = on) }
+        }
     }
 
     /** Revenir au lanceur d'origine, ou utiliser Vera comme écran d'accueil. */

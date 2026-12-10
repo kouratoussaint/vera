@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.15.1] — Musique au retour sur l'accueil
+
+### Corrigé
+
+- Lanceur : la musique s'arrêtait en quittant le lecteur pour l'accueil de Vera. Si elle s'arrête à ce moment-là sans que le conducteur l'ait demandé, Vera la relance une fois par la session média du lecteur (accès aux notifications nécessaire). Option **Garder la musique en lecture au retour sur l'accueil** dans Personnaliser l'accueil, active par défaut.
+- Journal de diagnostic : le lecteur suivi et les délais d'arrêt au retour sur l'accueil y sont notés, pour comprendre les lecteurs qui s'arrêtent encore.
+
 ## [0.15.0] — Conversation
 
 ### Ajouté

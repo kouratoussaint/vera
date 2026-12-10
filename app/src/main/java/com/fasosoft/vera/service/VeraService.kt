@@ -111,7 +111,10 @@ class VeraService : Service() {
             onCommand = ::handleCommand,
             onAsleep = { voice.speak(getString(R.string.conversation_asleep)) },
         )
-        tts.speakingListener = voiceSession::onSpeakingChanged
+        tts.speakingListener = { speaking ->
+            ConversationState.speaking(speaking)
+            voiceSession.onSpeakingChanged(speaking)
+        }
         cues = ListeningCues(this)
         speedAlerts = SpeedAlertController(voice) { VeraState.speedSettings.value }
         gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, eco, speedAlerts))

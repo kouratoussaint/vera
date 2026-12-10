@@ -96,6 +96,7 @@ object MediaState {
     }
 
     fun playPause() {
+        MusicKeeper.veraControlled()
         val c = controller ?: return
         if (c.playbackState?.state ==
             PlaybackState.STATE_PLAYING
@@ -107,12 +108,17 @@ object MediaState {
     }
 
     fun previous() {
+        MusicKeeper.veraControlled()
         controller?.transportControls?.skipToPrevious()
     }
 
     fun next() {
+        MusicKeeper.veraControlled()
         controller?.transportControls?.skipToNext()
     }
+
+    /** Commandes de la session suivie, pour relancer une musique arrêtée sans le vouloir ([MusicKeeper]). */
+    internal val transport: MediaController.TransportControls? get() = controller?.transportControls
 
     /** La session qui joue, sinon la première ; celle de Vera (voix) est ignorée. */
     private fun choose(list: List<MediaController>) {
@@ -133,10 +139,12 @@ object MediaState {
         val context = appContext
         if (c == null || context == null) {
             state.value = null
+            MusicKeeper.onPlayback(null, false)
             return
         }
         val metadata = c.metadata
         val playback = c.playbackState
+        MusicKeeper.onPlayback(c.packageName, playback?.state == PlaybackState.STATE_PLAYING)
         state.value = MediaNow(
             packageName = c.packageName,
             source = label(context, c.packageName),
