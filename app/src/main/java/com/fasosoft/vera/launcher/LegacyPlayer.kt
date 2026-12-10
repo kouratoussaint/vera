@@ -108,7 +108,7 @@ object LegacyPlayer {
     /** Ce qui joue d'après la notification du lecteur et le son d'Android, ou null si rien. */
     fun now(context: Context): MediaNow? {
         // v0.32 : le morceau annoncé par le lecteur FYT passe avant la notification (sans titre)
-        val heard = SyuMusic.track?.takeIf { SystemClock.elapsedRealtime() - it.at < RECENT_MS }
+        val heard = SyuMusic.track?.takeIf { it.steady || SystemClock.elapsedRealtime() - it.at < RECENT_MS }
         return heard?.toMediaNow(label(context, heard.packageName), active) ?: fromNotification(context)
     }
 

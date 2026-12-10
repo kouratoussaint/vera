@@ -55,6 +55,13 @@ object PhoneBook {
                 .minByOrNull { it.first.length }?.second
     }
 
+    /** Nom du contact qui a ce numéro (mêmes 8 derniers chiffres), ou null. */
+    fun nameFor(number: String): String? {
+        val tail = number.filter(Char::isDigit).takeLast(MATCH_DIGITS)
+        return synchronized(contacts) { contacts.values.toList() }
+            .firstOrNull { tail.isNotEmpty() && it.number.filter(Char::isDigit).endsWith(tail) }?.name
+    }
+
     private fun stateChanged(state: Int?) {
         when {
             state == null -> Unit
@@ -98,4 +105,5 @@ object PhoneBook {
     private const val CONNECTED = 2
     private const val TALKING = 5
     private const val LOG_EVERY = 50
+    private const val MATCH_DIGITS = 8
 }

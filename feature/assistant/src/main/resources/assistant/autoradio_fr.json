@@ -40,5 +40,8 @@
   "itineraire": "Je lance l'itinéraire vers {lieu}.",
   "recherche": "Je cherche {quoi} autour de toi.",
   "lieuQuel": "Où veux-tu aller ? Dis par exemple : emmène-moi à Bobo-Dioulasso.",
-  "pasDeNavigation": "Aucune appli de navigation ne sait chercher un lieu sur l'autoradio."
+  "pasDeNavigation": "Aucune appli de navigation ne sait chercher un lieu sur l'autoradio.",
+  "appelEntrantNom": "{nom} t'appelle. Dis : Vera, décroche, ou : Vera, refuse l'appel.",
+  "appelEntrantNumero": "Appel du {numero}. Dis : Vera, décroche, ou : Vera, refuse l'appel.",
+  "appelEntrant": "Appel entrant. Dis : Vera, décroche, ou : Vera, refuse l'appel."
 }

@@ -13,6 +13,7 @@ import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.device.UnitMedia
 import com.fasosoft.vera.support.DiagnosticLog
 
 /** Morceau annoncé par le lecteur de l'autoradio : gardé en mémoire seulement, jamais enregistré. */
@@ -24,12 +25,14 @@ data class PlayerTrack(
     val position: Long,
     val duration: Long,
     val at: Long = SystemClock.elapsedRealtime(),
+    /** État envoyé à chaque changement (radio, Bluetooth du service FYT, v0.37) : il vaut jusqu'au suivant. */
+    val steady: Boolean = false,
 ) {
     /**
      * Joue-t-il à l'instant [now] ? Le lecteur se manifeste chaque seconde en lecture : passé
      * quelques secondes de silence, son dernier état ne vaut plus et [active] (son d'Android) décide.
      */
-    fun playingAt(now: Long, active: Boolean): Boolean = if (now - at < LIVE_MS) playing ?: active else active
+    fun playingAt(now: Long, active: Boolean): Boolean = if (steady || now - at < LIVE_MS) playing ?: active else active
 
     private companion object {
         const val LIVE_MS = 5_000L
@@ -156,14 +159,30 @@ object SyuMusic {
     fun fileName(path: String?): String? =
         path?.substringAfterLast('/')?.substringBeforeLast('.')?.trim()?.takeIf { it.isNotEmpty() }
 
+    /**
+     * Morceau annoncé par une autre source de l'autoradio (radio, musique du téléphone, v0.37) :
+     * il remplace le précédent, comme un message du lecteur.
+     */
+    fun report(source: PlayerTrack?) {
+        track = source
+        onChange()
+    }
+
     /** Commande envoyée au lecteur FYT ; faux s'il ne l'a pas prise (les touches média prennent le relais). */
     fun command(context: Context, keyCode: Int): Boolean {
-        val action = COMMANDS[keyCode]?.takeIf { track?.packageName == PACKAGE } ?: return false
-        return try {
-            context.startService(Intent(action).setPackage(PACKAGE)) != null
-        } catch (_: RuntimeException) {
-            false // service absent ou démarrage refusé
+        val source = track?.packageName
+        val action = COMMANDS[keyCode]
+        return when {
+            source != PACKAGE -> UnitMedia.command(source, keyCode)
+            action == null -> false
+            else -> start(context, action)
         }
+    }
+
+    private fun start(context: Context, action: String): Boolean = try {
+        context.startService(Intent(action).setPackage(PACKAGE)) != null
+    } catch (_: RuntimeException) {
+        false // service absent ou démarrage refusé
     }
 
     private fun homeLine(context: Context): String {
