@@ -48,10 +48,13 @@ class EcransLanceurScreenshotTest {
     @Test
     fun ecoute() {
         useTheme()
-        VeraState.updateListening(ListeningState.Heard("quelle est ma consommation"))
+        // L'écran ne montre une phrase entendue qu'après avoir vu l'écoute commencer
+        VeraState.updateListening(ListeningState.Listening("quelle est ma"))
         ConversationState.update(true)
-        ConversationState.replied("Vera : ta consommation moyenne est de 7,6 litres aux 100 kilomètres.")
         val controller = Robolectric.buildActivity(ListeningActivity::class.java).setup()
+        idle()
+        VeraState.updateListening(ListeningState.Heard("quelle est ma consommation"))
+        ConversationState.replied("Ta consommation moyenne est de 7,6 litres aux 100 kilomètres.")
         idle()
         controller.get().window.decorView.capture("ecran_ecoute.png")
         controller.pause().stop().destroy()
