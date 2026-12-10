@@ -742,6 +742,8 @@
     <string name="launcher_theme">Thème</string>
     <string name="launcher_change">Changer</string>
     <string name="settings_open">Ouvrir</string>
+    <string name="driving_speed_label">Ta vitesse</string>
+    <string name="listening_heard_label">Ce que j\'entends</string>
     <string name="trips_title">Carnet de trajets</string>
     <string name="trips_private">Aucune position gardée</string>
     <string name="trips_week">Cette semaine</string>

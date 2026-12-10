@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Carte d'un profil : toucher la carte l'active, − et + changent la limite de 10 km/h -->
+<!-- Carte d'un profil (police du thème depuis la v0.20) : toucher la carte l'active, − et + changent la limite de 10 km/h -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
@@ -20,7 +20,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="?attr/veraFontStrong"
             android:textColor="?attr/veraText"
             android:textSize="26sp" />
 
@@ -28,7 +28,7 @@
             android:id="@+id/active"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="?attr/veraFontStrong"
             android:text="@string/settings_active"
             android:textColor="?attr/veraAccent"
             android:textSize="16sp" />
@@ -44,7 +44,7 @@
             android:id="@+id/limit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-light"
+            android:fontFamily="?attr/veraFontNumbers"
             android:includeFontPadding="false"
             android:textColor="?attr/veraText"
             android:textSize="72sp" />

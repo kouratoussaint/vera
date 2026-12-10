@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Réglage − / + (DA, ADR 0016) : libellé en petites capitales, valeur en chiffres du thème -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_card"
+    android:background="@drawable/bg_m_tile"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="16dp">
@@ -15,18 +16,13 @@
 
         <TextView
             android:id="@+id/label"
-            style="@style/TextAppearance.Vera.Secondary"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="18sp" />
+            style="@style/Vera.D.Label"
+            android:layout_marginTop="0dp" />
 
         <TextView
             android:id="@+id/value"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="?attr/veraText"
-            android:textSize="28sp" />
+            style="@style/Vera.D.FigureSmall"
+            android:layout_marginTop="6dp" />
     </LinearLayout>
 
     <Button

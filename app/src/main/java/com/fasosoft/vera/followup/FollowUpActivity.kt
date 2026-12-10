@@ -15,6 +15,7 @@ import com.fasosoft.vera.feature.assistant.pro.HealthScore
 import com.fasosoft.vera.feature.assistant.pro.ProSpeech
 import com.fasosoft.vera.feature.followup.FollowUpPlanner
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
@@ -44,6 +45,8 @@ class FollowUpActivity : VeraActivity() {
         binding.dock.bind(this, DockView.Destination.FOLLOW_UP)
         // Le score de santé mène à « Mon véhicule », santé (maquette FasoVehicule)
         binding.health.setOnClickListener { startActivity(Intent(this, VehicleHealthActivity::class.java)) }
+        // v0.19 : carnet de trajets
+        binding.trips.setOnClickListener { startActivity(Intent(this, TripsActivity::class.java)) }
         binding.odometerEdit.setOnClickListener {
             dialogs.odometer(repository.snapshot.value?.followUp?.odometer?.estimateKm) { km ->
                 repository.setOdometer(km, LocalDate.now())
