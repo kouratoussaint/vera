@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Une échéance : nom, date et état, bouton pour choisir la date -->
+<!-- Une échéance (DA, ADR 0016) : nom, état coloré, « Date » en pilule -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="12dp"
+    style="@style/Vera.D.Row"
     android:baselineAligned="false"
-    android:gravity="center_vertical"
-    android:orientation="horizontal">
+    android:minHeight="64dp">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -16,24 +13,20 @@
 
         <TextView
             android:id="@+id/name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="?attr/veraText"
-            android:textSize="22sp" />
+            style="@style/Vera.D.RowTitle" />
 
         <TextView
             android:id="@+id/status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="18sp" />
+            style="@style/Vera.D.RowDetail"
+            android:textSize="16sp" />
     </LinearLayout>
 
-    <Button
+    <TextView
         android:id="@+id/date"
-        style="@style/Widget.Vera.Button.Secondary"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        style="@style/Vera.D.Action"
         android:layout_marginStart="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:minWidth="96dp"
         android:text="@string/follow_up_set_date" />
 </LinearLayout>

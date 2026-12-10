@@ -101,6 +101,7 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | v0.17 | Voix et lanceur : applis et musique à la voix, carburant bas, suite de conversation |
 | v0.18 | Finitions : Réglages au style du Labo, fenêtres de choix au thème, variantes de jour lisibles |
 | v0.19 | Carnet de trajets : trajets notés sans position, bilan de la semaine et du mois |
+| v0.20 | Écrans restants dans la direction artistique commune : écoute, conduite, alerte, Vitesse, Suivi, Carburant |
 
 Détails : [cahier des charges](docs/cahier-des-charges.md).
 

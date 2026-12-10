@@ -1,106 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Vitesse (v0.20), dans la DA des écrans sans maquette (ADR 0016) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
     <LinearLayout
+        style="@style/Vera.D.Page"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
+        android:orientation="vertical">
+
+        <LinearLayout style="@style/Vera.D.Header">
+
+            <TextView
+                style="@style/Vera.M.Title"
+                android:layout_width="0dp"
+                android:layout_marginStart="0dp"
+                android:layout_weight="1"
+                android:text="@string/settings_title" />
+
+            <Switch
+                android:id="@+id/enabled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/veraFontMedium"
+                android:minHeight="56dp"
+                android:switchPadding="16dp"
+                android:text="@string/settings_enabled"
+                android:textColor="?attr/veraText"
+                android:textSize="20sp"
+                android:thumbTint="?attr/veraText"
+                android:trackTint="?attr/veraAccent" />
+        </LinearLayout>
+
         <ScrollView
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
             android:layout_weight="1"
-            android:fillViewport="true">
+            android:scrollbars="none">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="28dp">
+                android:paddingBottom="16dp">
 
                 <LinearLayout
+                    style="@style/Vera.D.Panel"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content">
 
                     <TextView
-                        style="@style/TextAppearance.Vera.Title"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/settings_title" />
+                        style="@style/Vera.D.Section"
+                        android:text="@string/settings_profiles" />
 
-                    <Switch
-                        android:id="@+id/enabled"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:id="@+id/profiles"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minHeight="64dp"
-                        android:switchPadding="16dp"
-                        android:text="@string/settings_enabled"
-                        android:textColor="?attr/veraText"
-                        android:textSize="22sp"
-                        android:thumbTint="?attr/veraText"
-                        android:trackTint="?attr/veraAccent" />
+                        android:layout_marginTop="8dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal" />
                 </LinearLayout>
 
-                <TextView
-                    style="@style/TextAppearance.Vera.Label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/settings_profiles" />
-
                 <LinearLayout
-                    android:id="@+id/profiles"
+                    style="@style/Vera.D.Panel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal" />
+                    android:layout_marginTop="18dp">
 
-                <TextView
-                    style="@style/TextAppearance.Vera.Label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/settings_trigger" />
+                    <TextView
+                        style="@style/Vera.D.Section"
+                        android:text="@string/settings_trigger" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
-
-                    <include
-                        android:id="@+id/tolerance"
-                        layout="@layout/item_stepper"
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1" />
+                        android:layout_marginTop="8dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
 
-                    <include
-                        android:id="@+id/delay"
-                        layout="@layout/item_stepper"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1" />
+                        <include
+                            android:id="@+id/tolerance"
+                            layout="@layout/item_stepper"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1" />
 
-                    <include
-                        android:id="@+id/reminder"
-                        layout="@layout/item_stepper"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1" />
+                        <include
+                            android:id="@+id/delay"
+                            layout="@layout/item_stepper"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1" />
+
+                        <include
+                            android:id="@+id/reminder"
+                            layout="@layout/item_stepper"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>

@@ -1,89 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Maquette « Vera écoute » -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Vera écoute (v0.20), dans la DA des écrans sans maquette (ADR 0016) : à gauche l'orbe et
+     l'état, à droite la conversation (ta phrase, la réponse de Vera) et les actions. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:padding="32dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
         android:gravity="center"
-        android:orientation="vertical"
-        android:padding="32dp">
+        android:orientation="vertical">
 
         <!-- Orbe à trois états (v0.16) : écoute, réflexion, parole -->
         <com.fasosoft.vera.ui.views.OrbView
             android:id="@+id/orb"
-            android:layout_width="260dp"
-            android:layout_height="260dp"
+            android:layout_width="380dp"
+            android:layout_height="380dp"
             android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="12dp"
             android:accessibilityLiveRegion="polite"
-            android:fontFamily="?attr/veraFontDisplay"
+            android:fontFamily="?attr/veraFontTitle"
             android:gravity="center"
+            android:letterSpacing="?attr/veraTitleSpacing"
+            android:textAllCaps="?attr/veraTitleCaps"
             android:textColor="?attr/veraText"
             android:textSize="40sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/Vera.D.Panel"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="24dp"
+        android:layout_weight="1"
+        android:paddingStart="32dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="28dp">
+
+        <TextView
+            style="@style/Vera.D.Section"
+            android:text="@string/listening_heard_label" />
 
         <TextView
             android:id="@+id/heard"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFamily="sans-serif-light"
-            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:fontFamily="?attr/veraFontMedium"
             android:minHeight="44dp"
-            android:textColor="?attr/veraAccent"
+            android:textColor="?attr/veraAccentLight"
             android:textSize="32sp" />
 
-        <TextView
-            android:id="@+id/reply"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:accessibilityLiveRegion="polite"
-            android:fontFamily="?attr/veraFontBody"
-            android:gravity="center"
-            android:maxWidth="900dp"
-            android:textColor="?attr/veraText"
-            android:textSize="24sp"
-            android:visibility="gone" />
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <TextView
+                android:id="@+id/reply"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:fontFamily="?attr/veraFontBody"
+                android:lineSpacingExtra="4dp"
+                android:textColor="?attr/veraText"
+                android:textSize="26sp"
+                android:visibility="gone" />
+        </ScrollView>
 
         <TextView
             android:id="@+id/hint"
-            style="@style/TextAppearance.Vera.Secondary"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="@string/listening_hint" />
+            style="@style/Vera.D.RowDetail"
+            android:layout_marginTop="12dp"
+            android:text="@string/listening_hint"
+            android:textSize="17sp" />
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="18dp"
+            android:gravity="end"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/retry"
-                style="@style/Widget.Vera.Button.Secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
+                style="@style/Vera.D.Action"
+                android:layout_marginEnd="14dp"
                 android:text="@string/listening_retry"
                 android:visibility="gone" />
 
             <Button
                 android:id="@+id/cancel"
-                style="@style/Widget.Vera.Button.Secondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                style="@style/Vera.D.ActionPrimary"
+                android:minWidth="160dp"
                 android:text="@string/listening_cancel" />
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

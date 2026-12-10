@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un plein : date et kilométrage, litres et prix, consommation depuis le plein précédent -->
+<!-- Un plein (DA, ADR 0016) : date et kilométrage, litres et prix, consommation, « Effacer » -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="12dp"
-    android:background="@drawable/bg_card"
-    android:baselineAligned="false"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="20dp">
+    style="@style/Vera.D.Row"
+    android:baselineAligned="false">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -18,33 +12,26 @@
 
         <TextView
             android:id="@+id/title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="?attr/veraText"
-            android:textSize="20sp" />
+            style="@style/Vera.D.RowTitle" />
 
         <TextView
             android:id="@+id/details"
-            style="@style/TextAppearance.Vera.Secondary"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="17sp" />
+            style="@style/Vera.D.RowDetail" />
 
         <TextView
             android:id="@+id/consumption"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="?attr/veraAccent"
-            android:textSize="17sp"
+            style="@style/Vera.D.RowDetail"
+            android:fontFamily="?attr/veraFontMedium"
+            android:textColor="?attr/veraAccentLight"
             android:visibility="gone" />
     </LinearLayout>
 
-    <Button
+    <TextView
         android:id="@+id/delete"
-        style="@style/Widget.Vera.Button.Secondary"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        style="@style/Vera.D.Action"
         android:layout_marginStart="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:minWidth="96dp"
         android:text="@string/fuel_delete" />
 </LinearLayout>

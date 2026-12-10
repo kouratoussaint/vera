@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.20.0] — Écrans restants dans la DA
+
+### Modifié
+
+- Direction artistique des écrans sans maquette (F46, ADR 0016) appliquée à tous les écrans qui gardaient l'ancien style :
+  - **Vera écoute** : grand orbe et état à gauche ; à droite, ce que Vera entend, sa réponse et les actions en pilule.
+  - **Mode conduite** : vitesse en 220 sp dans un panneau, limite en pilule, heure et un seul gros bouton Parler.
+  - **Alerte de vitesse** : chiffres et polices du thème, vitesse en 200 sp, limite en pilule.
+  - **Vitesse**, **Suivi**, **Carburant** : en-tête du Labo, panneaux en tuiles, grands chiffres, lignes et actions en pilule. Suivi mène au carnet de trajets.
+- Captures des dix écrans principaux du mode lanceur en Aurore (`EcransLanceurScreenshotTest` et `LanceurScreenshotTest`).
+
 ## [0.19.0] — Carnet de trajets
 
 ### Ajouté
