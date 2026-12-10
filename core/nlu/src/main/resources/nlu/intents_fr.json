@@ -189,11 +189,87 @@
       "phrases": ["merci", "merci beaucoup"]
     },
     {
+      "intention": "OPEN_APP",
+      "argument": "RADIO",
+      "phrases": ["ouvre la radio", "mets la radio", "lance la radio", "allume la radio", "la radio"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "NAVIGATION",
+      "phrases": ["ouvre la navigation", "mets la navigation", "lance la navigation", "ouvre le gps", "lance le gps", "mets le gps", "ouvre la carte", "la navigation", "le gps"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "MUSIC",
+      "phrases": ["ouvre la musique", "ouvre le lecteur", "ouvre le lecteur de musique", "lecteur de musique"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "PHONE",
+      "phrases": ["ouvre le téléphone", "mets le téléphone", "le téléphone"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "VIDEO",
+      "phrases": ["ouvre les vidéos", "ouvre la vidéo", "mets une vidéo"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "MIRROR",
+      "phrases": ["ouvre la recopie", "lance la recopie", "recopie du téléphone", "ouvre le miroir"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "SETTINGS",
+      "phrases": ["ouvre les réglages de l'autoradio", "réglages de l'autoradio", "paramètres de l'autoradio"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "ALL",
+      "phrases": ["ouvre les applis", "toutes les applis", "mes applis", "ouvre les applications", "toutes les applications"]
+    },
+    {
+      "intention": "OPEN_APP",
+      "argument": "HOME",
+      "phrases": ["retour à l'accueil", "reviens à l'accueil", "va à l'accueil", "l'accueil", "écran d'accueil"]
+    },
+    {
+      "intention": "MEDIA",
+      "argument": "next",
+      "phrases": ["suivant", "morceau suivant", "chanson suivante", "piste suivante", "passe au suivant", "la suivante", "titre suivant"]
+    },
+    {
+      "intention": "MEDIA",
+      "argument": "previous",
+      "phrases": ["précédent", "morceau précédent", "chanson précédente", "piste précédente", "reviens au précédent", "la précédente", "titre précédent"]
+    },
+    {
+      "intention": "MEDIA",
+      "argument": "pause",
+      "phrases": ["pause", "mets en pause", "arrête la musique", "coupe la musique", "mets la musique en pause"]
+    },
+    {
+      "intention": "MEDIA",
+      "argument": "play",
+      "phrases": ["mets la musique", "lance la musique", "reprends la musique", "remets la musique", "joue de la musique", "relance la musique", "lecture"]
+    },
+    {
+      "intention": "MEDIA",
+      "argument": "what",
+      "phrases": ["qu'est-ce qui joue", "c'est quoi cette chanson", "quelle est cette chanson", "quel est ce morceau", "c'est quoi ce morceau", "qui chante"]
+    },
+    {
+      "intention": "FOLLOW",
+      "phrases": ["et maintenant", "encore", "la même chose", "redis-moi ça", "et là", "à nouveau"]
+    },
+    {
+      "intention": "DATE",
+      "argument": "demain",
+      "phrases": ["et demain", "quel jour demain", "demain on est quel jour", "quelle date demain", "on sera quel jour demain"]
+    },
+    {
       "intention": "END",
-      "phrases": [
-        "c'est terminé", "terminé", "c'est fini", "fin de la conversation", "on a terminé",
-        "au revoir", "à plus tard", "merci c'est tout", "c'est tout", "ce sera tout", "bonne route"
-      ]
+      "phrases": ["c'est terminé", "terminé", "c'est fini", "fin de la conversation", "on a terminé", "au revoir", "à plus tard", "merci c'est tout", "c'est tout", "ce sera tout", "bonne route"]
     }
   ]
 }

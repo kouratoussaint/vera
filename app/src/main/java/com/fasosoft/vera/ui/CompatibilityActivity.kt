@@ -70,6 +70,8 @@ class CompatibilityActivity : VeraActivity() {
     }
 
     /** La touche vocale du volant est repérée ici au lieu d'ouvrir l'écoute ; toute autre touche est affichée. */
+    override val handlesVoiceKey: Boolean = false
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         if (keyCode == KeyEvent.KEYCODE_BACK) return super.onKeyDown(keyCode, event)
         steeringKey = keyCode

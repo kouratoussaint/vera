@@ -3,7 +3,6 @@ package com.fasosoft.vera.vehicle
 import android.app.AlertDialog
 import android.net.Uri
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,7 +12,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.ObdMonitor
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.VeraService
@@ -72,14 +70,6 @@ class VehicleHealthActivity : VeraActivity() {
                 ).collect { render() }
             }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render() = screen.render(

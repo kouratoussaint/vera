@@ -21,6 +21,7 @@ class TripCompanion {
     private var lastMovingAt: Long? = null
     private var meters = 0.0
     private var nextBreakAt: Long? = null
+    private var breakProposed = false
 
     /** Vrai entre le départ et la fin du trajet. */
     val inProgress: Boolean get() = startedAt != null
@@ -38,28 +39,39 @@ class TripCompanion {
         if (startedAt != null) meters += distanceMeters
     }
 
-    /** À appeler régulièrement ; [speedKmh] `null` quand le GPS ne donne plus de position. */
-    fun onTick(nowMillis: Long, speedKmh: Double?): Event? {
+    /**
+     * À appeler régulièrement ; [speedKmh] `null` quand le GPS ne donne plus de position.
+     * [night] : de 22 h à 6 h, la première pause est proposée après 1 h 30 au lieu de 2 h (v0.17).
+     */
+    fun onTick(nowMillis: Long, speedKmh: Double?, night: Boolean = false): Event? {
         val moving = (speedKmh ?: 0.0) >= MOVING_KMH
         if (moving) {
             if (startedAt == null) start(nowMillis)
             lastMovingAt = nowMillis
         }
         val start = startedAt ?: return null
+        if (night) earlierAtNight(start)
         val lastMoving = lastMovingAt ?: start
         return when {
             !moving && nowMillis - lastMoving >= ARRIVAL_STOP_MS -> arrive(start, lastMoving)
             moving && nowMillis >= (nextBreakAt ?: Long.MAX_VALUE) -> {
                 nextBreakAt = nowMillis + BREAK_REMINDER_MS
+                breakProposed = true
                 Event.Break(((nowMillis - start) / MINUTE_MS).toInt())
             }
             else -> null
         }
     }
 
+    /** De nuit, la première pause vient après 1 h 30 de route. */
+    private fun earlierAtNight(start: Long) {
+        if (!breakProposed) nextBreakAt = minOf(nextBreakAt ?: Long.MAX_VALUE, start + NIGHT_BREAK_AFTER_MS)
+    }
+
     private fun start(nowMillis: Long) {
         startedAt = nowMillis
         meters = 0.0
+        breakProposed = false
         nextBreakAt = nowMillis + BREAK_AFTER_MS
     }
 
@@ -81,6 +93,7 @@ class TripCompanion {
         const val MIN_TRIP_METERS = 3_000.0
         const val ARRIVAL_STOP_MS = 4 * 60_000L
         const val BREAK_AFTER_MS = 2 * 60 * 60_000L
+        const val NIGHT_BREAK_AFTER_MS = 90 * 60_000L
         const val BREAK_REMINDER_MS = 30 * 60_000L
         private const val MINUTE_MS = 60_000L
         private const val METERS_PER_KM = 1_000.0

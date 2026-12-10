@@ -771,6 +771,15 @@
     <string name="launcher_toggle_return">Revenir à l\'accueil après 30 s d\'arrêt sur une autre appli</string>
     <string name="launcher_toggle_hide">Masquer les applis peu utilisées</string>
     <string name="launcher_toggle_music">Garder la musique en lecture au retour sur l\'accueil</string>
+    <string name="voice_kind_music">le lecteur de musique</string>
+    <string name="voice_kind_radio">la radio</string>
+    <string name="voice_kind_navigation">la navigation</string>
+    <string name="voice_kind_phone">le téléphone</string>
+    <string name="voice_kind_video">les vidéos</string>
+    <string name="voice_kind_mirror">la recopie du téléphone</string>
+    <string name="voice_kind_settings">les réglages de l\'autoradio</string>
+    <string name="voice_kind_all">toutes les applis</string>
+    <string name="voice_kind_home">l\'accueil</string>
     <string name="shortcut_music">Musique</string>
     <string name="shortcut_radio">Radio FM</string>
     <string name="shortcut_radio_short">Radio</string>

@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
@@ -20,7 +19,6 @@ import com.fasosoft.vera.feature.launcher.ShortcutKind
 import com.fasosoft.vera.feature.launcher.ShortcutResolver
 import com.fasosoft.vera.feature.launcher.ShortcutTarget
 import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.VeraTheme
 import com.fasosoft.vera.ui.home.HomeNotices
@@ -109,13 +107,7 @@ class LauncherActivity :
         overlays.touched()
     }
 
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            talk()
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
-    }
+    override fun onVoiceKey() = talk()
 
     private fun observe() {
         lifecycleScope.launch {

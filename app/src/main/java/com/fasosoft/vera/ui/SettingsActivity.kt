@@ -2,7 +2,6 @@ package com.fasosoft.vera.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.KeyEvent
 import android.widget.LinearLayout
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.R
@@ -12,8 +11,6 @@ import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
 import com.fasosoft.vera.launcher.LauncherMode
 import com.fasosoft.vera.launcher.LauncherSettingsActivity
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
 import com.fasosoft.vera.support.DiagnosticActivity
@@ -47,14 +44,6 @@ class SettingsActivity : VeraActivity() {
     override fun onResume() {
         super.onResume()
         render()
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render() {

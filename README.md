@@ -52,7 +52,7 @@ Les mises à jour suivantes se font depuis Vera : **Réglages › Mise à jour p
 
 Dis « Vera » (ou « Hé Vera »), attends le bip, puis ta demande. Tu peux aussi toucher **Parler à Vera** ou la touche vocale du volant.
 
-Vera reste ensuite en conversation : après chaque réponse, un signal plus doux, et tu peux enchaîner. Ses signaux te disent où elle en est sans regarder l'écran : deux notes montantes à l'ouverture, une note douce quand c'est à toi, deux notes descendantes si elle n'a pas compris, trois à la fin ; l'alerte de vitesse, un rappel et un problème du véhicule ont chacun le leur. **Réglages › Son et mot de réveil** : sons activés, discrets ou coupés, vitesse et choix de la voix, plus doux la nuit. Dis « c'est terminé » (ou « au revoir », « merci, c'est tout ») ou touche **Terminer** pour finir. « Tais-toi » coupe seulement la phrase en cours. Après 5 minutes sans rien entendre, Vera se remet en veille d'elle-même.
+Vera reste ensuite en conversation : après chaque réponse, un signal plus doux, et tu peux enchaîner. Ses signaux te disent où elle en est sans regarder l'écran : deux notes montantes à l'ouverture, une note douce quand c'est à toi, deux notes descendantes si elle n'a pas compris, trois à la fin ; l'alerte de vitesse, un rappel et un problème du véhicule ont chacun le leur. **Réglages › Son et mot de réveil** : sons activés, discrets ou coupés, vitesse et choix de la voix, plus doux la nuit. Dis « c'est terminé » (ou « au revoir », « merci, c'est tout ») ou touche **Terminer** pour finir (ou appuie longuement sur la touche voix du volant). « Tais-toi » coupe seulement la phrase en cours. Après 5 minutes sans rien entendre, Vera se remet en veille d'elle-même.
 
 | Demande | Exemples |
 | --- | --- |
@@ -64,7 +64,9 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | Véhicules | « qui conduit », « change de conducteur », « quelle voiture », « change de voiture » |
 | Santé, conduite | « comment va la voiture », « score de santé », « comment je conduis » |
 | Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre du bas › **Réglages** › Apparence) |
-| Conversation | « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi » |
+| Applis | « ouvre la radio », « mets la navigation », « ouvre le téléphone », « ouvre ZLink » (nom d'une appli), « retour à l'accueil » |
+| Musique | « suivant », « précédent », « pause », « mets la musique », « qu'est-ce qui joue » (accès aux notifications requis) |
+| Conversation | « comment ça va », « qui es-tu », « je suis fatigué », « encourage-moi », « et maintenant ? », « encore », « et demain ? » |
 | Contrôle | « répète », « tais-toi », « aide » |
 
 ## Dépannage
@@ -95,6 +97,7 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | v0.14 | Lanceur : Vera comme écran d'accueil de l'autoradio, sur option |
 | v0.15 | Conversation : Vera reste à l'écoute jusqu'à « c'est terminé » |
 | v0.16 | Sons et animations : signaux de Vera, voix réglable, orbe à trois états |
+| v0.17 | Voix et lanceur : applis et musique à la voix, carburant bas, suite de conversation |
 
 Détails : [cahier des charges](docs/cahier-des-charges.md).
 

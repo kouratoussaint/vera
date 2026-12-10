@@ -6,7 +6,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
-import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.text.inSpans
@@ -19,8 +18,6 @@ import com.fasosoft.vera.core.support.DiagnosticFormat
 import com.fasosoft.vera.core.support.DiagnosticReport
 import com.fasosoft.vera.core.support.Level
 import com.fasosoft.vera.databinding.ActivityDiagnosticBinding
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
@@ -57,14 +54,6 @@ class DiagnosticActivity : VeraActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { DiagnosticLog.entries.collect(::render) }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render(entries: List<DiagnosticEntry>) {

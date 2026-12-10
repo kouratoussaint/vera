@@ -80,6 +80,12 @@ data class AssistantReply(val text: String?, val action: Action = Action.None, v
 
         /** Passer au véhicule suivant (F19) ; [text] le confirme. */
         data object NextVehicle : Action
+
+        /** Ouvrir l'appli d'une sorte (v0.17) : [kind] « RADIO », « NAVIGATION », « MUSIC », « HOME »… */
+        data class OpenApp(val kind: String) : Action
+
+        /** Piloter la musique (v0.17) : [command] « next », « previous », « pause », « play » ou « what ». */
+        data class Media(val command: String) : Action
     }
 }
 
@@ -99,26 +105,32 @@ class Assistant(
     private val engine get() = car.engine
     private val talk get() = car.talk
 
+    /** Dernier sujet abordé, repris par « et maintenant ? » ou « encore » (v0.17). */
+    private var lastTopic: Command? = null
+
+    /** Phrases des applis et de la musique pilotées à la voix (v0.17). */
+    val launcher = LauncherSpeech(phrases)
+
     fun respond(heard: String, context: AssistantContext): AssistantReply {
-        val command = matcher.match(heard)
-        return when (command.intent) {
-            Intent.TIME -> say(phrases.heure.replace("{heure}", greetings.timeWords(context.now)))
-            Intent.DATE -> say(phrases.date.replace("{date}", greetings.dateWords(context.now.toLocalDate())))
-            Intent.SPEED -> say(speedText(context))
-            Intent.PROFILE -> profile(command.argument, context.speedSettings)
-            Intent.FOLLOW_UP, Intent.ODOMETER, Intent.ODOMETER_SET, Intent.MAINTENANCE_DONE, Intent.FUEL ->
-                followUpReply(command, context)
-            Intent.OBD, Intent.SMALL_TALK, Intent.THEME, Intent.GREETING, Intent.THANKS -> companion(command, context)
-            Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
-            Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
-            Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
-            Intent.END -> AssistantReply(phrases.fin, AssistantReply.Action.EndConversation)
-            Intent.HELP -> say(phrases.aide)
-            Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
-        }
+        val matched = matcher.match(heard)
+        val command = if (matched.intent == Intent.FOLLOW) lastTopic ?: return say(phrases.suite) else matched
+        if (command.intent in TOPICS) lastTopic = command
+        return answer(command, context)
     }
 
-    private fun say(text: String) = AssistantReply(text)
+    private fun answer(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
+        Intent.TIME -> say(phrases.heure.replace("{heure}", greetings.timeWords(context.now)))
+        Intent.DATE -> say(dateText(command, context, phrases, greetings))
+        Intent.SPEED -> say(speedText(context))
+        Intent.PROFILE -> profile(command.argument, context.speedSettings)
+        Intent.FOLLOW_UP, Intent.ODOMETER, Intent.ODOMETER_SET, Intent.MAINTENANCE_DONE, Intent.FUEL ->
+            followUpReply(command, context)
+        Intent.OBD, Intent.SMALL_TALK, Intent.THEME, Intent.GREETING, Intent.THANKS -> companion(command, context)
+        Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
+        Intent.REPEAT, Intent.STOP, Intent.END, Intent.HELP -> control(command, context, phrases)
+        Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW -> launcherReply(command)
+        Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
+    }
 
     private fun speedText(context: AssistantContext): String {
         val speed = context.speedKmh ?: return phrases.vitesseInconnue
@@ -212,6 +224,20 @@ class Assistant(
     }
 
     companion object {
+        /** Sujets repris par « et maintenant ? » : les demandes d'information, pas les actions. */
+        private val TOPICS = setOf(
+            Intent.TIME,
+            Intent.DATE,
+            Intent.SPEED,
+            Intent.FOLLOW_UP,
+            Intent.ODOMETER,
+            Intent.FUEL,
+            Intent.OBD,
+            Intent.GARAGE,
+            Intent.HEALTH,
+            Intent.ECO,
+        )
+
         private const val MAX_ODOMETER_KM = 2_000_000L
 
         /** Assemble l'assistant français avec toutes ses phrases. */
@@ -238,6 +264,14 @@ data class AssistantPhrases(
     val merci: String,
     val inconnu: String,
     val fin: String,
+    val demain: String,
+    val suite: String,
+    val ouvre: String,
+    val appIntrouvable: String,
+    val musiqueAucune: String,
+    val musiqueEnCours: String,
+    val musiqueEnCoursTitre: String,
+    val musiqueAcces: String,
 ) {
     companion object {
         private const val FRENCH_RESOURCE = "/assistant/phrases_fr.json"
@@ -250,4 +284,34 @@ data class AssistantPhrases(
             return Json.decodeFromString(serializer(), text)
         }
     }
+}
+
+private fun say(text: String) = AssistantReply(text)
+
+/** « Quel jour sommes-nous », ou « et demain ? » (argument « demain »). */
+private fun dateText(
+    command: Command,
+    context: AssistantContext,
+    phrases: AssistantPhrases,
+    greetings: GreetingBuilder,
+): String {
+    val tomorrow = command.argument == "demain"
+    val day = context.now.toLocalDate().let { if (tomorrow) it.plusDays(1) else it }
+    return (if (tomorrow) phrases.demain else phrases.date).replace("{date}", greetings.dateWords(day))
+}
+
+/** Répéter, se taire, finir la conversation, aide. */
+private fun control(command: Command, context: AssistantContext, phrases: AssistantPhrases): AssistantReply =
+    when (command.intent) {
+        Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
+        Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
+        Intent.END -> AssistantReply(phrases.fin, AssistantReply.Action.EndConversation)
+        else -> say(phrases.aide)
+    }
+
+/** Applis et musique : l'action est faite par l'appli, qui dit le résultat ([LauncherSpeech]). */
+private fun launcherReply(command: Command): AssistantReply = when (command.intent) {
+    Intent.OPEN_APP -> AssistantReply(null, AssistantReply.Action.OpenApp(command.argument ?: "ALL"))
+    Intent.MEDIA -> AssistantReply(null, AssistantReply.Action.Media(command.argument ?: "what"))
+    else -> AssistantReply(null)
 }

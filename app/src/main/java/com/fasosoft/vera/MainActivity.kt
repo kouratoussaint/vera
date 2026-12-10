@@ -2,7 +2,6 @@ package com.fasosoft.vera
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.View
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -13,7 +12,6 @@ import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.followup.FollowUpActivity
 import com.fasosoft.vera.fuel.FuelActivity
 import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.ui.CompatibilityActivity
 import com.fasosoft.vera.ui.DockView
@@ -61,14 +59,6 @@ class MainActivity : VeraActivity() {
     override fun onUserInteraction() {
         super.onUserInteraction()
         overlays.touched()
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     override fun onResume() {

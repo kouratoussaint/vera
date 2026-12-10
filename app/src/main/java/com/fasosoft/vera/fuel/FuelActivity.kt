@@ -3,7 +3,6 @@ package com.fasosoft.vera.fuel
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.View
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -15,8 +14,6 @@ import com.fasosoft.vera.databinding.ItemFuelFillBinding
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.followup.FuelStats
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
@@ -49,14 +46,6 @@ class FuelActivity : VeraActivity() {
                 repository.snapshot.filterNotNull().collect { render(it.followUp.fuel) }
             }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render(fills: List<FuelFill>) {

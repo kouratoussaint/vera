@@ -63,6 +63,9 @@ class ListeningActivity : VeraActivity() {
         }
     }
 
+    /** Touche voix pendant l'écoute : l'écoute repart (appui long : fin de la conversation). */
+    override fun onVoiceKey() = listen()
+
     private fun listen() {
         if (MicrophonePermission.granted(this)) {
             VeraService.listen(this)
