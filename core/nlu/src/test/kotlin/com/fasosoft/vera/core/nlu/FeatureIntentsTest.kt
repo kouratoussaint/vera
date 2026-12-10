@@ -55,4 +55,11 @@ class FeatureIntentsTest {
         check("qu'est-ce que je peux dire ici", Intent.HELP, "ici")
         check("qu'est-ce que tu sais faire", Intent.HELP, null)
     }
+
+    @Test
+    fun `motif du dernier trajet`() {
+        check("ce trajet était pro", Intent.TRIP_PURPOSE, "pro")
+        check("c'était un trajet perso", Intent.TRIP_PURPOSE, "perso")
+        check("mon dernier trajet", Intent.REVIEW, "dernier-trajet")
+    }
 }

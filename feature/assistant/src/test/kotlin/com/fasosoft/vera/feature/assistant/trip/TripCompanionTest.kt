@@ -27,6 +27,27 @@ class TripCompanionTest {
     }
 
     @Test
+    fun `short trips go to the log without being announced`() {
+        val trip = TripCompanion()
+        // 150 m à 8 km/h, puis contact coupé une minute après
+        trip.onTick(0, 8.0)
+        trip.onMoved(150.0)
+        trip.onTick(minute, 8.0)
+        assertNull(trip.finish(2 * minute))
+        assertEquals(TripCompanion.Ended(150.0, 1, minute), trip.takeEnded())
+        assertNull(trip.takeEnded())
+        assertNull(trip.progress(3 * minute))
+    }
+
+    @Test
+    fun `a long trip is still announced and logged`() {
+        val trip = TripCompanion()
+        trip.drive(0, 25)
+        assertEquals(TripCompanion.Event.Arrived(km = 24, minutes = 24), trip.onTick(29 * minute, null))
+        assertEquals(24.5, (trip.takeEnded()?.meters ?: 0.0) / 1_000, 0.001)
+    }
+
+    @Test
     fun `at night the first break comes after an hour and a half`() {
         val trip = TripCompanion()
         val events = (0 until 100 * 2).mapNotNull { step ->

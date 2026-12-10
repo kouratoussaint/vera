@@ -4,9 +4,12 @@ package com.fasosoft.vera.feature.assistant.trip
  * Compagnon de route (F12) : propose une pause après de longues heures de conduite et salue la
  * fin du trajet. Suit seulement la durée et la distance, jamais les positions.
  *
- * - Le trajet commence quand la voiture roule à plus de [MOVING_KMH].
+ * - Le trajet commence quand la voiture roule à plus de [MOVING_KMH] (6 km/h depuis la v0.29, pour
+ *   noter aussi les petits déplacements).
  * - Après [BREAK_AFTER_MS] de conduite, propose une pause, puis toutes les [BREAK_REMINDER_MS].
- * - Arrêt d'au moins [ARRIVAL_STOP_MS] après au moins [MIN_TRIP_METERS] : fin du trajet.
+ * - Arrêt d'au moins [ARRIVAL_STOP_MS], ou [finish] (écran éteint, contact coupé) : fin du trajet,
+ *   gardée pour le carnet dans [takeEnded] quelle que soit sa longueur (v0.29) ; au moins
+ *   [MIN_TRIP_METERS] : Vera salue l'arrivée.
  *
  * Temps en millisecondes d'une horloge monotone.
  */
@@ -16,6 +19,17 @@ class TripCompanion {
 
         data class Arrived(val km: Int, val minutes: Int) : Event
     }
+
+    /** Trajet terminé, pour le carnet (v0.29) : distance, durée et temps écoulé depuis le dernier mouvement. */
+    data class Ended(val meters: Double, val minutes: Int, val stoppedMs: Long)
+
+    private var ended: Ended? = null
+
+    /** Dernier trajet terminé pas encore noté au carnet, puis null. */
+    fun takeEnded(): Ended? = ended.also { ended = null }
+
+    /** Termine le trajet en cours tout de suite (écran éteint, contact coupé) ; l'événement d'arrivée éventuel. */
+    fun finish(nowMillis: Long): Event? = startedAt?.let { start -> arrive(start, lastMovingAt ?: start, nowMillis) }
 
     private var startedAt: Long? = null
     private var lastMovingAt: Long? = null
@@ -53,7 +67,7 @@ class TripCompanion {
         if (night) earlierAtNight(start)
         val lastMoving = lastMovingAt ?: start
         return when {
-            !moving && nowMillis - lastMoving >= ARRIVAL_STOP_MS -> arrive(start, lastMoving)
+            !moving && nowMillis - lastMoving >= ARRIVAL_STOP_MS -> arrive(start, lastMoving, nowMillis)
             moving && nowMillis >= (nextBreakAt ?: Long.MAX_VALUE) -> {
                 nextBreakAt = nowMillis + BREAK_REMINDER_MS
                 breakProposed = true
@@ -75,12 +89,10 @@ class TripCompanion {
         nextBreakAt = nowMillis + BREAK_AFTER_MS
     }
 
-    private fun arrive(start: Long, lastMoving: Long): Event? {
-        val event = if (meters >= MIN_TRIP_METERS) {
-            Event.Arrived((meters / METERS_PER_KM).toInt(), ((lastMoving - start) / MINUTE_MS).toInt())
-        } else {
-            null
-        }
+    private fun arrive(start: Long, lastMoving: Long, nowMillis: Long): Event? {
+        val minutes = ((lastMoving - start) / MINUTE_MS).toInt()
+        ended = Ended(meters, minutes, nowMillis - lastMoving)
+        val event = if (meters >= MIN_TRIP_METERS) Event.Arrived((meters / METERS_PER_KM).toInt(), minutes) else null
         startedAt = null
         lastMovingAt = null
         nextBreakAt = null
@@ -89,7 +101,7 @@ class TripCompanion {
     }
 
     companion object {
-        const val MOVING_KMH = 10.0
+        const val MOVING_KMH = 6.0
         const val MIN_TRIP_METERS = 3_000.0
         const val ARRIVAL_STOP_MS = 4 * 60_000L
         const val BREAK_AFTER_MS = 2 * 60 * 60_000L

@@ -34,7 +34,7 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
         Intent.SCREEN -> screen(command.argument)
         Intent.SETTING -> setting(command.argument)
         Intent.REVIEW -> AssistantReply(reviews.review(command.argument, context))
-        Intent.DEADLINE_SET, Intent.FUEL_ADD -> entries.reply(command, context)
+        Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE -> entries.reply(command, context)
         else -> if (command.argument ==
             HELP_HERE
         ) {
@@ -111,8 +111,21 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
 
 /** Saisies à la voix (v0.28) : date d'une échéance, plein de carburant. */
 internal class FeatureEntries(private val phrases: FeaturePhrases, private val greetings: GreetingBuilder) {
-    fun reply(command: Command, context: AssistantContext): AssistantReply =
-        if (command.intent == Intent.DEADLINE_SET) deadline(command, context) else fuel(command, context)
+    fun reply(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
+        Intent.DEADLINE_SET -> deadline(command, context)
+        Intent.TRIP_PURPOSE -> purpose(command.argument, context)
+        else -> fuel(command, context)
+    }
+
+    /** v0.29 : « ce trajet était pro » marque le dernier trajet du carnet. */
+    private fun purpose(argument: String?, context: AssistantContext): AssistantReply {
+        if (context.trips.isEmpty()) return AssistantReply(phrases.aucunTrajet)
+        val pro = argument == "pro"
+        return AssistantReply(
+            if (pro) phrases.trajetPro else phrases.trajetPerso,
+            AssistantReply.Action.SetTripPurpose(if (pro) "PRO" else "PERSO"),
+        )
+    }
 
     private fun deadline(command: Command, context: AssistantContext): AssistantReply {
         val deadline = context.followUp.deadlines.firstOrNull { it.id == command.argument }
@@ -302,6 +315,8 @@ data class FeaturePhrases(
     val pleinMontant: String,
     val pleinLitresIncompris: String,
     val pleinSansCompteur: String,
+    val trajetPro: String,
+    val trajetPerso: String,
 ) {
     companion object {
         private const val FRENCH_RESOURCE = "/assistant/fonctions_fr.json"

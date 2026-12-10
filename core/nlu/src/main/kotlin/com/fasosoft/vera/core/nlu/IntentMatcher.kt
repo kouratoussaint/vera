@@ -63,6 +63,9 @@ enum class Intent {
 
     /** v0.28 : noter un plein (« j'ai fait le plein de 40 litres pour 30 000 francs »). */
     FUEL_ADD,
+
+    /** v0.29 : marquer le dernier trajet pro ou perso ; argument « pro » ou « perso ». */
+    TRIP_PURPOSE,
     UNKNOWN,
 }
 

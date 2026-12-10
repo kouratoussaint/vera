@@ -4,6 +4,20 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.29.0] — Carnet de trajets complet
+
+### Modifié
+
+- Carnet de trajets (F52) : tous les trajets sont notés, dès 100 m (départ à 6 km/h au lieu de 10). Un trajet se termine après 4 minutes d'arrêt ou dès que l'écran s'éteint (contact coupé), avec la bonne heure de départ même si la fin est constatée après une veille. Vera ne salue que les trajets de plus de 3 km.
+- Écran du carnet : trajets regroupés par jour (bilan de chaque jour), tri par date récente ou ancienne, distance, durée ou coût ; heure de départ et d'arrivée de chaque trajet.
+
+### Ajouté
+
+- Trajets pro ou perso : un appui sur un trajet le marque, « ce trajet était pro » à la voix ; le bilan du mois donne les kilomètres pro.
+- Option « Regrouper les arrêts courts » : deux trajets séparés de moins de 10 minutes (station, course) n'en font qu'un à l'écran ; rien n'est effacé.
+- Graphique des kilomètres par jour du mois.
+- Base du suivi v4 (colonne du motif, migration automatique).
+
 ## [0.28.0] — La voix pour enregistrer
 
 ### Ajouté

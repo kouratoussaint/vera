@@ -105,7 +105,11 @@ class VeraService : Service() {
 
     private val screenOnReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == Intent.ACTION_SCREEN_ON) greetIfDue()
+            when (intent.action) {
+                Intent.ACTION_SCREEN_ON -> greetIfDue()
+                // v0.29 : contact coupé, le trajet en cours va au carnet sans attendre
+                Intent.ACTION_SCREEN_OFF -> scope.launch { endTripNow(trip) }
+            }
         }
     }
 
@@ -152,7 +156,7 @@ class VeraService : Service() {
         ContextCompat.registerReceiver(
             this,
             screenOnReceiver,
-            IntentFilter(Intent.ACTION_SCREEN_ON),
+            SCREEN_EVENTS,
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         scope.launch { VeraState.audioChannel.collect { tts.channel = it } }
@@ -266,7 +270,7 @@ class VeraService : Service() {
             val before = VeraState.tripState.value
             VeraState.tripState.value = trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar) }
             // v0.19 : carnet de trajets
-            (event as? TripCompanion.Event.Arrived)?.let { recordTrip(it, before) }
+            trip.takeEnded()?.let { recordTrip(it, before) }
             event?.let { ended ->
                 // F23 : conseil d'éco-conduite à l'arrivée
                 val tip = (ended as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }
@@ -350,7 +354,8 @@ class VeraService : Service() {
             }
             // v0.27, v0.28 : écrans, réglages, échéances et pleins à la voix, puis la confirmation
             is AssistantReply.Action.OpenScreen, is AssistantReply.Action.ChangeSetting,
-            is AssistantReply.Action.SetDeadline, is AssistantReply.Action.AddFuel, AssistantReply.Action.None,
+            is AssistantReply.Action.SetDeadline, is AssistantReply.Action.AddFuel,
+            is AssistantReply.Action.SetTripPurpose, AssistantReply.Action.None,
             -> {
                 applyVoiceAction(this, action)
                 reply.text?.let(voice::speak)
@@ -438,4 +443,10 @@ private fun CoroutineScope.autoBackups(context: Context, periodMs: Long) = launc
         Backups.autoIfDue(context)
         delay(periodMs)
     }
+}
+
+/** Écran allumé (salutation) et éteint (fin du trajet en cours, v0.29). */
+private val SCREEN_EVENTS = IntentFilter().apply {
+    addAction(Intent.ACTION_SCREEN_ON)
+    addAction(Intent.ACTION_SCREEN_OFF)
 }

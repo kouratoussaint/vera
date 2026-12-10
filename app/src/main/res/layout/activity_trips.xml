@@ -92,13 +92,26 @@
                     android:baselineAligned="false"
                     android:orientation="horizontal" />
 
-                <View
+                <TextView
+                    android:id="@+id/monthPro"
+                    style="@style/Vera.D.RowDetail"
+                    android:visibility="gone" />
+
+                <TextView
+                    style="@style/Vera.D.Section"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/trips_chart" />
+
+                <com.fasosoft.vera.trips.DailyBarsView
+                    android:id="@+id/tripChart"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:layout_weight="1" />
+                    android:layout_weight="1"
+                    android:minHeight="90dp" />
 
                 <TextView
                     style="@style/Vera.D.RowDetail"
+                    android:layout_marginTop="10dp"
                     android:text="@string/trips_hint" />
             </LinearLayout>
 
@@ -112,6 +125,19 @@
                 <TextView
                     style="@style/Vera.D.Section"
                     android:text="@string/trips_recent" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/tripSorts"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
 
                 <ScrollView
                     android:layout_width="match_parent"

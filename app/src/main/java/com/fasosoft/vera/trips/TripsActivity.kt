@@ -10,31 +10,37 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
+import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.data.followup.setTripPurpose
 import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripLog
-import com.fasosoft.vera.feature.followup.TripTotals
+import com.fasosoft.vera.feature.followup.TripPurpose
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.expandTouch
+import com.fasosoft.vera.ui.stateColor
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
 /**
- * Carnet de trajets (v0.19) : bilan de la semaine et du mois, derniers trajets du véhicule actif.
- * Les trajets sont notés seuls à l'arrivée ; un appui long en efface un. Aucune position.
+ * Carnet de trajets (v0.19, v0.29) : bilan de la semaine et du mois, kilomètres par jour du mois,
+ * trajets regroupés par jour avec un tri au choix. Tous les trajets sont notés dès 100 m ; un
+ * appui marque un trajet pro ou perso, un appui long l'efface. Aucune position.
  */
 class TripsActivity : VeraActivity() {
     private lateinit var list: LinearLayout
+    private lateinit var preferences: VeraPreferences
+    private var trips: List<TripEntry> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_trips)
+        preferences = VeraPreferences(this)
         list = findViewById(R.id.tripList)
         findViewById<View>(R.id.back).apply {
             setOnClickListener { finish() }
@@ -42,19 +48,46 @@ class TripsActivity : VeraActivity() {
         }
         findViewById<DockView>(R.id.dock).bind(this, DockView.Destination.FOLLOW_UP)
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { VeraState.followUp.trips.collect(::render) }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                VeraState.followUp.trips.collect {
+                    trips = it
+                    render()
+                }
+            }
         }
     }
 
-    private fun render(trips: List<TripEntry>) {
+    private fun render() {
         val today = LocalDate.now()
         val week = TripLog.week(trips, today)
         val month = TripLog.month(trips, today)
-        figures(R.id.weekRow1, listOf(count(week) to R.string.trips_count, km(week) to R.string.trips_km))
-        figures(R.id.weekRow2, listOf(duration(week) to R.string.trips_time, fuel(week) to R.string.trips_fuel))
-        figures(R.id.monthRow, listOf(count(month) to R.string.trips_count, km(month) to R.string.trips_km))
+        figures(R.id.weekRow1, listOf(week.count.toString() to R.string.trips_count, km(week.km) to R.string.trips_km))
+        figures(
+            R.id.weekRow2,
+            listOf(
+                duration(week.minutes) to R.string.trips_time,
+                fuel(week.liters) to R.string.trips_fuel,
+            ),
+        )
+        figures(
+            R.id.monthRow,
+            listOf(month.count.toString() to R.string.trips_count, km(month.km) to R.string.trips_km),
+        )
+        findViewById<TextView>(R.id.monthPro).apply {
+            text = getString(R.string.trips_month_pro, km(month.proKm))
+            visibility = if (month.proKm > 0) View.VISIBLE else View.GONE
+        }
+        findViewById<DailyBarsView>(R.id.tripChart).setValues(TripLog.daily(trips, today).map { it.second })
+        sorts(findViewById(R.id.tripSorts), preferences.tripSort, preferences.tripMerge) { sort, merge ->
+            preferences.tripSort = sort
+            preferences.tripMerge = merge
+            render()
+        }
         list.removeAllViews()
-        trips.take(MAX_ROWS).forEach { list.addView(row(it)) }
+        TripLog.days(trips, preferences.tripSort, preferences.tripMerge).take(MAX_DAYS).forEach { day ->
+            list.addView(dayHeader(day))
+            day.trips.forEach { list.addView(row(it)) }
+        }
         findViewById<View>(R.id.tripEmpty).visibility = if (trips.isEmpty()) View.VISIBLE else View.GONE
     }
 
@@ -70,20 +103,36 @@ class TripsActivity : VeraActivity() {
         }
     }
 
+    private fun dayHeader(day: com.fasosoft.vera.feature.followup.TripDay): View {
+        val view = LayoutInflater.from(this).inflate(R.layout.item_trip_day, list, false)
+        view.findViewById<TextView>(R.id.dayTitle).text =
+            day.date.format(DAY).replaceFirstChar { it.uppercaseChar() }
+        val count = resources.getQuantityString(R.plurals.trips_count_value, day.totals.count, day.totals.count)
+        val detail = getString(R.string.trips_day_detail, count, km(day.totals.km), duration(day.totals.minutes))
+        view.findViewById<TextView>(R.id.dayDetail).text =
+            listOfNotNull(detail, day.totals.amount?.let { getString(R.string.trips_amount, it) }).joinToString(" · ")
+        return view
+    }
+
     private fun row(trip: TripEntry): View {
         val view = LayoutInflater.from(this).inflate(R.layout.item_trip, list, false)
-        val day = trip.date.format(DAY)
-        view.findViewById<TextView>(R.id.tripWhen).text = getString(R.string.trips_when, day, trip.start.format(HOUR))
-        val parts = listOfNotNull(
-            minutes(trip.minutes),
+        val hours = getString(R.string.trips_span, trip.start.format(HOUR), trip.end.format(HOUR))
+        view.findViewById<TextView>(R.id.tripWhen).text = hours
+        view.findViewById<TextView>(R.id.tripDetail).text = listOfNotNull(
+            duration(trip.minutes),
             trip.liters?.let { getString(R.string.trips_liters, FuelSpeech.decimal(it)) },
             trip.amount?.let { getString(R.string.trips_amount, it) },
-        )
-        view.findViewById<TextView>(R.id.tripDetail).text = parts.joinToString(" · ")
+        ).joinToString(" · ")
         view.findViewById<TextView>(R.id.tripKm).text = getString(R.string.trips_km_value, FuelSpeech.decimal(trip.km))
+        view.findViewById<TextView>(R.id.tripPurpose).apply {
+            visibility = if (trip.purpose == null) View.GONE else View.VISIBLE
+            setText(if (trip.purpose == TripPurpose.PRO) R.string.trips_pro else R.string.trips_perso)
+            stateColor(if (trip.purpose == TripPurpose.PRO) R.attr.veraAccent else R.attr.veraTextSecondary)
+        }
+        view.setOnClickListener { VeraState.followUp.setTripPurpose(trip.id, trip.purpose.next()) }
         view.setOnLongClickListener {
             AlertDialog.Builder(this)
-                .setMessage(getString(R.string.trips_delete, day))
+                .setMessage(getString(R.string.trips_delete, trip.date.format(DAY)))
                 .setPositiveButton(R.string.trips_delete_ok) { _, _ -> VeraState.followUp.deleteTrip(trip.id) }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
@@ -93,25 +142,27 @@ class TripsActivity : VeraActivity() {
         return view
     }
 
-    private fun count(totals: TripTotals) = totals.count.toString()
+    private fun km(value: Double) = FuelSpeech.decimal(value)
 
-    private fun km(totals: TripTotals) = totals.km.roundToInt().toString()
+    private fun fuel(liters: Double?) = liters?.let { getString(R.string.trips_liters, FuelSpeech.decimal(it)) } ?: "—"
 
-    private fun duration(totals: TripTotals) = minutes(totals.minutes)
-
-    private fun fuel(totals: TripTotals) =
-        totals.liters?.let { getString(R.string.trips_liters, FuelSpeech.decimal(it)) } ?: "—"
-
-    private fun minutes(total: Int): String {
+    private fun duration(total: Int): String {
         val hours = total / MINUTES_PER_HOUR
         val rest = total % MINUTES_PER_HOUR
         return if (hours == 0) getString(R.string.trips_minutes, rest) else getString(R.string.trips_hours, hours, rest)
     }
 
     private companion object {
-        const val MAX_ROWS = 60
+        const val MAX_DAYS = 90
         const val MINUTES_PER_HOUR = 60
-        val DAY: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM", Locale.FRENCH)
+        val DAY: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.FRENCH)
         val HOUR: DateTimeFormatter = DateTimeFormatter.ofPattern("HH'h'mm", Locale.FRENCH)
     }
+}
+
+/** Sans motif, puis pro, puis perso, puis de nouveau sans motif. */
+private fun TripPurpose?.next(): TripPurpose? = when (this) {
+    null -> TripPurpose.PRO
+    TripPurpose.PRO -> TripPurpose.PERSO
+    TripPurpose.PERSO -> null
 }

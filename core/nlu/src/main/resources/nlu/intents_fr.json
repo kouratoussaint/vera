@@ -508,6 +508,16 @@
     {
       "intention": "FUEL_ADD",
       "phrases": ["j'ai fait le plein", "fait le plein de", "plein de litres", "j'ai mis litres", "j'ai mis de l'essence", "j'ai pris de l'essence", "litres pour francs"]
+    },
+    {
+      "intention": "TRIP_PURPOSE",
+      "argument": "pro",
+      "phrases": ["ce trajet était pro", "trajet pro", "dernier trajet pro", "c'était un trajet pro", "trajet professionnel", "c'était pour le travail"]
+    },
+    {
+      "intention": "TRIP_PURPOSE",
+      "argument": "perso",
+      "phrases": ["ce trajet était perso", "trajet perso", "dernier trajet perso", "c'était un trajet perso", "trajet personnel"]
     }
   ]
 }

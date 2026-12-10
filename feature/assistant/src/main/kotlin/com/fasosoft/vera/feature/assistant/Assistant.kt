@@ -107,6 +107,9 @@ data class AssistantReply(val text: String?, val action: Action = Action.None, v
 
         /** Noter un plein dicté (v0.28), au kilométrage estimé [km]. */
         data class AddFuel(val liters: Double, val amount: Int?, val km: Int) : Action
+
+        /** Marquer le dernier trajet du carnet (v0.29) : [purpose] « PRO » ou « PERSO ». */
+        data class SetTripPurpose(val purpose: String) : Action
     }
 }
 
@@ -153,7 +156,7 @@ class Assistant(
         Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
         Intent.REPEAT, Intent.STOP, Intent.END -> control(command, context, phrases)
         Intent.HELP, Intent.DEADLINE, Intent.TASK, Intent.SCREEN, Intent.SETTING, Intent.REVIEW,
-        Intent.DEADLINE_SET, Intent.FUEL_ADD,
+        Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE,
         ->
             features.reply(command, context) ?: say(phrases.aide)
         Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW -> launcherReply(command)

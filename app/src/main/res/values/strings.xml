@@ -765,8 +765,24 @@
     <string name="trips_private">Aucune position gardée</string>
     <string name="trips_week">Cette semaine</string>
     <string name="trips_month">Ce mois-ci</string>
-    <string name="trips_recent">Derniers trajets</string>
-    <string name="trips_hint">Chaque trajet de plus de 3 km est noté à l\'arrivée. Dis « mes trajets » pour le bilan de la semaine. Appui long sur un trajet pour l\'effacer.</string>
+    <string name="trips_recent">Trajets par jour</string>
+    <string name="trips_hint">Tous les trajets sont notés, dès 100 m, à l\'arrivée ou quand tu coupes le contact. Touche un trajet pour le marquer pro ou perso ; appui long pour l\'effacer.</string>
+    <string name="trips_sort_recent">Récents</string>
+    <string name="trips_sort_oldest">Anciens</string>
+    <string name="trips_sort_distance">Distance</string>
+    <string name="trips_sort_duration">Durée</string>
+    <string name="trips_sort_cost">Coût</string>
+    <string name="trips_merge">Regrouper les arrêts courts</string>
+    <string name="trips_day_detail">%1$s · %2$s km · %3$s</string>
+    <string name="trips_pro">PRO</string>
+    <string name="trips_perso">PERSO</string>
+    <string name="trips_month_pro">Dont %1$s km pro</string>
+    <string name="trips_chart">Kilomètres par jour ce mois-ci</string>
+    <string name="trips_span">%1$s – %2$s</string>
+    <plurals name="trips_count_value">
+        <item quantity="one">%d trajet</item>
+        <item quantity="other">%d trajets</item>
+    </plurals>
     <string name="trips_empty">Aucun trajet pour l\'instant. Le premier sera noté à la fin de ton prochain trajet.</string>
     <string name="trips_count">Trajets</string>
     <string name="trips_km">Kilomètres</string>
