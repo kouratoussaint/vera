@@ -159,6 +159,10 @@ class Assistant(
     /** Fonctions de l'appli à la voix (v0.27). */
     private val features = Features(FeaturePhrases.loadFrench(), greetings)
 
+    /** Infos du jour et autres mesures du moteur (v0.35). */
+    private val days = DayCommands.french(greetings)
+    private val engineInfo = EngineInfo(days.phrases, car.engine)
+
     fun respond(heard: String, context: AssistantContext): AssistantReply {
         val matched = matcher.match(heard)
         val command = if (matched.intent == Intent.FOLLOW) lastTopic ?: return say(phrases.suite) else matched
@@ -168,7 +172,7 @@ class Assistant(
 
     private fun answer(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
         Intent.TIME -> say(phrases.heure.replace("{heure}", greetings.timeWords(context.now)))
-        Intent.DATE -> say(dateText(command, context, phrases, greetings))
+        Intent.DATE, Intent.DAY -> say(dateText(command, context, phrases, greetings, days))
         Intent.SPEED -> say(speedText(context))
         Intent.PROFILE -> profile(command.argument, context.speedSettings)
         Intent.FOLLOW_UP, Intent.ODOMETER, Intent.ODOMETER_SET, Intent.MAINTENANCE_DONE, Intent.FUEL ->
@@ -244,6 +248,11 @@ class Assistant(
                 command.intent == Intent.THANKS -> phrases.merci
                 command.intent == Intent.SMALL_TALK ->
                     talk.smallTalk(command.argument, context.now.second) ?: phrases.inconnu
+                command.argument in EngineInfo.TOPICS -> engineInfo.say(
+                    command.argument.orEmpty(),
+                    obd,
+                    context.tankLiters,
+                )
                 command.argument == "temperature" -> engine.temperature(readings?.coolantC, obd.connected)
                 command.argument == "batterie" -> engine.battery(readings?.voltage, readings?.rpm, obd.connected)
                 else -> engine.codes(obd.codes.takeIf { obd.connected }, obd.milOn)
@@ -361,7 +370,10 @@ private fun dateText(
     context: AssistantContext,
     phrases: AssistantPhrases,
     greetings: GreetingBuilder,
+    days: DayCommands,
 ): String {
+    // v0.35 : jours fériés, comptes à rebours, semaine, calculs
+    if (command.intent == Intent.DAY) return days.reply(command, context.now.toLocalDate())
     val tomorrow = command.argument == "demain"
     val day = context.now.toLocalDate().let { if (tomorrow) it.plusDays(1) else it }
     return (if (tomorrow) phrases.demain else phrases.date).replace("{date}", greetings.dateWords(day))

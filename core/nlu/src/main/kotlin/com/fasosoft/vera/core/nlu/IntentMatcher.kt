@@ -84,6 +84,12 @@ enum class Intent {
 
     /** v0.34 : itinéraire (« emmène-moi à Bobo-Dioulasso ») ou service proche ; argument = le service. */
     NAVIGATE,
+
+    /**
+     * v0.35 : infos du jour ; argument « ferie », « ferie-aujourdhui », « compte » (dans combien de
+     * jours), « jour-de » (quel jour tombe…), « semaine » ou « calcul ».
+     */
+    DAY,
     UNKNOWN,
 }
 

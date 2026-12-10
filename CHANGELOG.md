@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.35.0] — Moteur et infos du jour
+
+### Ajouté
+
+- Moteur (F58), par le boîtier OBD : « régime moteur », « niveau du réservoir » (en litres si la capacité est notée), « température extérieure », « température d'admission », « charge moteur », « consommation instantanée », « comment va le moteur » (température, batterie et codes défaut d'un coup).
+- Infos du jour : « prochain jour férié », « c'est férié aujourd'hui », « dans combien de jours est la Tabaski / Noël / le premier janvier », « quel jour tombe le premier mai », « quelle semaine », « combien font douze fois trente ». Jours fériés du Burkina selon la loi du 9 janvier 2026 (11 jours chômés et payés, plus les journées de commémoration) ; les dates de la fin du Ramadan, de la Tabaski et du Maouloud sont des prévisions jusqu'en 2030, la date exacte dépendant de la lune.
+
 ## [0.34.0] — Téléphone et navigation à la voix
 
 ### Ajouté
