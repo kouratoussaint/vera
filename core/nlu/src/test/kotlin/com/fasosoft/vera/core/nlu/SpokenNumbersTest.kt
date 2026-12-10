@@ -22,3 +22,23 @@ class SpokenNumbersTest {
         assertNull(SpokenValues.firstNumber("monte le son"))
     }
 }
+
+/** Numéros de téléphone dictés par paires (v0.34). */
+class SpokenPhoneNumberTest {
+    @Test
+    fun `numbers said in pairs`() {
+        assertEquals("70123456", SpokenPhone.number("compose le soixante-dix douze trente-quatre cinquante-six"))
+        assertEquals(
+            "77809199",
+            SpokenPhone.number("soixante dix sept quatre vingt quatre vingt onze quatre vingt dix neuf"),
+        )
+        assertEquals("01217100", SpokenPhone.number("appelle le zéro un vingt et un soixante et onze zéro zéro"))
+        assertEquals("70123456", SpokenPhone.number("appelle le 70 12 34 56"))
+    }
+
+    @Test
+    fun `too short is not a number`() {
+        org.junit.Assert.assertNull(SpokenPhone.number("appelle une amie"))
+        org.junit.Assert.assertNull(SpokenPhone.number("appelle Moussa"))
+    }
+}

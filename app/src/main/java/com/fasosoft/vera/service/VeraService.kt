@@ -348,7 +348,9 @@ class VeraService : Service() {
                 reply.text?.let(voice::speak)
             }
             // v0.17, v0.33 : applis, musique et réglages de l'autoradio ; la phrase est connue après coup
-            is AssistantReply.Action.OpenApp, is AssistantReply.Action.Media, is AssistantReply.Action.Device ->
+            is AssistantReply.Action.OpenApp, is AssistantReply.Action.Media, is AssistantReply.Action.Device,
+            is AssistantReply.Action.Phone, is AssistantReply.Action.Navigate,
+            ->
                 voiceApps.perform(action)?.let {
                     ConversationState.replied(it)
                     voice.speak(it)

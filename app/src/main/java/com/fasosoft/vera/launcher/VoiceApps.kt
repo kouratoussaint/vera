@@ -9,6 +9,8 @@ import androidx.annotation.StringRes
 import com.fasosoft.vera.MainActivity
 import com.fasosoft.vera.R
 import com.fasosoft.vera.device.DeviceControl
+import com.fasosoft.vera.device.NavigationControl
+import com.fasosoft.vera.device.PhoneControl
 import com.fasosoft.vera.feature.assistant.AssistantReply
 import com.fasosoft.vera.feature.assistant.LauncherSpeech
 import com.fasosoft.vera.feature.launcher.AppEntry
@@ -51,6 +53,13 @@ class VoiceApps(context: Context, private val speech: LauncherSpeech) {
         is AssistantReply.Action.Media -> media(action.command)
         // v0.33 : réglages de l'autoradio
         is AssistantReply.Action.Device -> DeviceControl.perform(appContext, action)
+        // v0.34 : téléphone et itinéraires
+        is AssistantReply.Action.Phone -> PhoneControl.perform(appContext, action)
+        is AssistantReply.Action.Navigate -> NavigationControl.open(
+            appContext,
+            action,
+            ShortcutResolver.resolve(ShortcutKind.NAVIGATION, apps(), appContext.packageName)?.packageName,
+        )
         else -> null
     }
 
