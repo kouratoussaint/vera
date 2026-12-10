@@ -1,0 +1,141 @@
+package com.fasosoft.vera.ui
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import com.fasosoft.vera.MainActivity
+import com.fasosoft.vera.audio.AudioSettingsActivity
+import com.fasosoft.vera.core.support.SoundMode
+import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.feature.assistant.AssistantReply
+import com.fasosoft.vera.followup.FollowUpActivity
+import com.fasosoft.vera.fuel.FuelActivity
+import com.fasosoft.vera.launcher.LauncherActivity
+import com.fasosoft.vera.obd.EngineActivity
+import com.fasosoft.vera.obd.ObdActivity
+import com.fasosoft.vera.service.VoiceTuningState
+import com.fasosoft.vera.speed.SpeedSettingsActivity
+import com.fasosoft.vera.support.BackupActivity
+import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.trips.TripsActivity
+import com.fasosoft.vera.vehicle.GarageActivity
+import com.fasosoft.vera.vehicle.GarageReportActivity
+import com.fasosoft.vera.vehicle.VehicleActivity
+import com.fasosoft.vera.vehicle.VehicleHealthActivity
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * Écrans et réglages de Vera à la voix (v0.27) : « ouvre le suivi », « mode nuit », « parle plus
+ * lentement »… et l'écran ouvert, pour « qu'est-ce que je peux dire ici ? ».
+ */
+object VoiceScreens {
+    private val screens: Map<String, Class<out Activity>> = mapOf(
+        "accueil" to MainActivity::class.java,
+        "suivi" to FollowUpActivity::class.java,
+        "carburant" to FuelActivity::class.java,
+        "trajets" to TripsActivity::class.java,
+        "moteur" to EngineActivity::class.java,
+        "obd" to ObdActivity::class.java,
+        "sante" to VehicleHealthActivity::class.java,
+        "fiche" to VehicleActivity::class.java,
+        "vitesse" to SpeedSettingsActivity::class.java,
+        "reglages" to SettingsActivity::class.java,
+        "apparence" to ThemeSettingsActivity::class.java,
+        "son" to AudioSettingsActivity::class.java,
+        "garage" to GarageActivity::class.java,
+        "rapport" to GarageReportActivity::class.java,
+        "sauvegarde" to BackupActivity::class.java,
+        "journal" to DiagnosticActivity::class.java,
+        "mise-a-jour" to UpdateActivity::class.java,
+        "compatibilite" to CompatibilityActivity::class.java,
+    )
+
+    private val current = MutableStateFlow<String?>(null)
+
+    /** Écran de Vera au premier plan (« suivi », « accueil »…), null hors de Vera. */
+    val screen: StateFlow<String?> = current.asStateFlow()
+
+    /** Change à chaque réglage qui demande de redessiner les écrans (taille du texte). */
+    private val refreshes = MutableStateFlow(0)
+    val refresh: StateFlow<Int> = refreshes.asStateFlow()
+
+    /** Un écran de Vera passe au premier plan ; l'écran d'écoute garde celui d'en dessous. */
+    fun shown(activity: Activity) {
+        val id = if (activity is LauncherActivity) {
+            "accueil"
+        } else {
+            screens.entries.firstOrNull {
+                it.value ==
+                    activity.javaClass
+            }?.key
+        }
+        if (id != null) current.value = id
+    }
+
+    fun hidden() {
+        current.value = null
+    }
+
+    /** Exécute une action de la voix qui touche aux écrans ou aux réglages de Vera. */
+    fun perform(context: Context, action: AssistantReply.Action) {
+        when (action) {
+            is AssistantReply.Action.OpenScreen -> open(context, action.screen)
+            is AssistantReply.Action.ChangeSetting -> apply(context, action.setting)
+            else -> Unit
+        }
+    }
+
+    /** Ouvre l'écran [id] ; faux s'il est inconnu. */
+    fun open(context: Context, id: String): Boolean {
+        val type = screens[id] ?: return false
+        context.startActivity(
+            Intent(context, type).addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT,
+            ),
+        )
+        return true
+    }
+
+    /** Applique le réglage [id] dicté (« jour », « nuit », « lent », « sons-off », « texte-plus »…). */
+    fun apply(context: Context, id: String) {
+        val preferences = VeraPreferences(context)
+        when (id) {
+            "jour", "nuit", "auto" -> {
+                preferences.dayNight = when (id) {
+                    "jour" -> DayNightMode.DAY
+                    "nuit" -> DayNightMode.NIGHT
+                    else -> DayNightMode.AUTO
+                }
+                DayNight.refresh(context)
+            }
+            "lent" -> VoiceTuningState.update { it.slower() }
+            "rapide" -> VoiceTuningState.update { it.faster() }
+            "sons-off", "sons-on", "sons-discrets" -> VoiceTuningState.update {
+                it.copy(
+                    sounds = if (id ==
+                        "sons-off"
+                    ) {
+                        SoundMode.OFF
+                    } else if (id == "sons-on") {
+                        SoundMode.ON
+                    } else {
+                        SoundMode.DISCREET
+                    },
+                )
+            }
+            "texte-plus", "texte-moins" -> textSize(preferences, if (id == "texte-plus") 1 else -1)
+            "conduite-on", "conduite-off" -> preferences.drivingMode = id == "conduite-on"
+        }
+    }
+
+    private fun textSize(preferences: VeraPreferences, step: Int) {
+        val sizes = TextSize.entries
+        val next = sizes[(preferences.textSize.ordinal + step).coerceIn(0, sizes.lastIndex)]
+        if (next == preferences.textSize) return
+        preferences.textSize = next
+        refreshes.value += 1
+    }
+}

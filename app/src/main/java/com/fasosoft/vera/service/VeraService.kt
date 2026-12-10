@@ -47,7 +47,9 @@ import com.fasosoft.vera.support.Backups
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.ui.VeraTheme
+import com.fasosoft.vera.ui.VoiceScreens
 import com.fasosoft.vera.vehicle.Garages
+import com.fasosoft.vera.vehicle.VehicleState
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -302,6 +304,8 @@ class VeraService : Service() {
             garage = Garages.garage.value,
             eco = eco.current.takeIf { trip.inProgress },
             trips = VeraState.followUp.trips.value,
+            screen = VoiceScreens.screen.value,
+            tankLiters = VehicleState.vehicle.value?.tankLiters,
         )
         val reply = assistant.respond(heard, context)
         // v0.17 : « ouvre ZLink » ne correspond à aucune demande connue, mais à une appli installée
@@ -344,7 +348,11 @@ class VeraService : Service() {
                 ConversationState.replied(it)
                 voice.speak(it)
             }
-            AssistantReply.Action.None -> reply.text?.let(voice::speak)
+            // v0.27 : écrans et réglages de Vera à la voix, puis la confirmation
+            is AssistantReply.Action.OpenScreen, is AssistantReply.Action.ChangeSetting, AssistantReply.Action.None -> {
+                VoiceScreens.perform(this, action)
+                reply.text?.let(voice::speak)
+            }
         }
     }
 

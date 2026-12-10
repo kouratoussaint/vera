@@ -43,6 +43,10 @@ data class AssistantContext(
     val eco: EcoSummary? = null,
     /** Carnet de trajets du véhicule actif (v0.19). */
     val trips: List<TripEntry> = emptyList(),
+    /** Écran de Vera ouvert (« suivi », « carburant »…), pour l'aide de l'écran (v0.27). */
+    val screen: String? = null,
+    /** Capacité du réservoir de la fiche du véhicule, pour l'autonomie (v0.27). */
+    val tankLiters: Int? = null,
 )
 
 /** Phrases du suivi de la voiture, du carburant, du moteur, des petites conversations et de la v1.2. */
@@ -91,6 +95,12 @@ data class AssistantReply(val text: String?, val action: Action = Action.None, v
 
         /** Piloter la musique (v0.17) : [command] « next », « previous », « pause », « play » ou « what ». */
         data class Media(val command: String) : Action
+
+        /** Ouvrir un écran de Vera (v0.27) : [screen] « suivi », « carburant », « trajets »… */
+        data class OpenScreen(val screen: String) : Action
+
+        /** Changer un réglage de Vera (v0.27) : [setting] « jour », « nuit », « lent », « sons-off »… */
+        data class ChangeSetting(val setting: String) : Action
     }
 }
 
@@ -116,6 +126,9 @@ class Assistant(
     /** Phrases des applis et de la musique pilotées à la voix (v0.17). */
     val launcher = LauncherSpeech(phrases)
 
+    /** Fonctions de l'appli à la voix (v0.27). */
+    private val features = Features(FeaturePhrases.loadFrench(), greetings)
+
     fun respond(heard: String, context: AssistantContext): AssistantReply {
         val matched = matcher.match(heard)
         val command = if (matched.intent == Intent.FOLLOW) lastTopic ?: return say(phrases.suite) else matched
@@ -132,7 +145,9 @@ class Assistant(
             followUpReply(command, context)
         Intent.OBD, Intent.SMALL_TALK, Intent.THEME, Intent.GREETING, Intent.THANKS -> companion(command, context)
         Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
-        Intent.REPEAT, Intent.STOP, Intent.END, Intent.HELP -> control(command, context, phrases)
+        Intent.REPEAT, Intent.STOP, Intent.END -> control(command, context, phrases)
+        Intent.HELP, Intent.DEADLINE, Intent.TASK, Intent.SCREEN, Intent.SETTING, Intent.REVIEW ->
+            features.reply(command, context) ?: say(phrases.aide)
         Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW -> launcherReply(command)
         Intent.TRIPS -> say(tripsText(command, context, phrases))
         Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
@@ -243,6 +258,9 @@ class Assistant(
             Intent.HEALTH,
             Intent.ECO,
             Intent.TRIPS,
+            Intent.DEADLINE,
+            Intent.TASK,
+            Intent.REVIEW,
         )
 
         private const val MAX_ODOMETER_KM = 2_000_000L

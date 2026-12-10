@@ -42,6 +42,21 @@ enum class Intent {
 
     /** Suite de conversation (« et maintenant ? », « encore ») : Vera reprend le sujet précédent. */
     FOLLOW,
+
+    /** v0.27 : échéance administrative (assurance, visite technique) ; argument = son identifiant. */
+    DEADLINE,
+
+    /** v0.27 : prochain entretien d'une pièce ; argument = identifiant de l'entretien. */
+    TASK,
+
+    /** v0.27 : ouvrir un écran de Vera ; argument = identifiant de l'écran. */
+    SCREEN,
+
+    /** v0.27 : régler Vera à la voix (jour, nuit, sons, vitesse de parole, texte, mode conduite). */
+    SETTING,
+
+    /** v0.27 : bilans (autonomie, dernier trajet, trajets du jour, échéances du mois). */
+    REVIEW,
     UNKNOWN,
 }
 

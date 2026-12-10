@@ -13,5 +13,7 @@ object AppForeground {
 
     fun onStop() {
         started = (started - 1).coerceAtLeast(0)
+        // v0.27 : hors de Vera, plus d'écran ouvert pour l'aide de l'écran
+        if (started == 0) VoiceScreens.hidden()
     }
 }

@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.27.0] — La voix pour consulter et ouvrir
+
+### Ajouté
+
+- Échéances à la voix (F50) : « quand expire mon assurance », « quand est ma visite technique », « mes papiers » (date et jours restants, ou date à noter).
+- Prochain entretien d'une pièce : « quand est la prochaine vidange », « quand changer les pneus »…
+- Ouvrir les écrans de Vera à la voix : « ouvre le suivi », « ouvre le carnet de trajets », « ouvre le diagnostic », « ouvre les réglages »… (17 écrans).
+- Régler Vera à la voix : « mode jour », « mode nuit », « parle plus lentement », « coupe les sons », « texte plus grand », « active le mode conduite »…
+- Bilans : « mon autonomie », « mon dernier trajet », « mes trajets d'aujourd'hui », « mes échéances du mois ».
+- « Qu'est-ce que je peux dire ici ? » : des exemples pour l'écran ouvert.
+
 ## [0.26.0] — Fond d'écran d'Aurore
 
 ### Ajouté

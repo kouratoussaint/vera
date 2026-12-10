@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 abstract class VeraActivity : ComponentActivity() {
     private var appliedTheme: VeraTheme = VeraTheme.DEFAULT
     private var appliedDay = false
+    private var appliedRefresh = 0
 
     /** Faux pour l'écran qui teste la commande au volant : il reçoit la touche voix lui-même. */
     protected open val handlesVoiceKey: Boolean = true
@@ -40,6 +41,7 @@ abstract class VeraActivity : ComponentActivity() {
         DayNight.refresh(this)
         appliedTheme = VeraPreferences(this).theme
         appliedDay = DayNight.isDay.value
+        appliedRefresh = VoiceScreens.refresh.value
         setTheme(if (appliedDay) appliedTheme.dayStyle else appliedTheme.style)
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(
@@ -52,11 +54,22 @@ abstract class VeraActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 DayNight.refresh(this@VeraActivity)
-                combine(VeraState.theme, DayNight.isDay, ::Pair).collect { (theme, day) ->
-                    if (theme != appliedTheme || day != appliedDay) recreate()
+                combine(
+                    VeraState.theme,
+                    DayNight.isDay,
+                    VoiceScreens.refresh,
+                    ::Triple,
+                ).collect { (theme, day, refresh) ->
+                    if (theme != appliedTheme || day != appliedDay || refresh != appliedRefresh) recreate()
                 }
             }
         }
+    }
+
+    /** v0.27 : l'écran ouvert, pour « qu'est-ce que je peux dire ici ? ». */
+    override fun onResume() {
+        super.onResume()
+        VoiceScreens.shown(this)
     }
 
     /** v0.18 : léger enfoncement à l'appui sur tout ce qui se touche, sur tous les écrans. */
