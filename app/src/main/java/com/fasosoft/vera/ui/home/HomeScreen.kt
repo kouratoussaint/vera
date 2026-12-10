@@ -22,6 +22,7 @@ import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.Glow
 import com.fasosoft.vera.ui.views.GlowDrawable
 import com.fasosoft.vera.ui.views.OrbView
+import com.fasosoft.vera.ui.views.WallpaperDrawable
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -155,7 +156,11 @@ private fun HomeNotice.text(): Int = when (this) {
 }
 
 /** Fond d'Aurore : deux halos de la maquette (cyan au centre, violet en bas à droite). */
-private fun auroraBackground(context: Context): android.graphics.drawable.Drawable {
+private fun auroraBackground(context: Context): android.graphics.drawable.Drawable =
+    // Essai : image de fond sous un fondu, à la place des halos
+    WallpaperDrawable.forTheme(context) ?: auroraGlows(context)
+
+private fun auroraGlows(context: Context): android.graphics.drawable.Drawable {
     val glow1 = context.themeColor(R.attr.veraGlow1)
     val glow2 = context.themeColor(R.attr.veraGlow2)
     if (Color.alpha(glow1) == 0 && Color.alpha(glow2) == 0) {
