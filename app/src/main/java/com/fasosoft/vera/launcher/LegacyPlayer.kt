@@ -9,9 +9,11 @@ import android.os.Looper
 import android.os.SystemClock
 import android.service.notification.StatusBarNotification
 import android.view.KeyEvent
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.feature.launcher.AppCategory
 import com.fasosoft.vera.feature.launcher.ShortcutKind
 import com.fasosoft.vera.feature.launcher.ShortcutResolver
+import com.fasosoft.vera.support.DiagnosticLog
 
 /**
  * Lecteurs sans session média (v0.21) : le lecteur audio de l'autoradio (com.syu.music) n'en
@@ -22,16 +24,21 @@ import com.fasosoft.vera.feature.launcher.ShortcutResolver
 object LegacyPlayer {
     private const val POLL_MS = 1_000L
 
+    /** Le lecteur sans session reste celui du bloc musique pendant ce temps après s'être tu. */
+    private const val RECENT_MS = 30 * 60_000L
+
     private val handler = Handler(Looper.getMainLooper())
     private var appContext: Context? = null
     private var players: Set<String> = emptySet()
     private var defaultPlayer: String? = null
     private var notified: Triple<String, String?, String?>? = null
     private var active = false
+    private var lastActiveAt: Long? = null
     private var onChange: () -> Unit = {}
     private val poll = object : Runnable {
         override fun run() {
             val now = musicActive()
+            if (now) lastActiveAt = SystemClock.elapsedRealtime()
             if (now != active) {
                 active = now
                 onChange()
@@ -51,6 +58,7 @@ object LegacyPlayer {
                 ShortcutResolver.kindOf(it) in setOf(ShortcutKind.MUSIC, ShortcutKind.RADIO)
         }.map { it.packageName }.toSet()
         defaultPlayer = ShortcutResolver.resolve(ShortcutKind.MUSIC, apps, app.packageName)?.packageName
+        DiagnosticLog.info(Area.APP, "Musique : lecteurs ${players.sorted().joinToString()}, par défaut $defaultPlayer")
         handler.removeCallbacks(poll)
         handler.post(poll)
     }
@@ -65,6 +73,10 @@ object LegacyPlayer {
     fun posted(sbn: StatusBarNotification) {
         if (sbn.packageName !in players) return
         val extras = sbn.notification.extras
+        if (notified?.first != sbn.packageName) {
+            val titled = extras.getCharSequence(Notification.EXTRA_TITLE) != null
+            DiagnosticLog.info(Area.APP, "Musique : notification de ${sbn.packageName}, titre lu : $titled")
+        }
         notified = Triple(
             sbn.packageName,
             extras.getCharSequence(Notification.EXTRA_TITLE)?.toString(),
@@ -79,10 +91,21 @@ object LegacyPlayer {
         onChange()
     }
 
+    /**
+     * Vrai si le lecteur sans session doit passer devant une session qui ne joue pas
+     * ([sessionPlaying] faux) : du son joue sans session, ou en jouait il y a moins de 30 min.
+     */
+    fun preferred(sessionPlaying: Boolean): Boolean {
+        if (sessionPlaying) return false
+        val recent = lastActiveAt?.let { SystemClock.elapsedRealtime() - it < RECENT_MS } == true
+        return active || (recent && (notified != null || defaultPlayer != null))
+    }
+
     /** Ce qui joue d'après la notification du lecteur et le son d'Android, ou null si rien. */
     fun now(context: Context): MediaNow? {
         val shown = notified
-        val packageName = shown?.first ?: defaultPlayer.takeIf { active } ?: return null
+        val recent = lastActiveAt?.let { SystemClock.elapsedRealtime() - it < RECENT_MS } == true
+        val packageName = shown?.first ?: defaultPlayer.takeIf { active || recent } ?: return null
         return MediaNow(
             packageName = packageName,
             source = label(context, packageName),

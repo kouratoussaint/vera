@@ -88,7 +88,8 @@
         <item name="veraAppTint2">@color/aurore_violet_tint</item>
         <item name="veraAppTint3">@color/aurore_amber_tint</item>
         <item name="veraDockStyle">tiles</item>
-        <item name="android:windowFullscreen">true</item>
+        <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
+        <item name="android:windowFullscreen">false</item>
         <item name="veraDockHeight">92dp</item>
         <item name="veraPagePaddingTop">28dp</item>
         <item name="veraPagePaddingBottom">28dp</item>
@@ -181,7 +182,8 @@
         <item name="veraAppTint2">@color/carbone_white_tint</item>
         <item name="veraAppTint3">@color/carbone_warning_soft</item>
         <item name="veraDockStyle">bar</item>
-        <item name="android:windowFullscreen">true</item>
+        <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
+        <item name="android:windowFullscreen">false</item>
         <item name="veraDockHeight">96dp</item>
         <item name="veraPagePaddingTop">24dp</item>
         <item name="veraPagePaddingBottom">24dp</item>
@@ -272,7 +274,8 @@
         <item name="veraAppTint2">@color/harmattan_tint_green</item>
         <item name="veraAppTint3">@color/harmattan_tint_ochre</item>
         <item name="veraDockStyle">pills</item>
-        <item name="android:windowFullscreen">true</item>
+        <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
+        <item name="android:windowFullscreen">false</item>
         <item name="veraDockHeight">80dp</item>
         <item name="veraPagePaddingTop">30dp</item>
         <item name="veraPagePaddingBottom">26dp</item>
@@ -364,7 +367,8 @@
         <item name="veraAppTint2">@color/aurore_day_violet_tint</item>
         <item name="veraAppTint3">@color/aurore_day_amber_tint</item>
         <item name="veraDockStyle">tiles</item>
-        <item name="android:windowFullscreen">true</item>
+        <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
+        <item name="android:windowFullscreen">false</item>
     </style>
 
     <!-- Carbone de jour (F28) -->
@@ -449,7 +453,8 @@
         <item name="veraAppTint2">@color/carbone_day_white_tint</item>
         <item name="veraAppTint3">@color/carbone_day_warning_soft</item>
         <item name="veraDockStyle">bar</item>
-        <item name="android:windowFullscreen">true</item>
+        <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
+        <item name="android:windowFullscreen">false</item>
     </style>
 
     <!-- Harmattan de jour (F28) -->
@@ -537,7 +542,8 @@
         <item name="veraAppTint2">@color/harmattan_day_tint_green</item>
         <item name="veraAppTint3">@color/harmattan_day_tint_ochre</item>
         <item name="veraDockStyle">pills</item>
-        <item name="android:windowFullscreen">true</item>
+        <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
+        <item name="android:windowFullscreen">false</item>
     </style>
 
     <!-- Textes : 20 sp minimum pour la lecture en conduite (cahier des charges) -->

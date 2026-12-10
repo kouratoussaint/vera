@@ -1,7 +1,9 @@
 package com.fasosoft.vera.ui
 
+import android.app.Activity
 import android.os.SystemClock
 import android.view.View
+import android.view.WindowManager
 import com.fasosoft.vera.databinding.LayoutClockBinding
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.speed.ScreenSaver
@@ -19,6 +21,20 @@ class ClockScreen(private val binding: LayoutClockBinding, private val greetings
         binding.root.setOnClickListener {
             touched()
             binding.root.visibility = View.GONE
+            fullscreen(false)
+        }
+    }
+
+    /**
+     * La barre d'état de l'autoradio reste visible sur les écrans de Vera (v0.22) ; seul l'écran de
+     * veille la cache, le temps de son affichage.
+     */
+    private fun fullscreen(on: Boolean) {
+        val window = (binding.root.context as? Activity)?.window ?: return
+        if (on) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
         }
     }
 
@@ -29,6 +45,7 @@ class ClockScreen(private val binding: LayoutClockBinding, private val greetings
 
     fun render(enabled: Boolean, speedKmh: Int?, driving: Boolean) {
         val show = ScreenSaver.shouldShow(enabled, SystemClock.elapsedRealtime(), lastTouch, speedKmh, driving)
+        if ((binding.root.visibility == View.VISIBLE) != show) fullscreen(show)
         binding.root.visibility = if (show) View.VISIBLE else View.GONE
         if (!show) return
         val now = LocalDateTime.now()
