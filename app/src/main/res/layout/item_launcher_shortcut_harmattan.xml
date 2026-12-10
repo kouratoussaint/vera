@@ -10,14 +10,14 @@
 
     <FrameLayout
         android:id="@+id/shortcutTile"
-        android:layout_width="76dp"
-        android:layout_height="76dp"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
         android:tag="radius:38">
 
         <ImageView
             android:id="@+id/shortcutIcon"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
             android:layout_gravity="center"
             android:importantForAccessibility="no" />
     </FrameLayout>
@@ -31,5 +31,5 @@
         android:fontFamily="?attr/veraFontBody"
         android:maxLines="1"
         android:textColor="?attr/veraTextSoft"
-        android:textSize="15sp" />
+        android:textSize="17sp" />
 </LinearLayout>

@@ -21,12 +21,13 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
             <LinearLayout
                 android:id="@+id/launcherContent"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:orientation="vertical">
 
                 <!-- En-tête : heure, date et température ; état du téléphone, du GPS et de l'OBD -->
@@ -406,7 +407,9 @@
                 <LinearLayout
                     android:id="@+id/launcherShortcuts"
                     android:layout_width="match_parent"
-                    android:layout_height="136dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:minHeight="140dp"
                     android:layout_marginTop="18dp"
                     android:orientation="horizontal" />
             </LinearLayout>

@@ -102,7 +102,7 @@ object MediaState {
 
     fun playPause() {
         MusicKeeper.veraControlled()
-        val c = controller ?: return LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
+        val c = controller.inCharge() ?: return LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
         if (c.playbackState?.state ==
             PlaybackState.STATE_PLAYING
         ) {
@@ -114,16 +114,16 @@ object MediaState {
 
     fun previous() {
         MusicKeeper.veraControlled()
-        controller?.transportControls?.skipToPrevious() ?: LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
+        controller.inCharge()?.transportControls?.skipToPrevious() ?: LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
     }
 
     fun next() {
         MusicKeeper.veraControlled()
-        controller?.transportControls?.skipToNext() ?: LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_NEXT)
+        controller.inCharge()?.transportControls?.skipToNext() ?: LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_NEXT)
     }
 
     /** Commandes de la session suivie, pour relancer une musique arrêtée sans le vouloir ([MusicKeeper]). */
-    internal val transport: MediaController.TransportControls? get() = controller?.transportControls
+    internal val transport: MediaController.TransportControls? get() = controller.inCharge()?.transportControls
 
     /** La session qui joue, sinon la première ; celle de Vera (voix) est ignorée. */
     private fun choose(list: List<MediaController>) {
@@ -140,7 +140,8 @@ object MediaState {
     }
 
     private fun publish() {
-        val c = controller
+        // v0.22 : une session en pause (Bluetooth) ne cache plus le lecteur de l'autoradio qui joue
+        val c = controller.inCharge()
         val context = appContext
         if (c == null || context == null) {
             // Lecteur sans session média : sa notification et le son d'Android en tiennent lieu
@@ -193,3 +194,10 @@ class MediaListener : NotificationListenerService() {
         MediaState.detach()
     }
 }
+
+/**
+ * Session à afficher et à piloter, ou null quand le lecteur sans session média passe devant :
+ * il joue (ou jouait il y a peu) et la session, elle, ne joue pas (v0.22).
+ */
+private fun MediaController?.inCharge(): MediaController? =
+    this?.takeUnless { LegacyPlayer.preferred(it.playbackState?.state == PlaybackState.STATE_PLAYING) }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Lanceur Carbone : maquette project/LanceurCarbone.dc.html du Labo, 1 px = 1 dp sur 1280 × 800.
      Mêmes identifiants dans les trois thèmes ; une seule logique (HomeScreen + LauncherScreen). -->
+<!-- v0.21+ : la ligne de raccourcis prend la place restante sous les blocs (plus d'espace vide en bas) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/launcherRoot"
@@ -20,12 +21,13 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
             <LinearLayout
                 android:id="@+id/launcherContent"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:orientation="vertical">
 
                 <!-- En-tête : marque, heure · date · température, état BT, GPS, OBD -->
@@ -432,7 +434,9 @@
                 <LinearLayout
                     android:id="@+id/launcherShortcuts"
                     android:layout_width="match_parent"
-                    android:layout_height="118dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:minHeight="140dp"
                     android:layout_marginTop="16dp"
                     android:background="@drawable/bg_l_line_12"
                     android:orientation="horizontal"

@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.22.0] — Barre d'état, raccourcis, lecteur de l'autoradio
+
+### Modifié
+
+- La barre d'état de l'autoradio (accueil, température, heure, volume, applis récentes, retour) reste visible sur tous les écrans de Vera ; les écrans se mettent à l'échelle dans la place restante. Seul l'écran de veille la cache. De jour, ses icônes passent en sombre.
+- Lanceur : la ligne de raccourcis occupe tout l'espace libre sous les blocs (plus de bande vide en bas), avec des icônes nettement plus grandes (pastilles de 104 dp, icônes de 50 à 56 dp, libellés en 17 sp).
+
+### Corrigé
+
+- Bloc musique : une session en pause (Bluetooth) passait devant le lecteur audio de l'autoradio, qui n'a pas de session. Le lecteur sans session passe maintenant devant tant qu'il joue ou a joué dans la demi-heure ; boutons et commandes vocales vont à lui. Le journal note les lecteurs reconnus et si leur notification donne le titre.
+
 ## [0.21.0] — Retours de l'autoradio (10 décembre)
 
 ### Corrigé
