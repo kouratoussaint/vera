@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo Vera de la maquette Aurore : cercle et onde -->
+<!-- Logo D de l'en-tête de l'accueil, thème Aurore (v0.24) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="44dp"
     android:height="44dp"
-    android:viewportWidth="48"
-    android:viewportHeight="48">
-    <path
-        android:pathData="M4,24a20,20 0,1 0,40 0a20,20 0,1 0,-40 0"
-        android:strokeWidth="3.5"
-        android:strokeColor="?attr/veraAccent" />
-    <path
-        android:pathData="M14 24v0 M18 19v10 M22 14v20 M26 17v14 M30 21v6 M34 24v0"
-        android:strokeWidth="3"
-        android:strokeColor="?attr/veraAccent2"
-        android:strokeLineCap="round" />
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path android:pathData="M50,10 A40,40 0 1,1 50,90 A40,40 0 1,1 50,10 Z" android:strokeColor="?attr/veraAccent" android:strokeWidth="7" android:fillColor="#00000000" />
+    <path android:pathData="M13.75,66.9 A40,40 0 0,1 13.75,33.1 M86.25,33.1 A40,40 0 0,1 86.25,66.9" android:strokeColor="?attr/veraAccent" android:strokeWidth="11" android:strokeLineCap="butt" android:fillColor="#00000000" />
+    <path android:pathData="M15.5,47.5 h6.5 a2.5,2.5 0 0 1 0,5 h-6.5 a2.5,2.5 0 0 1 0,-5 z M78,47.5 h6.5 a2.5,2.5 0 0 1 0,5 h-6.5 a2.5,2.5 0 0 1 0,-5 z M46.5,72 L53.5,72 L56,87.5 L44,87.5 Z" android:fillColor="?attr/veraAccent" />
+    <path android:pathData="M26.0,45 a2.5,2.5 0 0 1 2.5,2.5 v5.0 a2.5,2.5 0 0 1 -2.5,2.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-5.0 a2.5,2.5 0 0 1 2.5,-2.5 z M34.0,40 a2.5,2.5 0 0 1 2.5,2.5 v15.0 a2.5,2.5 0 0 1 -2.5,2.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-15.0 a2.5,2.5 0 0 1 2.5,-2.5 z M42.0,34 a2.5,2.5 0 0 1 2.5,2.5 v27.0 a2.5,2.5 0 0 1 -2.5,2.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-27.0 a2.5,2.5 0 0 1 2.5,-2.5 z M50.0,29 a2.5,2.5 0 0 1 2.5,2.5 v37.0 a2.5,2.5 0 0 1 -2.5,2.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-37.0 a2.5,2.5 0 0 1 2.5,-2.5 z M58.0,34 a2.5,2.5 0 0 1 2.5,2.5 v27.0 a2.5,2.5 0 0 1 -2.5,2.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-27.0 a2.5,2.5 0 0 1 2.5,-2.5 z M66.0,40 a2.5,2.5 0 0 1 2.5,2.5 v15.0 a2.5,2.5 0 0 1 -2.5,2.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-15.0 a2.5,2.5 0 0 1 2.5,-2.5 z M74.0,45 a2.5,2.5 0 0 1 2.5,2.5 v5.0 a2.5,2.5 0 0 1 -2.5,2.5 a2.5,2.5 0 0 1 -2.5,-2.5 v-5.0 a2.5,2.5 0 0 1 2.5,-2.5 z" android:fillColor="?attr/veraAccent2" />
 </vector>

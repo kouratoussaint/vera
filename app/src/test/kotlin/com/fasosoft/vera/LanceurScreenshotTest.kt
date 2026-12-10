@@ -123,10 +123,11 @@ class LanceurScreenshotTest {
         ),
     )
 
+    /** Lanceur dans chaque thème, de nuit puis de jour (v0.24 : contrôle du logo D). */
     @Test
-    fun lanceur() = VeraTheme.entries.forEach { theme ->
+    fun lanceur() = VeraTheme.entries.flatMap { listOf(it to false, it to true) }.forEach { (theme, day) ->
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
-        val context = ContextThemeWrapper(activity, theme.style)
+        val context = ContextThemeWrapper(activity, if (day) theme.dayStyle else theme.style)
         val root = LayoutInflater.from(
             context,
         ).inflate(context.themeResource(R.attr.veraLauncherLayout), FrameLayout(context), false)
@@ -145,7 +146,7 @@ class LanceurScreenshotTest {
                 shortcuts = LauncherConfig().shortcuts(LauncherActivity.styleOf(theme)).map(targets::button),
             ),
         )
-        capture(activity, context, root, "lanceur_${theme.name.lowercase()}.png")
+        capture(activity, context, root, "lanceur_${theme.name.lowercase()}${if (day) "_jour" else ""}.png")
     }
 
     @Test

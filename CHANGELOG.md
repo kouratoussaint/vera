@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.24.0] — Logo « Poignées », démarrage plus rapide
+
+### Modifié
+
+- Nouveau logo, « Poignées » (proposition D du Labo) : la jante du volant gagne deux poignées à 9 h et 3 h et trois branches, l'onde vocale ne change pas. Icône de l'appli (et sa version une couleur), logo de la barre latérale, de l'écoute et du lanceur aux couleurs du thème, icône de notification simplifiée (jante, poignées, onde de 3 barres) et charte `docs/brand`. Tout se régénère avec `scripts/logo/generer_logo.py`.
+- Démarrage : Vera salue dès que sa voix est prête, puis dit les rappels du jour ; le mot de réveil (modèle vocal, lourd pour le processeur) ne se charge qu'après la salutation, au plus tard 20 s après le lancement ; le moteur de voix est relancé après 1 s puis 2 s… au lieu de 5 s s'il n'est pas prêt.
+
+### Ajouté
+
+- Journal de diagnostic : temps de chaque étape du démarrage (service lancé, voix prête, Vera parle, mot de réveil autorisé, reconnaissance prête), depuis le lancement et depuis l'allumage de l'appareil.
+
 ## [0.23.0] — Compréhension souple
 
 ### Ajouté

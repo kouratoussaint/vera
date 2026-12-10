@@ -74,6 +74,10 @@ class VeraService : Service() {
     private lateinit var preferences: VeraPreferences
     private lateinit var tts: AndroidTtsSpeechOutput
     private lateinit var voice: RememberingSpeech
+
+    /** v0.24 : ordre et mesure du démarrage ; le mot de réveil attend la salutation. */
+    private lateinit var startup: Startup
+    private val wakeWordWanted: Boolean get() = preferences.wakeWordEnabled && startup.wakeAllowed
     private lateinit var gps: GpsSpeedSource
     private lateinit var speedAlerts: SpeedAlertController
     private lateinit var voiceSession: VoiceSession
@@ -115,6 +119,7 @@ class VeraService : Service() {
             if (status == VoiceStatus.READY) VoiceTuningState.publishVoices(tts.frenchVoices())
         }
         voice = RememberingSpeech(tts)
+        startup = Startup(scope) { voiceSession.configure(wakeWordWanted, microphoneForService()) }.also { it.begin() }
         sounds = VeraSounds(this)
         signals = SignalledSpeech(voice, sounds)
         voiceSession = VoiceSession(
@@ -141,13 +146,7 @@ class VeraService : Service() {
             fuelAlerts.onLevel(readings.fuelLevelPercent)
         }
         startTripCompanion()
-        // F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les heures
-        scope.launch {
-            while (true) {
-                Backups.autoIfDue(this@VeraService)
-                delay(BACKUP_CHECK_MS)
-            }
-        }
+        scope.autoBackups(this, BACKUP_CHECK_MS)
         ContextCompat.registerReceiver(
             this,
             screenOnReceiver,
@@ -179,7 +178,7 @@ class VeraService : Service() {
         // v0.17 : noms des applis de l'autoradio pour « ouvre <nom> » (liste gardée 5 min)
         scope.launch(Dispatchers.Default) { VoiceRecognition.appPhrases = voiceApps.grammar() }
         speedAlerts.onGpsStarted(gps.start(), gps.isProviderEnabled())
-        voiceSession.configure(preferences.wakeWordEnabled, microphoneForService())
+        voiceSession.configure(wakeWordWanted, microphoneForService())
         obd.configure(preferences.obdEnabled, preferences.obdTarget)
         when (intent?.action) {
             ACTION_GREET_NOW -> greet()
@@ -224,7 +223,8 @@ class VeraService : Service() {
     private fun greet() {
         preferences.lastGreeting = Instant.now()
         val now = LocalDateTime.now()
-        val greeting = greetings.spoken(Garages.firstName, now)
+        // v0.24 : la salutation part tout de suite, les rappels suivent dès qu'ils sont lus
+        voice.speak(greetings.spoken(Garages.firstName, now))
         scope.launch {
             val snapshot = VeraState.followUp.snapshot.filterNotNull().first()
             val reminders = followUpSpeech.reminders(snapshot.followUp, now.toLocalDate(), snapshot.remindedOn)
@@ -236,9 +236,12 @@ class VeraService : Service() {
             } else {
                 null
             }
-            val text = listOfNotNull(greeting, reminders.text, health).joinToString(" ")
+            val text = listOfNotNull(reminders.text, health).joinToString(" ")
             // v0.16 : le carillon annonce un rappel d'entretien ou d'échéance
-            if (reminders.text != null) signals.say(VeraSound.REMINDER, text) else voice.speak(text)
+            when {
+                reminders.text != null -> signals.say(VeraSound.REMINDER, text)
+                text.isNotEmpty() -> voice.speak(text)
+            }
             if (reminders.ids.isNotEmpty()) {
                 DiagnosticLog.info(
                     Area.SUIVI,
@@ -416,5 +419,13 @@ class VeraService : Service() {
             intent.extras()
             ContextCompat.startForegroundService(context, intent)
         }
+    }
+}
+
+/** F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les [periodMs]. */
+private fun CoroutineScope.autoBackups(context: Context, periodMs: Long) = launch {
+    while (true) {
+        Backups.autoIfDue(context)
+        delay(periodMs)
     }
 }
