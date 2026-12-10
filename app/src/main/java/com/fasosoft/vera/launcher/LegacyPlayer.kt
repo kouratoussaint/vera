@@ -59,12 +59,14 @@ object LegacyPlayer {
         }.map { it.packageName }.toSet()
         defaultPlayer = ShortcutResolver.resolve(ShortcutKind.MUSIC, apps, app.packageName)?.packageName
         DiagnosticLog.info(Area.APP, "Musique : lecteurs ${players.sorted().joinToString()}, par défaut $defaultPlayer")
+        SyuMusic.attach(app, changed)
         handler.removeCallbacks(poll)
         handler.post(poll)
     }
 
     fun detach() {
         handler.removeCallbacks(poll)
+        appContext?.let(SyuMusic::detach)
         notified = null
         active = false
     }
@@ -98,11 +100,19 @@ object LegacyPlayer {
     fun preferred(sessionPlaying: Boolean): Boolean {
         if (sessionPlaying) return false
         val recent = lastActiveAt?.let { SystemClock.elapsedRealtime() - it < RECENT_MS } == true
-        return active || (recent && (notified != null || defaultPlayer != null))
+        return active ||
+            SyuMusic.track?.playingAt(SystemClock.elapsedRealtime(), false) == true ||
+            (recent && (notified != null || defaultPlayer != null))
     }
 
     /** Ce qui joue d'après la notification du lecteur et le son d'Android, ou null si rien. */
     fun now(context: Context): MediaNow? {
+        // v0.32 : le morceau annoncé par le lecteur FYT passe avant la notification (sans titre)
+        val heard = SyuMusic.track?.takeIf { SystemClock.elapsedRealtime() - it.at < RECENT_MS }
+        return heard?.toMediaNow(label(context, heard.packageName), active) ?: fromNotification(context)
+    }
+
+    private fun fromNotification(context: Context): MediaNow? {
         val shown = notified
         val recent = lastActiveAt?.let { SystemClock.elapsedRealtime() - it < RECENT_MS } == true
         val packageName = shown?.first ?: defaultPlayer.takeIf { active || recent } ?: return null
@@ -122,9 +132,14 @@ object LegacyPlayer {
 
     /** Touche média envoyée au lecteur actif (KEYCODE_MEDIA_PLAY, _PAUSE, _NEXT…). */
     fun key(code: Int) {
-        val audio = appContext?.getSystemService(AudioManager::class.java) ?: return
-        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
-        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+        val context = appContext ?: return
+        // Lecteur FYT : ses propres commandes d'abord, les touches média en secours
+        if (!SyuMusic.command(context, code)) {
+            context.getSystemService(AudioManager::class.java)?.run {
+                dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+                dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+            }
+        }
     }
 
     private fun label(context: Context, packageName: String): String = try {
