@@ -1,5 +1,6 @@
 package com.fasosoft.vera.launcher
 
+import android.content.Intent
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -8,6 +9,7 @@ import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.launcher.BigBlock
 import com.fasosoft.vera.feature.launcher.MediaBlock
 import com.fasosoft.vera.ui.Motion
+import com.fasosoft.vera.ui.SettingsActivity
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.home.HomeViews
 import com.fasosoft.vera.ui.themeColor
@@ -126,6 +128,10 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         root.findViewById<View>(R.id.launcherMediaPrev)?.setOnClickListener { MediaState.previous() }
         root.findViewById<View>(R.id.launcherMediaPlay)?.setOnClickListener { MediaState.playPause() }
         root.findViewById<View>(R.id.launcherMediaNext)?.setOnClickListener { MediaState.next() }
+        // v0.21 : Réglages de Vera sans passer par Toutes les applis
+        root.findViewById<View>(R.id.launcherSettings)?.setOnClickListener {
+            it.context.startActivity(Intent(it.context, SettingsActivity::class.java))
+        }
     }
 
     private companion object {

@@ -75,6 +75,8 @@
                         style="@style/Vera.L.Status"
                         android:drawableStart="@drawable/ic_m_activity"
                         android:text="@string/launcher_status_obd" />
+
+                    <include layout="@layout/include_launcher_settings" />
                 </LinearLayout>
 
                 <!-- Blocs A (Vera), B (média) et C (navigation et véhicule) -->

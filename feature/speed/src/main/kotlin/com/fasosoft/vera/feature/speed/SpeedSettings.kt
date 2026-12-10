@@ -50,13 +50,17 @@ data class SpeedSettings(
 
     companion object {
         const val MIN_PROFILES = 2
-        const val LIMIT_STEP_KMH = 10
+
+        /** Grand pas des limites (v0.21) ; le petit pas est de 1 km/h. */
+        const val LIMIT_STEP_KMH = 5
         const val REMINDER_STEP_SECONDS = 10
         const val DEFAULT_TOLERANCE_KMH = 3
         const val DEFAULT_DELAY_SECONDS = 3
         const val DEFAULT_REMINDER_SECONDS = 30
         val LIMIT_RANGE = 20..200
-        val TOLERANCE_RANGE = 0..10
+
+        /** Négatif (v0.21) : l'alerte part avant la limite, par exemple à 48 km/h pour 50. */
+        val TOLERANCE_RANGE = -10..10
         val DELAY_RANGE = 1..10
         val REMINDER_RANGE = 10..120
 

@@ -4,6 +4,21 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.21.0] — Retours de l'autoradio (10 décembre)
+
+### Corrigé
+
+- Conversation : Vera ne reprenait pas l'écoute après sa réponse. Le moteur vocal de Google disait encore « en train de parler » juste après la fin d'une phrase ; Vera compte maintenant elle-même les phrases en cours (fin, arrêt, erreur) et un garde-fou la remet au silence si le moteur ne signale rien.
+- Lanceur, lecteur audio de l'autoradio (sans session média) : le bloc musique affiche maintenant le lecteur, le titre et l'artiste lus dans sa notification, sait si la musique joue, et pilote le lecteur par les touches média (lecture, pause, pistes, à la voix aussi). Si la musique s'arrête en quittant le lecteur par le bouton retour, Vera la relance une fois.
+- Harmattan de jour : le texte du bloc d'accueil (paysage sombre) reste clair et lisible.
+
+### Modifié
+
+- Taille du texte : plus grande par défaut (environ 2 sp de plus), et réglable dans **Réglages › Apparence › Taille du texte** (normale, grande, très grande).
+- Lanceur : « Toutes les applis » est le premier raccourci, à gauche, dans les trois thèmes ; un bouton discret (roue dentée, au bout de la ligne d'état) ouvre les Réglages de Vera.
+- Icônes des raccourcis et de la barre du bas un peu plus grandes.
+- Vitesse : chaque limite se règle de 5 en 5 ou de 1 en 1 (−5, −1, +1, +5) ; le seuil d'alerte va de −10 à +10 km/h autour de la limite (−3 : l'alerte part à 48 km/h pour 50).
+
 ## [0.20.0] — Écrans restants dans la DA
 
 ### Modifié

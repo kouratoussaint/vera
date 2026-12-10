@@ -14,6 +14,8 @@ import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
+import android.service.notification.StatusBarNotification
+import android.view.KeyEvent
 import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,8 +43,9 @@ data class MediaNow(
 
 /**
  * Bloc média du lanceur : lit les sessions média d'Android. Android ne les montre qu'aux applis
- * qui ont l'« accès aux notifications » (accordé par le conducteur) ; Vera ne lit aucune
- * notification, seulement la musique en cours, et n'enregistre rien.
+ * qui ont l'« accès aux notifications » (accordé par le conducteur). Pour un lecteur sans session
+ * (v0.21), seuls le titre et l'artiste de la notification des lecteurs sont lus ([LegacyPlayer]).
+ * Rien n'est enregistré.
  */
 object MediaState {
     private val state = MutableStateFlow<MediaNow?>(null)
@@ -73,6 +76,7 @@ object MediaState {
         val app = context.applicationContext
         appContext = app
         listener = ComponentName(app, MediaListener::class.java)
+        LegacyPlayer.attach(app) { publish() }
         val msm = app.getSystemService(MediaSessionManager::class.java) ?: return
         manager = msm
         try {
@@ -92,12 +96,13 @@ object MediaState {
         controller?.unregisterCallback(callback)
         controller = null
         manager = null
+        LegacyPlayer.detach()
         state.value = null
     }
 
     fun playPause() {
         MusicKeeper.veraControlled()
-        val c = controller ?: return
+        val c = controller ?: return LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
         if (c.playbackState?.state ==
             PlaybackState.STATE_PLAYING
         ) {
@@ -109,12 +114,12 @@ object MediaState {
 
     fun previous() {
         MusicKeeper.veraControlled()
-        controller?.transportControls?.skipToPrevious()
+        controller?.transportControls?.skipToPrevious() ?: LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
     }
 
     fun next() {
         MusicKeeper.veraControlled()
-        controller?.transportControls?.skipToNext()
+        controller?.transportControls?.skipToNext() ?: LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_NEXT)
     }
 
     /** Commandes de la session suivie, pour relancer une musique arrêtée sans le vouloir ([MusicKeeper]). */
@@ -138,8 +143,10 @@ object MediaState {
         val c = controller
         val context = appContext
         if (c == null || context == null) {
-            state.value = null
-            MusicKeeper.onPlayback(null, false)
+            // Lecteur sans session média : sa notification et le son d'Android en tiennent lieu
+            val legacy = context?.let(LegacyPlayer::now)
+            state.value = legacy
+            MusicKeeper.onPlayback(legacy?.packageName, legacy?.playing == true)
             return
         }
         val metadata = c.metadata
@@ -174,7 +181,13 @@ object MediaState {
 class MediaListener : NotificationListenerService() {
     override fun onListenerConnected() {
         MediaState.attach(this)
+        // Notifications déjà là au moment de la liaison (lecteur lancé avant Vera)
+        runCatching { activeNotifications }.getOrNull().orEmpty().forEach(LegacyPlayer::posted)
     }
+
+    override fun onNotificationPosted(sbn: StatusBarNotification) = LegacyPlayer.posted(sbn)
+
+    override fun onNotificationRemoved(sbn: StatusBarNotification) = LegacyPlayer.removed(sbn)
 
     override fun onListenerDisconnected() {
         MediaState.detach()

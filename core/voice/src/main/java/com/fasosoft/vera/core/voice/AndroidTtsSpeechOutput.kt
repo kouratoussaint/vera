@@ -34,6 +34,16 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     private var urgentInProgress = false
     private val pending = ArrayDeque<Pair<String, SpeechOutput.Priority>>()
 
+    /**
+     * Phrases envoyées au moteur et pas encore finies. Certains moteurs (Google TTS sur
+     * l'autoradio) disent encore « isSpeaking » juste après la fin d'une phrase : sans ce compte,
+     * Vera restait « en train de parler » et la conversation ne reprenait jamais l'écoute (v0.21).
+     */
+    private val outstanding = mutableSetOf<String>()
+
+    /** Garde-fou : si le moteur ne signale jamais la fin, Vera est considérée muette après ce délai. */
+    private val silenceWatchdog = Runnable { finishAll() }
+
     var status: VoiceStatus = VoiceStatus.STARTING
         private set
 
@@ -86,6 +96,15 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
             mainHandler.post { onUtteranceFinished(utteranceId) }
         }
 
+        /** Phrase coupée (« tais-toi », alerte prioritaire) : elle compte comme finie. */
+        override fun onStop(utteranceId: String?, interrupted: Boolean) {
+            mainHandler.post { onUtteranceFinished(utteranceId) }
+        }
+
+        override fun onError(utteranceId: String?, errorCode: Int) {
+            mainHandler.post { onUtteranceFinished(utteranceId) }
+        }
+
         @Deprecated("Remplacée par onError(String, Int) à partir de l'API 21")
         override fun onError(utteranceId: String?) {
             mainHandler.post { onUtteranceFinished(utteranceId) }
@@ -115,16 +134,19 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
             putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, channel.stream)
             putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volumeProvider().coerceIn(0f, 1f))
         }
-        tts.speak(text, queueMode, params, "${priority.name}-${System.nanoTime()}")
+        val id = "${priority.name}-${System.nanoTime()}"
+        if (queueMode == TextToSpeech.QUEUE_FLUSH) outstanding.clear()
+        outstanding += id
+        tts.speak(text, queueMode, params, id)
+        mainHandler.removeCallbacks(silenceWatchdog)
+        mainHandler.postDelayed(silenceWatchdog, WATCHDOG_BASE_MS + text.length * WATCHDOG_PER_CHAR_MS)
         speakingListener?.invoke(true)
     }
 
     override fun stop() {
         pending.clear()
-        urgentInProgress = false
         engine?.stop()
-        audio.abandonAudioFocusRequest(focusRequest)
-        speakingListener?.invoke(false)
+        finishAll()
     }
 
     /** Libère le moteur ; l'objet n'est plus utilisable ensuite. */
@@ -205,13 +227,22 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     private fun onUtteranceFinished(utteranceId: String?) {
         if (utteranceId?.startsWith(SpeechOutput.Priority.URGENT.name) == true) urgentInProgress = false
-        if (engine?.isSpeaking != true) {
-            audio.abandonAudioFocusRequest(focusRequest)
-            speakingListener?.invoke(false)
-        }
+        if (utteranceId != null) outstanding -= utteranceId
+        if (outstanding.isEmpty()) finishAll()
+    }
+
+    /** Plus rien à dire : la musique revient et la conversation peut reprendre l'écoute. */
+    private fun finishAll() {
+        mainHandler.removeCallbacks(silenceWatchdog)
+        outstanding.clear()
+        urgentInProgress = false
+        audio.abandonAudioFocusRequest(focusRequest)
+        speakingListener?.invoke(false)
     }
 
     private companion object {
+        const val WATCHDOG_BASE_MS = 4_000L
+        const val WATCHDOG_PER_CHAR_MS = 120L
         const val MAX_ATTEMPTS = 4
         const val RETRY_DELAY_MS = 5_000L
         const val SPEECH_RATE = 0.95f

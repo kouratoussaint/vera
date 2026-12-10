@@ -54,7 +54,8 @@ class SpeedSettingsActivity : VeraActivity() {
             card.root.isActivated = active
             card.active.visibility = if (active) View.VISIBLE else View.INVISIBLE
         }
-        binding.tolerance.value.text = getString(R.string.value_tolerance, settings.toleranceKmh)
+        // v0.21 : −2 km/h = l'alerte part à 48 km/h en ville (limite 50)
+        binding.tolerance.value.text = getString(R.string.value_tolerance, signed(settings.toleranceKmh))
         binding.delay.value.text = getString(R.string.value_seconds, settings.delaySeconds)
         binding.reminder.value.text = getString(R.string.value_seconds, settings.reminderSeconds)
     }
@@ -68,8 +69,12 @@ class SpeedSettingsActivity : VeraActivity() {
         card.root.setOnClickListener { VeraState.updateSpeedSettings { it.withActiveProfile(id) } }
         card.minus.contentDescription = getString(R.string.cd_minus, name)
         card.plus.contentDescription = getString(R.string.cd_plus, name)
-        card.minus.setOnClickListener { changeLimit(id, -SpeedSettings.LIMIT_STEP_KMH) }
-        card.plus.setOnClickListener { changeLimit(id, SpeedSettings.LIMIT_STEP_KMH) }
+        card.minus5.contentDescription = getString(R.string.cd_minus_5, name)
+        card.plus5.contentDescription = getString(R.string.cd_plus_5, name)
+        card.minus5.setOnClickListener { changeLimit(id, -SpeedSettings.LIMIT_STEP_KMH) }
+        card.minus.setOnClickListener { changeLimit(id, -1) }
+        card.plus.setOnClickListener { changeLimit(id, 1) }
+        card.plus5.setOnClickListener { changeLimit(id, SpeedSettings.LIMIT_STEP_KMH) }
         binding.profiles.addView(card.root)
         return card
     }
@@ -90,6 +95,13 @@ class SpeedSettingsActivity : VeraActivity() {
         stepper.plus.contentDescription = getString(R.string.cd_plus, text)
         stepper.minus.setOnClickListener { VeraState.updateSpeedSettings { change(it, -1) } }
         stepper.plus.setOnClickListener { VeraState.updateSpeedSettings { change(it, 1) } }
+    }
+
+    /** « +3 », « 0 », « −2 » avec le vrai signe moins. */
+    private fun signed(value: Int): String = when {
+        value > 0 -> "+$value"
+        value < 0 -> "\u2212${-value}"
+        else -> "0"
     }
 
     private val cardGapPx: Int get() = (CARD_GAP_DP * resources.displayMetrics.density).toInt()

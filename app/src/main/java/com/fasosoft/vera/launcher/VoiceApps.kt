@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.session.MediaController
 import android.os.SystemClock
+import android.view.KeyEvent
 import androidx.annotation.StringRes
 import com.fasosoft.vera.MainActivity
 import com.fasosoft.vera.R
@@ -97,22 +98,26 @@ class VoiceApps(context: Context, private val speech: LauncherSpeech) {
         val controls = MediaState.transport
         return when {
             !MediaState.hasAccess(appContext) -> speech.needAccess()
-            command == PLAY && controls == null -> open(ShortcutKind.MUSIC.name)
+            command == PLAY && now == null -> open(ShortcutKind.MUSIC.name)
             command == WHAT -> now?.let { speech.nowPlaying(it.title, it.subtitle, it.source) } ?: speech.noMusic()
-            controls == null -> speech.noMusic()
-            else -> send(command, controls, now?.playing == true)
+            now == null -> speech.noMusic()
+            else -> send(command, controls, now.playing)
         }
     }
 
-    /** Commande envoyée au lecteur ; rien à dire, la musique répond d'elle-même. */
-    private fun send(command: String, controls: MediaController.TransportControls, playing: Boolean): String? {
+    /**
+     * Commande envoyée au lecteur ; rien à dire, la musique répond d'elle-même. Sans session
+     * média ([controls] nul), elle part en touche média ([LegacyPlayer]).
+     */
+    private fun send(command: String, controls: MediaController.TransportControls?, playing: Boolean): String? {
         MusicKeeper.veraControlled()
-        when (command) {
-            NEXT -> controls.skipToNext()
-            PREVIOUS -> controls.skipToPrevious()
-            PAUSE -> if (playing) controls.pause()
-            else -> if (!playing) controls.play()
+        val key = when (command) {
+            NEXT -> KeyEvent.KEYCODE_MEDIA_NEXT.also { controls?.skipToNext() }
+            PREVIOUS -> KeyEvent.KEYCODE_MEDIA_PREVIOUS.also { controls?.skipToPrevious() }
+            PAUSE -> KeyEvent.KEYCODE_MEDIA_PAUSE.takeIf { playing }?.also { controls?.pause() }
+            else -> KeyEvent.KEYCODE_MEDIA_PLAY.takeIf { !playing }?.also { controls?.play() }
         }
+        if (controls == null && key != null) LegacyPlayer.key(key)
         return null
     }
 

@@ -10,13 +10,13 @@
 
     <FrameLayout
         android:id="@+id/shortcutTile"
-        android:layout_width="32dp"
-        android:layout_height="32dp">
+        android:layout_width="38dp"
+        android:layout_height="38dp">
 
         <ImageView
             android:id="@+id/shortcutIcon"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:importantForAccessibility="no" />
     </FrameLayout>
 

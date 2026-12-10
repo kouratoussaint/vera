@@ -35,6 +35,25 @@ class ThemeSettingsActivity : VeraActivity() {
             binding.choices.addView(card.root)
         }
         showDayNight()
+        showTextSize()
+    }
+
+    /** v0.21 : taille du texte ; l'écran se redessine aussitôt, les autres à leur ouverture. */
+    private fun showTextSize() {
+        val buttons = mapOf(
+            TextSize.NORMAL to binding.textNormal,
+            TextSize.LARGE to binding.textLarge,
+            TextSize.EXTRA_LARGE to binding.textExtraLarge,
+        )
+        buttons.forEach { (size, button) ->
+            button.isActivated = size == preferences.textSize
+            button.setOnClickListener {
+                if (preferences.textSize != size) {
+                    preferences.textSize = size
+                    recreate()
+                }
+            }
+        }
     }
 
     /** F28 : thème clair en journée, sombre la nuit, ou toujours l'un des deux. */

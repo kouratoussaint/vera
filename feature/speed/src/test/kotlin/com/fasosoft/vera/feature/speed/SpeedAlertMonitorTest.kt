@@ -23,6 +23,14 @@ class SpeedAlertMonitorTest {
     }
 
     @Test
+    fun `seuil sous la limite`() {
+        // Ville 50, alerte 2 km/h avant la limite : elle part à 49 km/h, pas à 48
+        val early = settings.withLimit("ville", 50).withActiveProfile("ville").withTolerance(-2)
+        assertTrue(drive(48.0, 0, 10, early).isEmpty())
+        assertEquals(listOf(Event.Alert(49, 50, first = true)), drive(49.0, 11, 14, early))
+    }
+
+    @Test
     fun `alerte apres 3 secondes de depassement`() {
         val events = drive(97.0, 0, 3)
         assertEquals(listOf(Event.Alert(97, 90, first = true)), events)

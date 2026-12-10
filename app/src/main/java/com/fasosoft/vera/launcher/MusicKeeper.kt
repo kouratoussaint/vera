@@ -5,6 +5,7 @@ import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.view.KeyEvent
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.feature.launcher.KeepMusicPlaying
 import com.fasosoft.vera.service.ConversationState
@@ -29,7 +30,7 @@ object MusicKeeper {
     private val resume = Runnable {
         if (!playing && source != null) {
             DiagnosticLog.info(Area.APP, "Musique : relance de $source")
-            MediaState.transport?.play()
+            MediaState.transport?.play() ?: LegacyPlayer.key(KeyEvent.KEYCODE_MEDIA_PLAY)
         }
     }
     private var source: String? = null
@@ -48,6 +49,12 @@ object MusicKeeper {
     /** Nouvel état de lecture de la session suivie ([packageName] null : aucune session). */
     fun onPlayback(packageName: String?, nowPlaying: Boolean) {
         val now = SystemClock.elapsedRealtime()
+        if (packageName == null && playing) {
+            // Lecteur sans session (v0.21) qui s'arrête : son nom est gardé pour le relancer
+            paused(now)
+            playing = false
+            return
+        }
         if (packageName != source) {
             shownAt?.takeIf { playing && now - it <= LOG_WINDOW_MS }?.let {
                 DiagnosticLog.info(Area.APP, "Musique : session de $source fermée ${now - it} ms après l'accueil")
