@@ -22,7 +22,7 @@ import com.fasosoft.vera.service.label
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.SystemScreens
 import com.fasosoft.vera.ui.VeraActivity
-import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.ui.stateColor
 import kotlinx.coroutines.launch
 
 /**
@@ -111,6 +111,7 @@ class AudioSettingsActivity : VeraActivity() {
         val volume = audio.getStreamVolume(stream)
         binding.volume.text = getString(R.string.audio_volume_value, volume, audio.getStreamMaxVolume(stream))
         binding.volumeZero.visibility = if (volume == 0) View.VISIBLE else View.GONE
+        binding.volumeZero.stateColor(R.attr.veraWarning)
     }
 
     private fun showEngine(packageName: String?) {
@@ -128,7 +129,7 @@ class AudioSettingsActivity : VeraActivity() {
     private fun showVoiceStatus(status: VoiceStatus) {
         binding.voiceStatus.setText(status.label())
         val color = if (status == VoiceStatus.READY) R.attr.veraPositive else R.attr.veraWarning
-        binding.voiceStatus.setTextColor(themeColor(color))
+        binding.voiceStatus.stateColor(color)
     }
 
     private fun sensitivityButtons() = listOf(

@@ -18,7 +18,7 @@ import com.fasosoft.vera.feature.followup.renameDriver
 import com.fasosoft.vera.feature.followup.selectDriver
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
-import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.ui.stateColor
 import kotlinx.coroutines.launch
 
 /** Une ligne de l'écran : véhicule ou conducteur. */
@@ -72,7 +72,7 @@ class GarageActivity : VeraActivity() {
             item.title.text = row.title
             val state = getString(if (row.active) R.string.garage_active else R.string.garage_choose)
             item.value.text = listOf(state, row.detail).filter { it.isNotEmpty() }.joinToString(" · ")
-            item.value.setTextColor(themeColor(if (row.active) R.attr.veraPositive else R.attr.veraTextSecondary))
+            item.value.stateColor(if (row.active) R.attr.veraPositive else R.attr.veraTextSecondary)
             item.select.setOnClickListener { select(row.id, vehicle) }
             item.rename.setOnClickListener {
                 val title = if (vehicle) R.string.garage_rename_vehicle else R.string.garage_rename_driver

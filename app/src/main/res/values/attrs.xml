@@ -61,6 +61,12 @@
     <!-- Halos du fond (Aurore) ; transparents dans les autres thèmes -->
     <attr name="veraGlow1" format="color" />
     <attr name="veraGlow2" format="color" />
+    <!-- v0.25, P1 « Clair renforcé » : vrai pour les thèmes de jour (états en pastilles pleines, orbe à plat) -->
+    <attr name="veraPleinSoleil" format="boolean" />
+    <!-- v0.25 : épaisseur des bordures des cartes, puces et boutons secondaires (1 dp la nuit, 2 dp le jour) -->
+    <attr name="veraStroke" format="dimension" />
+    <!-- v0.25 : épaisseur du trait des icônes sur une grille de 24 (2 la nuit, 2,6 le jour) -->
+    <attr name="veraIconStroke" format="float" />
 
     <!-- Arrondis des maquettes : grands panneaux, tuiles, barre du bas, puces, bouton retour -->
     <attr name="veraRadiusPanel" format="dimension" />

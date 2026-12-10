@@ -33,3 +33,9 @@ fun Context.themeInt(@AttrRes attr: Int): Int {
     check(theme.resolveAttribute(attr, value, true)) { "Attribut de thème absent : $attr" }
     return value.data
 }
+
+/** Valeur booléenne d'un attribut du thème actif (faux s'il est absent). */
+fun Context.themeBoolean(@AttrRes attr: Int): Boolean {
+    val value = TypedValue()
+    return theme.resolveAttribute(attr, value, true) && value.data != 0
+}

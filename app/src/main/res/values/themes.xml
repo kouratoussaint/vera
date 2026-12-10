@@ -97,6 +97,10 @@
         <item name="veraTitleSize">34sp</item>
         <item name="veraTitleCaps">false</item>
         <item name="veraTitleSpacing">0</item>
+        <!-- v0.25 : réglages P1, valeurs de nuit -->
+        <item name="veraPleinSoleil">false</item>
+        <item name="veraStroke">1dp</item>
+        <item name="veraIconStroke">2</item>
     </style>
 
     <style name="Theme.Vera.Aurore" />
@@ -340,11 +344,11 @@
         <item name="veraRadiusBack">18dp</item>
         <item name="veraRadiusAction">22dp</item>
         <item name="veraFontBrand">@font/sora_600</item>
-        <item name="veraFontDisplay">@font/sora_300</item>
-        <item name="veraFontNumbers">@font/sora_200</item>
-        <item name="veraFontNumbersRegular">@font/sora_400</item>
-        <item name="veraFontBody">@font/inter_400</item>
-        <item name="veraFontMedium">@font/inter_500</item>
+        <item name="veraFontDisplay">@font/sora_600</item>
+        <item name="veraFontNumbers">@font/sora_500</item>
+        <item name="veraFontNumbersRegular">@font/sora_500</item>
+        <item name="veraFontBody">@font/inter_600</item>
+        <item name="veraFontMedium">@font/inter_600</item>
         <item name="veraFontStrong">@font/inter_600</item>
         <item name="veraHomeLayout">@layout/home_aurore</item>
         <item name="veraLauncherLayout">@layout/launcher_aurore</item>
@@ -369,6 +373,11 @@
         <item name="veraDockStyle">tiles</item>
         <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
         <item name="android:windowFullscreen">false</item>
+        <!-- v0.25 : P1 « Clair renforcé », lisible en plein soleil -->
+        <item name="veraFontTitle">@font/sora_600</item>
+        <item name="veraPleinSoleil">true</item>
+        <item name="veraStroke">2dp</item>
+        <item name="veraIconStroke">2.6</item>
     </style>
 
     <!-- Carbone de jour (F28) -->
@@ -426,11 +435,11 @@
         <item name="veraRadiusBack">12dp</item>
         <item name="veraRadiusAction">12dp</item>
         <item name="veraFontBrand">@font/barlow_condensed_600</item>
-        <item name="veraFontDisplay">@font/barlow_condensed_400</item>
+        <item name="veraFontDisplay">@font/barlow_condensed_600</item>
         <item name="veraFontNumbers">@font/barlow_condensed_500</item>
-        <item name="veraFontNumbersRegular">@font/barlow_condensed_400</item>
-        <item name="veraFontBody">@font/inter_400</item>
-        <item name="veraFontMedium">@font/inter_500</item>
+        <item name="veraFontNumbersRegular">@font/barlow_condensed_500</item>
+        <item name="veraFontBody">@font/inter_600</item>
+        <item name="veraFontMedium">@font/inter_600</item>
         <item name="veraFontStrong">@font/inter_600</item>
         <item name="veraHomeLayout">@layout/home_carbone</item>
         <item name="veraLauncherLayout">@layout/launcher_carbone</item>
@@ -455,6 +464,11 @@
         <item name="veraDockStyle">bar</item>
         <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
         <item name="android:windowFullscreen">false</item>
+        <!-- v0.25 : P1 « Clair renforcé », lisible en plein soleil -->
+        <item name="veraFontTitle">@font/barlow_condensed_600</item>
+        <item name="veraPleinSoleil">true</item>
+        <item name="veraStroke">2dp</item>
+        <item name="veraIconStroke">2.6</item>
     </style>
 
     <!-- Harmattan de jour (F28) -->
@@ -515,11 +529,11 @@
         <item name="veraRadiusBack">28dp</item>
         <item name="veraRadiusAction">36dp</item>
         <item name="veraFontBrand">@font/space_grotesk_600</item>
-        <item name="veraFontDisplay">@font/space_grotesk_500</item>
-        <item name="veraFontNumbers">@font/space_grotesk_300</item>
-        <item name="veraFontNumbersRegular">@font/space_grotesk_400</item>
-        <item name="veraFontBody">@font/dm_sans_400</item>
-        <item name="veraFontMedium">@font/dm_sans_500</item>
+        <item name="veraFontDisplay">@font/space_grotesk_600</item>
+        <item name="veraFontNumbers">@font/space_grotesk_500</item>
+        <item name="veraFontNumbersRegular">@font/space_grotesk_500</item>
+        <item name="veraFontBody">@font/dm_sans_600</item>
+        <item name="veraFontMedium">@font/dm_sans_600</item>
         <item name="veraFontStrong">@font/dm_sans_600</item>
         <item name="veraHomeLayout">@layout/home_harmattan</item>
         <item name="veraLauncherLayout">@layout/launcher_harmattan</item>
@@ -544,6 +558,11 @@
         <item name="veraDockStyle">pills</item>
         <!-- v0.22 : la barre d'état de l'autoradio reste visible -->
         <item name="android:windowFullscreen">false</item>
+        <!-- v0.25 : P1 « Clair renforcé », lisible en plein soleil -->
+        <item name="veraFontTitle">@font/space_grotesk_600</item>
+        <item name="veraPleinSoleil">true</item>
+        <item name="veraStroke">2dp</item>
+        <item name="veraIconStroke">2.6</item>
     </style>
 
     <!-- Textes : 20 sp minimum pour la lecture en conduite (cahier des charges) -->

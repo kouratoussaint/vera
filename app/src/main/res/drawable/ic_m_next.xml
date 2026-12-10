@@ -7,7 +7,7 @@
     android:viewportHeight="24">
     <path
         android:pathData="M5 4l10 8-10 8z M19 5v14"
-        android:strokeWidth="2"
+        android:strokeWidth="?attr/veraIconStroke"
         android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />

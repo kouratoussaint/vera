@@ -8,7 +8,7 @@ import com.fasosoft.vera.feature.followup.Urgency
 import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.panel
-import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.ui.stateColor
 
 /* Accueil : puces d'état, trajet, carburant, entretien, échéance et moteur. */
 internal fun HomeViews.chips(ui: HomeUi) {
@@ -94,7 +94,7 @@ internal fun HomeViews.maintenance(ui: HomeUi) {
     text(R.id.homeMaintenanceName, status.task.name)
     root.findViewById<TextView>(R.id.homeMaintenanceDetail)?.apply {
         text = detail
-        setTextColor(context.themeColor(color))
+        stateColor(color)
     }
 }
 

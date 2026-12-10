@@ -20,6 +20,7 @@ import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.ObdUiState
 import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.dp
+import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.themeFont
 import com.fasosoft.vera.ui.views.CarTopView
@@ -303,7 +304,7 @@ private fun Context.text(value: String, @AttrRes font: Int, @AttrRes color: Int,
     textSize = size
     maxLines = 1
     typeface = themeFont(font)
-    setTextColor(themeColor(color))
+    stateColor(color)
 }
 
 private fun list(container: LinearLayout, views: List<View>) {

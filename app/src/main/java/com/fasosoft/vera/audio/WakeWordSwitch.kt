@@ -11,7 +11,7 @@ import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.ui.themeColor
+import com.fasosoft.vera.ui.stateColor
 
 /**
  * Interrupteur du mot de réveil « Vera » (F07), dans l'écran « Son et mot de réveil » depuis que
@@ -52,6 +52,6 @@ class WakeWordSwitch(
         }
         status.visibility = if (text == null) View.GONE else View.VISIBLE
         text?.let(status::setText)
-        status.setTextColor(activity.themeColor(if (active) R.attr.veraPositive else R.attr.veraTextSecondary))
+        status.stateColor(if (active) R.attr.veraPositive else R.attr.veraTextSecondary)
     }
 }

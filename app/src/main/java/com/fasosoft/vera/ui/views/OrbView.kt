@@ -16,6 +16,7 @@ import androidx.core.content.res.use
 import androidx.core.graphics.ColorUtils
 import com.fasosoft.vera.R
 import com.fasosoft.vera.service.ConversationState
+import com.fasosoft.vera.ui.themeBoolean
 import com.fasosoft.vera.ui.themeColor
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -53,6 +54,11 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         strokeCap = Paint.Cap.ROUND
     }
     private val bar = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** v0.25, de jour (P1) : orbe à plat, sans dégradé ni verre ; null la nuit. */
+    private val flat: Int? = context.themeColor(R.attr.veraAccent).takeIf {
+        context.themeBoolean(R.attr.veraPleinSoleil)
+    }
     private val rect = RectF()
     private val arc = RectF()
     private var phase = 0f
@@ -103,6 +109,16 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         ring.strokeWidth = size / shape.design
         sweep.strokeWidth = SWEEP_WIDTH * size / shape.design
         sweep.color = accent
+        if (flat != null) flatten()
+    }
+
+    /** P1 : disque de piste plein, disque blanc, anneau plein couleur d'action de 5 dp, barres couleur d'action. */
+    private fun flatten() {
+        halo.shader = null
+        halo.color = context.themeColor(R.attr.veraTrack)
+        glass.color = Color.WHITE
+        ring.color = context.themeColor(R.attr.veraAccent)
+        ring.strokeWidth = FLAT_RING_DP * resources.displayMetrics.density
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -123,7 +139,7 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         var x = cx - total * unit / 2f
         bars.forEachIndexed { index, (height, color) ->
             val h = height * unit * wave(index)
-            bar.color = color
+            bar.color = flat ?: color
             rect.set(x, cy - h / 2f, x + shape.bar * unit, cy + h / 2f)
             canvas.drawRoundRect(rect, shape.bar / 2 * unit, shape.bar / 2 * unit, bar)
             x += (shape.bar + shape.bar) * unit
@@ -177,6 +193,7 @@ class OrbView @JvmOverloads constructor(context: Context, attrs: AttributeSet? =
         const val HALF = 0.5f
         const val CENTER_Y = 0.45f
         const val GLASS_ALPHA = 18
+        const val FLAT_RING_DP = 5f
         const val RING_ALPHA = 71
         const val WAVE_STEP = 0.9f
         const val LISTEN_SPEED = 2f
