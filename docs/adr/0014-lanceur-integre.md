@@ -16,6 +16,7 @@ L'ADR 0004 prévoyait un lanceur en déclinaison séparée, après l'application
 - **Bloc média.** Android ne donne les sessions média qu'à un service d'écoute des notifications, accordé par le conducteur. Vera ne lit aucune notification, seulement la musique en cours (source, titre, artiste, pochette, avancement), et n'enregistre rien. Sans cet accès, le bloc invite à l'accorder.
 - **Retour à l'accueil** (option) : à l'arrêt depuis 30 s (vitesse connue sous 5 km/h), si une autre appli est devant ; une seule fois par arrêt.
 - **Applis peu utilisées** (option) : Vera compte les ouvertures faites depuis le lanceur, sur l'autoradio seulement ; masquées après une semaine d'apprentissage si elles n'ont pas servi depuis 30 jours. Raccourcis et Vera jamais masqués.
+- **Musique gardée au retour sur l'accueil** (option, active par défaut, v0.15.1) : certains lecteurs ou autoradios arrêtent la musique quand l'accueil de Vera passe devant. Si elle jouait et s'arrête dans les 2,5 s avant ou les 5 s après, sans action du conducteur ni parole de Vera, `MusicKeeper` la relance une fois par la session média (`KeepMusicPlaying`, testé). Le journal note le lecteur et les délais.
 - La liste des applis installées (noms et paquets) figure dans le journal de diagnostic, pour régler les raccourcis selon l'autoradio.
 
 ## Conséquences

@@ -94,9 +94,11 @@ class LauncherActivity :
             },
         )
         reloadApps()
+        MusicKeeper.homeShown(this, store.config.keepMusic)
     }
 
     override fun onStop() {
+        MusicKeeper.homeHidden()
         unregisterReceiver(packages)
         super.onStop()
     }

@@ -754,6 +754,7 @@
     <string name="launcher_toggle_wake">Vera répond au mot de réveil sur l\'accueil</string>
     <string name="launcher_toggle_return">Revenir à l\'accueil après 30 s d\'arrêt sur une autre appli</string>
     <string name="launcher_toggle_hide">Masquer les applis peu utilisées</string>
+    <string name="launcher_toggle_music">Garder la musique en lecture au retour sur l\'accueil</string>
     <string name="shortcut_music">Musique</string>
     <string name="shortcut_radio">Radio FM</string>
     <string name="shortcut_radio_short">Radio</string>
