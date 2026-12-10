@@ -2,7 +2,6 @@ package com.fasosoft.vera.vehicle
 
 import android.app.AlertDialog
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.View
 import android.widget.LinearLayout
 import androidx.lifecycle.Lifecycle
@@ -17,8 +16,6 @@ import com.fasosoft.vera.feature.followup.addDriver
 import com.fasosoft.vera.feature.followup.removeDriver
 import com.fasosoft.vera.feature.followup.renameDriver
 import com.fasosoft.vera.feature.followup.selectDriver
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
@@ -51,14 +48,6 @@ class GarageActivity : VeraActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { Garages.garage.collect(::render) }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render(garage: Garage) {

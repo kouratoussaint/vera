@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.17.0] — Voix et lanceur
+
+### Ajouté
+
+- Applis à la voix (F39) : « ouvre la radio », « mets la navigation », « ouvre le téléphone », « ouvre la recopie », « toutes les applis », « retour à l'accueil », et n'importe quelle appli par son nom (« ouvre ZLink »). Le raccourci choisi dans le lanceur pour cette sorte d'appli passe en premier.
+- Musique à la voix (F40) : « suivant », « précédent », « pause », « mets la musique » (ouvre le lecteur si rien ne joue), « qu'est-ce qui joue ? ».
+- Suite de conversation (F41) : « et maintenant ? » ou « encore » reprennent le dernier sujet (heure, vitesse, carburant, moteur…) ; « et demain ? » donne la date de demain.
+- Alerte de carburant bas (F42) : réservoir sous 15 % ou autonomie estimée sous 50 km, lue par l'OBD, confirmée sur trois relevés, une fois par réservoir, précédée du carillon de rappel.
+- Touche voix du volant (F43) : un appui long (0,8 s) termine la conversation, sur tous les écrans.
+- Pause de nuit (F43) : de 22 h à 6 h, la première pause est proposée après 1 h 30 de route au lieu de 2 h.
+
 ## [0.16.0] — Sons et animations
 
 ### Ajouté

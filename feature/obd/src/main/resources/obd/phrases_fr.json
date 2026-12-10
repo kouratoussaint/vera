@@ -15,5 +15,7 @@
   "batterie": "La batterie est à {volts} volts.",
   "batterieFaible": "La batterie est à {volts} volts : c'est faible, fais-la vérifier.",
   "chargeFaible": "La batterie est à {volts} volts moteur tournant : la charge semble faible, fais vérifier l'alternateur.",
-  "batterieInconnue": "Je n'arrive pas à lire la tension de la batterie."
+  "batterieInconnue": "Je n'arrive pas à lire la tension de la batterie.",
+  "carburantBas": "Il reste environ {pct} % de carburant. Pense à faire le plein.",
+  "carburantBasAutonomie": "Il reste environ {pct} % de carburant, à peu près {km} kilomètres. Pense à faire le plein."
 }

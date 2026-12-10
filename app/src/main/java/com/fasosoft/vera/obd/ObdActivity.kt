@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
-import android.view.KeyEvent
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,8 +21,6 @@ import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.obd.DtcCatalog
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.WifiAddress
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.ObdMonitor
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.ObdUiState
@@ -85,14 +82,6 @@ class ObdActivity : VeraActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { VeraState.obd.collect(::render) }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render(state: ObdUiState) {

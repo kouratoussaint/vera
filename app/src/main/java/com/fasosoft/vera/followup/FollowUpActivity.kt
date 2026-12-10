@@ -2,7 +2,6 @@ package com.fasosoft.vera.followup
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.KeyEvent
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -15,8 +14,6 @@ import com.fasosoft.vera.databinding.ItemFollowUpTaskBinding
 import com.fasosoft.vera.feature.assistant.pro.HealthScore
 import com.fasosoft.vera.feature.assistant.pro.ProSpeech
 import com.fasosoft.vera.feature.followup.FollowUpPlanner
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
@@ -58,14 +55,6 @@ class FollowUpActivity : VeraActivity() {
                 launch { repository.log.collect { binding.log.text = texts.log(it) } }
             }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render(snapshot: FollowUpSnapshot) {

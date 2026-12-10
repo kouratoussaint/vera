@@ -24,6 +24,8 @@ data class ObdPhrases(
     val batterieFaible: String,
     val chargeFaible: String,
     val batterieInconnue: String,
+    val carburantBas: String,
+    val carburantBasAutonomie: String,
 ) {
     companion object {
         fun loadFrench(): ObdPhrases = Json.decodeFromString(serializer(), obdResource("/obd/phrases_fr.json"))
@@ -51,6 +53,12 @@ class ObdSpeech(private val phrases: ObdPhrases, private val catalog: DtcCatalog
     }
 
     fun overheating(temperatureC: Int): String = phrases.surchauffe.replace("{temp}", temperatureC.toString())
+
+    /** Alerte de carburant bas (v0.17), avec l'autonomie estimée quand elle est connue. */
+    fun lowFuel(warning: LowFuelWatch.Warning): String =
+        (if (warning.rangeKm != null) phrases.carburantBasAutonomie else phrases.carburantBas)
+            .replace("{pct}", warning.percent.toString())
+            .replace("{km}", warning.rangeKm?.toString().orEmpty())
 
     fun battery(volts: Double?, rpm: Int?, connected: Boolean): String {
         val text = volts?.let { String.format(Locale.FRENCH, "%.1f", it) }.orEmpty()

@@ -27,6 +27,16 @@ class TripCompanionTest {
     }
 
     @Test
+    fun `at night the first break comes after an hour and a half`() {
+        val trip = TripCompanion()
+        val events = (0 until 100 * 2).mapNotNull { step ->
+            trip.onMoved(500.0)
+            trip.onTick(step * minute / 2, 60.0, night = step >= 120)
+        }
+        assertEquals(listOf(TripCompanion.Event.Break(90)), events)
+    }
+
+    @Test
     fun `short moves are not trips`() {
         val trip = TripCompanion()
         trip.drive(0, 2)

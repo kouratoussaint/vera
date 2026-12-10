@@ -2,6 +2,7 @@ package com.fasosoft.vera.ui
 
 import android.content.Context
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -9,6 +10,9 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.listening.VoiceKeys
+import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -22,6 +26,9 @@ import kotlinx.coroutines.launch
 abstract class VeraActivity : ComponentActivity() {
     private var appliedTheme: VeraTheme = VeraTheme.DEFAULT
     private var appliedDay = false
+
+    /** Faux pour l'écran qui teste la commande au volant : il reçoit la touche voix lui-même. */
+    protected open val handlesVoiceKey: Boolean = true
 
     /** Maquettes à l'échelle de l'écran (1 px = 1 dp sur 1280 × 800), fenêtres de saisie comprises. */
     override fun attachBaseContext(newBase: Context) {
@@ -51,4 +58,23 @@ abstract class VeraActivity : ComponentActivity() {
             }
         }
     }
+
+    /**
+     * Touche voix du volant (F06), sur tous les écrans : appui court, parler à Vera ; appui long
+     * ([VoiceKeys.LONG_PRESS_MS]), finir la conversation sans parler ni toucher l'écran (v0.17).
+     */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (!handlesVoiceKey || !VoiceKeys.isVoiceKey(keyCode)) return super.onKeyDown(keyCode, event)
+        event?.startTracking()
+        return true
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
+        if (!handlesVoiceKey || !VoiceKeys.isVoiceKey(keyCode) || event == null) return super.onKeyUp(keyCode, event)
+        if (VoiceKeys.isLongPress(event)) VeraService.cancelListening(this) else onVoiceKey()
+        return true
+    }
+
+    /** Appui court sur la touche voix : l'écran d'écoute (le lanceur y fait grandir son orbe). */
+    protected open fun onVoiceKey() = ListeningActivity.open(this)
 }

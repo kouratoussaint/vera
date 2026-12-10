@@ -30,6 +30,15 @@ enum class Intent {
 
     /** Fin de la conversation (« c'est terminé ») : Vera arrête d'écouter. */
     END,
+
+    /** Ouvrir une appli de l'autoradio par sa sorte (« ouvre la radio ») ; argument : la sorte (v0.17). */
+    OPEN_APP,
+
+    /** Piloter la musique en cours (« suivant », « pause », « qu'est-ce qui joue ») ; argument : la commande. */
+    MEDIA,
+
+    /** Suite de conversation (« et maintenant ? », « encore ») : Vera reprend le sujet précédent. */
+    FOLLOW,
     UNKNOWN,
 }
 

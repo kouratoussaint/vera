@@ -114,7 +114,13 @@ class VoiceSession(
                     VeraState.updateListening(ListeningState.Listening())
                     // Petit délai pour que le signal ne soit pas entendu comme une parole
                     handler.postDelayed(
-                        { if (mode == Mode.COMMAND) input.listen(VoiceRecognition.grammar, CommandListener()) },
+                        {
+                            if (mode ==
+                                Mode.COMMAND
+                            ) {
+                                input.listen(VoiceRecognition.commandGrammar(), CommandListener())
+                            }
+                        },
                         AFTER_BEEP_MS,
                     )
                 }

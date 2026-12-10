@@ -15,6 +15,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.SoundPolicy
 import com.fasosoft.vera.core.support.VeraSound
 import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
 import com.fasosoft.vera.core.voice.SpeechOutput
@@ -39,7 +40,9 @@ import com.fasosoft.vera.feature.greeting.GreetingPolicy
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.launcher.LauncherReturn
+import com.fasosoft.vera.launcher.VoiceApps
 import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.listening.VoiceRecognition
 import com.fasosoft.vera.support.Backups
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.ui.DayNight
@@ -48,6 +51,7 @@ import com.fasosoft.vera.vehicle.Garages
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -76,6 +80,7 @@ class VeraService : Service() {
     private lateinit var cues: ListeningCues
     private lateinit var sounds: VeraSounds
     private lateinit var signals: SignalledSpeech
+    private lateinit var fuelAlerts: FuelAlerts
     private lateinit var obd: ObdMonitor
     private val trip = TripCompanion()
     private val eco = EcoDriving()
@@ -86,6 +91,7 @@ class VeraService : Service() {
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private val assistant by lazy { Assistant.french() }
     private val followUpSpeech by lazy { FollowUpSpeech.french() }
+    private val voiceApps by lazy { VoiceApps(this, assistant.launcher) }
     private var voiceStatus = VoiceStatus.STARTING
 
     /** Android 11 et plus : le micro n'est permis au service qu'après une ouverture de l'appli. */
@@ -126,11 +132,14 @@ class VeraService : Service() {
                 VeraState.speedSettings.value
             }
         gps = GpsSpeedSource(this, OdometerTracker(VeraState.followUp, trip, eco, speedAlerts))
-        obd =
-            ObdMonitor(this, scope, ObdSpeech.french(), voice, signals.output(VeraSound.VEHICLE_PROBLEM)) { readings ->
-                readings.speedKmh?.let { speedAlerts.onObdSpeed(it, SystemClock.elapsedRealtime()) }
-                eco.onRpm(readings.rpm)
-            }
+        val obdSpeech = ObdSpeech.french()
+        fuelAlerts = FuelAlerts(signals, obdSpeech)
+        obd = ObdMonitor(this, scope, obdSpeech, voice, signals.output(VeraSound.VEHICLE_PROBLEM)) { readings ->
+            readings.speedKmh?.let { speedAlerts.onObdSpeed(it, SystemClock.elapsedRealtime()) }
+            eco.onRpm(readings.rpm)
+            // v0.17 : carburant bas
+            fuelAlerts.onLevel(readings.fuelLevelPercent)
+        }
         startTripCompanion()
         // F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les heures
         scope.launch {
@@ -167,6 +176,8 @@ class VeraService : Service() {
         goForeground()
         // Un réglage de la voix vient peut-être de changer : il vaut pour la phrase de test
         tts.tune(VoiceTuningState.current.value)
+        // v0.17 : noms des applis de l'autoradio pour « ouvre <nom> » (liste gardée 5 min)
+        scope.launch(Dispatchers.Default) { VoiceRecognition.appPhrases = voiceApps.grammar() }
         speedAlerts.onGpsStarted(gps.start(), gps.isProviderEnabled())
         voiceSession.configure(preferences.wakeWordEnabled, microphoneForService())
         obd.configure(preferences.obdEnabled, preferences.obdTarget)
@@ -246,7 +257,7 @@ class VeraService : Service() {
             DayNight.refresh(this@VeraService)
             val speed = VeraState.speed.value.speedKmh?.toDouble()
             val now = SystemClock.elapsedRealtime()
-            val event = trip.onTick(now, speed)
+            val event = trip.onTick(now, speed, SoundPolicy.isNight(LocalTime.now().hour))
             VeraState.tripState.value = trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar) }
             event?.let { ended ->
                 // F23 : conseil d'éco-conduite à l'arrivée
@@ -285,15 +296,15 @@ class VeraService : Service() {
             garage = Garages.garage.value,
             eco = eco.current.takeIf { trip.inProgress },
         )
-        perform(assistant.respond(heard, context))
+        val reply = assistant.respond(heard, context)
+        // v0.17 : « ouvre ZLink » ne correspond à aucune demande connue, mais à une appli installée
+        val opened = if (reply.understood) null else voiceApps.openNamed(heard)
+        val final = opened?.let { AssistantReply(it) } ?: reply
+        ConversationState.replied(final.text)
+        if (final.understood) perform(final) else final.text?.let { signals.say(VeraSound.NOT_UNDERSTOOD, it) }
     }
 
     private fun perform(reply: AssistantReply) {
-        ConversationState.replied(reply.text)
-        if (!reply.understood) {
-            reply.text?.let { signals.say(VeraSound.NOT_UNDERSTOOD, it) }
-            return
-        }
         when (val action = reply.action) {
             AssistantReply.Action.Stop -> voice.stop()
             // Après l'écoute en cours : Vera prend congé, puis le micro se ferme
@@ -320,6 +331,11 @@ class VeraService : Service() {
             AssistantReply.Action.NextDriver, AssistantReply.Action.NextVehicle -> {
                 Garages.update { if (action == AssistantReply.Action.NextDriver) it.nextDriver() else it.nextVehicle() }
                 reply.text?.let(voice::speak)
+            }
+            // v0.17 : applis et musique ; la phrase est connue après coup
+            is AssistantReply.Action.OpenApp, is AssistantReply.Action.Media -> voiceApps.perform(action)?.let {
+                ConversationState.replied(it)
+                voice.speak(it)
             }
             AssistantReply.Action.None -> reply.text?.let(voice::speak)
         }

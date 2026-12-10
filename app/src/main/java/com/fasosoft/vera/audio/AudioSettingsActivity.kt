@@ -16,8 +16,6 @@ import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.databinding.ActivityAudioSettingsBinding
 import com.fasosoft.vera.databinding.ItemAudioChannelBinding
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.label
@@ -78,10 +76,6 @@ class AudioSettingsActivity : VeraActivity() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
         // Les boutons de volume de l'appareil peuvent changer un autre canal : on rafraîchit l'affichage
         binding.volume.post { showVolume() }
         return super.onKeyDown(keyCode, event)

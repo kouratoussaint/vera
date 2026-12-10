@@ -125,6 +125,11 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 | F35 | Mode conversation : écoute relancée après chaque réponse jusqu'à « c'est terminé » ou au bouton Terminer, veille après 5 min de silence | Local | Should | v0.15 |
 | F36 | Sons de Vera : sept signaux courts (ouverture, à toi, pas compris, fin, alerte, rappel, problème), activés, discrets ou coupés ; musique atténuée ; plus doux la nuit | Local | Should | v0.16 |
 | F37 | Voix réglable : vitesse de 0,9 à 1,2, voix française hors ligne au choix, voix plus douce de 22 h à 6 h | Local | Should | v0.16 |
+| F39 | Applis à la voix : « ouvre la radio », « mets la navigation », « retour à l'accueil », « ouvre <nom de l'appli> » | Local | Should | v0.17 |
+| F40 | Musique à la voix : « suivant », « précédent », « pause », « mets la musique », « qu'est-ce qui joue ? » | Local | Should | v0.17 |
+| F41 | Suite de conversation : « et maintenant ? », « encore » reprennent le sujet précédent ; « et demain ? » | Local | Could | v0.17 |
+| F42 | Alerte de carburant bas : réservoir sous 15 % ou autonomie sous 50 km (OBD), une fois par réservoir | Local | Should | v0.17 |
+| F43 | Appui long sur la touche voix du volant : fin de la conversation ; première pause proposée après 1 h 30 de nuit (22 h à 6 h) | Local | Could | v0.17 |
 | F38 | Animations utiles : orbe à trois états (écoute, réflexion, parole) et transitions courtes, rien de décoratif au-dessus de 10 km/h | Local | Could | v0.16 |
 
 ## Identité

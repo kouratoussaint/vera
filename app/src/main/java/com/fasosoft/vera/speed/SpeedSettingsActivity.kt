@@ -1,7 +1,6 @@
 package com.fasosoft.vera.speed
 
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.View
 import android.widget.LinearLayout
 import androidx.annotation.StringRes
@@ -13,8 +12,6 @@ import com.fasosoft.vera.databinding.ActivitySpeedSettingsBinding
 import com.fasosoft.vera.databinding.ItemSpeedProfileBinding
 import com.fasosoft.vera.databinding.ItemStepperBinding
 import com.fasosoft.vera.feature.speed.SpeedSettings
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
@@ -45,14 +42,6 @@ class SpeedSettingsActivity : VeraActivity() {
                 VeraState.speedSettings.collect(::render)
             }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render(settings: SpeedSettings) {

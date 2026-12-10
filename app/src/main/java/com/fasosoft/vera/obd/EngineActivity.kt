@@ -3,7 +3,6 @@ package com.fasosoft.vera.obd
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.Lifecycle
@@ -14,8 +13,6 @@ import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.followup.FuelStats
 import com.fasosoft.vera.feature.obd.DtcCatalog
 import com.fasosoft.vera.feature.obd.ObdSpeech
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.ObdMonitor
 import com.fasosoft.vera.service.Sensor
 import com.fasosoft.vera.service.VeraService
@@ -71,14 +68,6 @@ class EngineActivity : VeraActivity() {
                 ).collect { render() }
             }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render() {

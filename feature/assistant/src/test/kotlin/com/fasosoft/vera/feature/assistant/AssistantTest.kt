@@ -35,6 +35,37 @@ class AssistantTest {
     fun `heure et date`() {
         assertEquals("Il est 19 heures 30.", reply("Vera, quelle heure est-il ?").text)
         assertEquals("Nous sommes mercredi 9 décembre.", reply("on est quel jour").text)
+        assertEquals("Demain, nous serons jeudi 10 décembre.", reply("et demain ?").text)
+    }
+
+    @Test
+    fun `suite de conversation`() {
+        val fresh = Assistant.french()
+        assertEquals("De quoi veux-tu que je te reparle ?", fresh.respond("et maintenant", context).text)
+        fresh.respond("quelle heure est-il", context)
+        val later = context.copy(now = LocalDateTime.of(2026, 12, 9, 19, 45))
+        assertEquals("Il est 19 heures 45.", fresh.respond("et maintenant ?", later).text)
+        // Une action ne devient pas le sujet : « encore » reprend l'heure
+        fresh.respond("mode ville", context)
+        assertEquals("Il est 19 heures 30.", fresh.respond("encore", context).text)
+    }
+
+    @Test
+    fun `applis et musique a la voix`() {
+        assertEquals(AssistantReply.Action.OpenApp("RADIO"), reply("Vera, ouvre la radio").action)
+        assertEquals(AssistantReply.Action.OpenApp("NAVIGATION"), reply("mets la navigation").action)
+        assertEquals(AssistantReply.Action.OpenApp("HOME"), reply("retour à l'accueil").action)
+        assertEquals(AssistantReply.Action.Media("next"), reply("morceau suivant").action)
+        assertEquals(AssistantReply.Action.Media("pause"), reply("arrête la musique").action)
+        assertEquals(AssistantReply.Action.Stop, reply("arrête").action)
+        assertEquals(AssistantReply.Action.Media("play"), reply("mets la musique").action)
+        assertEquals(AssistantReply.Action.Media("what"), reply("qu'est-ce qui joue").action)
+        val speech = assistant.launcher
+        assertEquals("J'ouvre la radio.", speech.opened("la radio"))
+        assertEquals("C'est « Kalash », de Wizkid, sur VLC.", speech.nowPlaying("Kalash", "Wizkid", "VLC"))
+        assertEquals("C'est « Kalash », sur VLC.", speech.nowPlaying("Kalash", null, "VLC"))
+        assertEquals("C'est « VLC », sur VLC.", speech.nowPlaying(null, null, "VLC"))
+        assertEquals("Je ne trouve pas la radio sur l'autoradio.", speech.missing("la radio"))
     }
 
     @Test

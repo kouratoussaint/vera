@@ -3,7 +3,6 @@ package com.fasosoft.vera.vehicle
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,7 +14,6 @@ import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.followup.Odometer
 import com.fasosoft.vera.feature.obd.VehicleSheet
 import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.expandTouch
@@ -63,14 +61,6 @@ class VehicleActivity : VeraActivity() {
                 ).collect { render() }
             }
         }
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun render() {

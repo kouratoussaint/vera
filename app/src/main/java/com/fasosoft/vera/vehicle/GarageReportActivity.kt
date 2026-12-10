@@ -2,7 +2,6 @@ package com.fasosoft.vera.vehicle
 
 import android.net.Uri
 import android.os.Bundle
-import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
@@ -14,8 +13,6 @@ import com.fasosoft.vera.feature.assistant.pro.GarageReportBuilder
 import com.fasosoft.vera.feature.assistant.pro.ReportInput
 import com.fasosoft.vera.feature.assistant.pro.ReportLog
 import com.fasosoft.vera.feature.followup.FollowUp
-import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.listening.VoiceKeys
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.ui.DockView
@@ -57,14 +54,6 @@ class GarageReportActivity : VeraActivity() {
         report = current
         binding.report.text = current.toText()
         binding.qr.setImageBitmap(QrCodes.bitmap(builder.qrText(current), QR_SIZE))
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (VoiceKeys.isVoiceKey(keyCode)) {
-            ListeningActivity.open(this)
-            return true
-        }
-        return super.onKeyDown(keyCode, event)
     }
 
     private fun input(): ReportInput {
