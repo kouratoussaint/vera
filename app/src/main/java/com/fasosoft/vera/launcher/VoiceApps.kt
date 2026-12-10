@@ -8,6 +8,7 @@ import android.view.KeyEvent
 import androidx.annotation.StringRes
 import com.fasosoft.vera.MainActivity
 import com.fasosoft.vera.R
+import com.fasosoft.vera.device.DeviceControl
 import com.fasosoft.vera.feature.assistant.AssistantReply
 import com.fasosoft.vera.feature.assistant.LauncherSpeech
 import com.fasosoft.vera.feature.launcher.AppEntry
@@ -48,6 +49,8 @@ class VoiceApps(context: Context, private val speech: LauncherSpeech) {
     fun perform(action: AssistantReply.Action): String? = when (action) {
         is AssistantReply.Action.OpenApp -> open(action.kind)
         is AssistantReply.Action.Media -> media(action.command)
+        // v0.33 : réglages de l'autoradio
+        is AssistantReply.Action.Device -> DeviceControl.perform(appContext, action)
         else -> null
     }
 

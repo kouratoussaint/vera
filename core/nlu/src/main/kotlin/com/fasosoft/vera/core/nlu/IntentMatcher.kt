@@ -69,6 +69,12 @@ enum class Intent {
 
     /** v0.30 : envoyer par Bluetooth ; argument « rapport », « carnet » ou « sauvegarde ». */
     SHARE,
+
+    /**
+     * v0.33 : régler l'autoradio (son, radio, source, luminosité, Wi-Fi, Bluetooth) ; argument = le
+     * réglage (« volume-plus », « radio-frequence »…), la valeur éventuelle est lue dans la phrase.
+     */
+    DEVICE,
     UNKNOWN,
 }
 

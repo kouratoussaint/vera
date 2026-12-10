@@ -4,6 +4,14 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.33.0] — Son, radio et écran à la voix
+
+### Ajouté
+
+- Réglages de l'autoradio à la voix (F56) : « monte le son », « baisse le son », « plus fort », « coupe le son », « remets le son », « mets le volume à quinze » ; « mets la radio quatre-vingt-seize virgule quatre », « station suivante », « station précédente », « cherche les stations » ; « passe sur la radio », « mets la musique du téléphone », « passe sur la clé USB » ; « baisse la luminosité », « luminosité au maximum » ; « allume / coupe le Wi-Fi » ; « allume / coupe le Bluetooth ».
+- Le son, la radio et la source passent par le service système des autoradios FYT (`com.syu.ms`), comme les lanceurs faits pour ces autoradios ; sans lui, le son passe par Android. La luminosité demande une fois l'autorisation « Modifier les paramètres système ».
+- Journal : « Autoradio : service com.syu.ms relié, modules … » au démarrage, puis une ligne par commande.
+
 ## [0.32.0] — Lecteur de l'autoradio
 
 ### Corrigé

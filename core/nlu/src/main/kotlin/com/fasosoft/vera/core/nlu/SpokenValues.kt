@@ -18,7 +18,7 @@ object SpokenValues {
     val vocabulary: List<String> = listOf(
         "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
         "novembre", "décembre", "premier", "le", "au", "jusqu'au", "litre", "litres", "franc", "francs",
-        "pour", "de", "à", "kilomètres",
+        "pour", "de", "à", "kilomètres", "virgule", "point",
     )
 
     /** Nombre dit juste avant l'un des mots [units] (« quarante litres » → 40), ou null. */
@@ -29,6 +29,50 @@ object SpokenValues {
         var from = at
         while (from > 0 && FrenchNumbers.isNumberWord(words[from - 1])) from--
         return words.subList(from, at).takeIf { it.isNotEmpty() }?.let { FrenchNumbers.parse(it.joinToString(" ")) }
+    }
+
+    /** Premier nombre dit dans la phrase (« mets le volume à vingt » → 20), ou null (v0.33). */
+    fun firstNumber(text: String): Long? {
+        val words = words(text)
+        return runs(words).firstOrNull()?.let { FrenchNumbers.parse(words.slice(it).joinToString(" ")) }
+    }
+
+    /**
+     * Nombre à virgule dit (« quatre-vingt-seize virgule quatre », « cent un point cinq », « 96.4 »)
+     * → 96.4 ; un entier seul donne lui-même ; null sans nombre (v0.33, fréquence de la radio).
+     */
+    fun decimal(text: String): Double? {
+        val words = words(text)
+        val runs = runs(words)
+        val whole = runs.firstOrNull()?.let(words::slice) ?: return null
+        val (integer, fraction) = when {
+            words.getOrNull(runs.first().last + 1) in DECIMAL_MARKS -> whole to runs.getOrNull(1)?.let(words::slice)
+            // « 96.4 » écrit en chiffres arrive en deux morceaux
+            whole.size == 2 && whole.all { w -> w.all(Char::isDigit) } -> whole.take(1) to whole.drop(1)
+            else -> whole to null
+        }
+        val decimals = fraction?.let { FrenchNumbers.parse(it.joinToString(" ")) }
+        return FrenchNumbers.parse(integer.joinToString(" "))?.let { i ->
+            if (decimals == null) i.toDouble() else "$i.$decimals".toDouble()
+        }
+    }
+
+    /** Positions des suites de mots de nombres (sans « et » au bord), dans l'ordre de la phrase. */
+    private fun runs(words: List<String>): List<IntRange> {
+        val found = mutableListOf<IntRange>()
+        var start = -1
+        for (index in 0..words.size) {
+            val inNumber = index < words.size && FrenchNumbers.isNumberWord(words[index])
+            if (inNumber && start < 0) start = index
+            if (!inNumber && start >= 0) {
+                var range = start until index
+                while (!range.isEmpty() && words[range.first] == "et") range = range.first + 1..range.last
+                while (!range.isEmpty() && words[range.last] == "et") range = range.first until range.last
+                if (!range.isEmpty()) found += range
+                start = -1
+            }
+        }
+        return found
     }
 
     /**
@@ -62,6 +106,7 @@ object SpokenValues {
 
     private fun words(text: String) = TextNormalizer.normalize(text).split(' ').filter { it.isNotEmpty() }
 
+    private val DECIMAL_MARKS = setOf("virgule", "point")
     private const val MIN_YEAR = 2000
     private const val MAX_YEAR = 2100
 }
