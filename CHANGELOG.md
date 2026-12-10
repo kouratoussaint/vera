@@ -4,6 +4,12 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.36.0] — Conversation de tous les jours
+
+### Ajouté
+
+- Conversation (F59) : « raconte-moi une blague », « dis-moi un proverbe », « bonne nuit », « je m'ennuie », « j'ai faim » (Vera propose de chercher un restaurant), « il fait chaud », « il y a des bouchons », « je suis stressé », « quel âge as-tu », « tu es gentille », « excuse-moi », « bonne année / bonne Tabaski », « la météo » (pas d'internet : Vera propose la température extérieure), « quelle musique tu aimes » ; « dis bonjour en mooré », « salue en dioula ». Les blagues et proverbes changent d'une fois à l'autre.
+
 ## [0.35.0] — Moteur et infos du jour
 
 ### Ajouté
