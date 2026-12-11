@@ -28,12 +28,28 @@ class ThemeSettingsActivity : VeraActivity() {
         binding.dock.bind(this, DockView.Destination.SETTINGS)
 
         val current = preferences.theme
-        VeraTheme.entries.forEachIndexed { index, theme ->
-            val card = ItemThemeChoiceBinding.inflate(layoutInflater, binding.choices, false)
-            (card.root.layoutParams as LinearLayout.LayoutParams).marginStart =
-                if (index == 0) 0 else resources.getDimensionPixelSize(R.dimen.card_gap)
-            bind(card, theme, selected = theme == current)
-            binding.choices.addView(card.root)
+        // v0.51 : huit thèmes, quatre par ligne
+        binding.choices.orientation = LinearLayout.VERTICAL
+        val gap = resources.getDimensionPixelSize(R.dimen.card_gap)
+        VeraTheme.entries.chunked(THEMES_PER_ROW).forEachIndexed { rowIndex, themes ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            binding.choices.addView(
+                row,
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                )
+                    .apply { if (rowIndex > 0) topMargin = gap },
+            )
+            themes.forEachIndexed { index, theme ->
+                val card = ItemThemeChoiceBinding.inflate(layoutInflater, row, false)
+                (card.root.layoutParams as LinearLayout.LayoutParams).marginStart = if (index == 0) 0 else gap
+                bind(card, theme, selected = theme == current)
+                row.addView(card.root)
+            }
+            repeat(THEMES_PER_ROW - themes.size) {
+                row.addView(View(this), LinearLayout.LayoutParams(0, 0, 1f).apply { marginStart = gap })
+            }
         }
         showDayNight()
         showTextSize()
@@ -116,5 +132,6 @@ class ThemeSettingsActivity : VeraActivity() {
     private companion object {
         const val PREVIEW_RADIUS_DP = 16f
         const val BAR_RADIUS_DP = 4f
+        const val THEMES_PER_ROW = 4
     }
 }

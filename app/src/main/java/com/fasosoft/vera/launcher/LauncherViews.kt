@@ -20,6 +20,8 @@ fun TextView.startIcon(sizeDp: Float, @ColorInt color: Int?) {
 /** Icône et texte centrés ensemble dans le bouton (barre du lanceur). */
 fun TextView.centerWithIcon() {
     compoundDrawableTintList = textColors
+    // v0.51 : icône au-dessus du nom (Néon) : la gravité centre déjà, rien à décaler
+    if (compoundDrawablesRelative[0] == null) return
     addOnLayoutChangeListener { view, left, _, right, _, oldLeft, _, oldRight, _ ->
         if (right - left == oldRight - oldLeft && paddingStart != 0) return@addOnLayoutChangeListener
         val text = view as TextView

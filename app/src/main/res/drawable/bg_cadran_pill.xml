@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.51 : pilule des raccourcis du lanceur Cadran, reflet doré en haut -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:endColor="?attr/veraBackground" android:startColor="?attr/veraSurface" />
+            <stroke android:width="?attr/veraStroke" android:color="?attr/veraPanelStroke" />
+            <corners android:radius="38dp" />
+        </shape>
+    </item>
+    <item android:left="30dp" android:right="30dp" android:top="1dp" android:gravity="top" android:height="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/veraAccentRing" />
+            <corners android:radius="1dp" />
+        </shape>
+    </item>
+</layer-list>

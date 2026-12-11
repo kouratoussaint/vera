@@ -60,6 +60,52 @@ enum class LauncherStyle(val defaults: List<ShortcutKind>) {
             ShortcutKind.SETTINGS,
         ),
     ),
+
+    /** v0.51 : Néon, Cadran, Horizon et Course (ADR 0032) ; Toutes les applis toujours en tête. */
+    NEON(
+        listOf(
+            ShortcutKind.NAVIGATION,
+            ShortcutKind.MUSIC,
+            ShortcutKind.RADIO,
+            ShortcutKind.PHONE,
+            ShortcutKind.VEHICLE,
+            ShortcutKind.VIDEO,
+            ShortcutKind.SETTINGS,
+        ),
+    ),
+    CADRAN(
+        listOf(
+            ShortcutKind.NAVIGATION,
+            ShortcutKind.MUSIC,
+            ShortcutKind.RADIO,
+            ShortcutKind.PHONE,
+            ShortcutKind.VEHICLE,
+            ShortcutKind.VIDEO,
+            ShortcutKind.SETTINGS,
+        ),
+    ),
+    HORIZON(
+        listOf(
+            ShortcutKind.NAVIGATION,
+            ShortcutKind.MUSIC,
+            ShortcutKind.RADIO,
+            ShortcutKind.PHONE,
+            ShortcutKind.VEHICLE,
+            ShortcutKind.VIDEO,
+            ShortcutKind.SETTINGS,
+        ),
+    ),
+    COURSE(
+        listOf(
+            ShortcutKind.NAVIGATION,
+            ShortcutKind.RADIO,
+            ShortcutKind.MUSIC,
+            ShortcutKind.PHONE,
+            ShortcutKind.DIAGNOSTIC,
+            ShortcutKind.MIRROR,
+            ShortcutKind.SETTINGS,
+        ),
+    ),
 }
 
 /**

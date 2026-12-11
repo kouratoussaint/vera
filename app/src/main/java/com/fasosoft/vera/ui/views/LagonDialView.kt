@@ -21,7 +21,9 @@ import kotlin.math.sin
  * de route. Quand la voiture roule, les lignes défilent sous elle, d'autant plus vite qu'elle va
  * vite, et la voiture vibre à peine ; à l'arrêt, tout se fige. Au plus 30 images par seconde.
  */
-class LagonDialView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
+class LagonDialView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
+    View(context, attrs),
+    SpeedDial {
     private val accent = context.themeColor(R.attr.veraAccent)
     private val disc = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
@@ -37,7 +39,7 @@ class LagonDialView @JvmOverloads constructor(context: Context, attrs: Attribute
     private var lastFrame = 0L
 
     /** Vitesse lue par le GPS ; 0 ou moins : la voiture est à l'arrêt. */
-    var speedKmh: Int = 0
+    override var speedKmh: Int = 0
         set(value) {
             if (field == value) return
             field = value

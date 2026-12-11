@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.51 : lanceur Cadran (ADR 0032), d'après la maquette Cadran (noir et or), 1 px = 1 dp.
+     Grand cadran au centre (vitesse, trajet, musique), salutation en haut à gauche, limite en haut,
+     huit raccourcis en pilules (Toutes les applis en haut à gauche) ; barre du bas : profils, Vera,
+     carburant et entretien, Voiture, Réglages. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/launcherRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_lagon_root"
+    tools:ignore="Overdraw">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="20dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:id="@+id/launcherContent"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <com.fasosoft.vera.ui.views.CadranDialView
+                    android:id="@+id/launcherDial"
+                    android:layout_width="500dp"
+                    android:layout_height="500dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="92dp"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="340dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/homeLimit"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            android:background="@drawable/bg_m_limit_sign"
+                            android:fontFamily="?attr/veraFontBrand"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textColor="?attr/veraOnLimitSign"
+                            android:textSize="21sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:orientation="vertical">
+
+
+                            <TextView
+                                android:id="@+id/homeAlertAt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="?attr/veraFontBody"
+                                android:textColor="?attr/veraTextSecondary"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/launcherBrand"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/logo_aurore" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:fontFamily="?attr/veraFontBrand"
+                            android:letterSpacing="0.2"
+                            android:text="@string/launcher_vera"
+                            android:textAllCaps="true"
+                            android:textColor="?attr/veraText"
+                            android:textSize="26sp" />
+                    </LinearLayout>
+
+                    <include
+                        layout="@layout/include_launcher_car_alert"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:layout_width="340dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical|end"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/launcherDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:fontFamily="?attr/veraFontBody"
+                            android:maxLines="1"
+                            android:textColor="?attr/veraTextSecondary"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/launcherTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="?attr/veraFontDisplay"
+                            android:includeFontPadding="false"
+                            android:textColor="?attr/veraText"
+                            android:textSize="38sp" />
+
+                        <include layout="@layout/include_launcher_settings" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Salutation de Vera -->
+                <LinearLayout
+                    android:layout_width="380dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="70dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/homeGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="?attr/veraFontBrand"
+                        android:includeFontPadding="false"
+                        android:maxLines="2"
+                        android:textColor="?attr/veraText"
+                        android:textSize="38sp" />
+
+                    <TextView
+                        android:id="@+id/homeMessage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:maxLines="2"
+                        android:textColor="?attr/veraTextSecondary"
+                        android:textSize="17sp" />
+                </LinearLayout>
+
+                <!-- État, en haut à droite -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="84dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/launcherStatusPhone"
+                        style="@style/Vera.L.Status"
+                        android:layout_marginStart="0dp"
+                        android:drawableStart="@drawable/ic_m_bluetooth"
+                        android:text="@string/launcher_status_phone" />
+
+                    <TextView
+                        android:id="@+id/launcherStatusGps"
+                        style="@style/Vera.L.Status"
+                        android:drawableStart="@drawable/ic_m_pin"
+                        android:text="@string/launcher_status_gps" />
+
+                    <TextView
+                        android:id="@+id/launcherStatusObd"
+                        style="@style/Vera.L.Status"
+                        android:drawableStart="@drawable/ic_m_activity"
+                        android:text="@string/launcher_status_obd" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/launcherShortcutsLeft"
+                    android:layout_width="330dp"
+                    android:layout_height="336dp"
+                    android:layout_marginTop="196dp"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:id="@+id/launcherShortcutsRight"
+                    android:layout_width="330dp"
+                    android:layout_height="336dp"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="196dp"
+                    android:orientation="vertical" />
+
+                <!-- Dans le cadran : vitesse, trajet, musique -->
+                <LinearLayout
+                    android:id="@+id/launcherSpeedBlock"
+                    android:layout_width="360dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="158dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/homeSpeed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-26dp"
+                        android:layout_marginBottom="-26dp"
+                        android:fontFamily="?attr/veraFontNumbers"
+                        android:includeFontPadding="false"
+                        android:textColor="?attr/veraText"
+                        android:textSize="150sp" />
+
+                    <TextView
+                        android:id="@+id/launcherSpeedLine"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.12"
+                        android:textColor="?attr/veraTextSecondary"
+                        android:textSize="17sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="380dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="384dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/launcherTrip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/ic_m_route"
+                        android:drawablePadding="10dp"
+                        android:drawableTint="?attr/veraAccent"
+                        android:ellipsize="end"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:gravity="center_vertical"
+                        android:maxLines="2"
+                        android:textColor="?attr/veraText"
+                        android:textSize="17sp"
+                        android:textAlignment="center" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/launcherMedia"
+                    android:layout_width="360dp"
+                    android:layout_height="64dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="472dp"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/launcherMediaPrev"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/launcher_media_previous"
+                        android:padding="12dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_m_prev"
+                        android:tint="?attr/veraTextSecondary" />
+
+                    <LinearLayout
+                        android:id="@+id/launcherMediaControls"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/launcherMediaTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="?attr/veraFontStrong"
+                            android:maxLines="1"
+                            android:textColor="?attr/veraText"
+                            android:textSize="19sp" />
+
+                        <TextView
+                            android:id="@+id/launcherMediaSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="?attr/veraFontBody"
+                            android:maxLines="1"
+                            android:textColor="?attr/veraTextSecondary"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/launcherMediaNext"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/launcher_media_next"
+                        android:padding="12dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_m_next"
+                        android:tint="?attr/veraTextSecondary" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <include
+                android:id="@+id/driving"
+                layout="@layout/layout_driving" />
+        </FrameLayout>
+
+        <!-- Barre du bas -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_lagon_bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:id="@+id/homeProfiles"
+                android:layout_width="360dp"
+                android:layout_height="50dp"
+                android:orientation="horizontal"
+                android:tag="compact" />
+
+            <ImageButton
+                android:id="@+id/homeTalk"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="22dp"
+                android:background="@drawable/bg_l_round_accent"
+                android:contentDescription="@string/home_talk"
+                android:padding="15dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_m_mic"
+                android:tint="?attr/veraOnAccent" />
+
+            <LinearLayout
+                android:id="@+id/launcherVehicle"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="22dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/launcherCar1"
+                    layout="@layout/item_launcher_car_stack" />
+
+                <include
+                    android:id="@+id/launcherCar2"
+                    layout="@layout/item_launcher_car_stack" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/launcherDockCar"
+                android:layout_width="140dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_lagon_pill"
+                android:drawableStart="@drawable/ic_m_car"
+                android:drawablePadding="10dp"
+                android:fontFamily="?attr/veraFontMedium"
+                android:gravity="center_vertical"
+                android:text="@string/nav_car"
+                android:textColor="?attr/veraText"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/launcherDockSettings"
+                android:layout_width="158dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_lagon_pill"
+                android:drawableStart="@drawable/ic_m_sliders"
+                android:drawablePadding="10dp"
+                android:fontFamily="?attr/veraFontMedium"
+                android:gravity="center_vertical"
+                android:text="@string/nav_settings"
+                android:textColor="?attr/veraText"
+                android:textSize="18sp"
+                android:layout_marginStart="10dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <include
+        android:id="@+id/clock"
+        layout="@layout/layout_clock" />
+
+    <include
+        android:id="@+id/alert"
+        layout="@layout/layout_speed_alert" />
+</FrameLayout>

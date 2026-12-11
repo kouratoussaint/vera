@@ -46,7 +46,7 @@ L'icône Android est adaptative (Android 8 et plus, la version minimale de Vera)
 
 ## Thèmes de l'application
 
-Depuis la v0.8, l'interface existe en trois thèmes (ADR 0008), quatre depuis la v0.50 avec Lagon (ADR 0031). Les couleurs ci-dessus restent celles du logo et de l'icône.
+Depuis la v0.8, l'interface existe en trois thèmes (ADR 0008), quatre depuis la v0.50 avec Lagon (ADR 0031), huit depuis la v0.51 avec Néon, Cadran, Horizon et Course (ADR 0032, couleurs dans `colors.xml`). Les couleurs ci-dessus restent celles du logo et de l'icône.
 
 | Rôle | Aurore (par défaut) | Carbone | Harmattan | Lagon (v0.50) |
 | --- | --- | --- | --- | --- |

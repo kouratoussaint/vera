@@ -20,7 +20,7 @@ import com.fasosoft.vera.ui.views.ToggleView
 /* Personnaliser l'accueil : vignettes de thème et lignes à interrupteur (maquette LanceurReglages). */
 
 /**
- * Vignettes de thème, deux par ligne depuis Lagon (v0.50 : quatre thèmes, noms en entier) ;
+ * Vignettes de thème, trois par ligne (v0.51 : huit thèmes, noms en entier) ;
  * un choix redessine tout de suite l'écran.
  */
 internal fun Activity.themeCards(container: LinearLayout, current: VeraTheme) {
@@ -115,7 +115,7 @@ private const val CARD_RADIUS = 18f
 private const val CARD_GAP = 10f
 private const val DOT = 30f
 private const val THEME_SP = 16f
-private const val THEMES_PER_ROW = 2
+private const val THEMES_PER_ROW = 3
 private const val TOGGLE_ROW = 64f
 private const val TOGGLE_SP = 16f
 private const val TOGGLE_LINE = 1.1f

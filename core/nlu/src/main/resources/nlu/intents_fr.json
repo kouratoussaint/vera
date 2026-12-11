@@ -138,6 +138,26 @@
     },
     {
       "intention": "THEME",
+      "argument": "neon",
+      "phrases": ["thème néon", "mets le thème néon"]
+    },
+    {
+      "intention": "THEME",
+      "argument": "cadran",
+      "phrases": ["thème cadran", "mets le thème cadran"]
+    },
+    {
+      "intention": "THEME",
+      "argument": "horizon",
+      "phrases": ["thème horizon", "mets le thème horizon"]
+    },
+    {
+      "intention": "THEME",
+      "argument": "course",
+      "phrases": ["thème course", "mets le thème course"]
+    },
+    {
+      "intention": "THEME",
       "argument": "suivant",
       "phrases": ["change de thème", "change d'apparence", "thème suivant", "autre thème"]
     },

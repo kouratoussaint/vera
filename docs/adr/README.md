@@ -35,5 +35,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0029](0029-boitier-can-lecture-seule.md) | Boîtier CAN en lecture seule | Acceptée |
 | [0030](0030-bloc-voiture-vivant.md) | Bloc Voiture vivant sur l'accueil du lanceur | Acceptée |
 | [0031](0031-theme-lagon.md) | Thème Lagon | Acceptée |
+| [0032](0032-quatre-themes.md) | Thèmes Néon, Cadran, Horizon et Course | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

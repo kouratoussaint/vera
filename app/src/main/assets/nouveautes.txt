@@ -1,3 +1,10 @@
+## 0.51.0 Quatre thèmes de plus
+- Quatre nouveaux thèmes, en plus d'Aurore, Carbone, Harmattan et Lagon : Néon, Cadran, Horizon et Course, de nuit comme de jour.
+- Néon : la route en perspective défile sous la voiture quand tu roules, plus vite quand tu accélères ; à l'arrêt, elle se fige.
+- Cadran : grand cadran noir et or au centre, raccourcis en pilules. Horizon : paysage au coucher de soleil et salutation en grand.
+- Course : compteur à aiguille, mesures du moteur et boutons inclinés. Partout, « Toutes les applis » reste à gauche.
+- À la voix : « mets le thème néon », « thème cadran », « thème horizon », « thème course ».
+
 ## 0.50.0 Thème Lagon
 - Nouveau thème Lagon, en plus d'Aurore, Carbone et Harmattan : turquoise profond, de nuit comme de jour.
 - Accueil Lagon : vitesse en grand au centre d'un cadran, avec la voiture vue de dessus.
