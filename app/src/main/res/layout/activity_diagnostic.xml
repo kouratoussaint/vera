@@ -123,6 +123,29 @@
                                 android:layout_weight="1"
                                 android:text="@string/diagnostic_trial_report" />
                         </LinearLayout>
+
+                        <!-- v0.42 : phrases non comprises, gardées sur l'autoradio seulement, sur option -->
+                        <Button
+                            android:id="@+id/keepMissed"
+                            style="@style/Widget.Vera.Button"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_profile_card"
+                            android:text="@string/diagnostic_keep_missed"
+                            android:textColor="?attr/veraText"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/missed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:lineSpacingExtra="4dp"
+                            android:textColor="?attr/veraTextSecondary"
+                            android:textIsSelectable="true"
+                            android:textSize="16sp"
+                            android:visibility="gone" />
                     </LinearLayout>
 
                     <LinearLayout

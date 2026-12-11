@@ -47,7 +47,9 @@
     "conduite-on": "Le mode conduite est activé.",
     "conduite-off": "Le mode conduite est désactivé.",
     "appels-on": "D'accord, j'annoncerai les appels entrants.",
-    "appels-off": "D'accord, je n'annoncerai plus les appels."
+    "appels-off": "D'accord, je n'annoncerai plus les appels.",
+    "interruption-on": "D'accord. Pendant que je parle, dis stop pour me faire taire. C'est un essai.",
+    "interruption-off": "D'accord, je ne t'écoute plus pendant que je parle."
   },
   "autonomie": "Il reste environ {pourcent} % de carburant, soit à peu près {km} kilomètres.",
   "autonomieSansKm": "Il reste environ {pourcent} % de carburant. Indique la capacité du réservoir dans la fiche du véhicule pour avoir l'autonomie en kilomètres.",

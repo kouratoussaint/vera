@@ -1,0 +1,15 @@
+{
+  "rienDemande": "Je ne t'ai rien demandé. Dis par exemple : quelle heure est-il.",
+  "abandon": "D'accord, je laisse tomber.",
+  "choix": "Tu veux dire « {a} », ou « {b} » ? Dis : le premier, ou le deuxième.",
+  "contactChoix": "J'ai plusieurs contacts : {liste}. Lequel ? Dis : le premier, le deuxième, ou son nom.",
+  "contactTrop": "J'ai trop de contacts à ce nom. Dis le nom complet.",
+  "confirmeBluetooth": "Couper le Bluetooth coupe aussi le téléphone. Je le coupe ?",
+  "confirmeWifi": "Couper le Wi-Fi coupe aussi le boîtier du moteur. Je le coupe ?",
+  "confirmeVolume": "Volume à {volume}, c'est très fort. Je le mets ?",
+  "annule": "C'est annulé.",
+  "annuleAppel": "J'ai raccroché.",
+  "rienAAnnuler": "Il n'y a rien à annuler.",
+  "tropTard": "C'est trop tard pour annuler à la voix. Fais-le depuis l'écran.",
+  "pasAnnulable": "Je ne peux pas annuler ça à la voix. Fais-le depuis l'écran."
+}

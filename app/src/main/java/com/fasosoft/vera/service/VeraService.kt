@@ -96,6 +96,8 @@ class VeraService : Service() {
             onCommand = commands::handle,
             onAsleep = { voice.speak(getString(R.string.conversation_asleep)) },
             sounds = sounds,
+            // v0.42 (essai) : « stop » pendant que Vera parle
+            onInterrupt = { voice.stop() },
         )
         // v0.16 : l'orbe bat à chaque mot ; voix plus douce la nuit si demandé
         tts.connect(voiceSession::onSpeakingChanged)

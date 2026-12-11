@@ -10,7 +10,7 @@ enum class TrialResult { TODO, OK, PROBLEM }
 data class TrialCase(val id: String, val version: String, val title: String, val how: String)
 
 /**
- * Les 30 essais sur l'autoradio (v0.40) : ce qui doit marcher avant la v1.0, à cocher dans
+ * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34) : ce qui doit marcher avant la v1.0, à cocher dans
  * l'appli et joint au rapport d'essai.
  */
 object Trials {
@@ -104,6 +104,25 @@ object Trials {
             "v0.39",
             "Annonce des appels coupée",
             "Son : décocher l'annonce, puis un appel : Vera se tait",
+        ),
+        TrialCase(
+            "deux-tours",
+            "v0.42",
+            "Dialogue à deux tours",
+            "« Appelle », puis le nom quand Vera demande « Qui ? »",
+        ),
+        TrialCase(
+            "confirmation",
+            "v0.42",
+            "Confirmation",
+            "« Coupe le Bluetooth » : Vera demande ; « non » laisse tomber, « oui » coupe",
+        ),
+        TrialCase("annule", "v0.42", "Annuler", "« Monte le son », puis « annule » dans les 10 secondes"),
+        TrialCase(
+            "interruption",
+            "v0.42",
+            "Interrompre à la voix (essai)",
+            "Son : activer l'interruption, puis « stop » pendant qu'elle parle",
         ),
     )
 

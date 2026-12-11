@@ -61,6 +61,12 @@ class AudioSettingsActivity : VeraActivity() {
             button.isActivated = !button.isActivated
             VeraPreferences(this).announceCalls = button.isActivated
         }
+        // v0.42 (essai) : « stop » pendant que Vera parle
+        binding.voiceInterrupt.isActivated = VeraPreferences(this).voiceInterrupt
+        binding.voiceInterrupt.setOnClickListener { button ->
+            button.isActivated = !button.isActivated
+            VeraPreferences(this).voiceInterrupt = button.isActivated
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

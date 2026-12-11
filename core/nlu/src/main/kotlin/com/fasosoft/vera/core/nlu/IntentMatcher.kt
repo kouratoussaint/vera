@@ -90,11 +90,33 @@ enum class Intent {
      * jours), « jour-de » (quel jour tombe…), « semaine » ou « calcul ».
      */
     DAY,
+
+    /** v0.42 : réponse « oui » à une question de Vera (confirmation, choix). */
+    YES,
+
+    /** v0.42 : réponse « non » à une question de Vera. */
+    NO,
+
+    /** v0.42 : « annule » : défaire la dernière action dans les 10 secondes. */
+    UNDO,
+
+    /** v0.42 : « le premier », « le deuxième » : choix parmi deux propositions ; argument « 1 » ou « 2 ». */
+    CHOICE,
     UNKNOWN,
 }
 
-/** Résultat de la compréhension : l'intention, son argument éventuel (ex. « ville ») et le texte entendu. */
-data class Command(val intent: Intent, val argument: String? = null, val heard: String)
+/**
+ * Résultat de la compréhension : l'intention, son argument éventuel (ex. « ville ») et le texte entendu.
+ * v0.42 : [phrase] est la formulation connue reconnue ; [alternatives] les deux demandes entre
+ * lesquelles Vera hésite quand la phrase n'est pas comprise faute de pouvoir trancher.
+ */
+data class Command(
+    val intent: Intent,
+    val argument: String? = null,
+    val heard: String,
+    val phrase: String? = null,
+    val alternatives: List<Command> = emptyList(),
+)
 
 /**
  * Comprend une phrase reconnue : après normalisation, elle cherche la formulation connue
@@ -107,13 +129,20 @@ class IntentMatcher(private val catalog: IntentCatalog) {
     private val wakeWord = TextNormalizer.normalize(catalog.motDeReveil)
     private val keywords = KeywordMatcher(
         catalog.intentions.flatMap { def ->
-            def.phrases.map { KeywordMatcher.Entry(TextNormalizer.normalize(it), def.intention, def.argument) }
+            def.phrases.map { KeywordMatcher.Entry(TextNormalizer.normalize(it), def.intention, def.argument, it) }
         },
     )
 
     fun match(heard: String): Command {
-        val found = keywords.best(withoutWakeWord(TextNormalizer.normalize(heard)))?.entry
-        return Command(found?.intent ?: Intent.UNKNOWN, found?.argument, heard)
+        val outcome = keywords.outcome(withoutWakeWord(TextNormalizer.normalize(heard)))
+        val found = outcome.best?.entry
+        return Command(
+            intent = found?.intent ?: Intent.UNKNOWN,
+            argument = found?.argument,
+            heard = heard,
+            phrase = found?.phrase,
+            alternatives = outcome.rivals.map { Command(it.intent, it.argument, heard, it.phrase) },
+        )
     }
 
     /**

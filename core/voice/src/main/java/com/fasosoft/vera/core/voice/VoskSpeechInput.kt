@@ -25,6 +25,9 @@ class VoskSpeechInput(context: Context) : SpeechInput {
     private val waiting = mutableListOf<(Boolean) -> Unit>()
     private var service: SpeechService? = null
     private var recognizer: Recognizer? = null
+    private var echo: android.media.audiofx.AcousticEchoCanceler? = null
+
+    override val echoCancellation: Boolean get() = EchoCanceller.available
 
     override fun prepare(onReady: (Boolean) -> Unit) {
         if (model != null) {
@@ -67,6 +70,7 @@ class VoskSpeechInput(context: Context) : SpeechInput {
         isDetected: (String) -> Boolean,
         onDetected: () -> Unit,
         onError: () -> Unit,
+        echoCancel: Boolean,
     ) {
         cancel()
         val loaded = model
@@ -79,6 +83,7 @@ class VoskSpeechInput(context: Context) : SpeechInput {
             newRecognizer.setWords(true)
             recognizer = newRecognizer
             service = SpeechService(newRecognizer, SAMPLE_RATE).also {
+                if (echoCancel) echo = EchoCanceller.attach(it)
                 it.startListening(KeywordListener(isDetected, onDetected, onError))
             }
         } catch (_: IOException) {
@@ -101,6 +106,8 @@ class VoskSpeechInput(context: Context) : SpeechInput {
     }
 
     private fun release() {
+        echo?.release()
+        echo = null
         service?.shutdown()
         service = null
         recognizer?.close()

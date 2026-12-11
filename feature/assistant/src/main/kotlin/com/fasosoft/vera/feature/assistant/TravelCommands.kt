@@ -1,6 +1,7 @@
 package com.fasosoft.vera.feature.assistant
 
 import com.fasosoft.vera.core.nlu.Command
+import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.core.nlu.SpokenPhone
 import com.fasosoft.vera.core.nlu.TextNormalizer
 import kotlinx.serialization.Serializable
@@ -25,7 +26,11 @@ object PhoneCommands {
             argument != CALL && argument != DIAL -> phone(argument)
             number != null -> phone(argument, number = number)
             name != null -> phone(argument, name = name)
-            else -> AssistantReply(DeviceSpeech.french.say("appelQui"))
+            // v0.42 : « Qui veux-tu appeler ? », la réponse suit
+            else -> AssistantReply(
+                DeviceSpeech.french.say("appelQui"),
+                question = Question.Fill(Intent.PHONE, argument, if (argument == DIAL) "compose le" else "appelle"),
+            )
         }
     }
 
@@ -69,7 +74,10 @@ object NavigationCommands {
             destination(command.heard)
         }
         return asked?.let { (query, spoken) -> navigate(query, spoken, nearby = service != null) }
-            ?: AssistantReply(DeviceSpeech.french.say("lieuQuel"))
+            ?: AssistantReply(
+                DeviceSpeech.french.say("lieuQuel"),
+                question = Question.Fill(Intent.NAVIGATE, null, "emmène-moi à"),
+            )
     }
 
     /** Destination dite : (recherche pour l'appli de navigation, nom à dire), ou null. */

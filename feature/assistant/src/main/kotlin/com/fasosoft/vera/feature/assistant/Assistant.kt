@@ -61,10 +61,19 @@ data class CarSpeech(
 /**
  * Réponse de Vera : une phrase à dire (ou aucune) et une action éventuelle à exécuter.
  * [understood] est faux quand la phrase n'a été rattachée à aucune demande (signal « pas compris »).
+ * v0.42 : [question] est la question que [text] pose ; la phrase suivante y répond ([Dialogue]).
  */
-data class AssistantReply(val text: String?, val action: Action = Action.None, val understood: Boolean = true) {
+data class AssistantReply(
+    val text: String?,
+    val action: Action = Action.None,
+    val understood: Boolean = true,
+    val question: Question? = null,
+) {
     sealed interface Action {
         data object None : Action
+
+        /** v0.42 : « annule » : défaire la dernière action, si elle date de moins de 10 secondes. */
+        data object Undo : Action
 
         /** Couper immédiatement la parole (« Vera, tais-toi ») ; la conversation continue. */
         data object Stop : Action
@@ -163,8 +172,16 @@ class Assistant(
     private val days = DayCommands.french(greetings)
     private val engineInfo = EngineInfo(days.phrases, car.engine)
 
-    fun respond(heard: String, context: AssistantContext): AssistantReply {
-        val matched = matcher.match(heard)
+    /** Phrases du dialogue (v0.42). */
+    val dialogue: DialoguePhrases by lazy { DialoguePhrases.loadFrench() }
+
+    fun respond(heard: String, context: AssistantContext): AssistantReply = respond(understand(heard), context)
+
+    /** Ce que la phrase demande, sans y répondre (v0.42). */
+    fun understand(heard: String): Command = matcher.match(heard)
+
+    /** Réponse à une demande déjà comprise (v0.42 : réponse à une question de Vera). */
+    fun respond(matched: Command, context: AssistantContext): AssistantReply {
         val command = if (matched.intent == Intent.FOLLOW) lastTopic ?: return say(phrases.suite) else matched
         if (command.intent in TOPICS) lastTopic = command
         return answer(command, context)
@@ -173,13 +190,14 @@ class Assistant(
     private fun answer(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
         Intent.TIME -> say(phrases.heure.replace("{heure}", greetings.timeWords(context.now)))
         Intent.DATE, Intent.DAY -> say(dateText(command, context, phrases, greetings, days))
-        Intent.SPEED -> say(speedText(context))
+        Intent.SPEED -> say(speedText(context, phrases))
         Intent.PROFILE -> profile(command.argument, context.speedSettings)
         Intent.FOLLOW_UP, Intent.ODOMETER, Intent.ODOMETER_SET, Intent.MAINTENANCE_DONE, Intent.FUEL ->
             followUpReply(command, context)
         Intent.OBD, Intent.SMALL_TALK, Intent.THEME, Intent.GREETING, Intent.THANKS -> companion(command, context)
         Intent.GARAGE, Intent.HEALTH, Intent.ECO -> pro(command, context)
-        Intent.REPEAT, Intent.STOP, Intent.END -> control(command, context, phrases)
+        Intent.REPEAT, Intent.STOP, Intent.END, Intent.YES, Intent.NO, Intent.CHOICE, Intent.UNDO ->
+            control(command, context, phrases, dialogue)
         Intent.HELP, Intent.DEADLINE, Intent.TASK, Intent.SCREEN, Intent.SETTING, Intent.REVIEW,
         Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE, Intent.SHARE,
         ->
@@ -187,14 +205,7 @@ class Assistant(
         Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW, Intent.DEVICE, Intent.PHONE, Intent.NAVIGATE ->
             launcherReply(command)
         Intent.TRIPS -> say(tripsText(command, context, phrases))
-        Intent.UNKNOWN -> AssistantReply(phrases.inconnu, understood = false)
-    }
-
-    private fun speedText(context: AssistantContext): String {
-        val speed = context.speedKmh ?: return phrases.vitesseInconnue
-        return phrases.vitesse
-            .replace("{vitesse}", speed.toString())
-            .replace("{limite}", context.speedSettings.activeProfile.limitKmh.toString())
+        Intent.UNKNOWN -> unknown(command, phrases, dialogue)
     }
 
     private fun profile(id: String?, settings: SpeedSettings): AssistantReply {
@@ -206,7 +217,7 @@ class Assistant(
     private fun followUpReply(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
         Intent.FOLLOW_UP -> say(followUp.summary(context.followUp, context.now.toLocalDate()))
         Intent.ODOMETER, Intent.ODOMETER_SET -> odometer(command, context)
-        Intent.FUEL -> say(fuelText(command.argument, context))
+        Intent.FUEL -> say(fuelText(command.argument, context, fuel))
         else -> maintenanceDone(command.argument, command.heard, context)
     }
 
@@ -220,17 +231,6 @@ class Assistant(
             km != null -> AssistantReply(followUp.odometerSet(km), AssistantReply.Action.SetOdometer(km))
             command.intent == Intent.ODOMETER_SET -> say(followUp.odometerSet(null))
             else -> say(followUp.odometer(context.followUp.odometer))
-        }
-    }
-
-    /** F10 : consommation, dernier plein, dépenses du mois. */
-    private fun fuelText(topic: String?, context: AssistantContext): String {
-        val fills = context.followUp.fuel
-        val today = context.now.toLocalDate()
-        return when (topic) {
-            "dernier" -> fuel.lastFill(fills, today)
-            "depenses" -> fuel.monthSpending(fills, today)
-            else -> fuel.consumption(fills, today)
         }
     }
 
@@ -364,6 +364,32 @@ data class AssistantPhrases(
 
 private fun say(text: String) = AssistantReply(text)
 
+/** v0.42 : entre deux demandes à égalité, Vera demande laquelle plutôt que « pas compris ». */
+private fun unknown(command: Command, phrases: AssistantPhrases, dialogue: DialoguePhrases): AssistantReply {
+    val (first, second) = command.alternatives.takeIf { it.size == 2 }
+        ?: return AssistantReply(phrases.inconnu, understood = false)
+    val text = dialogue.say("choix", "a" to first.phrase.orEmpty(), "b" to second.phrase.orEmpty())
+    return AssistantReply(text, question = Question.Choose(command.alternatives))
+}
+
+private fun speedText(context: AssistantContext, phrases: AssistantPhrases): String {
+    val speed = context.speedKmh ?: return phrases.vitesseInconnue
+    return phrases.vitesse
+        .replace("{vitesse}", speed.toString())
+        .replace("{limite}", context.speedSettings.activeProfile.limitKmh.toString())
+}
+
+/** F10 : consommation, dernier plein, dépenses du mois. */
+private fun fuelText(topic: String?, context: AssistantContext, fuel: FuelSpeech): String {
+    val fills = context.followUp.fuel
+    val today = context.now.toLocalDate()
+    return when (topic) {
+        "dernier" -> fuel.lastFill(fills, today)
+        "depenses" -> fuel.monthSpending(fills, today)
+        else -> fuel.consumption(fills, today)
+    }
+}
+
 /** « Quel jour sommes-nous », ou « et demain ? » (argument « demain »). */
 private fun dateText(
     command: Command,
@@ -406,14 +432,23 @@ internal fun hoursAndMinutes(minutes: Int): String {
 
 private const val MINUTES_PER_HOUR = 60
 
-/** Répéter, se taire, finir la conversation, aide. */
-private fun control(command: Command, context: AssistantContext, phrases: AssistantPhrases): AssistantReply =
-    when (command.intent) {
-        Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
-        Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
-        Intent.END -> AssistantReply(phrases.fin, AssistantReply.Action.EndConversation)
-        else -> say(phrases.aide)
-    }
+/**
+ * Répéter, se taire, finir la conversation, aide ; v0.42 : « annule », et « oui », « non »,
+ * « le premier » quand Vera n'a rien demandé.
+ */
+private fun control(
+    command: Command,
+    context: AssistantContext,
+    phrases: AssistantPhrases,
+    dialogue: DialoguePhrases,
+): AssistantReply = when (command.intent) {
+    Intent.REPEAT -> say(context.lastSpoken ?: phrases.rienARepeter)
+    Intent.STOP -> AssistantReply(null, AssistantReply.Action.Stop)
+    Intent.END -> AssistantReply(phrases.fin, AssistantReply.Action.EndConversation)
+    Intent.UNDO -> AssistantReply(null, AssistantReply.Action.Undo)
+    Intent.YES, Intent.NO, Intent.CHOICE -> say(dialogue.say("rienDemande"))
+    else -> say(phrases.aide)
+}
 
 /** Applis et musique : l'action est faite par l'appli, qui dit le résultat ([LauncherSpeech]). */
 private fun launcherReply(command: Command): AssistantReply = when (command.intent) {

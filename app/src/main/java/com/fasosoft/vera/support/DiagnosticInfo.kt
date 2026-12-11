@@ -18,6 +18,8 @@ object DiagnosticInfo {
         return listOf(
             "Version de Vera" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             "Stabilité" to StabilityRecord.current(context).summary(Instant.now()),
+            // v0.42 : compteurs seulement, jamais le texte des phrases
+            "Compréhension" to UnderstandingRecord.current(context).summary(),
             "Appareil" to "${Build.MANUFACTURER} ${Build.MODEL}",
             "Écran" to context.resources.displayMetrics.let {
                 "${it.widthPixels} × ${it.heightPixels}, ${it.densityDpi} dpi"

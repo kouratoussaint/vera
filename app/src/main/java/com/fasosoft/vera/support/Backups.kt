@@ -82,6 +82,8 @@ object Backups {
         val prefs = File(context.applicationInfo.dataDir, "shared_prefs").listFiles().orEmpty()
             .filter { it.name.startsWith(PREFS_PREFIX) && it.name.endsWith(".xml") }
             .filter { it.name != "${BackupKeys.FILE}.xml" }
+            // v0.42 : les phrases non comprises restent sur l'autoradio
+            .filter { it.name != "${UnderstandingRecord.FILE}.xml" }
             .map { "shared_prefs/${it.name}" to it }
         return databases + prefs
     }

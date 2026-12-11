@@ -6,6 +6,7 @@ import android.os.Looper
 import android.os.SystemClock
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.SpeechInput
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.wake.WakeWord
 import com.fasosoft.vera.feature.assistant.wake.WakeWordPolicy
 import com.fasosoft.vera.listening.VoiceRecognition
@@ -20,7 +21,8 @@ enum class ListeningTurn { FIRST, NEXT, SILENT }
  * - mène une conversation après « Vera », le bouton « Parler à Vera » ou la commande au volant
  *   (F04 à F06, v0.15) : après chaque réponse, l'écoute repart seule, jusqu'à « c'est terminé »,
  *   le bouton Terminer, ou [SILENCE_LIMIT_MS] sans aucune phrase reconnue ;
- * - se tait pendant que Vera parle, pour ne pas s'entendre elle-même.
+ * - se tait pendant que Vera parle, pour ne pas s'entendre elle-même ; v0.42, sur option (essai) :
+ *   n'écoute alors que « stop », « tais-toi », « chut », avec l'annulation d'écho ([BargeIn]).
  *
  * Aucun son n'est enregistré : l'audio est analysé à la volée, sur l'appareil.
  */
@@ -30,6 +32,8 @@ class VoiceSession(
     private val onCommand: (String) -> Unit,
     private val onAsleep: () -> Unit,
     sounds: VeraSounds,
+    /** v0.42 : « stop » entendu pendant que Vera parle (option « Interrompre Vera à la voix »). */
+    onInterrupt: () -> Unit = {},
 ) {
     private enum class Mode { IDLE, WAKE, COMMAND }
 
@@ -39,6 +43,7 @@ class VoiceSession(
     private val appContext = context.applicationContext
     private val input = VoiceRecognition.get(appContext)
     private val cues = ListeningCues(appContext, sounds)
+    private val interruption = Interruption(input, onInterrupt)
     private val handler = Handler(Looper.getMainLooper())
     private var mode = Mode.IDLE
     private var wakeEnabled = false
@@ -67,6 +72,7 @@ class VoiceSession(
 
     fun onSpeakingChanged(value: Boolean) {
         speaking = value
+        if (!value) interruption.stop()
         if (!value && endChimePending) {
             endChimePending = false
             cues.finish()
@@ -81,6 +87,11 @@ class VoiceSession(
             if (!value) handler.postDelayed(nextTurn, AFTER_SPEECH_MS)
         }
         refreshWakeLoop()
+        // v0.42 (essai) : pendant que Vera parle, « stop » la fait taire
+        val canInterrupt = (microphoneForService || conversation) &&
+            MicrophonePermission.granted(appContext) &&
+            VeraPreferences(appContext).voiceInterrupt
+        if (value && mode == Mode.IDLE && canInterrupt) interruption.start { speaking }
     }
 
     /**
@@ -89,6 +100,7 @@ class VoiceSession(
      */
     fun startCommand(turn: ListeningTurn = ListeningTurn.FIRST) {
         if (mode == Mode.COMMAND) return
+        interruption.stop()
         if (!MicrophonePermission.granted(appContext)) {
             VeraState.updateListening(ListeningState.NeedsMicrophone)
             return
@@ -162,6 +174,7 @@ class VoiceSession(
     }
 
     fun release() {
+        interruption.stop()
         handler.removeCallbacksAndMessages(null)
         input.cancel()
         cues.end()
@@ -217,13 +230,13 @@ class VoiceSession(
             val isWakeWord = { result: String ->
                 WakeWord.detectedIn(result, VeraState.wakeSensitivity.value.minConfidence)
             }
-            input.listenForKeyword(WakeWord.grammar, isWakeWord, ::onWakeWord) {
+            input.listenForKeyword(WakeWord.grammar, isWakeWord, ::onWakeWord, onError = {
                 // Micro occupé par une autre appli (appel, navigation…) : on réessaie un peu plus tard
                 StateLog.wakeWord(detected = false)
                 mode = Mode.IDLE
                 VeraState.updateWakeWordActive(false)
                 handler.postDelayed(::refreshWakeLoop, RETRY_MS)
-            }
+            })
         }
     }
 
