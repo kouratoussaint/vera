@@ -1,3 +1,11 @@
+## 0.46.0 Internet en option et distribution
+- Nouveau réglage « Internet », coupé par défaut : rien ne sort de l'autoradio tant que tu ne l'autorises pas.
+- Internet autorisé, Vera cherche ses mises à jour sur GitHub une fois par jour et les télécharge quand tu le demandes.
+- Deux canaux : « stable » (conseillé) et « essai » (chaque version dès sa sortie).
+- Mise à jour : « Revenir à la version précédente » copie l'ancienne version sur la clé et explique les étapes.
+- Guide du conducteur d'une page, dans Réglages › Avancé et en PDF.
+- À la voix : « réglages internet », « guide du conducteur ».
+
 ## 0.45.0 Premier démarrage et confiance
 - Démarrage guidé en cinq étapes : écran d'accueil, autorisations expliquées, micro, boîtier OBD, véhicule.
 - Les autorisations sont demandées au moment où elles servent, avec la raison.

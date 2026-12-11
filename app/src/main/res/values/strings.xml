@@ -366,7 +366,7 @@
     <string name="diagnostic_save_failed">Impossible d\'enregistrer le rapport</string>
     <string name="diagnostic_no_share">Aucune appli pour partager sur cet appareil : enregistre plutôt le rapport.</string>
     <string name="update_title">Mise à jour par clé USB</string>
-    <string name="update_installed">Version installée : %1$s</string>
+    <string name="update_installed">Vera %1$s · FasoSoft</string>
     <string name="update_steps">1. Sur un ordinateur, télécharge le fichier vera-vX.Y.Z.apk depuis github.com/kouratoussaint/vera/releases.\n2. Copie-le à la racine d\'une clé USB ou d\'une carte SD.\n3. Branche la clé sur l\'autoradio et choisis le fichier ici.</string>
     <string name="update_choose">Choisir l\'APK sur la clé</string>
     <string name="update_checking">Vérification du fichier…</string>
@@ -1015,7 +1015,6 @@
         <item>Les positions GPS : seules la vitesse et la distance parcourue sont calculées.</item>
         <item>Les sons du micro : tes phrases sont comprises sur place, puis oubliées.</item>
         <item>Le répertoire du téléphone : gardé en mémoire le temps de la connexion, jamais écrit.</item>
-        <item>Rien n\'est envoyé sur internet. Seul le boîtier OBD en Wi-Fi est joint, sur son réseau local.</item>
     </string-array>
     <string name="data_permissions">Autorisations</string>
     <string name="data_granted">Accordée</string>
@@ -1062,4 +1061,56 @@
     </plurals>
     <string name="settings_tile_backup_check">Vérifie ton mot de passe</string>
     <string name="typing_stopped_only">Saisie à l\'arrêt seulement. En roulant, dis-le à Vera.</string>
+
+    <!-- v0.46 : internet (coupé par défaut) et mises à jour en ligne -->
+    <string name="internet_title">Internet</string>
+    <string name="internet_turn_on">Autoriser internet</string>
+    <string name="internet_turn_off">Couper internet</string>
+    <string name="internet_state_off">Coupé (réglage par défaut). Vera ne joint que le boîtier OBD, sur son réseau local.</string>
+    <string name="internet_state_on">Autorisé. Vera ne joint que GitHub, pour les mises à jour, et seulement en connexion chiffrée (HTTPS).</string>
+    <string name="internet_tile_off">Coupé</string>
+    <string name="internet_tile_on">Autorisé</string>
+    <string name="internet_uses">À quoi sert internet</string>
+    <string-array name="internet_uses_items">
+        <item>Mises à jour : Vera regarde une fois par jour sur GitHub s\'il y a une nouvelle version, et la télécharge quand tu le demandes. Elle vérifie qu\'elle est signée par la clé de Vera avant de proposer l\'installation.</item>
+        <item>Bientôt (v0.47) : la sauvegarde sur ton Google Drive, déjà chiffrée avec ton mot de passe.</item>
+    </string-array>
+    <string name="internet_never">Ce qui ne passe jamais par internet</string>
+    <string-array name="internet_never_items">
+        <item>Ta voix et ce que tu dis : tout est compris sur l\'autoradio.</item>
+        <item>Les positions, le carnet de trajets, le répertoire du téléphone, le journal.</item>
+        <item>Aucune publicité, aucun suivi, aucun compte à créer.</item>
+    </string-array>
+    <string name="internet_channel">Canal des mises à jour</string>
+    <string name="internet_channel_stable">Stable</string>
+    <string name="internet_channel_stable_detail">Versions sans problème signalé pendant 3 jours. Conseillé.</string>
+    <string name="internet_channel_trial">Essai</string>
+    <string name="internet_channel_trial_detail">Chaque nouvelle version dès sa sortie, pour l\'essayer avant les autres.</string>
+    <string name="internet_connection">L\'autoradio doit être connecté : partage de connexion du téléphone, Wi-Fi ou clé 4G.</string>
+    <string name="internet_confirm_title">Autoriser internet ?</string>
+    <string name="internet_confirm">Vera pourra joindre GitHub pour chercher et télécharger ses mises à jour, en connexion chiffrée. Rien de personnel n\'est envoyé. Tu peux couper internet à tout moment.</string>
+    <string name="data_internet_off">Rien n\'est envoyé sur internet : il est coupé. Seul le boîtier OBD en Wi-Fi est joint, sur son réseau local.</string>
+    <string name="data_internet_on">Internet est autorisé, mais seulement pour joindre GitHub (mises à jour). Rien de personnel n\'est envoyé.</string>
+    <string name="settings_hub_update_available">Version %1$s disponible par internet.</string>
+    <string name="online_update_title">Par internet</string>
+    <string name="online_off">Internet est coupé. Autorise-le pour que Vera cherche ses mises à jour elle-même.</string>
+    <string name="online_settings">Réglages internet</string>
+    <string name="online_ready">Canal %1$s.</string>
+    <string name="online_check">Chercher une mise à jour</string>
+    <string name="online_checking">Recherche sur GitHub…</string>
+    <string name="online_unreachable">GitHub ne répond pas. Vérifie la connexion de l\'autoradio.</string>
+    <string name="online_up_to_date">Vera %1$s est à jour.</string>
+    <string name="online_found">Vera %1$s est disponible (%2$d Mo).</string>
+    <string name="online_get">Télécharger et vérifier</string>
+    <string name="online_downloading">Téléchargement : %1$d %%</string>
+    <string name="online_download_failed">Le téléchargement n\'a pas abouti. Réessaie avec une meilleure connexion.</string>
+    <string name="online_back">Revenir à la version précédente</string>
+    <string name="online_back_title">Revenir à Vera %1$s ?</string>
+    <string name="online_back_steps">Android n\'installe pas une version plus ancienne par-dessus. Il faut : 1. faire une sauvegarde ; 2. laisser Vera copier l\'ancienne version sur la clé USB ; 3. désinstaller Vera ; 4. installer le fichier depuis la clé ; 5. restaurer la sauvegarde.</string>
+    <string name="online_back_download">Copier sur la clé</string>
+    <string name="online_back_no_key">Branche une clé USB ou une carte SD, puis recommence.</string>
+    <string name="online_back_ready">Ancienne version copiée sur la clé : %1$s. Fais une sauvegarde, puis désinstalle Vera.</string>
+    <string name="online_back_uninstall">Désinstaller Vera</string>
+    <string name="guide_title">Guide du conducteur</string>
+    <string name="settings_hub_guide_value">L\'essentiel de Vera sur une page</string>
 </resources>

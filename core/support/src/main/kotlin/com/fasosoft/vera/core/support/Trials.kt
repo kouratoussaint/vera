@@ -10,8 +10,9 @@ enum class TrialResult { TODO, OK, PROBLEM }
 data class TrialCase(val id: String, val version: String, val title: String, val how: String)
 
 /**
- * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39, v0.45 : 42) : ce qui doit marcher
- * avant la v1.0, à cocher dans l'appli et joint au rapport d'essai.
+ * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39, v0.45 : 42,
+ * v0.46 : 44) : ce qui doit marcher avant la v1.0, à cocher dans l'appli et joint au rapport
+ * d'essai.
  */
 object Trials {
     val all: List<TrialCase> = listOf(
@@ -167,6 +168,18 @@ object Trials {
             "Au-dessus de 10 km/h, « Corriger le compteur » ne s'ouvre pas ; une fenêtre ouverte se ferme",
         ),
         TrialCase("miles", "v0.45", "Kilométrage en miles", "Suivi et fiche : les miles à côté des km, plus petits"),
+        TrialCase(
+            "internet-coupe",
+            "v0.46",
+            "Internet coupé par défaut",
+            "Réglages › Avancé › Internet : « Coupé » ; Mise à jour propose seulement les réglages",
+        ),
+        TrialCase(
+            "maj-internet",
+            "v0.46",
+            "Mise à jour par internet",
+            "Internet autorisé (partage du téléphone) : « Chercher une mise à jour », télécharger, installer",
+        ),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */

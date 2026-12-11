@@ -1,0 +1,34 @@
+name: Promotion en stable
+
+# v0.46 : la dernière version du canal « essai » passe en « stable » quand elle a 3 jours et
+# qu'aucun problème sur l'autoradio (étiquette « autoradio ») n'a été signalé depuis sa sortie.
+# Tous les jours à 6 h (heure de Ouagadougou), ou à la main.
+on:
+  schedule:
+    - cron: '7 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  promotion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Promouvoir la dernière version d'essai
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG=$(gh release list --limit 20 --json tagName,isPrerelease,isDraft,publishedAt \
+            --jq '[.[] | select(.isPrerelease and (.isDraft | not))][0].tagName // empty')
+          if [ -z "$TAG" ]; then echo "Aucune version d'essai en attente"; exit 0; fi
+          PUBLISHED=$(gh release view "$TAG" --json publishedAt --jq .publishedAt)
+          AGE=$(( ( $(date +%s) - $(date -d "$PUBLISHED" +%s) ) / 86400 ))
+          if [ "$AGE" -lt 3 ]; then echo "$TAG n'a que $AGE jour(s)"; exit 0; fi
+          PROBLEMS=$(gh issue list --label autoradio --state all --search "created:>=$PUBLISHED" --json number --jq length)
+          if [ "$PROBLEMS" -gt 0 ]; then echo "$TAG : $PROBLEMS problème(s) signalé(s), reste en essai"; exit 0; fi
+          gh release edit "$TAG" --prerelease=false --latest
+          echo "$TAG passe en stable"

@@ -965,6 +965,16 @@
       "intention": "SCREEN",
       "argument": "demarrage",
       "phrases": ["démarrage guidé", "ouvre le démarrage guidé", "refaire le démarrage guidé"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "internet",
+      "phrases": ["réglages internet", "ouvre les réglages internet", "accès à internet", "ouvre internet"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "guide",
+      "phrases": ["guide du conducteur", "ouvre le guide", "ouvre le guide du conducteur", "montre le guide"]
     }
   ]
 }

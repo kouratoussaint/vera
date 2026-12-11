@@ -3,6 +3,7 @@ package com.fasosoft.vera.data
 import android.content.Context
 import androidx.core.content.edit
 import com.fasosoft.vera.core.support.SoundMode
+import com.fasosoft.vera.core.support.UpdateChannel
 import com.fasosoft.vera.core.support.VoiceTuning
 import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
@@ -115,6 +116,29 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_WELCOME, compatibilityDone)
         set(value) = prefs.edit { putBoolean(KEY_WELCOME, value) }
 
+    /**
+     * v0.46 : accès à internet, **coupé par défaut** (décision du porteur). Coupé, Vera ne joint que
+     * le boîtier OBD sur son réseau local ; autorisé, seulement les services de `OnlinePolicy`.
+     */
+    var internetAllowed: Boolean
+        get() = prefs.getBoolean(KEY_INTERNET, false)
+        set(value) = prefs.edit { putBoolean(KEY_INTERNET, value) }
+
+    /** v0.46 : canal des mises à jour par internet (stable par défaut). */
+    var updateChannel: UpdateChannel
+        get() = UpdateChannel.entries.firstOrNull { it.name == prefs.getString(KEY_CHANNEL, null) }
+            ?: UpdateChannel.STABLE
+        set(value) = prefs.edit { putString(KEY_CHANNEL, value.name) }
+
+    /** v0.46 : dernière recherche de mise à jour (instant), et version trouvée, s'il y en a une. */
+    var lastUpdateCheck: Long
+        get() = prefs.getLong(KEY_UPDATE_CHECK, 0L)
+        set(value) = prefs.edit { putLong(KEY_UPDATE_CHECK, value) }
+
+    var availableVersion: String?
+        get() = prefs.getString(KEY_AVAILABLE, null)
+        set(value) = prefs.edit { putString(KEY_AVAILABLE, value) }
+
     /** v0.45 : dernière version dont « Quoi de neuf » a été montré ; `null` avant la v0.45. */
     var lastSeenVersion: String?
         get() = prefs.getString(KEY_SEEN_VERSION, null)
@@ -195,6 +219,10 @@ class VeraPreferences(context: Context) {
         private const val KEY_DAY_NIGHT = "day_night"
         private const val KEY_COMPATIBILITY = "compatibility_done"
         private const val KEY_WELCOME = "welcome_done"
+        private const val KEY_INTERNET = "internet_allowed"
+        private const val KEY_CHANNEL = "update_channel"
+        private const val KEY_UPDATE_CHECK = "update_checked_at"
+        private const val KEY_AVAILABLE = "update_available"
         private const val KEY_SEEN_VERSION = "seen_version"
         private const val KEY_HEALTH_DAY = "health_day"
         private const val KEY_SCREEN_SAVER = "screen_saver"

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  v0.46 : internet seulement en HTTPS, avec les autorités de certification du système.
+  Le boîtier OBD Wi-Fi est joint par une socket TCP sur le réseau local : ce fichier ne le
+  concerne pas.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
