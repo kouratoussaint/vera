@@ -17,26 +17,26 @@ private const val METERS_PER_KM = 1_000.0
  * par l'OBD pendant le trajet, sinon estimé par les pleins). [progress] : le trajet juste avant
  * l'arrivée, pour la distance au mètre près et les litres de l'OBD. Aucune position.
  */
-fun recordTrip(ended: TripCompanion.Ended, progress: TripState?) {
+fun recordTrip(ended: TripCompanion.Ended, progress: TripState?): TripEntry? {
     // v0.29 : tous les trajets dès 100 m ; l'heure de départ part du dernier mouvement, même
     // si la fin est constatée bien plus tard (autoradio en veille)
     val km = ended.meters / METERS_PER_KM
-    if (km < TripLog.MIN_KM) return
+    if (km < TripLog.MIN_KM) return null
     val start = LocalDateTime.now().minusMinutes(
         ended.stoppedMs / MINUTE_MS + ended.minutes,
     ).truncatedTo(ChronoUnit.MINUTES)
     val fills = VeraState.followUp.snapshot.value?.followUp?.fuel.orEmpty()
     val fuel = TripFuel.estimate(km.roundToInt(), progress?.liters, fills, start.toLocalDate())
-    VeraState.followUp.addTrip(
-        TripEntry(
-            date = start.toLocalDate(),
-            start = start.toLocalTime(),
-            minutes = ended.minutes,
-            km = km,
-            liters = fuel?.liters,
-            amount = fuel?.amount,
-        ),
+    val entry = TripEntry(
+        date = start.toLocalDate(),
+        start = start.toLocalTime(),
+        minutes = ended.minutes,
+        km = km,
+        liters = fuel?.liters,
+        amount = fuel?.amount,
     )
+    VeraState.followUp.addTrip(entry)
+    return entry
 }
 
 /** v0.29 : écran éteint (contact coupé) : le trajet en cours se termine et va au carnet tout de suite. */

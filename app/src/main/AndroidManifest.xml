@@ -249,6 +249,13 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.55 : bilan de fin de trajet -->
+        <activity
+            android:name=".trips.TripReportActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- v0.48 : boîtier CAN, en lecture seule -->
         <activity
             android:name=".vehicle.CanActivity"

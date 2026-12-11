@@ -1,7 +1,9 @@
 package com.fasosoft.vera.feature.assistant.trip
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TripCompanionTest {
@@ -54,7 +56,7 @@ class TripCompanionTest {
             trip.onMoved(500.0)
             trip.onTick(step * minute / 2, 60.0, night = step >= 120)
         }
-        assertEquals(listOf(TripCompanion.Event.Break(90)), events)
+        assertEquals(listOf(TripCompanion.Event.Break(90, night = true)), events)
     }
 
     @Test
@@ -85,9 +87,11 @@ class TripCompanionTest {
             speech.event(TripCompanion.Event.Arrived(130, 105), " "),
         )
         assertEquals(
-            "Ça fait 2 heures que tu roules. Une petite pause te ferait du bien.",
+            "Ça fait 2 heures que tu roules. Une petite pause te ferait du bien. " +
+                "Dis : Vera, la station la plus proche, pour trouver où t'arrêter.",
             speech.event(TripCompanion.Event.Break(120), "Awa"),
         )
+        assertTrue(speech.event(TripCompanion.Event.Break(90, night = true), "Awa").contains("de nuit la vigilance"))
         assertEquals("1 minute", speech.duration(1))
         assertEquals("1 heure", speech.duration(60))
         assertEquals("Courage, on avance bien.", speech.smallTalk("encourage", 4))
@@ -112,5 +116,44 @@ class TripCompanionTest {
                 com.fasosoft.vera.feature.followup.TripFuel(1.5, null),
             ),
         )
+    }
+
+    @Test
+    fun `a short stop is not a real break`() {
+        val trip = TripCompanion()
+        // 1 h 30 de route, arrêt de 10 min (plein) : fin du trajet, mais pas de vraie pause
+        trip.drive(0, 90)
+        assertTrue(trip.onTick(95 * minute, 0.0) is TripCompanion.Event.Arrived)
+        assertNull(trip.onTick(100 * minute, 0.0))
+        // La pause tombe après 2 h de conduite en tout, et pas 2 h après le nouveau départ
+        val events = trip.drive(100, 40)
+        assertEquals(listOf(TripCompanion.Event.Break(120)), events)
+    }
+
+    @Test
+    fun `a real break starts the count again`() {
+        val trip = TripCompanion()
+        trip.drive(0, 90)
+        trip.onTick(95 * minute, 0.0)
+        // 20 min d'arrêt depuis le dernier mouvement : vraie pause
+        assertEquals(emptyList<TripCompanion.Event>(), trip.drive(110, 100))
+    }
+
+    @Test
+    fun `trip report score and average`() {
+        val now = java.time.LocalDateTime.of(2026, 12, 11, 18, 0)
+        val report = TripReport(
+            now,
+            km = 25.0,
+            minutes = 30,
+            speedAlerts = 1,
+            eco = com.fasosoft.vera.feature.assistant.pro.EcoSummary(hardBrakings = 2),
+        )
+        assertEquals(6, report.score)
+        assertEquals(50, report.averageKmh)
+        assertTrue(report.recent(now.plusMinutes(30)))
+        assertFalse(report.recent(now.plusMinutes(31)))
+        assertEquals(0, report.copy(speedAlerts = 9).score)
+        assertEquals("Note de conduite : 6 sur 10.", speech.score(report))
     }
 }

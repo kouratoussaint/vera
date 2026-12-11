@@ -22,6 +22,12 @@ class SpeedAlertController(private val signals: SignalledSpeech, private val set
     private val monitor = SpeedAlertMonitor()
     private val estimator = SpeedEstimator()
 
+    /** v0.55 : dépassements depuis le dernier bilan de trajet. */
+    @Volatile private var alerts = 0
+
+    /** Dépassements du trajet qui se termine ; le suivant repart de zéro. */
+    fun takeAlerts(): Int = alerts.also { alerts = 0 }
+
     override fun onFix(latitude: Double, longitude: Double, elapsedMillis: Long, reportedMetersPerSecond: Float?) {
         val kmh = estimator.estimate(latitude, longitude, elapsedMillis, reportedMetersPerSecond) ?: return
         handle(monitor.onSpeed(kmh, elapsedMillis, settings()))
@@ -66,6 +72,7 @@ class SpeedAlertController(private val signals: SignalledSpeech, private val set
         when (event) {
             is SpeedAlertMonitor.Event.Alert -> {
                 if (event.first) {
+                    alerts += 1
                     DiagnosticLog.info(
                         Area.VITESSE,
                         "Alerte : ${event.speedKmh} pour ${event.limitKmh}, boucle ${event.loopSeconds} s au plus",

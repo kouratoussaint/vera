@@ -184,6 +184,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_ANNOUNCE_AIR, false)
         set(value) = prefs.edit { putBoolean(KEY_ANNOUNCE_AIR, value) }
 
+    /** v0.55 : bilan du trajet ouvert tout seul à l'arrivée, actif par défaut. */
+    var tripReportAuto: Boolean
+        get() = prefs.getBoolean(KEY_TRIP_REPORT_AUTO, true)
+        set(value) = prefs.edit { putBoolean(KEY_TRIP_REPORT_AUTO, value) }
+
     /** Interrompre Vera à la voix (« stop ») pendant qu'elle parle (v0.42, essai), désactivé par défaut. */
     var voiceInterrupt: Boolean
         get() = prefs.getBoolean(KEY_VOICE_INTERRUPT, false)
@@ -233,6 +238,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ANNOUNCE_CALLS = "announce_calls"
         private const val KEY_ANNOUNCE_AIR = "announce_air"
+        private const val KEY_TRIP_REPORT_AUTO = "trip_report_auto"
         private const val KEY_VOICE_INTERRUPT = "voice_interrupt"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val KEY_TEXT_SIZE = "text_size"

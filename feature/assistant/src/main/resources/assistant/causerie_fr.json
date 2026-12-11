@@ -1,7 +1,9 @@
 {
   "finTrajet": "Fin du trajet : {km} kilomètres en {duree}. À bientôt !",
   "finTrajetPrenom": "Fin du trajet, {prenom} : {km} kilomètres en {duree}. À bientôt !",
-  "pause": "Ça fait {duree} que tu roules. Une petite pause te ferait du bien.",
+  "pause": "Ça fait {duree} que tu roules. Une petite pause te ferait du bien. Dis : Vera, la station la plus proche, pour trouver où t'arrêter.",
+  "pauseNuit": "Ça fait {duree} que tu roules, et de nuit la vigilance baisse vite. Arrête-toi un quart d'heure dès que possible. Dis : Vera, la station la plus proche, pour trouver où t'arrêter.",
+  "noteTrajet": "Note de conduite : {note} sur 10.",
   "minute": "1 minute",
   "minutes": "{n} minutes",
   "heure": "1 heure",

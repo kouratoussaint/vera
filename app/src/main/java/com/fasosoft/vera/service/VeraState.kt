@@ -6,6 +6,7 @@ import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.SpeedSettingsStore
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.data.followup.FollowUpRepository
+import com.fasosoft.vera.feature.assistant.trip.TripReport
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.ObdSnapshot
@@ -110,6 +111,9 @@ object VeraState {
 
     /** Écrit par le service à chaque pas du compagnon de route. */
     internal val tripState = MutableStateFlow<TripState?>(null)
+
+    /** v0.55 : bilan du dernier trajet, en mémoire seulement. */
+    internal val lastTripState = MutableStateFlow<TripReport?>(null)
     private lateinit var preferences: VeraPreferences
     private lateinit var channel: MutableStateFlow<AudioChannel>
     private lateinit var sensitivity: MutableStateFlow<WakeSensitivity>
@@ -143,6 +147,9 @@ object VeraState {
 
     /** Trajet en cours (F12, F26), `null` à l'arrêt. */
     val trip: StateFlow<TripState?> = tripState.asStateFlow()
+
+    /** v0.55 : bilan du dernier trajet terminé (écran de bilan, ligne de trajet de l'accueil). */
+    val lastTrip: StateFlow<TripReport?> = lastTripState.asStateFlow()
 
     /** Paquet du moteur de synthèse vocale utilisé, une fois démarré. */
     val voiceEngine: StateFlow<String?> = engine.asStateFlow()

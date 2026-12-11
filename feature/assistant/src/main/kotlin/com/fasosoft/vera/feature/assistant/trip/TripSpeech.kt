@@ -11,6 +11,8 @@ data class TalkPhrases(
     val finTrajet: String,
     val finTrajetPrenom: String,
     val pause: String,
+    val pauseNuit: String,
+    val noteTrajet: String,
     val minute: String,
     val minutes: String,
     val heure: String,
@@ -35,7 +37,8 @@ data class TalkPhrases(
 class TalkSpeech(private val phrases: TalkPhrases) {
     /** [fuel] : carburant du trajet, ajouté au bilan de fin de trajet quand il est connu (F26). */
     fun event(event: TripCompanion.Event, firstName: String, fuel: TripFuel? = null): String = when (event) {
-        is TripCompanion.Event.Break -> phrases.pause.replace("{duree}", duration(event.drivingMinutes))
+        is TripCompanion.Event.Break ->
+            (if (event.night) phrases.pauseNuit else phrases.pause).replace("{duree}", duration(event.drivingMinutes))
         is TripCompanion.Event.Arrived -> {
             val template = if (firstName.isBlank()) phrases.finTrajet else phrases.finTrajetPrenom
             val summary = template.replace("{prenom}", firstName.trim())
@@ -44,6 +47,9 @@ class TalkSpeech(private val phrases: TalkPhrases) {
             listOfNotNull(summary, fuel?.let(::fuelSentence)).joinToString(" ")
         }
     }
+
+    /** v0.55 : « Note de conduite : 8 sur 10. », dite à l'arrivée après le bilan. */
+    fun score(report: TripReport): String = phrases.noteTrajet.replace("{note}", report.score.toString())
 
     private fun fuelSentence(fuel: TripFuel): String {
         val liters = FuelSpeech.decimal(fuel.liters)
