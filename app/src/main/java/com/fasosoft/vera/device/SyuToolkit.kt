@@ -9,6 +9,7 @@ import android.os.IBinder
 import android.os.Parcel
 import android.os.SystemClock
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.CanAir
 import com.fasosoft.vera.core.support.InputGuard
 import com.fasosoft.vera.core.support.RateGate
 import com.fasosoft.vera.support.DiagnosticLog
@@ -37,31 +38,37 @@ object SyuToolkit : Autoradio {
     private const val RADIO = Autoradio.RADIO
     private const val BT = Autoradio.BT
     private const val SOUND = Autoradio.SOUND
-    private val MODULES = intArrayOf(MAIN, RADIO, BT, SOUND)
+    private const val CANBUS = Autoradio.CANBUS
+    private val MODULES = intArrayOf(MAIN, RADIO, BT, SOUND, CANBUS)
 
     /** Mises à jour suivies, par module (codes du firmware). */
     private val WATCHED = mapOf(
         MAIN to intArrayOf(Syu.U_APP_ID),
         RADIO to intArrayOf(Syu.U_RADIO_FREQ, Syu.U_RADIO_PS),
         SOUND to intArrayOf(Syu.U_SOUND_VOL, Syu.U_SOUND_MUTE),
+        // v0.48 : boîtier CAN, lu seulement : portes et clim (0 à 199) et type de boîtier
+        CANBUS to (0 until CanAir.WATCHED_CODES).toList().toIntArray() + CanAir.CANBUS_ID,
     )
 
-    private val modules = arrayOfNulls<IBinder>(SOUND + 1)
+    private val modules = arrayOfNulls<IBinder>(CANBUS + 1)
     private var bound = false
 
     @Volatile
     private var toolkit: IBinder? = null
 
     /** Dernières valeurs envoyées par le service (code → premier entier), par module. */
-    private val values = Array(SOUND + 1) { mutableMapOf<Int, Int>() }
+    private val values = Array(CANBUS + 1) { mutableMapOf<Int, Int>() }
 
     /** Abonnés supplémentaires (répertoire du téléphone, v0.34). */
     private val listeners = mutableListOf<UnitListener>()
 
     /** Rythme admis par module (le répertoire, envoyé fiche par fiche, a sa propre limite). */
-    private val gates = Array(SOUND + 1) { RateGate(MAX_PER_SECOND, SECOND_MS) }
+    private val gates = Array(CANBUS + 1) {
+        // v0.48 : le boîtier CAN envoie ~200 valeurs d'un coup à l'abonnement
+        RateGate(if (it == CANBUS) MAX_CAN_PER_SECOND else MAX_PER_SECOND, SECOND_MS)
+    }
     private val bookGate = RateGate(MAX_BOOK_PER_SECOND, SECOND_MS)
-    private val warned = BooleanArray(SOUND + 2)
+    private val warned = BooleanArray(CANBUS + 2)
 
     override val available: Boolean get() = toolkit?.isBinderAlive == true
 
@@ -169,13 +176,13 @@ object SyuToolkit : Autoradio {
         }
     }
 
-    private val callbacks = Array(SOUND + 1) { Callback(it) }
+    private val callbacks = Array(CANBUS + 1) { Callback(it) }
 
     private fun updated(module: Int, code: Int, ints: IntArray?, strings: Array<String?>?) {
         val book = module == BT && code == Syu.U_BOOK
         val gate = if (book) bookGate else gates[module]
         if (!gate.allow(SystemClock.elapsedRealtime())) {
-            val slot = if (book) SOUND + 1 else module
+            val slot = if (book) CANBUS + 1 else module
             if (!warned[slot]) {
                 warned[slot] = true
                 DiagnosticLog.warn(Area.APP, "Autoradio : rythme anormal du module $module, messages ignorés")
@@ -191,6 +198,7 @@ object SyuToolkit : Autoradio {
     /** IModuleCallback.update(code, ints, floats, strings), appelé par le service. */
     private const val MAX_PER_SECOND = 100
     private const val MAX_BOOK_PER_SECOND = 1_000
+    private const val MAX_CAN_PER_SECOND = 1_000
     private const val SECOND_MS = 1_000L
 
     private class Callback(private val module: Int) : Binder() {

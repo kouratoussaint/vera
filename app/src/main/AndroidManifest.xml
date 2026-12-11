@@ -249,6 +249,13 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.48 : boîtier CAN, en lecture seule -->
+        <activity
+            android:name=".vehicle.CanActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- v0.47 : sauvegarde Google Drive -->
         <activity
             android:name=".support.DriveActivity"

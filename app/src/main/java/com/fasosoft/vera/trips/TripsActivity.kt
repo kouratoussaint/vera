@@ -20,7 +20,7 @@ import com.fasosoft.vera.feature.followup.TripPeriod
 import com.fasosoft.vera.feature.followup.TripPurpose
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.ShareKind
-import com.fasosoft.vera.support.share
+import com.fasosoft.vera.support.chooseAndShare
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.UndoBar
@@ -57,7 +57,9 @@ class TripsActivity : VeraActivity() {
         findViewById<View>(R.id.tripsSend).setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle(R.string.trips_send)
-                .setItems(R.array.trips_periods) { _, which -> share(this, ShareKind.TRIPS, TripPeriod.entries[which]) }
+                .setItems(R.array.trips_periods) { _, which ->
+                    chooseAndShare(this, ShareKind.TRIPS, TripPeriod.entries[which])
+                }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
         }

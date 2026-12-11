@@ -3,30 +3,54 @@ package com.fasosoft.vera.support
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
+import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.BackupFiles
+import com.fasosoft.vera.core.support.CanLog
 import com.fasosoft.vera.core.support.DiagnosticReport
 import com.fasosoft.vera.core.support.Trials
+import com.fasosoft.vera.device.CarCan
 import com.fasosoft.vera.feature.assistant.pro.GarageReportBuilder
+import com.fasosoft.vera.feature.assistant.pro.reportFromText
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripPeriod
+import com.fasosoft.vera.feature.followup.TripsText
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.ReportPdf
 import com.fasosoft.vera.vehicle.reportInput
 import java.io.File
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** Ce que Vera peut envoyer (v0.30). */
-enum class ShareKind(val mime: String) {
-    REPORT("application/pdf"),
-    TRIPS("text/csv"),
-    BACKUP("application/octet-stream"),
+enum class ShareKind(val formats: List<ShareFormat>) {
+    REPORT(listOf(ShareFormat.PDF)),
 
-    /** v0.40 : rapport d'essai (journal, stabilité, essais cochés), en texte. */
-    TRIAL("text/plain"),
+    /** v0.48 : carnet en PDF (lisible partout) ou en tableur. */
+    TRIPS(listOf(ShareFormat.PDF, ShareFormat.CSV)),
+
+    /** Sauvegarde chiffrée : ni PDF ni texte, elle ne se relit qu'avec Vera et le mot de passe. */
+    BACKUP(listOf(ShareFormat.BACKUP)),
+
+    /** v0.40 : rapport d'essai (journal, stabilité, essais cochés) ; v0.48 : en PDF ou en texte. */
+    TRIAL(listOf(ShareFormat.PDF, ShareFormat.TEXT)),
+
+    /** v0.48 : relevé du boîtier CAN, en PDF ou en texte. */
+    CAN(listOf(ShareFormat.PDF, ShareFormat.TEXT)),
+}
+
+/** Format d'un fichier envoyé (v0.48) ; le premier format d'un envoi est celui par défaut. */
+enum class ShareFormat(val extension: String, val mime: String) {
+    PDF("pdf", "application/pdf"),
+    CSV("csv", "text/csv"),
+    TEXT("txt", "text/plain"),
+    BACKUP("vera", "application/octet-stream"),
 }
 
 /** Issue d'un envoi : par Bluetooth, sur la clé faute de Bluetooth, ou rien. */
@@ -38,11 +62,20 @@ enum class ShareOutcome { BLUETOOTH, KEY, NOTHING, NO_PASSWORD }
  * le Bluetooth mains libres : Vera enregistre alors le fichier sur la clé USB.
  */
 object Sharing {
-    /** Prépare [kind], l'envoie par Bluetooth, sinon l'enregistre sur la clé ; v0.44 : carnet de [period]. */
-    suspend fun send(context: Context, kind: ShareKind, period: TripPeriod = TripPeriod.ALL): ShareOutcome {
-        val file = withContext(Dispatchers.IO) { prepare(context, kind, period) } ?: return ShareOutcome.NO_PASSWORD
+    /**
+     * Prépare [kind], l'envoie par Bluetooth, sinon l'enregistre sur la clé ; v0.44 : carnet de
+     * [period] ; v0.48 : au [format] choisi (PDF par défaut quand il existe).
+     */
+    suspend fun send(
+        context: Context,
+        kind: ShareKind,
+        period: TripPeriod = TripPeriod.ALL,
+        format: ShareFormat = kind.formats.first(),
+    ): ShareOutcome {
+        val file =
+            withContext(Dispatchers.IO) { prepare(context, kind, period, format) } ?: return ShareOutcome.NO_PASSWORD
         return when {
-            bluetooth(context, file, kind.mime) -> ShareOutcome.BLUETOOTH
+            bluetooth(context, file, format.mime) -> ShareOutcome.BLUETOOTH
             withContext(Dispatchers.IO) { toKey(context, file) } != null -> ShareOutcome.KEY
             else -> ShareOutcome.NOTHING
         }
@@ -74,26 +107,56 @@ object Sharing {
         runCatching { file.copyTo(File(dir, file.name), overwrite = true) }.getOrNull()
     }
 
-    private suspend fun prepare(context: Context, kind: ShareKind, period: TripPeriod): File? {
+    private suspend fun prepare(context: Context, kind: ShareKind, period: TripPeriod, format: ShareFormat): File? {
         val dir = File(context.cacheDir, FOLDER).apply { mkdirs() }
-        val vehicle = Garages.garage.value.vehicle.name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
+        val name = Garages.garage.value.vehicle.name
+        val vehicle = name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
         val today = LocalDate.now()
         return when (kind) {
             ShareKind.REPORT -> File(dir, "rapport-$vehicle-$today.pdf").also { file ->
                 val report = GarageReportBuilder.french().build(reportInput())
                 file.outputStream().use { ReportPdf(report).write(it) }
             }
-            ShareKind.TRIPS -> File(dir, "carnet-$vehicle-${period.month(today) ?: today}.csv").also {
-                it.writeText(tripsCsv(period.keep(VeraState.followUp.trips.value, today)))
+            ShareKind.TRIPS -> {
+                val trips = period.keep(VeraState.followUp.trips.value, today)
+                val file = File(dir, "carnet-$vehicle-${period.month(today) ?: today}.${format.extension}")
+                if (format == ShareFormat.CSV) {
+                    file.also { it.writeText(tripsCsv(trips)) }
+                } else {
+                    document(file, TripsText.markdown(trips, name, periodLabel(period, today)), "Carnet de trajets")
+                }
             }
-            ShareKind.TRIAL -> File(dir, "essai-vera-$today.txt").also { it.writeText(trialReport(context)) }
+            ShareKind.TRIAL -> document(
+                File(dir, "essai-vera-$today.${format.extension}"),
+                trialReport(context),
+                "Rapport d'essai",
+            )
+            ShareKind.CAN -> document(
+                File(dir, "can-vera-$today.${format.extension}"),
+                canReport(),
+                "Relevé du boîtier CAN",
+            )
             ShareKind.BACKUP -> File(dir, BackupFiles.name(today)).takeIf { file ->
                 file.outputStream().use { Backups.toStream(context, it, "Bluetooth") } == BackupResult.DONE
             }
         }
     }
 
+    /** v0.48 : un texte en PDF (mis en page comme le rapport garagiste) ou tel quel, selon [file]. */
+    private fun document(file: File, text: String, title: String): File = file.also {
+        if (file.extension == ShareFormat.PDF.extension) {
+            val footer = "Vera ${BuildConfig.VERSION_NAME} · FasoSoft · ${LocalDate.now()}"
+            file.outputStream().use { ReportPdf(reportFromText(text, title, footer)).write(it) }
+        } else {
+            file.writeText(text)
+        }
+    }
+
+    private fun periodLabel(period: TripPeriod, today: LocalDate): String =
+        period.month(today)?.format(MONTH)?.replaceFirstChar(Char::titlecase) ?: "Tout le carnet"
+
     private const val FOLDER = "partage"
+    private val MONTH = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.FRENCH)
     private const val BLUETOOTH = "bluetooth"
 }
 
@@ -106,6 +169,21 @@ internal fun trialReport(context: Context): String = DiagnosticReport.build(
     DiagnosticLog.entries.value,
     DiagnosticInfo.secrets(context),
 ) + "\n" + Trials.report(TrialStore.results(context))
+
+/** v0.48 : relevé du boîtier CAN (dernières valeurs et changements récents), pour le PDF ou le texte. */
+internal fun canReport(): String {
+    val time = DateTimeFormatter.ofPattern("HH:mm:ss")
+    val zone = ZoneId.systemDefault()
+    val lines = CarCan.changes.value.asReversed().map { change ->
+        CanLog.line(change, time.format(Instant.ofEpochMilli(change.atMillis).atZone(zone)))
+    }
+    return CanLog.markdown(
+        CarCan.canbusId(),
+        CarCan.values.value,
+        lines,
+        "Vera ${BuildConfig.VERSION_NAME} · ${LocalDate.now()}",
+    )
+}
 
 /** Carnet en CSV (séparateur « ; » pour un tableur français), du plus ancien au plus récent. */
 internal fun tripsCsv(trips: List<TripEntry>): String = buildString {

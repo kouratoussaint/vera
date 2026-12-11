@@ -4,6 +4,14 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.48.0] — PDF partout et boîtier CAN
+
+### Ajouté
+
+- **PDF partout où Vera envoie un fichier** (demande du porteur, F70) : carnet de trajets (PDF ou tableur CSV), rapport d'essai (PDF ou texte), relevé du boîtier CAN (PDF ou texte) ; le rapport garagiste l'était déjà. Choix du format à l'écran (« Envoyer en quel format ? »), PDF par défaut à la voix. Le carnet en PDF : bilan puis trajets jour par jour, sans aucun lieu (`TripsText`). Mise en page commune avec le rapport garagiste (`reportFromText` + `ReportPdf`). La sauvegarde reste un fichier chiffré : elle ne peut pas être un PDF.
+- **Boîtier CAN** (Réglages › Avancé, ou « boîtier CAN », « état de la clim ») : Vera lit le module CAN (7) du service de l'autoradio FYT, **sans jamais rien commander** (ADR 0029) : dernières valeurs, changements récents, clim lue par les codes génériques FYT (à confirmer selon la marque du boîtier), et relevé à envoyer en PDF. Pour la Corolla LE 2014 du porteur (clim aux molettes), le relevé permettra de confirmer ses codes et de faire dire l'état de la clim par Vera.
+- 2 nouveaux essais sur l'autoradio (48 en tout).
+
 ## [0.47.0] — Sauvegarde Google Drive
 
 ### Ajouté

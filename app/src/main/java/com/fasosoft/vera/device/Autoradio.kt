@@ -34,6 +34,9 @@ interface Autoradio {
         const val BT = 2
         const val SOUND = 4
 
+        /** v0.48 : boîtier CAN (portes, clim), lu seulement. */
+        const val CANBUS = 7
+
         /** Autoradio utilisé par Vera ; les tests le remplacent par une version simulée. */
         @Volatile
         var current: Autoradio = SyuToolkit
@@ -48,5 +51,6 @@ fun Autoradio.start(context: Context) {
     PhoneBook.watch(this) // v0.34 : répertoire du téléphone, en mémoire
     CallAnnouncer.watch(context, this) // v0.37 : appels entrants annoncés
     UnitMedia.watch(this) // v0.37 : radio et musique du téléphone dans le bloc musique
+    CarCan.watch(this) // v0.48 : boîtier CAN, en lecture seule (relevé, clim)
     connect(context)
 }

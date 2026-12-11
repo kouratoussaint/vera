@@ -16,7 +16,7 @@ Vera, par FasoSoft : ton assistante de route, en français, qui marche sans int
 ## Ta voiture
 - Voiture › Suivi : le compteur (en km et en miles), les entretiens avec leur jauge, l'assurance et la visite technique. Touche « Fait » après un entretien.
 - Voiture › Carburant : ajoute chaque plein ; Vera calcule la consommation et le coût du mois.
-- Voiture › Trajets : chaque trajet est noté, sans aucun lieu. Envoie le carnet du mois par Bluetooth.
+- Voiture › Trajets : chaque trajet est noté, sans aucun lieu. Envoie le carnet du mois par Bluetooth, en PDF ou en tableur.
 - Avec un boîtier OBD : moteur, températures et codes défaut expliqués en français.
 
 ## Tes données

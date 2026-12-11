@@ -980,6 +980,11 @@
       "intention": "SCREEN",
       "argument": "drive",
       "phrases": ["google drive", "ouvre google drive", "sauvegarde google drive", "sauvegarde en ligne"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "can",
+      "phrases": ["boîtier can", "ouvre le boîtier can", "relevé can", "état de la clim", "comment est la clim"]
     }
   ]
 }

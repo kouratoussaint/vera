@@ -1148,4 +1148,31 @@
     <string name="drive_send_failed">L\'envoi n\'a pas abouti. Vera réessaiera demain.</string>
     <string name="drive_none">Aucune sauvegarde de Vera sur ce Drive.</string>
     <string name="data_kept_drive">Relié : une sauvegarde chiffrée par jour sur ton Drive ; le jeton de liaison reste chiffré sur l\'autoradio.</string>
+
+    <!-- v0.48 : format des envois -->
+    <string name="share_format_title">Envoyer en quel format ?</string>
+    <string name="share_format_pdf">PDF (se lit sur tous les téléphones)</string>
+    <string name="share_format_csv">Tableur (CSV)</string>
+    <string name="share_format_text">Texte</string>
+    <string name="share_format_backup">Sauvegarde chiffrée</string>
+
+    <!-- v0.48 : boîtier CAN, lecture seule -->
+    <string name="can_title">Boîtier CAN</string>
+    <string name="can_send">Envoyer le relevé</string>
+    <string name="can_no_service">Le service de l\'autoradio ne répond pas (autoradio non FYT ?).</string>
+    <string name="can_nothing">Rien reçu du boîtier CAN pour l\'instant. Le contact est-il mis ?</string>
+    <string name="can_received">Type de boîtier : %1$s · %2$d codes reçus</string>
+    <string name="can_air">Clim (lecture générale, à confirmer)</string>
+    <string name="can_air_unknown">Aucun code de clim reconnu pour l\'instant.</string>
+    <string name="can_help">Aider Vera à lire ta clim</string>
+    <string-array name="can_help_items">
+        <item>1. Contact mis, à l\'arrêt, garde cet écran ouvert.</item>
+        <item>2. Tourne une seule molette à la fois : température, puis ventilation, puis le bouton AC, puis le recyclage. Attends 3 secondes entre chaque.</item>
+        <item>3. Touche « Envoyer le relevé » (PDF ou texte) : il permet de confirmer les codes de ta voiture. Vera ne commande rien : elle lit seulement.</item>
+    </string-array>
+    <string name="can_changes">Derniers changements</string>
+    <string name="can_no_change">Aucun changement pour l\'instant.</string>
+    <string name="can_clear">Effacer la liste</string>
+    <string name="can_clear_detail">Pour repartir de zéro avant de tourner une molette.</string>
+    <string name="settings_hub_can_value">Clim et portes lues sur le boîtier, relevé à envoyer</string>
 </resources>

@@ -1,3 +1,9 @@
+## 0.48.0 PDF partout et boîtier CAN
+- Carnet de trajets et rapport d'essai : envoi en PDF (lisible sur tous les téléphones), ou en tableur ou texte au choix.
+- Nouvel écran « Boîtier CAN » (Réglages › Avancé) : ce que le boîtier envoie à l'autoradio, en lecture seule.
+- Relevé du boîtier CAN à envoyer en PDF : il sert à confirmer les codes de la clim de ta voiture.
+- À la voix : « envoie le carnet » part en PDF ; « boîtier CAN », « état de la clim » ouvrent le nouvel écran.
+
 ## 0.47.0 Sauvegarde Google Drive
 - Sauvegarde sur ton Google Drive, une fois par jour, si internet est autorisé et Drive relié.
 - La sauvegarde part chiffrée avec ton mot de passe : Google ne voit qu'un fichier illisible. Les 7 dernières sont gardées.

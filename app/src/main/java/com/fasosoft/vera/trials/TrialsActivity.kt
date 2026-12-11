@@ -9,7 +9,7 @@ import com.fasosoft.vera.databinding.ActivityTrialsBinding
 import com.fasosoft.vera.databinding.ItemTrialBinding
 import com.fasosoft.vera.support.ShareKind
 import com.fasosoft.vera.support.TrialStore
-import com.fasosoft.vera.support.share
+import com.fasosoft.vera.support.chooseAndShare
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.VeraActivity
@@ -28,7 +28,7 @@ class TrialsActivity : VeraActivity() {
         binding = ActivityTrialsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.dock.bind(this, DockView.Destination.SETTINGS)
-        binding.trialsSend.setOnClickListener { share(this, ShareKind.TRIAL) }
+        binding.trialsSend.setOnClickListener { chooseAndShare(this, ShareKind.TRIAL) }
         binding.trialsReset.setOnClickListener {
             TrialStore.clear(this)
             render()
