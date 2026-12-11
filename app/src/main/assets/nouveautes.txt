@@ -1,3 +1,7 @@
+## 0.51.1 Correctif du démarrage
+- Vera ne plante plus à l'ouverture avec les thèmes Lagon et Course sur Android 8.1 (le fond de ces deux thèmes ne se dessinait pas).
+- Si Vera plante deux fois en quelques minutes, elle repart d'elle-même avec le thème Aurore et le note au journal.
+
 ## 0.51.0 Quatre thèmes de plus
 - Quatre nouveaux thèmes, en plus d'Aurore, Carbone, Harmattan et Lagon : Néon, Cadran, Horizon et Course, de nuit comme de jour.
 - Néon : la route en perspective défile sous la voiture quand tu roules, plus vite quand tu accélères ; à l'arrêt, elle se fige.

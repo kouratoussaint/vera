@@ -5,7 +5,7 @@
         android:centerX="0.5"
         android:centerY="0.46"
         android:endColor="?attr/veraBackground"
-        android:gradientRadius="760dp"
+        android:gradientRadius="?attr/veraGlowRadius"
         android:startColor="?attr/veraSurface"
         android:type="radial" />
 </shape>

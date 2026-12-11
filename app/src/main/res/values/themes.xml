@@ -687,6 +687,8 @@
     <!-- v0.50 : Lagon (turquoise, ADR 0031), d'après la maquette Lagon : cadran au centre, voiture vue de dessus
          animée quand on roule, raccourcis en pilules à gauche et à droite. Mêmes rôles de couleur qu'Aurore. -->
     <style name="Theme.Vera.Lagon">
+        <!-- v0.51.1 : rayon du halo de fond, en attribut (Android 8.1 l'exige avec des couleurs du thème) -->
+        <item name="veraGlowRadius">760dp</item>
         <!-- v0.43 : transitions de 180 ms entre les écrans -->
                 <item name="veraOnHero">?attr/veraText</item>
         <item name="veraOnHeroSoft">?attr/veraTextSoft</item>
@@ -1489,6 +1491,8 @@
 
     <!-- v0.51 : Course (ADR 0032), d'après la maquette Course du canevas des thèmes. -->
     <style name="Theme.Vera.Course">
+        <!-- v0.51.1 : rayon du halo de fond, en attribut (Android 8.1 l'exige avec des couleurs du thème) -->
+        <item name="veraGlowRadius">700dp</item>
         <!-- v0.43 : transitions de 180 ms entre les écrans -->
                 <item name="veraOnHero">?attr/veraText</item>
         <item name="veraOnHeroSoft">?attr/veraTextSoft</item>

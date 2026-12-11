@@ -62,6 +62,7 @@ class Android81Test {
             welcomeDone = true
             lastSeenVersion = "0.49.0"
         }
+        VeraState.updateTheme(prefs().theme)
         open(MainActivity::class.java)
         open(WhatsNewActivity::class.java)
     }
