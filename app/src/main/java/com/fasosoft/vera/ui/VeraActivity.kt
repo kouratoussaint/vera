@@ -89,6 +89,8 @@ abstract class VeraActivity : ComponentActivity() {
         if (showsDriving) DrivingOverlay.attach(this)
         HushButton.attach(this)
         if (showsHealth) HealthBanner.attach(this)
+        // v0.45 : pas de clavier au-dessus de 10 km/h
+        TypingGuard.attach(this)
     }
 
     /**

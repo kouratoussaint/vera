@@ -248,6 +248,31 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.45 : démarrage guidé, tes données, quoi de neuf, licences -->
+        <activity
+            android:name=".welcome.WelcomeActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".support.DataActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".support.WhatsNewActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".support.LicencesActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <activity
             android:name=".ui.CompatibilityActivity"
             android:exported="false"

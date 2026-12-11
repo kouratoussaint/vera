@@ -52,6 +52,13 @@ class UpdateActivity : VeraActivity() {
         setContentView(binding.root)
         binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.installed.text = getString(R.string.update_installed, BuildConfig.VERSION_NAME)
+        // v0.45 : ce qu'apporte la version installée, en trois lignes, puis « Quoi de neuf »
+        binding.news.text = NewsFile.current(this)
+            ?.let { release ->
+                (listOf(release.title) + release.items.take(NEWS_LINES).map { "•  $it" }).joinToString("\n")
+            }
+            .orEmpty()
+        binding.whatsNew.setOnClickListener { startActivity(WhatsNewActivity.intent(this)) }
         binding.choose.setOnClickListener { if (!pickApk.tryLaunch(APK_TYPES)) searchStorage() }
         binding.install.setOnClickListener { install() }
         binding.detection.setOnClickListener { storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE) }
@@ -161,6 +168,7 @@ class UpdateActivity : VeraActivity() {
     }
 
     companion object {
+        private const val NEWS_LINES = 3
         const val EXTRA_FILE = "file"
         private val APK_TYPES = arrayOf("application/vnd.android.package-archive", "*/*")
     }

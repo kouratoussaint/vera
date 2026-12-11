@@ -33,7 +33,11 @@
     "compatibilite": "l'assistant de compatibilité",
     "essais": "les essais sur l'autoradio",
     "voiture": "l'écran voiture",
-    "avance": "les réglages avancés"
+    "avance": "les réglages avancés",
+    "donnees": "tes données",
+    "nouveautes": "les nouveautés",
+    "licences": "les licences",
+    "demarrage": "le démarrage guidé"
   },
   "reglages": {
     "jour": "C'est noté, je passe en mode jour.",

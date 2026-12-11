@@ -10,7 +10,7 @@ enum class TrialResult { TODO, OK, PROBLEM }
 data class TrialCase(val id: String, val version: String, val title: String, val how: String)
 
 /**
- * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39) : ce qui doit marcher
+ * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39, v0.45 : 42) : ce qui doit marcher
  * avant la v1.0, à cocher dans l'appli et joint au rapport d'essai.
  */
 object Trials {
@@ -154,6 +154,19 @@ object Trials {
             "Annuler une suppression",
             "Carburant : « Supprimer » un plein, puis « Annuler » : le plein revient",
         ),
+        TrialCase(
+            "demarrage-guide",
+            "v0.45",
+            "Démarrage guidé",
+            "Réglages › Avancé › Démarrage guidé : les cinq étapes, chaque autorisation demandée à son étape",
+        ),
+        TrialCase(
+            "saisie-arret",
+            "v0.45",
+            "Pas de clavier en roulant",
+            "Au-dessus de 10 km/h, « Corriger le compteur » ne s'ouvre pas ; une fenêtre ouverte se ferme",
+        ),
+        TrialCase("miles", "v0.45", "Kilométrage en miles", "Suivi et fiche : les miles à côté des km, plus petits"),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */

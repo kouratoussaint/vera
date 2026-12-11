@@ -1,6 +1,5 @@
 package com.fasosoft.vera.followup
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.widget.EditText
@@ -8,10 +7,12 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.databinding.DialogNumberBinding
 import com.fasosoft.vera.databinding.DialogTaskBinding
 import com.fasosoft.vera.feature.followup.MaintenanceTask
+import com.fasosoft.vera.ui.TypingGuard
+import com.fasosoft.vera.ui.VeraActivity
 import java.time.LocalDate
 
 /** Fenêtres de saisie de l'écran Suivi. */
-class FollowUpDialogs(private val activity: Activity, private val texts: FollowUpTexts) {
+class FollowUpDialogs(private val activity: VeraActivity, private val texts: FollowUpTexts) {
 
     fun confirmDone(task: MaintenanceTask, km: Int?, onConfirm: () -> Unit) {
         val message = km?.let { activity.getString(R.string.follow_up_done_confirm_km, task.name, texts.km(it)) }
@@ -26,14 +27,14 @@ class FollowUpDialogs(private val activity: Activity, private val texts: FollowU
     fun odometer(current: Int?, onSave: (Int) -> Unit) {
         val view = DialogNumberBinding.inflate(activity.layoutInflater)
         current?.let { view.number.setText(it.toString()) }
-        AlertDialog.Builder(activity)
+        val builder = AlertDialog.Builder(activity)
             .setTitle(R.string.follow_up_odometer_dialog)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->
                 view.number.number()?.takeIf { it in 1..MAX_KM }?.let(onSave)
             }
             .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        TypingGuard.show(activity, builder)
     }
 
     fun task(task: MaintenanceTask, onSave: (MaintenanceTask) -> Unit) {
@@ -53,7 +54,7 @@ class FollowUpDialogs(private val activity: Activity, private val texts: FollowU
                 showDate()
             }
         }
-        AlertDialog.Builder(activity)
+        val builder = AlertDialog.Builder(activity)
             .setTitle(task.name)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->
@@ -67,7 +68,7 @@ class FollowUpDialogs(private val activity: Activity, private val texts: FollowU
                 )
             }
             .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        TypingGuard.show(activity, builder)
     }
 
     fun date(initial: LocalDate?, onPicked: (LocalDate) -> Unit) {

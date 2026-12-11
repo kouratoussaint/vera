@@ -1,5 +1,6 @@
 package com.fasosoft.vera.ui
 
+import com.fasosoft.vera.feature.followup.Miles
 import java.util.Locale
 
 /** Nombres à la française des maquettes : « 1 240 », « 14,1 ». */
@@ -16,6 +17,9 @@ object Formats {
     }
 
     fun km(value: Int): String = "${grouped(value)}${NBSP}km"
+
+    /** v0.45 : « 92 162 mi », les miles d'un kilométrage. */
+    fun miles(km: Int): String = "${grouped(Miles.fromKm(km))}${NBSP}mi"
 
     /** Décimal à une ou deux décimales, virgule française : « 14,1 », « 6,9 ». */
     fun decimal(value: Double, digits: Int = 1): String = String.format(Locale.FRENCH, "%.${digits}f", value)

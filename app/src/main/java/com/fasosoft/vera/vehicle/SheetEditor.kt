@@ -10,6 +10,7 @@ import com.fasosoft.vera.databinding.DialogTextBinding
 import com.fasosoft.vera.feature.obd.VehicleSheet
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.QrCodes
+import com.fasosoft.vera.ui.TypingGuard
 import com.fasosoft.vera.ui.VeraActivity
 import java.time.LocalDate
 
@@ -73,12 +74,12 @@ class SheetEditor(private val activity: VeraActivity) {
         view.text.inputType = type
         view.text.filters = arrayOf(android.text.InputFilter.LengthFilter(MAX_LENGTH))
         view.text.setText(current.orEmpty())
-        AlertDialog.Builder(activity)
+        val builder = AlertDialog.Builder(activity)
             .setTitle(title)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ -> onSave(view.text.text.toString().trim()) }
             .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        TypingGuard.show(activity, builder)
     }
 
     private companion object {

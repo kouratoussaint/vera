@@ -17,6 +17,7 @@ import com.fasosoft.vera.feature.followup.removeDriver
 import com.fasosoft.vera.feature.followup.renameDriver
 import com.fasosoft.vera.feature.followup.selectDriver
 import com.fasosoft.vera.ui.DockView
+import com.fasosoft.vera.ui.TypingGuard
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.stateColor
 import kotlinx.coroutines.launch
@@ -103,11 +104,11 @@ class GarageActivity : VeraActivity() {
     private fun ask(title: Int, current: String, onSave: (String) -> Unit) {
         val view = DialogTextBinding.inflate(layoutInflater)
         view.text.setText(current)
-        AlertDialog.Builder(this)
+        val builder = AlertDialog.Builder(this)
             .setTitle(title)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ -> onSave(view.text.text.toString()) }
             .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        TypingGuard.show(this, builder)
     }
 }

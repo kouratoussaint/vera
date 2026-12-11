@@ -29,5 +29,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0023](0023-dialogue-et-confirmations.md) | Dialogue à deux tours, confirmations et « annule » | Acceptée |
 | [0024](0024-navigation-unique.md) | Navigation unique | Acceptée |
 | [0025](0025-suppression-rattrapable.md) | Suppression rattrapable plutôt que confirmée | Acceptée |
+| [0026](0026-premier-demarrage-et-donnees.md) | Premier démarrage guidé, autorisations au plus juste, données visibles | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

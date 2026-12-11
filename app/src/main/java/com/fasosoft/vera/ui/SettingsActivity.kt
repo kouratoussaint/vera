@@ -13,6 +13,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
+import com.fasosoft.vera.support.PasswordChecks
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.Garages
 import java.time.ZoneId
@@ -92,12 +93,16 @@ class SettingsActivity : VeraActivity() {
     }
 
     private fun backupValue(): String {
-        if (!BackupKeys.isSet(this)) return getString(R.string.settings_tile_backup_off)
         val last = BackupKeys.last(this)?.first?.atZone(ZoneId.systemDefault())?.toLocalDate()
-        return getString(
-            R.string.settings_tile_backup_on,
-            last?.format(DATE) ?: getString(R.string.settings_hub_backup_never),
-        )
+        return when {
+            !BackupKeys.isSet(this) -> getString(R.string.settings_tile_backup_off)
+            // v0.45 : rappel du mot de passe tous les 30 jours
+            PasswordChecks.due(this) -> getString(R.string.settings_tile_backup_check)
+            else -> getString(
+                R.string.settings_tile_backup_on,
+                last?.format(DATE) ?: getString(R.string.settings_hub_backup_never),
+            )
+        }
     }
 
     private fun open(target: Class<*>) = startActivity(Intent(this, target))

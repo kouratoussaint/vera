@@ -93,6 +93,15 @@
                         android:layout_height="64dp"
                         android:text="@string/backup_restore" />
 
+                    <!-- v0.45 : vérifier le mot de passe, proposé tous les 30 jours -->
+                    <Button
+                        android:id="@+id/checkPassword"
+                        style="@style/Widget.Vera.Button.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="64dp"
+                        android:layout_marginStart="12dp"
+                        android:text="@string/backup_check_title" />
+
                     <Button
                         android:id="@+id/stop"
                         style="@style/Widget.Vera.Button.Secondary"

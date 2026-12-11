@@ -11,17 +11,22 @@ import com.fasosoft.vera.core.support.Trials
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
+import com.fasosoft.vera.support.DataActivity
 import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.LicencesActivity
 import com.fasosoft.vera.support.TrialStore
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.support.WhatsNewActivity
 import com.fasosoft.vera.trials.TrialsActivity
+import com.fasosoft.vera.welcome.WelcomeActivity
 
 /** Une ligne : un écran à ouvrir, ou un réglage oui / non quand [toggle] n'est pas nul. */
 private class SettingsEntry(val title: Int, val value: String, val toggle: Boolean? = null, val onClick: () -> Unit)
 
 /**
  * Réglages avancés (v0.43, ouverts par « Avancé » sous les six tuiles des Réglages) : mode
- * conduite, écran de veille, assistant de compatibilité, journal, essais et mise à jour.
+ * conduite, écran de veille, assistant de compatibilité, démarrage guidé, journal, essais, mise
+ * à jour ; v0.45 : tes données, quoi de neuf, licences.
  */
 class AdvancedSettingsActivity : VeraActivity() {
     private lateinit var binding: ActivitySettingsBinding
@@ -69,6 +74,8 @@ class AdvancedSettingsActivity : VeraActivity() {
                 getString(R.string.settings_hub_compat_value),
                 CompatibilityActivity::class.java,
             ),
+            // v0.45 : le démarrage guidé, à refaire quand on veut
+            screen(R.string.welcome_title, getString(R.string.settings_hub_welcome_value), WelcomeActivity::class.java),
         )
     }
 
@@ -82,6 +89,10 @@ class AdvancedSettingsActivity : VeraActivity() {
             getString(R.string.settings_hub_update_value, BuildConfig.VERSION_NAME),
             UpdateActivity::class.java,
         ),
+        // v0.45 : confiance
+        screen(R.string.data_title, getString(R.string.settings_hub_data_value), DataActivity::class.java),
+        screen(R.string.whats_new_title, getString(R.string.settings_hub_news_value), WhatsNewActivity::class.java),
+        screen(R.string.licences_title, getString(R.string.settings_hub_licences_value), LicencesActivity::class.java),
     )
 
     private fun trialsValue(): String {

@@ -21,6 +21,7 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
+import com.fasosoft.vera.ui.showKmWithMiles
 import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.vehicle.Garages
@@ -72,7 +73,13 @@ class FollowUpActivity : VeraActivity() {
         binding.health.text =
             getString(R.string.follow_up_health, Garages.garage.value.vehicle.name, pro.health(report))
         binding.health.stateColor(healthColor(report.score))
-        binding.odometer.text = texts.odometer(followUp.odometer)
+        // v0.45 : les miles à côté, plus petits
+        val km = followUp.odometer.estimateKm
+        if (km != null) {
+            binding.odometer.showKmWithMiles(texts.odometer(followUp.odometer), km)
+        } else {
+            binding.odometer.text = texts.odometer(followUp.odometer)
+        }
         binding.odometerDetail.text = texts.odometerDetail(followUp.odometer)
 
         FollowUpPlanner.deadlines(followUp, today).forEach { status ->

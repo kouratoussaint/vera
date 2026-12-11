@@ -1,0 +1,30 @@
+## 0.45.0 Premier démarrage et confiance
+- Démarrage guidé en cinq étapes : écran d'accueil, autorisations expliquées, micro, boîtier OBD, véhicule.
+- Les autorisations sont demandées au moment où elles servent, avec la raison.
+- Nouvelle page « Tes données » : ce que Vera garde, ce qu'elle ne garde jamais, et « Tout effacer ».
+- Le compteur affiche aussi les miles, en plus petit, à côté des kilomètres.
+- Sauvegarde : Vera propose de vérifier ton mot de passe tous les 30 jours.
+- Plus de saisie au clavier au-dessus de 10 km/h : en roulant, dis-le à Vera.
+- Licences et « Quoi de neuf » dans Réglages › Avancé ; Mise à jour montre la version et ses nouveautés.
+
+## 0.44.0 Écrans finis
+- Écoute : sous-titres plus grands et suggestions à toucher.
+- Suivi : une jauge par entretien, « Fait » est le seul bouton.
+- Carburant : courbe de consommation, prix moyen du litre, coût du mois, « Modifier ».
+- « Annuler » pendant 5 secondes après avoir supprimé un plein ou un trajet.
+- Carnet : bilan du mois et envoi par période.
+- Vitesse : « Essayer le signal ».
+
+## 0.43.0 Navigation unique
+- Un seul accueil et la même barre partout : Accueil, Vera, Voiture, Applis, Réglages.
+- Écran Voiture en huit tuiles, Réglages en six tuiles plus « Avancé ».
+- Mode conduite sur tous les écrans au-dessus de 10 km/h.
+
+## 0.42.0 Voix sobre
+- Vera demande ce qui manque : « Qui veux-tu appeler ? », « Où veux-tu aller ? ».
+- Elle confirme avant de couper le Bluetooth ou le Wi-Fi.
+- « Annule » dans les 10 secondes défait la dernière action.
+
+## 0.40.0 Stabilité et diagnostic
+- Écran « Essais sur l'autoradio » et rapport d'essai par Bluetooth ou clé.
+- Pastille « À vérifier » sur l'accueil quand quelque chose ne va pas.
