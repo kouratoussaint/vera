@@ -1,0 +1,171 @@
+package com.fasosoft.vera.core.support
+
+import java.time.Duration
+import java.time.Instant
+
+/** Résultat d'un essai sur l'autoradio (v0.40). */
+enum class TrialResult { TODO, OK, PROBLEM }
+
+/** Un cas d'essai : sa version, ce qu'on vérifie et comment le faire. */
+data class TrialCase(val id: String, val version: String, val title: String, val how: String)
+
+/**
+ * Les 30 essais sur l'autoradio (v0.40) : ce qui doit marcher avant la v1.0, à cocher dans
+ * l'appli et joint au rapport d'essai.
+ */
+object Trials {
+    val all: List<TrialCase> = listOf(
+        TrialCase(
+            "service",
+            "Base",
+            "Service de l'autoradio relié",
+            "Journal : « Autoradio : service com.syu.ms relié »",
+        ),
+        TrialCase(
+            "reveil",
+            "Base",
+            "Mot de réveil moteur tournant",
+            "Dire « Vera », moteur tournant et musique allumée",
+        ),
+        TrialCase(
+            "demarrage",
+            "Base",
+            "Démarrage à froid",
+            "Couper puis remettre le contact : Vera salue en moins de 20 s",
+        ),
+        TrialCase("son", "v0.33", "Monter et baisser le son", "« monte le son », « baisse le son »"),
+        TrialCase("muet", "v0.33", "Couper et remettre le son", "« coupe le son », puis « remets le son »"),
+        TrialCase("volume", "v0.33", "Volume à un niveau", "« volume à quinze »"),
+        TrialCase(
+            "frequence",
+            "v0.33",
+            "Radio sur une fréquence",
+            "« mets la radio quatre-vingt-seize virgule quatre »",
+        ),
+        TrialCase("station", "v0.33", "Station suivante et précédente", "« station suivante », « station précédente »"),
+        TrialCase("source", "v0.33", "Changer de source", "« mets la musique du téléphone », « passe sur la clé USB »"),
+        TrialCase("lumiere", "v0.33", "Luminosité", "« baisse la luminosité » (autoriser la première fois)"),
+        TrialCase("wifi", "v0.33", "Wi-Fi", "« coupe le Wi-Fi », puis « allume le Wi-Fi »"),
+        TrialCase(
+            "repertoire",
+            "v0.34",
+            "Répertoire du téléphone",
+            "« mets à jour le répertoire » ; journal « répertoire reçu »",
+        ),
+        TrialCase("appel-nom", "v0.34", "Appeler un contact", "« appelle » suivi du nom d'un contact"),
+        TrialCase("appel-numero", "v0.34", "Composer un numéro", "« compose le » suivi du numéro dit par paires"),
+        TrialCase("raccrocher", "v0.34", "Rappeler et raccrocher", "« rappelle », puis « raccroche »"),
+        TrialCase("itineraire", "v0.34", "Itinéraire vers une ville", "« emmène-moi à Bobo-Dioulasso »"),
+        TrialCase("service-proche", "v0.34", "Service proche", "« la station la plus proche »"),
+        TrialCase("moteur", "v0.35", "Mesures du moteur", "« régime moteur », « comment va le moteur » (OBD relié)"),
+        TrialCase(
+            "jour",
+            "v0.35",
+            "Infos du jour",
+            "« prochain jour férié », « dans combien de jours est la Tabaski »",
+        ),
+        TrialCase("calcul", "v0.35", "Calcul", "« combien font douze fois trente » : 360"),
+        TrialCase("causerie", "v0.36", "Blague et proverbe", "Deux blagues différentes, puis un proverbe"),
+        TrialCase("annonce", "v0.37", "Annonce d'un appel entrant", "Se faire appeler : Vera dit qui appelle"),
+        TrialCase("decrocher", "v0.37", "Décrocher à la voix", "Pendant la sonnerie : « Vera, décroche »"),
+        TrialCase(
+            "bloc-radio",
+            "v0.37",
+            "Radio dans le bloc musique",
+            "Station ou fréquence affichée ; suivant change de station",
+        ),
+        TrialCase(
+            "bloc-telephone",
+            "v0.37",
+            "Musique du téléphone dans le bloc",
+            "Titre et artiste affichés ; suivant, pause, précédent",
+        ),
+        TrialCase(
+            "alerte-boucle",
+            "v0.38",
+            "Signal en boucle",
+            "Dépasser le seuil : la phrase, puis le signal en boucle",
+        ),
+        TrialCase(
+            "alerte-arret",
+            "v0.38",
+            "Arrêt sous le seuil",
+            "Ralentir sous le seuil : le signal s'arrête aussitôt",
+        ),
+        TrialCase(
+            "alerte-duree",
+            "v0.38",
+            "Durée de la boucle",
+            "45 s en ville, 1 min sur route, 1 min 30 sur autoroute, puis rappel",
+        ),
+        TrialCase("silence", "v0.39", "Faire taire Vera", "Bouton « Arrête de parler », puis touche voix du volant"),
+        TrialCase(
+            "annonce-off",
+            "v0.39",
+            "Annonce des appels coupée",
+            "Son : décocher l'annonce, puis un appel : Vera se tait",
+        ),
+    )
+
+    /** « 12 OK · 2 problèmes · 16 à faire ». */
+    fun counts(results: Map<String, TrialResult>): Map<TrialResult, Int> =
+        TrialResult.entries.associateWith { result -> all.count { (results[it.id] ?: TrialResult.TODO) == result } }
+
+    /** Section du rapport d'essai : une ligne par cas, avec son résultat. */
+    fun report(results: Map<String, TrialResult>): String = buildString {
+        val counts = counts(results)
+        appendLine("## Essais sur l'autoradio")
+        appendLine()
+        appendLine(
+            "${counts[TrialResult.OK]} OK, ${counts[TrialResult.PROBLEM]} problème(s), " +
+                "${counts[TrialResult.TODO]} à faire.",
+        )
+        appendLine()
+        appendLine("| Version | Essai | Résultat |")
+        appendLine("| --- | --- | --- |")
+        all.forEach { case ->
+            val result = when (results[case.id] ?: TrialResult.TODO) {
+                TrialResult.OK -> "OK"
+                TrialResult.PROBLEM -> "**Problème**"
+                TrialResult.TODO -> "à faire"
+            }
+            appendLine("| ${case.version} | ${case.title} | $result |")
+        }
+    }
+
+    /** Résultats lus depuis le texte enregistré (« son=OK;muet=PROBLEM »). */
+    fun decode(text: String?): Map<String, TrialResult> = text.orEmpty().split(';').mapNotNull { pair ->
+        val (id, value) = pair.split('=').takeIf { it.size == 2 } ?: return@mapNotNull null
+        TrialResult.entries.firstOrNull { it.name == value }?.let { id to it }
+    }.toMap()
+
+    fun encode(results: Map<String, TrialResult>): String =
+        results.filterValues { it != TrialResult.TODO }.entries.joinToString(";") { "${it.key}=${it.value.name}" }
+}
+
+/**
+ * Stabilité (v0.40) : plantages et démarrages de Vera, comptés depuis [since] (dernière remise à
+ * zéro ou installation). Critère de la v1.0 : 14 jours sans plantage.
+ */
+data class Stability(val crashes: List<Instant>, val starts: List<Instant>, val since: Instant) {
+    fun summary(now: Instant): String {
+        val days = Duration.between(since, now).toDays()
+        val crashCount = crashes.count { !it.isBefore(since) }
+        val lastCrash = crashes.filter { !it.isBefore(since) }.maxOrNull()
+        val quiet = Duration.between(lastCrash ?: since, now).toDays()
+        val crashWords = when (crashCount) {
+            0 -> "aucun plantage"
+            1 -> "1 plantage"
+            else -> "$crashCount plantages"
+        }
+        return "$crashWords en ${dayWords(days)}, ${dayWords(quiet)} sans plantage, " +
+            "${starts.count { !it.isBefore(since) }} démarrage(s) de Vera"
+    }
+
+    private fun dayWords(days: Long) = if (days <= 1) "$days jour" else "$days jours"
+
+    companion object {
+        /** On garde les 50 derniers instants de chaque sorte. */
+        const val KEPT = 50
+    }
+}

@@ -43,6 +43,7 @@ internal fun applyVoiceAction(
             val kind = when (action.what) {
                 "carnet" -> ShareKind.TRIPS
                 "sauvegarde" -> ShareKind.BACKUP
+                "essai" -> ShareKind.TRIAL
                 else -> ShareKind.REPORT
             }
             val outcome = Sharing.send(context, kind)

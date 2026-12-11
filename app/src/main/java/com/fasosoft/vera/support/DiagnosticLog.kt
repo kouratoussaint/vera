@@ -45,7 +45,9 @@ object DiagnosticLog {
             fileEntries = loaded.size
             synchronized(this) { state.value = LogLimits.trimmed(LogLimits.trimmed(loaded) + state.value) }
         }
-        catchCrashes()
+        catchCrashes(context.applicationContext)
+        // v0.40 : démarrages et plantages comptés pour mesurer la stabilité
+        StabilityRecord.processStarted(context)
     }
 
     fun info(area: Area, message: String) = add(Level.INFO, area, message)
@@ -89,7 +91,7 @@ object DiagnosticLog {
     }
 
     /** Un plantage est écrit tout de suite, pile d'appels comprise, puis Android prend la main. */
-    private fun catchCrashes() {
+    private fun catchCrashes(context: Context) {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             val entry =
@@ -104,6 +106,7 @@ object DiagnosticLog {
             } catch (_: IOException) {
                 // Rien de plus à faire : Android va arrêter l'appli
             }
+            runCatching { StabilityRecord.crash(context) }
             previous?.uncaughtException(thread, error)
         }
     }

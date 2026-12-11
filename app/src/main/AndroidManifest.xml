@@ -261,6 +261,11 @@
             tools:ignore="DiscouragedApi" />
 
         <activity
+            android:name=".trials.TrialsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+        <activity
             android:name=".support.DiagnosticActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"

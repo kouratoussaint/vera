@@ -5,6 +5,8 @@ import android.content.Intent
 import androidx.core.content.FileProvider
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.BackupFiles
+import com.fasosoft.vera.core.support.DiagnosticReport
+import com.fasosoft.vera.core.support.Trials
 import com.fasosoft.vera.feature.assistant.pro.GarageReportBuilder
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.service.VeraState
@@ -21,6 +23,9 @@ enum class ShareKind(val mime: String) {
     REPORT("application/pdf"),
     TRIPS("text/csv"),
     BACKUP("application/octet-stream"),
+
+    /** v0.40 : rapport d'essai (journal, stabilité, essais cochés), en texte. */
+    TRIAL("text/plain"),
 }
 
 /** Issue d'un envoi : par Bluetooth, sur la clé faute de Bluetooth, ou rien. */
@@ -80,6 +85,7 @@ object Sharing {
             ShareKind.TRIPS -> File(dir, "carnet-$vehicle-$today.csv").also {
                 it.writeText(tripsCsv(VeraState.followUp.trips.value))
             }
+            ShareKind.TRIAL -> File(dir, "essai-vera-$today.txt").also { it.writeText(trialReport(context)) }
             ShareKind.BACKUP -> File(dir, BackupFiles.name(today)).takeIf { file ->
                 file.outputStream().use { Backups.toStream(context, it, "Bluetooth") } == BackupResult.DONE
             }
@@ -89,6 +95,16 @@ object Sharing {
     private const val FOLDER = "partage"
     private const val BLUETOOTH = "bluetooth"
 }
+
+/**
+ * Rapport d'essai (v0.40) : le journal de diagnostic (appareil, stabilité, dernières lignes, sans
+ * nom ni numéro) suivi des 30 essais et de leur résultat.
+ */
+internal fun trialReport(context: Context): String = DiagnosticReport.build(
+    DiagnosticInfo.collect(context),
+    DiagnosticLog.entries.value,
+    DiagnosticInfo.secrets(context),
+) + "\n" + Trials.report(TrialStore.results(context))
 
 /** Carnet en CSV (séparateur « ; » pour un tableur français), du plus ancien au plus récent. */
 internal fun tripsCsv(trips: List<TripEntry>): String = buildString {

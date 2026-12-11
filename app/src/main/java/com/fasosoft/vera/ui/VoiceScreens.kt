@@ -18,6 +18,7 @@ import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.DiagnosticActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.trials.TrialsActivity
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
@@ -49,6 +50,7 @@ object VoiceScreens {
         "rapport" to GarageReportActivity::class.java,
         "sauvegarde" to BackupActivity::class.java,
         "journal" to DiagnosticActivity::class.java,
+        "essais" to TrialsActivity::class.java,
         "mise-a-jour" to UpdateActivity::class.java,
         "compatibilite" to CompatibilityActivity::class.java,
     )

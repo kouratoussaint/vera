@@ -8,6 +8,7 @@ import com.fasosoft.vera.launcher.InstalledApps
 import com.fasosoft.vera.launcher.LauncherMode
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.vehicle.Garages
+import java.time.Instant
 
 /** État de l'appareil et des réglages de Vera, en tête du rapport de diagnostic. */
 object DiagnosticInfo {
@@ -16,6 +17,7 @@ object DiagnosticInfo {
         val wake = if (preferences.wakeWordEnabled) "activé (${preferences.wakeSensitivity})" else "désactivé"
         return listOf(
             "Version de Vera" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+            "Stabilité" to StabilityRecord.current(context).summary(Instant.now()),
             "Appareil" to "${Build.MANUFACTURER} ${Build.MODEL}",
             "Écran" to context.resources.displayMetrics.let {
                 "${it.widthPixels} × ${it.heightPixels}, ${it.densityDpi} dpi"

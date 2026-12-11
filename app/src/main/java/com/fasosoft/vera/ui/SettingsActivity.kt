@@ -7,6 +7,8 @@ import android.widget.LinearLayout
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.R
 import com.fasosoft.vera.audio.AudioSettingsActivity
+import com.fasosoft.vera.core.support.TrialResult
+import com.fasosoft.vera.core.support.Trials
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
@@ -16,7 +18,9 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
 import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.TrialStore
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.trials.TrialsActivity
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
@@ -128,6 +132,8 @@ class SettingsActivity : VeraActivity() {
             AudioSettingsActivity::class.java,
         ),
         screen(R.string.settings_hub_log, getString(R.string.settings_hub_log_value), DiagnosticActivity::class.java),
+        // v0.40 : les 30 essais avant la v1.0
+        screen(R.string.settings_hub_trials, trialsValue(), TrialsActivity::class.java),
         screen(
             R.string.settings_hub_update,
             getString(R.string.settings_hub_update_value, BuildConfig.VERSION_NAME),
@@ -135,6 +141,12 @@ class SettingsActivity : VeraActivity() {
         ),
         screen(R.string.compat_title, getString(R.string.settings_hub_compat_value), CompatibilityActivity::class.java),
     )
+
+    private fun trialsValue(): String {
+        val counts = Trials.counts(TrialStore.results(this))
+        val done = Trials.all.size - (counts[TrialResult.TODO] ?: 0)
+        return getString(R.string.settings_hub_trials_value, done, counts[TrialResult.PROBLEM] ?: 0)
+    }
 
     private fun backupValue(): String {
         if (!BackupKeys.isSet(this)) return getString(R.string.settings_hub_backup_off)

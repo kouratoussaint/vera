@@ -67,6 +67,26 @@
     <string name="night_soft">Plus doux la nuit (22 h à 6 h)</string>
     <string name="announce_calls">Annoncer les appels entrants</string>
     <string name="hush">Arrête de parler</string>
+    <!-- v0.40 : essais sur l'autoradio, rapport d'essai, état dégradé -->
+    <string name="trials_title">Essais sur l\'autoradio</string>
+    <string name="trials_intro">Fais chaque essai, puis touche OK ou Problème. Le rapport d\'essai joint ces résultats au journal.</string>
+    <string name="trials_summary">%1$d OK · %2$d problème(s) · %3$d à faire</string>
+    <string name="trials_section">Essais %1$s</string>
+    <string name="trials_ok">OK</string>
+    <string name="trials_problem">Problème</string>
+    <string name="trials_send">Envoyer le rapport d\'essai</string>
+    <string name="trials_reset">Tout remettre à faire</string>
+    <string name="settings_hub_trials">Essais sur l\'autoradio</string>
+    <string name="settings_hub_trials_value">%1$d sur 30 faits · %2$d problème(s)</string>
+    <string name="diagnostic_trials">Essais</string>
+    <string name="diagnostic_trial_report">Rapport d\'essai</string>
+    <string name="health_prefix">À vérifier :</string>
+    <string name="health_voice">voix</string>
+    <string name="health_microphone">micro</string>
+    <string name="health_gps">GPS</string>
+    <string name="health_obd">boîtier OBD</string>
+    <string name="health_unit">service de l\'autoradio</string>
+    <string name="health_cd">Ouvrir le journal de diagnostic</string>
     <string name="hush_cd">Faire taire Vera</string>
     <string name="voice_choose">Choisir la voix de Vera</string>
     <string name="voice_choose_title">Voix françaises hors ligne</string>

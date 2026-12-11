@@ -18,6 +18,7 @@ import com.fasosoft.vera.core.support.DiagnosticFormat
 import com.fasosoft.vera.core.support.DiagnosticReport
 import com.fasosoft.vera.core.support.Level
 import com.fasosoft.vera.databinding.ActivityDiagnosticBinding
+import com.fasosoft.vera.trials.TrialsActivity
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
@@ -47,6 +48,8 @@ class DiagnosticActivity : VeraActivity() {
         binding.info.text = DiagnosticInfo.collect(this).joinToString("\n") { (key, value) -> "$key : $value" }
         binding.save.setOnClickListener { save() }
         binding.share.setOnClickListener { share() }
+        binding.trials.setOnClickListener { startActivity(Intent(this, TrialsActivity::class.java)) }
+        binding.trialReport.setOnClickListener { share(this, ShareKind.TRIAL) }
         binding.clear.setOnClickListener {
             DiagnosticLog.clear()
             Toast.makeText(this, R.string.diagnostic_cleared, Toast.LENGTH_SHORT).show()

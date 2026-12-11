@@ -3,4 +3,6 @@
     <dimen name="card_gap">12dp</dimen>
     <!-- v0.39 : bouton « Arrête de parler », au-dessus de la barre du bas -->
     <dimen name="hush_bottom">132dp</dimen>
+    <!-- v0.40 : pastille « À vérifier » en haut de l'accueil et du lanceur -->
+    <dimen name="health_top">8dp</dimen>
 </resources>

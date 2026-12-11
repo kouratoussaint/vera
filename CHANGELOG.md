@@ -4,6 +4,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.40.0] — Stabilité et diagnostic
+
+### Ajouté
+
+- Écran « Essais sur l'autoradio » (F63) : les 30 essais à faire avant la v1.0, rangés par version, chacun avec son mode d'emploi et deux boutons « OK » et « Problème ». Depuis Réglages, le Journal, ou à la voix (« ouvre les essais »).
+- Rapport d'essai en un appui (Essais, Journal, ou « envoie le rapport d'essai ») : journal de diagnostic, stabilité et résultats des essais, par Bluetooth, sinon sur la clé USB. Ni nom ni numéro dedans.
+- Stabilité mesurée : chaque démarrage et chaque plantage de Vera sont comptés ; le Journal et le rapport disent par exemple « aucun plantage en 3 jours, 3 jours sans plantage, 5 démarrage(s) de Vera ». C'est le critère de la v1.0 (14 jours sans plantage).
+- Pastille « À vérifier » en haut de l'accueil et du lanceur quand la voix, le micro, le GPS, le boîtier OBD ou le service de l'autoradio manquent ; un appui ouvre le Journal.
+- Chien de garde de la voix : une phrase qui ne finit jamais libère la parole ; deux de suite, le moteur de synthèse est relancé (noté au journal).
+- Journal : « Démarrage : GPS capté, alerte de vitesse active » mesure quand l'alerte est prête.
+
 ## [0.39.0] — Faire taire Vera, annonce des appels réglable
 
 ### Ajouté

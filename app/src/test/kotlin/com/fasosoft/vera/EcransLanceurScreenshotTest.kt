@@ -62,6 +62,26 @@ class EcransLanceurScreenshotTest {
         VeraState.updateListening(ListeningState.Idle)
     }
 
+    /** v0.40 : les 30 essais sur l'autoradio, quelques-uns déjà cochés. */
+    @Test
+    fun essais() {
+        useTheme()
+        val context = org.robolectric.RuntimeEnvironment.getApplication()
+        com.fasosoft.vera.support.TrialStore.clear(context)
+        com.fasosoft.vera.support.TrialStore.set(context, "service", com.fasosoft.vera.core.support.TrialResult.OK)
+        com.fasosoft.vera.support.TrialStore.set(context, "reveil", com.fasosoft.vera.core.support.TrialResult.OK)
+        com.fasosoft.vera.support.TrialStore.set(
+            context,
+            "demarrage",
+            com.fasosoft.vera.core.support.TrialResult.PROBLEM,
+        )
+        val controller = Robolectric.buildActivity(com.fasosoft.vera.trials.TrialsActivity::class.java).setup()
+        idle()
+        controller.get().window.decorView.capture("ecran_essais.png")
+        controller.pause().stop().destroy()
+        com.fasosoft.vera.support.TrialStore.clear(context)
+    }
+
     /** v0.39 : pendant que Vera parle, le bouton « Arrête de parler » flotte au-dessus de la barre. */
     @Test
     fun vitesseQuandVeraParle() {
