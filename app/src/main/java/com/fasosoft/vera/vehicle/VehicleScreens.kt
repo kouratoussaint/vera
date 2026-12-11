@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.AttrRes
+import androidx.annotation.StringRes
 import androidx.core.graphics.ColorUtils
 import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.followup.Odometer
@@ -17,6 +18,7 @@ import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.dp
 import com.fasosoft.vera.ui.panel
+import com.fasosoft.vera.ui.showKmWithMiles
 import com.fasosoft.vera.ui.themeBoolean
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.CarTopView
@@ -28,7 +30,14 @@ import com.fasosoft.vera.ui.views.GlowDrawable
 enum class Source { OBD, VIN, TO_CONFIRM, TYPED }
 
 /** Une ligne de la fiche : ce qu'on touche pour la corriger ([field]). */
-data class SheetRow(val field: SheetField, val key: Int, val value: String, val source: Source)
+data class SheetRow(
+    val field: SheetField,
+    @StringRes val key: Int,
+    val value: String,
+    val source: Source,
+    /** v0.45 : kilométrage du compteur, affiché aussi en miles. */
+    val km: Int? = null,
+)
 
 /** Champs de la fiche que le conducteur peut corriger ou compléter. */
 enum class SheetField { VIN, MAKE, YEAR, FUEL, PROTOCOL, SENSORS, ODOMETER, TANK, PLATE, DISPLACEMENT, OIL, TIRES }
@@ -176,7 +185,7 @@ private fun usageRows(context: Context, ui: SheetUi): List<SheetRow> {
     }
     val tank = ui.sheet?.tankLiters
     return listOf(
-        SheetRow(SheetField.ODOMETER, R.string.sheet_odometer, km?.let(Formats::km) ?: unknown, kmSource),
+        SheetRow(SheetField.ODOMETER, R.string.sheet_odometer, km?.let(Formats::km) ?: unknown, kmSource, km),
         SheetRow(
             SheetField.TANK,
             R.string.sheet_tank,
@@ -193,7 +202,10 @@ fun rows(container: LinearLayout, rows: List<SheetRow>, onRow: (SheetField) -> U
     rows.forEach { row ->
         val view = inflater.inflate(R.layout.item_sheet_row, container, false)
         view.findViewById<TextView>(R.id.rowKey).setText(row.key)
-        view.findViewById<TextView>(R.id.rowValue).text = row.value
+        view.findViewById<TextView>(R.id.rowValue).apply {
+            text = row.value
+            row.km?.let { showKmWithMiles(row.value, it) }
+        }
         badge(view.findViewById(R.id.rowBadge), row.source, caps = false)
         view.setOnClickListener { onRow(row.field) }
         container.addView(view)
