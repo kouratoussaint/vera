@@ -1,0 +1,86 @@
+# Règles de confidentialité de Vera
+
+Dernière mise à jour : 11 décembre 2026
+
+Vera est une assistante vocale en français pour autoradio Android, éditée par **FasoSoft** (Ouagadougou, Burkina Faso) et publiée comme logiciel libre sous licence Apache 2.0 : https://github.com/kouratoussaint/vera. Ces règles décrivent ce que Vera fait des données de ses utilisateurs.
+
+## En bref
+
+- Vera fonctionne **sans internet** : tout se passe sur l'autoradio.
+- FasoSoft **n'exploite aucun serveur** pour Vera et **ne reçoit aucune donnée** de ses utilisateurs.
+- Vera ne contient **ni publicité, ni mesure d'audience, ni traceur**.
+- Internet est **coupé par défaut**. S'il est autorisé par le conducteur, Vera ne joint que GitHub (mises à jour) et, si le conducteur la relie, sa sauvegarde Google Drive.
+
+## Ce que Vera garde, sur l'autoradio seulement
+
+- Suivi de la voiture : compteur, échéances (assurance, visite technique), entretiens notés.
+- Pleins de carburant : date, litres, montant.
+- Carnet de trajets : jour, heure, durée et distance, **sans aucun lieu** ; effacés après 13 mois.
+- Véhicules et conducteurs : nom du véhicule, prénom du conducteur, fiches et réglages de vitesse.
+- Réglages de l'appli : thème, son, voix, écran d'accueil, raccourcis.
+- Journal de diagnostic : lignes de fonctionnement, sans nom ni numéro de téléphone ; compteurs de démarrages, de plantages et de compréhension.
+
+Ces données restent dans la mémoire privée de l'appli, sur l'autoradio.
+
+## Ce que Vera ne garde jamais
+
+- **Les positions GPS** : seules la vitesse et la distance parcourue sont calculées.
+- **Les sons du micro** : les phrases sont reconnues sur place, hors ligne, puis oubliées.
+- **Le répertoire du téléphone** (Bluetooth) : gardé en mémoire le temps de la connexion, jamais écrit ; ni nom ni numéro au journal.
+- Les valeurs du boîtier CAN de la voiture (clim) et du boîtier OBD (moteur) : lues en mémoire, jamais envoyées.
+
+## Autorisations Android
+
+- **Position** : calculer la vitesse et les kilomètres, sans garder de position.
+- **Micro** : entendre le mot « Vera » et les demandes du conducteur.
+- **Notification** : montrer que Vera veille.
+- **Bluetooth** : boîtier OBD et envoi de fichiers au téléphone.
+- **Stockage** : sauvegarde et mise à jour par clé USB ou carte SD.
+- **Modifier les paramètres système** : régler la luminosité à la voix.
+- **Installer des applis** : mettre Vera à jour.
+
+Chaque autorisation se retire à tout moment dans Android ou depuis l'écran « Tes données » de Vera.
+
+## Partage décidé par le conducteur
+
+Vera n'envoie un fichier (rapport, carnet de trajets, relevé, sauvegarde) que lorsque le conducteur le demande : par Bluetooth vers son téléphone ou sur une clé USB. Ces fichiers ne passent par aucun serveur de FasoSoft.
+
+## Internet (désactivé par défaut)
+
+Le conducteur peut autoriser internet dans Réglages › Avancé › Internet. Vera ne joint alors que :
+
+- **GitHub** (api.github.com, github.com et ses serveurs de fichiers) : chercher et télécharger une nouvelle version de Vera. Aucune donnée personnelle n'est envoyée ; GitHub voit, comme pour toute page web, l'adresse IP de la connexion.
+- **Google** (oauth2.googleapis.com, www.googleapis.com) : seulement si le conducteur relie sa sauvegarde Google Drive (voir ci-dessous).
+
+Toutes les connexions sont chiffrées (HTTPS). Vera refuse toute autre adresse.
+
+## Sauvegarde sur Google Drive (facultative)
+
+Si le conducteur relie son compte Google (code tapé sur son téléphone, sur google.com/device) :
+
+- **Données Google demandées** : uniquement l'autorisation `drive.file`, qui ne permet d'accéder qu'aux fichiers que Vera a elle-même créés sur le Drive du conducteur. Vera ne voit **aucun autre fichier**, ni le nom, ni l'adresse e-mail, ni les contacts du compte Google.
+- **Utilisation** : Vera envoie une sauvegarde par jour (fichiers nommés `vera-sauvegarde-…`), garde les 7 dernières et efface les plus anciennes, liste ces sauvegardes et en télécharge une quand le conducteur demande une restauration.
+- **Chiffrement** : chaque sauvegarde est chiffrée sur l'autoradio (AES-256-GCM, clé tirée du mot de passe de sauvegarde par PBKDF2) avant l'envoi. Ce mot de passe n'est gardé nulle part : ni Google ni FasoSoft ne peuvent lire le contenu des sauvegardes.
+- **Jetons** : le jeton de liaison est chiffré sur l'autoradio (Android Keystore) et n'entre pas dans les sauvegardes de Vera ; le jeton d'accès reste en mémoire. « Délier Google Drive » révoque l'accès auprès de Google et efface le jeton.
+- **Partage** : les données reçues des API Google ne sont transmises à personne, ne servent à aucune publicité et ne sont lues par aucune personne.
+
+L'utilisation et le transfert vers toute autre application des informations reçues des API Google par Vera respectent les [règles relatives aux données des utilisateurs des services d'API Google](https://developers.google.com/terms/api-services-user-data-policy), y compris les exigences d'utilisation limitée (Limited Use).
+
+## Conservation et suppression
+
+- Dans Vera, Réglages › Avancé › **Tes données** montre tout ce qui est gardé ; « Tout effacer » supprime toutes les données de l'appli.
+- Les trajets sont effacés automatiquement après 13 mois.
+- Désinstaller Vera efface toutes ses données de l'autoradio.
+- Les sauvegardes sur Google Drive se suppriment depuis Google Drive ; l'accès de Vera se retire dans Vera (« Délier Google Drive ») ou sur https://myaccount.google.com/permissions.
+
+## Enfants
+
+Vera est faite pour les conducteurs et ne s'adresse pas aux enfants.
+
+## Modifications
+
+Toute modification de ces règles est publiée sur cette page, avec sa date, et reste visible dans l'historique du dépôt GitHub.
+
+## Contact
+
+FasoSoft, Ouagadougou, Burkina Faso — par un ticket sur https://github.com/kouratoussaint/vera/issues.

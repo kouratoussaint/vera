@@ -10,6 +10,11 @@ La sauvegarde sur Google Drive (v0.47) a besoin d'un **identifiant OAuth Google*
 ## 2. Écran de consentement (Google Auth Platform)
 
 1. Menu › **Google Auth Platform › Branding** (ou « Écran de consentement OAuth ») : nom de l'application **Vera**, adresse e-mail d'assistance (la tienne), coordonnées du développeur (la tienne).
+   - Domaine de l'application (facultatif pour `drive.file`, publié par `pages.yml` une fois GitHub Pages activé) :
+     - Page d'accueil : https://kouratoussaint.github.io/vera/
+     - Règles de confidentialité : https://kouratoussaint.github.io/vera/confidentialite.html (source : `docs/confidentialite.md`)
+     - Conditions d'utilisation : https://kouratoussaint.github.io/vera/conditions.html (source : `docs/conditions-utilisation.md`)
+     - Domaines autorisés : `kouratoussaint.github.io`
 2. **Audience** : type **Externe**.
 3. **Accès aux données** › Ajouter des champs d'application : coche `.../auth/drive.file` (« Voir, modifier, créer et supprimer uniquement les fichiers Google Drive que vous utilisez avec cette appli »). C'est le seul.
 4. **Audience › État de publication** : clique sur **Publier l'application** (passer « En production »).
@@ -36,7 +41,7 @@ L'APK signé suivant (prochaine fusion, ou onglet Actions › APK signé de test
 ## 5. Relier Drive dans Vera
 
 1. Réglages › Avancé › Internet : **Autoriser internet** (l'autoradio doit être connecté, par exemple au partage de connexion du téléphone).
-2. Réglages › Sauvegarde : choisis un mot de passe si ce n'est pas fait, puis **Google Drive › Relier Google Drive**.
+2. Réglages › Sauvegarde : choisis un mot de passe si ce n'est pas fait. Puis Réglages › **Google Drive** (tuile depuis la v0.54) › **Relier Google Drive**.
 3. Sur ton téléphone, ouvre l'adresse affichée (google.com/device), tape le code, accepte. L'écran de l'autoradio se met à jour seul et envoie une première sauvegarde.
 
 Ensuite, Vera envoie une sauvegarde par jour et garde les 7 dernières. Pour restaurer, sur ce même autoradio ou un autre : relie le même compte, puis **Restaurer depuis Drive** et ton mot de passe.

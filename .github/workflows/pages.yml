@@ -1,7 +1,8 @@
 name: Page de présentation
 
 # v0.46 : publie site/ sur GitHub Pages (https://kouratoussaint.github.io/vera/), avec le logo,
-# quelques captures et le guide du conducteur.
+# quelques captures et le guide du conducteur ; règles de confidentialité et conditions d'utilisation
+# (pages demandées par l'écran de consentement Google, v0.54).
 on:
   push:
     branches: [main]
@@ -35,7 +36,7 @@ jobs:
       - name: Assembler la page
         run: |
           mkdir -p _site/img
-          cp site/index.html _site/
+          cp site/index.html site/confidentialite.html site/conditions.html _site/
           cp docs/guide-conducteur.pdf _site/
           cp docs/brand/svg/vera-logo-horizontal-fond-sombre.svg _site/img/vera-logo.svg
           cp docs/brand/svg/vera-symbole-fond-sombre.svg _site/img/vera-icone.svg
