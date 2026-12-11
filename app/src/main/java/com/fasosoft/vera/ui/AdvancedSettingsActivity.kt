@@ -20,6 +20,7 @@ import com.fasosoft.vera.support.TrialStore
 import com.fasosoft.vera.support.UpdateActivity
 import com.fasosoft.vera.support.WhatsNewActivity
 import com.fasosoft.vera.trials.TrialsActivity
+import com.fasosoft.vera.vehicle.CanActivity
 import com.fasosoft.vera.welcome.WelcomeActivity
 
 /** Une ligne : un écran à ouvrir, ou un réglage oui / non quand [toggle] n'est pas nul. */
@@ -76,6 +77,8 @@ class AdvancedSettingsActivity : VeraActivity() {
                 getString(R.string.settings_hub_compat_value),
                 CompatibilityActivity::class.java,
             ),
+            // v0.48 : boîtier CAN (clim, portes), en lecture seule
+            screen(R.string.can_title, getString(R.string.settings_hub_can_value), CanActivity::class.java),
             // v0.45 : le démarrage guidé, à refaire quand on veut
             screen(R.string.welcome_title, getString(R.string.settings_hub_welcome_value), WelcomeActivity::class.java),
         )

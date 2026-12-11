@@ -50,7 +50,7 @@ class DiagnosticActivity : VeraActivity() {
         binding.save.setOnClickListener { save() }
         binding.share.setOnClickListener { share() }
         binding.trials.setOnClickListener { startActivity(Intent(this, TrialsActivity::class.java)) }
-        binding.trialReport.setOnClickListener { share(this, ShareKind.TRIAL) }
+        binding.trialReport.setOnClickListener { chooseAndShare(this, ShareKind.TRIAL) }
         binding.keepMissed.isActivated = UnderstandingRecord.keepMissed(this)
         binding.keepMissed.setOnClickListener { button ->
             button.isActivated = !button.isActivated

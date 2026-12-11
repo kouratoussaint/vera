@@ -11,7 +11,7 @@ data class TrialCase(val id: String, val version: String, val title: String, val
 
 /**
  * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39, v0.45 : 42,
- * v0.46 : 44, v0.47 : 46) : ce qui doit marcher avant la v1.0, à cocher dans l'appli et joint au rapport
+ * v0.46 : 44, v0.47 : 46, v0.48 : 48) : ce qui doit marcher avant la v1.0, à cocher dans l'appli et joint au rapport
  * d'essai.
  */
 object Trials {
@@ -191,6 +191,18 @@ object Trials {
             "v0.47",
             "Restaurer depuis Drive",
             "Google Drive › Restaurer depuis Drive : choisir la sauvegarde du jour, mot de passe, données revenues",
+        ),
+        TrialCase(
+            "pdf-carnet",
+            "v0.48",
+            "Carnet en PDF",
+            "Trajets › Envoyer le carnet › Ce mois-ci › PDF : le PDF s'ouvre sur le téléphone",
+        ),
+        TrialCase(
+            "releve-can",
+            "v0.48",
+            "Relevé du boîtier CAN",
+            "Réglages › Avancé › Boîtier CAN : tourner chaque molette de la clim, puis Envoyer le relevé",
         ),
     )
 

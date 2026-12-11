@@ -40,7 +40,8 @@
     "demarrage": "le démarrage guidé",
     "internet": "les réglages d'internet",
     "guide": "le guide du conducteur",
-    "drive": "la sauvegarde Google Drive"
+    "drive": "la sauvegarde Google Drive",
+    "can": "le boîtier CAN et la clim"
   },
   "reglages": {
     "jour": "C'est noté, je passe en mode jour.",

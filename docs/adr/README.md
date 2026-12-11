@@ -32,5 +32,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0026](0026-premier-demarrage-et-donnees.md) | Premier démarrage guidé, autorisations au plus juste, données visibles | Acceptée |
 | [0027](0027-internet-en-option.md) | Internet en option, coupé par défaut ; mises à jour par GitHub | Acceptée |
 | [0028](0028-sauvegarde-google-drive.md) | Sauvegarde sur Google Drive par le flux des appareils à saisie limitée | Acceptée |
+| [0029](0029-boitier-can-lecture-seule.md) | Boîtier CAN en lecture seule | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.
