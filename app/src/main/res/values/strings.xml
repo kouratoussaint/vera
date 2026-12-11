@@ -1164,7 +1164,7 @@
     <string name="can_no_service">Le service de l\'autoradio ne répond pas (autoradio non FYT ?).</string>
     <string name="can_nothing">Rien reçu du boîtier CAN pour l\'instant. Le contact est-il mis ?</string>
     <string name="can_received">Type de boîtier : %1$s · %2$d codes reçus</string>
-    <string name="can_air">Clim (lecture générale, à confirmer)</string>
+    <string name="can_air">Clim (ce que Vera dit quand on lui demande l\'état de la clim)</string>
     <string name="can_air_unknown">Aucun code de clim reconnu pour l\'instant.</string>
     <string name="can_help">Aider Vera à lire ta clim</string>
     <string-array name="can_help_items">

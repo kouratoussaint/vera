@@ -38,6 +38,7 @@
     "jour": "jour",
     "jours": "jours",
     "obdAbsent": "Le boîtier OBD n'est pas relié : je ne peux pas lire le moteur.",
+    "climInconnue": "Je ne reçois pas l'état de la clim : le boîtier CAN de l'autoradio ne l'envoie pas pour l'instant. Le contact est-il mis ?",
     "regime": "Le moteur tourne à {n} tours par minute.",
     "regimeArret": "Le moteur est à l'arrêt.",
     "carburant": "Il reste environ {pct} % de carburant, soit à peu près {litres} litres.",

@@ -1,3 +1,9 @@
+## 0.52.0 Clim dite par Vera
+- Demande « état de la clim », « où va l'air » ou « à combien est la ventilation » : Vera dit ce que lit le boîtier CAN de ta Corolla.
+- Elle dit la clim (AC), la ventilation, d'où sort l'air (visage, pieds, pare-brise), le désembuage et le dégivrage de la lunette arrière.
+- Le relevé du boîtier CAN ignore les compteurs qui tournent en boucle : il ne garde que ce qui bouge quand tu touches une molette.
+- Vera lit seulement : elle ne commande jamais la clim. La température n'est pas encore dite : sa molette n'a pas de degrés.
+
 ## 0.51.1 Correctif du démarrage
 - Vera ne plante plus à l'ouverture avec les thèmes Lagon, Cadran et Course sur Android 8.1 : leur fond ne se dessinait pas.
 - Si Vera plante deux fois en quelques minutes, elle repart d'elle-même avec le thème Aurore et le note au journal.
