@@ -4,6 +4,19 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.43.0] — Navigation unique
+
+### Modifié
+
+- Un seul accueil (F65) : l'écran du lanceur (Vera et la vitesse, la musique, la navigation, le véhicule, les raccourcis) est l'accueil de Vera, qu'elle soit ou non l'écran d'accueil de l'autoradio. L'icône et la notification y mènent. Quand Vera n'est pas l'écran d'accueil de l'autoradio, Retour rend la main au lanceur d'origine.
+- La même barre de cinq entrées sur tous les écrans et dans l'accueil : Accueil, Vera, Voiture, Applis, Réglages.
+- Nouvel écran Voiture, en huit grandes tuiles : vitesse, suivi, carburant, moteur, carnet de trajets, santé, fiche, rapport garagiste (« ouvre le menu voiture »).
+- Réglages en six grandes tuiles (véhicules et conducteurs, vitesse et alertes, son et mot de réveil, apparence, écran d'accueil, sauvegarde) et « Avancé » (mode conduite, écran de veille, compatibilité, journal, essais, mise à jour ; « réglages avancés »).
+- Mode conduite sur tous les écrans : au-dessus de 10 km/h, l'écran simplifié (vitesse, limite, « Parler à Vera ») couvre l'écran ouvert, sauf l'écoute.
+- Aucun texte sous 16 points ; pastilles d'état de l'accueil plus grandes (Téléphone, GPS, OBD).
+- Passage d'un écran à l'autre en fondu de 180 ms.
+- 2 nouveaux essais sur l'autoradio (36 en tout).
+
 ## [0.42.0] — Voix sobre
 
 Sans limite de mots dans les réponses (décision du porteur : le bouton « Arrête de parler » suffit).

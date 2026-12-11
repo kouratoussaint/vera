@@ -27,5 +27,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0021](0021-partage-bluetooth-et-cle.md) | Partage par Bluetooth, avec la clé USB en secours | Acceptée |
 | [0022](0022-repertoire-en-memoire.md) | Répertoire du téléphone en mémoire seulement | Acceptée |
 | [0023](0023-dialogue-et-confirmations.md) | Dialogue à deux tours, confirmations et « annule » | Acceptée |
+| [0024](0024-navigation-unique.md) | Navigation unique | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

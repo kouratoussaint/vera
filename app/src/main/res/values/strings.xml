@@ -18,7 +18,8 @@
     <string name="car_trips">%1$d trajets notés</string>
     <string name="car_health">Score sur 100, points de contrôle</string>
     <string name="car_sheet">VIN, constructeur, carburant</string>
-    <string name="car_report">Pour le garagiste, PDF ou QR code</string>
+    <string name="car_report">Carnet, codes, kilométrage, en PDF ou QR code</string>
+    <string name="car_report_title">Rapport garagiste</string>
     <string name="settings_advanced">Avancé</string>
     <string name="settings_advanced_title">Réglages avancés</string>
     <string name="settings_advanced_value">Mode conduite, écran de veille, compatibilité, journal, essais, mise à jour</string>

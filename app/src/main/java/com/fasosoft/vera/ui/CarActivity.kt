@@ -63,7 +63,7 @@ class CarActivity : VeraActivity() {
             Tile(R.string.vehicle_title, R.drawable.ic_m_file, getString(R.string.car_sheet)) {
                 open(VehicleActivity::class.java)
             },
-            Tile(R.string.report_title, R.drawable.ic_m_qr, getString(R.string.car_report)) {
+            Tile(R.string.car_report_title, R.drawable.ic_m_qr, getString(R.string.car_report)) {
                 open(GarageReportActivity::class.java)
             },
         )
