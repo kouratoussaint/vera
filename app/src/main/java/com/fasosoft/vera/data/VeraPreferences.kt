@@ -107,6 +107,19 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_COMPATIBILITY, false)
         set(value) = prefs.edit { putBoolean(KEY_COMPATIBILITY, value) }
 
+    /**
+     * v0.45 : démarrage guidé terminé (ou passé). Qui avait déjà fini l'assistant de
+     * compatibilité ne le revoit pas.
+     */
+    var welcomeDone: Boolean
+        get() = prefs.getBoolean(KEY_WELCOME, compatibilityDone)
+        set(value) = prefs.edit { putBoolean(KEY_WELCOME, value) }
+
+    /** v0.45 : dernière version dont « Quoi de neuf » a été montré ; `null` avant la v0.45. */
+    var lastSeenVersion: String?
+        get() = prefs.getString(KEY_SEEN_VERSION, null)
+        set(value) = prefs.edit { putString(KEY_SEEN_VERSION, value) }
+
     /** Jour où le score de santé (F22) a été dit : une fois par jour, à la première salutation. */
     var lastHealthDay: LocalDate?
         get() = prefs.getLong(KEY_HEALTH_DAY, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
@@ -181,6 +194,8 @@ class VeraPreferences(context: Context) {
         private const val KEY_DRIVING_MODE = "driving_mode"
         private const val KEY_DAY_NIGHT = "day_night"
         private const val KEY_COMPATIBILITY = "compatibility_done"
+        private const val KEY_WELCOME = "welcome_done"
+        private const val KEY_SEEN_VERSION = "seen_version"
         private const val KEY_HEALTH_DAY = "health_day"
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ANNOUNCE_CALLS = "announce_calls"

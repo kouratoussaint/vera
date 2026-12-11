@@ -953,4 +953,113 @@
     <string name="conversation_answering">Vera répond…</string>
     <string name="conversation_hint">Parle quand tu veux. Dis « c\'est terminé » pour finir.</string>
     <string name="conversation_reply">Vera : %1$s</string>
+
+    <!-- v0.45 : démarrage guidé -->
+    <string name="welcome_title">Démarrage guidé</string>
+    <string name="welcome_step">Étape %1$d sur %2$d</string>
+    <string name="welcome_back">Précédent</string>
+    <string name="welcome_next">Suivant</string>
+    <string name="welcome_done">Terminer</string>
+    <string name="welcome_skip">Plus tard</string>
+    <string name="welcome_launcher">Vera, écran d\'accueil</string>
+    <string name="welcome_launcher_text">Vera peut remplacer l\'écran d\'accueil de l\'autoradio : le bouton Accueil ouvre alors Vera. Tu peux revenir à l\'écran d\'origine quand tu veux, dans Réglages › Écran d\'accueil.</string>
+    <string name="welcome_launcher_on">Vera est l\'écran d\'accueil de l\'autoradio.</string>
+    <string name="welcome_launcher_off">L\'écran d\'origine reste l\'écran d\'accueil.</string>
+    <string name="welcome_launcher_go">Choisir Vera</string>
+    <string name="welcome_permissions">Position et notification</string>
+    <string name="welcome_permissions_text">La position sert seulement à mesurer ta vitesse pour l\'alerte et à compter les kilomètres. Vera ne garde aucune position et n\'utilise jamais internet. La notification montre que Vera veille.</string>
+    <string name="welcome_location_off">Position pas encore autorisée : l\'alerte de vitesse ne peut pas marcher.</string>
+    <string name="welcome_location_background">Choisis « Toujours autoriser » pour que l\'alerte marche aussi quand Vera démarre seule.</string>
+    <string name="welcome_location_on">Position autorisée : l\'alerte de vitesse est prête.</string>
+    <string name="welcome_allow">Autoriser</string>
+    <string name="welcome_always">Toujours autoriser</string>
+    <string name="welcome_mic">Micro</string>
+    <string name="welcome_mic_text">Le micro sert à t\'entendre dire « Vera » et tes demandes. Tout est compris sur l\'autoradio : rien n\'est enregistré ni envoyé.</string>
+    <string name="welcome_mic_off">Micro pas encore autorisé : tu pourras quand même toucher « Parler à Vera ».</string>
+    <string name="welcome_mic_on">Micro autorisé. Écoute la voix de Vera pour régler le son.</string>
+    <string name="welcome_mic_allow">Autoriser le micro</string>
+    <string name="welcome_mic_test">Écouter Vera</string>
+    <string name="welcome_obd">Boîtier OBD</string>
+    <string name="welcome_obd_text">Un boîtier OBD-II branché sous le volant donne à Vera le régime, la température du moteur et les codes défaut. Sans boîtier, Vera marche aussi : passe cette étape.</string>
+    <string name="welcome_obd_on">Boîtier réglé.</string>
+    <string name="welcome_obd_off">Aucun boîtier pour l\'instant.</string>
+    <string name="welcome_obd_go">Relier le boîtier</string>
+    <string name="welcome_vehicle">Ton véhicule</string>
+    <string name="welcome_vehicle_text">Indique le kilométrage du tableau de bord : Vera le fera avancer avec le GPS et te rappellera les entretiens. Tu pourras compléter la fiche plus tard.</string>
+    <string name="welcome_vehicle_km">Compteur : %1$s km.</string>
+    <string name="welcome_vehicle_none">Kilométrage pas encore indiqué.</string>
+    <string name="welcome_vehicle_go">Indiquer le kilométrage</string>
+    <string name="welcome_vehicle_sheet">Ouvrir la fiche</string>
+    <string name="settings_hub_welcome_value">Écran d\'accueil, autorisations, micro, OBD, véhicule</string>
+
+    <!-- v0.45 : tes données -->
+    <string name="data_title">Tes données</string>
+    <string name="data_kept">Ce que Vera garde, sur l\'autoradio seulement</string>
+    <string name="data_kept_followup">Suivi et carnet d\'entretien</string>
+    <string name="data_kept_followup_value">Compteur, échéances, intervalles ; %1$d entretiens notés</string>
+    <string name="data_kept_fuel">Pleins</string>
+    <string name="data_count">%1$d</string>
+    <string name="data_kept_trips">Carnet de trajets</string>
+    <string name="data_kept_trips_value">%1$d trajets : jour, heure, durée, distance. Aucun lieu. Effacés après 13 mois.</string>
+    <string name="data_kept_garage">Véhicules et conducteurs</string>
+    <string name="data_kept_garage_value">%1$d véhicules, %2$d conducteurs, avec leurs fiches et réglages de vitesse</string>
+    <string name="data_kept_settings">Réglages</string>
+    <string name="data_kept_settings_value">Thème, son, voix, écran d\'accueil, raccourcis</string>
+    <string name="data_kept_log">Journal de diagnostic</string>
+    <string name="data_kept_log_value">Dernières lignes de fonctionnement, sans nom ni numéro ; compteurs de démarrages, de plantages et de compréhension</string>
+    <string name="data_kept_backup">Sauvegarde</string>
+    <string name="data_kept_backup_on">Chiffrée chaque jour sur la clé USB ou la carte SD ; ton mot de passe n\'est gardé nulle part</string>
+    <string name="data_kept_backup_off">Arrêtée</string>
+    <string name="data_never">Ce que Vera ne garde jamais</string>
+    <string-array name="data_never_items">
+        <item>Les positions GPS : seules la vitesse et la distance parcourue sont calculées.</item>
+        <item>Les sons du micro : tes phrases sont comprises sur place, puis oubliées.</item>
+        <item>Le répertoire du téléphone : gardé en mémoire le temps de la connexion, jamais écrit.</item>
+        <item>Rien n\'est envoyé sur internet. Seul le boîtier OBD en Wi-Fi est joint, sur son réseau local.</item>
+    </string-array>
+    <string name="data_permissions">Autorisations</string>
+    <string name="data_granted">Accordée</string>
+    <string name="data_refused">Pas accordée</string>
+    <string name="data_permissions_change">Touche une autorisation pour la changer dans Android.</string>
+    <string name="data_perm_location">Position</string>
+    <string name="data_perm_location_why">vitesse et kilomètres, sans garder de position</string>
+    <string name="data_perm_mic">Micro</string>
+    <string name="data_perm_mic_why">entendre « Vera » et tes demandes</string>
+    <string name="data_perm_notifications">Notification</string>
+    <string name="data_perm_notifications_why">montrer que Vera veille</string>
+    <string name="data_perm_bluetooth">Bluetooth</string>
+    <string name="data_perm_bluetooth_why">boîtier OBD et envoi de fichiers au téléphone</string>
+    <string name="data_perm_settings">Paramètres système</string>
+    <string name="data_perm_settings_why">régler la luminosité à la voix</string>
+    <string name="data_perm_install">Installer des applis</string>
+    <string name="data_perm_install_why">mettre Vera à jour depuis une clé USB</string>
+    <string name="data_erase">Tout effacer</string>
+    <string name="data_erase_explain">« Tout effacer » supprime de l\'autoradio tout ce que Vera garde : suivi, pleins, trajets, véhicules, réglages, journal et mot de passe de sauvegarde. Les sauvegardes déjà écrites sur la clé restent. Vera se ferme ensuite et repart comme au premier jour.</string>
+    <string name="data_erase_title">Tout effacer ?</string>
+    <string name="data_erase_confirm">Toutes les données de Vera sur cet autoradio seront supprimées, sans retour possible. Les sauvegardes déjà sur la clé restent. Vera va se fermer.</string>
+    <string name="data_backup_first">Sauvegarder d\'abord</string>
+    <string name="settings_hub_data_value">Ce que Vera garde, autorisations, tout effacer</string>
+
+    <!-- v0.45 : quoi de neuf, licences -->
+    <string name="whats_new_title">Quoi de neuf</string>
+    <string name="whats_new_ok">C\'est noté</string>
+    <string name="whats_new_installed">Version installée : %1$s.</string>
+    <string name="whats_new_version">%1$s · %2$s</string>
+    <string name="settings_hub_news_value">Les nouveautés des dernières versions</string>
+    <string name="licences_title">Licences</string>
+    <string name="licences_missing">Les licences sont dans le fichier NOTICE du dépôt de Vera.</string>
+    <string name="settings_hub_licences_value">Vera est libre (Apache 2.0) ; composants et polices</string>
+
+    <!-- v0.45 : mot de passe de sauvegarde, saisie à l\'arrêt -->
+    <string name="backup_check_title">Vérifier le mot de passe</string>
+    <string name="backup_check_go">Vérifier</string>
+    <string name="backup_check_ok">C\'est le bon mot de passe.</string>
+    <string name="backup_check_wrong">Ce n\'est pas le mot de passe des sauvegardes. Si tu l\'as oublié, choisis-en un nouveau : les prochaines sauvegardes l\'utiliseront.</string>
+    <string name="backup_check_never">Pense à vérifier ton mot de passe : sans lui, aucune sauvegarde ne peut être restaurée.</string>
+    <plurals name="backup_check_due">
+        <item quantity="one">Pense à vérifier ton mot de passe : dernière vérification il y a %1$d jour.</item>
+        <item quantity="other">Pense à vérifier ton mot de passe : dernière vérification il y a %1$d jours.</item>
+    </plurals>
+    <string name="settings_tile_backup_check">Vérifie ton mot de passe</string>
+    <string name="typing_stopped_only">Saisie à l\'arrêt seulement. En roulant, dis-le à Vera.</string>
 </resources>

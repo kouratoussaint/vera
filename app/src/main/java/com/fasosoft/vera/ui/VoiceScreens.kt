@@ -15,14 +15,18 @@ import com.fasosoft.vera.obd.ObdActivity
 import com.fasosoft.vera.service.VoiceTuningState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.support.BackupActivity
+import com.fasosoft.vera.support.DataActivity
 import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.LicencesActivity
 import com.fasosoft.vera.support.UpdateActivity
+import com.fasosoft.vera.support.WhatsNewActivity
 import com.fasosoft.vera.trials.TrialsActivity
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.VehicleActivity
 import com.fasosoft.vera.vehicle.VehicleHealthActivity
+import com.fasosoft.vera.welcome.WelcomeActivity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -55,6 +59,11 @@ object VoiceScreens {
         // v0.43 : Voiture (barre du bas) et réglages avancés
         "voiture" to CarActivity::class.java,
         "avance" to AdvancedSettingsActivity::class.java,
+        // v0.45
+        "donnees" to DataActivity::class.java,
+        "nouveautes" to WhatsNewActivity::class.java,
+        "licences" to LicencesActivity::class.java,
+        "demarrage" to WelcomeActivity::class.java,
     )
 
     private val current = MutableStateFlow<String?>(null)

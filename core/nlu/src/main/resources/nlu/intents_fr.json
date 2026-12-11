@@ -945,6 +945,26 @@
       "intention": "SCREEN",
       "argument": "avance",
       "phrases": ["réglages avancés", "ouvre les réglages avancés", "paramètres avancés"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "donnees",
+      "phrases": ["mes données", "ouvre mes données", "tes données", "qu'est-ce que tu gardes", "quelles données tu gardes"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "nouveautes",
+      "phrases": ["quoi de neuf", "quoi de neuf dans vera", "les nouveautés", "montre les nouveautés"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "licences",
+      "phrases": ["les licences", "ouvre les licences", "montre les licences"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "demarrage",
+      "phrases": ["démarrage guidé", "ouvre le démarrage guidé", "refaire le démarrage guidé"]
     }
   ]
 }

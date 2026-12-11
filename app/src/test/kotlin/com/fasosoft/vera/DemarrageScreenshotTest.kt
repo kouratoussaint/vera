@@ -1,0 +1,70 @@
+package com.fasosoft.vera
+
+import android.os.Looper
+import android.view.View
+import androidx.activity.ComponentActivity
+import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.support.DataActivity
+import com.fasosoft.vera.support.LicencesActivity
+import com.fasosoft.vera.support.WhatsNewActivity
+import com.fasosoft.vera.ui.VeraTheme
+import com.fasosoft.vera.welcome.WelcomeActivity
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * v0.45 : captures du démarrage guidé (première et dernière étape), de « Tes données », de
+ * « Quoi de neuf » et des licences, en Aurore de nuit, à 1280 × 800.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w1280dp-h800dp-land-mdpi")
+class DemarrageScreenshotTest {
+    @Test
+    fun demarrage() = screen(WelcomeActivity::class.java, "demarrage_1.png")
+
+    @Test
+    fun demarrageVehicule() = screen(WelcomeActivity::class.java, "demarrage_5.png") { root ->
+        repeat(STEPS - 1) { root.findViewById<View>(R.id.welcomeNext).performClick() }
+    }
+
+    @Test
+    fun donnees() = screen(DataActivity::class.java, "ecran_donnees.png")
+
+    @Test
+    fun quoiDeNeuf() = screen(WhatsNewActivity::class.java, "ecran_quoi_de_neuf.png")
+
+    @Test
+    fun licences() = screen(LicencesActivity::class.java, "ecran_licences.png")
+
+    private fun <T : ComponentActivity> screen(type: Class<T>, file: String, before: (View) -> Unit = {}) {
+        VeraPreferences(RuntimeEnvironment.getApplication()).theme = VeraTheme.AURORE
+        VeraState.updateTheme(VeraTheme.AURORE)
+        val controller = Robolectric.buildActivity(type).setup()
+        shadowOf(Looper.getMainLooper()).idle()
+        val root = controller.get().window.decorView
+        before(root)
+        shadowOf(Looper.getMainLooper()).idle()
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(WIDTH, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(HEIGHT, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, WIDTH, HEIGHT)
+        root.captureRoboImage(file)
+        controller.pause().stop().destroy()
+    }
+
+    private companion object {
+        const val WIDTH = 1280
+        const val HEIGHT = 800
+        const val STEPS = 5
+    }
+}

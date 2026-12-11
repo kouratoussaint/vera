@@ -17,6 +17,7 @@ import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.followup.FuelStats
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.DockView
+import com.fasosoft.vera.ui.TypingGuard
 import com.fasosoft.vera.ui.UndoBar
 import com.fasosoft.vera.ui.VeraActivity
 import java.text.NumberFormat
@@ -120,7 +121,7 @@ class FuelActivity : VeraActivity() {
                 view.date.text = getString(R.string.fuel_date, dates.format(date))
             }, date.year, date.monthValue - 1, date.dayOfMonth).show()
         }
-        AlertDialog.Builder(this)
+        val builder = AlertDialog.Builder(this)
             .setTitle(if (editing == null) R.string.fuel_dialog_title else R.string.fuel_edit_title)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->
@@ -135,7 +136,7 @@ class FuelActivity : VeraActivity() {
                 }
             }
             .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        TypingGuard.show(this, builder)
     }
 
     private companion object {

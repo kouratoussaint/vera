@@ -4,6 +4,24 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.45.0] — Premier démarrage et confiance
+
+### Ajouté
+
+- Démarrage guidé (F67) au premier lancement, en cinq étapes : Vera comme écran d'accueil, position et notification expliquées, micro (avec « Écouter Vera »), boîtier OBD, kilométrage et fiche du véhicule. « Plus tard » le referme ; il se rouvre depuis Réglages › Avancé ou « ouvre le démarrage guidé ».
+- « Tes données » : ce que Vera garde (sur l'autoradio seulement), ce qu'elle ne garde jamais, chaque autorisation et à quoi elle sert, et « Tout effacer » (avec « Sauvegarder d'abord »).
+- Sauvegarde : « Vérifier le mot de passe » (comparé à la clé, jamais gardé) ; rappel tous les 30 jours sur l'écran Sauvegarde et sa tuile.
+- « Quoi de neuf » une fois après chaque mise à jour, et dans Réglages › Avancé ; l'écran Mise à jour montre les nouveautés de la version installée.
+- Licences de Vera, de ses composants et de ses polices, dans l'appli.
+- À la voix : « mes données », « quoi de neuf », « les licences », « démarrage guidé ».
+- 3 nouveaux essais sur l'autoradio (42 en tout).
+
+### Modifié
+
+- Le kilométrage du compteur (Suivi, fiche du véhicule) s'affiche aussi en miles, en plus petit (retour du porteur).
+- Les autorisations ne sont plus demandées d'un coup à l'ouverture : la première fois, chacune est demandée à son étape du démarrage guidé, avec sa raison.
+- Aucune saisie au clavier au-dessus de 10 km/h, même sans mode conduite : les fenêtres de saisie ne s'ouvrent pas en roulant et se referment si la voiture démarre ; le clavier des écrans est bloqué.
+
 ## [0.44.0] — Écrans finis
 
 ### Ajouté

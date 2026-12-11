@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  v0.45 : page à lire (Quoi de neuf, Licences, Tes données), dans la DA des écrans sans
+  maquette (ADR 0016) : en-tête avec retour et une action, un grand panneau qui défile.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Vera.D.Page"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout style="@style/Vera.D.Header">
+
+            <ImageButton
+                android:id="@+id/back"
+                style="@style/Vera.M.Back" />
+
+            <TextView
+                android:id="@+id/title"
+                style="@style/Vera.M.Title" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/action"
+                style="@style/Widget.Vera.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Vera.D.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_weight="1">
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.fasosoft.vera.ui.DockView
+        android:id="@+id/dock"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/veraDockHeight"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="?attr/veraPagePaddingBottom" />
+</LinearLayout>

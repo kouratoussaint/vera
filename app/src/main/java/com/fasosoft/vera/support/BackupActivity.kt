@@ -16,9 +16,11 @@ import com.fasosoft.vera.core.support.BackupException
 import com.fasosoft.vera.core.support.BackupFiles
 import com.fasosoft.vera.core.support.BackupFormat
 import com.fasosoft.vera.core.support.BackupKey
+import com.fasosoft.vera.core.support.PasswordReminder
 import com.fasosoft.vera.databinding.ActivityBackupBinding
 import com.fasosoft.vera.databinding.DialogPasswordBinding
 import com.fasosoft.vera.ui.DockView
+import com.fasosoft.vera.ui.TypingGuard
 import com.fasosoft.vera.ui.VeraActivity
 import java.io.File
 import java.io.IOException
@@ -65,6 +67,7 @@ class BackupActivity : VeraActivity() {
             }
         }
         binding.restore.setOnClickListener { chooseBackup() }
+        binding.checkPassword.setOnClickListener { PasswordCheckDialog.show(this) { render() } }
         binding.stop.setOnClickListener {
             AlertDialog.Builder(this)
                 .setMessage(R.string.backup_stop_confirm)
@@ -91,18 +94,25 @@ class BackupActivity : VeraActivity() {
         val storage = storages.takeIf { it.isNotEmpty() }
             ?.let { getString(R.string.backup_status_storage, it.joinToString()) }
             ?: getString(R.string.backup_status_no_storage)
-        binding.status.text = listOf(
+        // v0.45 : rappel du mot de passe tous les 30 jours
+        val reminder = PasswordChecks.lastCheck(this)
+            ?.let { PasswordReminder.daysSince(it, System.currentTimeMillis()) }
+            ?.let { days -> resources.getQuantityString(R.plurals.backup_check_due, days.toInt(), days.toInt()) }
+            ?: getString(R.string.backup_check_never)
+        binding.status.text = listOfNotNull(
             getString(if (set) R.string.backup_status_on else R.string.backup_status_off),
             last,
             storage,
+            reminder.takeIf { PasswordChecks.due(this) },
         ).joinToString("\n")
+        binding.checkPassword.visibility = if (set) View.VISIBLE else View.GONE
         binding.password.setText(if (set) R.string.backup_change_password else R.string.backup_set_password)
         binding.stop.visibility = if (set) View.VISIBLE else View.GONE
     }
 
     private fun choosePassword() {
         val view = DialogPasswordBinding.inflate(layoutInflater)
-        AlertDialog.Builder(this)
+        val builder = AlertDialog.Builder(this)
             .setTitle(R.string.backup_set_password)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->
@@ -115,7 +125,7 @@ class BackupActivity : VeraActivity() {
                 }
             }
             .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        TypingGuard.show(this, builder)
     }
 
     private fun savePassword(password: CharArray) = lifecycleScope.launch {
@@ -123,6 +133,7 @@ class BackupActivity : VeraActivity() {
         val key = withContext(Dispatchers.Default) { BackupFormat.newKey(password) }
         password.fill(' ')
         BackupKeys.save(this@BackupActivity, key)
+        PasswordChecks.mark(this@BackupActivity)
         DiagnosticLog.info(Area.APP, "Mot de passe de sauvegarde choisi")
         toast(R.string.backup_password_saved)
         render()
@@ -176,14 +187,14 @@ class BackupActivity : VeraActivity() {
         }
         val view = DialogPasswordBinding.inflate(layoutInflater)
         view.confirm.visibility = View.GONE
-        AlertDialog.Builder(this@BackupActivity)
+        val builder = AlertDialog.Builder(this@BackupActivity)
             .setTitle(R.string.backup_restore_password)
             .setView(view.root)
             .setPositiveButton(R.string.backup_restore) { _, _ ->
                 decrypt(data, view.password.text.toString().toCharArray())
             }
             .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        TypingGuard.show(this@BackupActivity, builder)
     }
 
     private fun decrypt(data: ByteArray, password: CharArray) = lifecycleScope.launch {

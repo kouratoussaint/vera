@@ -19,6 +19,7 @@ import com.fasosoft.vera.feature.launcher.ShortcutKind
 import com.fasosoft.vera.feature.launcher.ShortcutResolver
 import com.fasosoft.vera.feature.launcher.ShortcutTarget
 import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.ui.CarActivity
 import com.fasosoft.vera.ui.SettingsActivity
 import com.fasosoft.vera.ui.VeraActivity
@@ -30,6 +31,7 @@ import com.fasosoft.vera.ui.home.homeChanges
 import com.fasosoft.vera.ui.home.homeUi
 import com.fasosoft.vera.ui.themeResource
 import com.fasosoft.vera.vehicle.VehicleHealthActivity
+import com.fasosoft.vera.welcome.FirstRun
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
@@ -83,7 +85,10 @@ class LauncherActivity :
                 override fun handleOnBackPressed() = Unit
             },
         )
-        notices.start()
+        // v0.45 : démarrage guidé la première fois (il demande lui-même les autorisations, avec leur
+        // raison), sinon « Quoi de neuf » après une mise à jour
+        val guided = savedInstanceState == null && FirstRun.open(this, preferences)
+        if (preferences.welcomeDone && !guided) notices.start() else VeraService.start(this)
         observe()
     }
 

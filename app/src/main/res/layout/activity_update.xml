@@ -51,6 +51,24 @@
                             android:textColor="?attr/veraText"
                             android:textSize="22sp" />
 
+                        <!-- v0.45 : nouveautés de la version installée -->
+                        <TextView
+                            android:id="@+id/news"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:lineSpacingExtra="4dp"
+                            android:textColor="?attr/veraText"
+                            android:textSize="17sp" />
+
+                        <Button
+                            android:id="@+id/whatsNew"
+                            style="@style/Widget.Vera.Button.Secondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="56dp"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/whats_new_title" />
+
                         <TextView
                             style="@style/TextAppearance.Vera.Secondary"
                             android:layout_width="wrap_content"
