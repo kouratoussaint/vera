@@ -93,9 +93,8 @@
 
                     <LinearLayout
                         android:id="@+id/launcherMedia"
-                        android:layout_width="0dp"
+                        android:layout_width="440dp"
                         android:layout_height="match_parent"
-                        android:layout_weight="1"
                         android:background="@drawable/bg_m_panel"
                         android:orientation="vertical"
                         android:padding="24dp">
@@ -245,9 +244,10 @@
 
                     <LinearLayout
                         android:id="@+id/launcherBig"
-                        android:layout_width="400dp"
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginStart="18dp"
+                        android:layout_weight="1"
                         android:background="@drawable/bg_m_panel"
                         android:orientation="vertical"
                         android:padding="24dp">

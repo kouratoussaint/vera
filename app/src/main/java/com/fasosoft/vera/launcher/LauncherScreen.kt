@@ -7,7 +7,6 @@ import android.widget.TextView
 import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.launcher.BigBlock
-import com.fasosoft.vera.feature.launcher.MediaBlock
 import com.fasosoft.vera.followup.FollowUpActivity
 import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.ui.Motion
@@ -89,21 +88,6 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
                 Motion.pressableTree(it)
             }
         }
-        widen(ui.config.media == MediaBlock.HIDDEN)
-    }
-
-    /** Sans bloc média, le grand bloc d'Aurore prend la place libre. */
-    private fun HomeViews.widen(mediaHidden: Boolean) {
-        val big = root.findViewById<View>(R.id.launcherBig)?.takeIf {
-            root.findViewById<View>(R.id.launcherOrb) != null
-        }
-        val params = big?.layoutParams as? LinearLayout.LayoutParams ?: return
-        val weight = if (mediaHidden) 1f else 0f
-        if (params.weight != weight) {
-            params.width = if (mediaHidden) 0 else context.dp(AURORE_BIG_WIDTH).toInt()
-            params.weight = weight
-            big.layoutParams = params
-        }
     }
 
     private fun dock(root: View) {
@@ -157,6 +141,5 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         const val GLOW2_Y = 1f
         const val GLOW2_RX = 520f
         const val GLOW2_RY = 320f
-        const val AURORE_BIG_WIDTH = 400f
     }
 }
