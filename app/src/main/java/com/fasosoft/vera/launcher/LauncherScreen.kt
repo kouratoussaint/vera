@@ -83,9 +83,12 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         side(ui)
         if (ui.shortcuts != shortcuts) {
             shortcuts = ui.shortcuts
-            root.findViewById<LinearLayout>(R.id.launcherShortcuts)?.let {
-                shortcutViews(it, ui.shortcuts, actions)
-                Motion.pressableTree(it)
+            // v0.50 : Lagon répartit ses raccourcis en deux colonnes de pilules
+            val containers = listOf(R.id.launcherShortcuts, R.id.launcherShortcutsLeft, R.id.launcherShortcutsRight)
+                .mapNotNull { root.findViewById<LinearLayout>(it) }
+            if (containers.isNotEmpty()) {
+                shortcutViews(containers, ui.shortcuts, actions)
+                containers.forEach(Motion::pressableTree)
             }
         }
     }

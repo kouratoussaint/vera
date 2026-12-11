@@ -473,6 +473,8 @@
     <string name="theme_carbone">Carbone</string>
     <string name="theme_carbone_description">Noir mat et ambre, angles vifs, chiffres condensés. Contraste maximal.</string>
     <string name="theme_harmattan">Harmattan</string>
+    <string name="theme_lagon">Lagon</string>
+    <string name="theme_lagon_description">Turquoise profond, cadran au centre et voiture vue de dessus qui roule avec toi.</string>
     <string name="theme_harmattan_description">Brun terre, terracotta et or, avec un liseré inspiré du Faso Dan Fani.</string>
     <string name="theme_default">Par défaut</string>
     <string name="theme_active">Thème actif</string>
@@ -1193,6 +1195,10 @@
     <string name="car_trip_none_short">aucun</string>
     <string name="car_key_trip_short">Trajet</string>
     <string name="car_value_trip_l100">%1$s · %2$s L/100</string>
+    <string name="car_status_ok">Aucun code défaut</string>
+    <string name="car_status_codes">Code défaut %1$s</string>
+    <string name="car_key_service">Entretien</string>
+    <string name="lagon_no_value">—</string>
     <string name="car_engine_ok">Aucun code défaut · %1$s</string>
     <string name="car_engine_codes">%1$s · touche pour lire</string>
     <string name="car_engine_off">Boîtier OBD non relié</string>

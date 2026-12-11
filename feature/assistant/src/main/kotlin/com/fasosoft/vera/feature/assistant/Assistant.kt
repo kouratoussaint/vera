@@ -87,7 +87,7 @@ data class AssistantReply(
         /** Nouveau relevé du compteur dicté par le conducteur (F17). */
         data class SetOdometer(val km: Int) : Action
 
-        /** Changer de thème (F14) : [themeId] « aurore », « carbone », « harmattan » ou « suivant ». */
+        /** Changer de thème (F14) : [themeId] « aurore », « carbone », « harmattan », « lagon » ou « suivant ». */
         data class SetTheme(val themeId: String) : Action
 
         /** Noter un entretien fait le [date], au kilométrage estimé [km] s'il est connu. */

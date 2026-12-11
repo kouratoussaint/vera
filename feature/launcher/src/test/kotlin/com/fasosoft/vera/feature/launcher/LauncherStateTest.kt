@@ -26,6 +26,9 @@ class LauncherStateTest {
         )
         assertEquals(ShortcutTarget.Auto(ShortcutKind.DIAGNOSTIC), config.shortcuts(LauncherStyle.CARBONE)[4])
         assertEquals(ShortcutTarget.Auto(ShortcutKind.VEHICLE), config.shortcuts(LauncherStyle.HARMATTAN)[4])
+        // v0.50 : Lagon, Navigation d'abord (sous « Toutes les applis », dessiné en tête)
+        assertEquals(ShortcutTarget.Auto(ShortcutKind.NAVIGATION), config.shortcuts(LauncherStyle.LAGON)[0])
+        assertEquals(ShortcutTarget.Auto(ShortcutKind.ALL), config.shortcuts(LauncherStyle.LAGON).last())
     }
 
     @Test

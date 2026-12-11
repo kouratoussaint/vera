@@ -1,3 +1,10 @@
+## 0.50.0 Thème Lagon
+- Nouveau thème Lagon, en plus d'Aurore, Carbone et Harmattan : turquoise profond, de nuit comme de jour.
+- Accueil Lagon : vitesse en grand au centre d'un cadran, avec la voiture vue de dessus.
+- En roulant, les lignes de la route défilent sous la voiture, plus vite quand tu accélères ; à l'arrêt, tout se fige.
+- Autour de la voiture : moteur, batterie, carburant et prochain entretien ; dessous, les codes défaut et la prochaine échéance.
+- Raccourcis en pilules, « Toutes les applis » en haut à gauche. À la voix : « mets le thème lagon ».
+
 ## 0.49.0 Accueil complet
 - Accueil : un bloc « Voiture » vivant montre ce qui presse — code défaut, assurance ou visite proche, carburant, entretien, moteur.
 - Un bandeau rouge apparaît en haut en cas de code défaut, de surchauffe, de batterie faible ou d'échéance à 7 jours ; touche-le pour voir le détail.

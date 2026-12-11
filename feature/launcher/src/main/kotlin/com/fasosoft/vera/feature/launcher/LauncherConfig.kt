@@ -47,6 +47,19 @@ enum class LauncherStyle(val defaults: List<ShortcutKind>) {
             ShortcutKind.SETTINGS,
         ),
     ),
+
+    /** v0.50 : pilules à gauche (Toutes les applis en haut) puis à droite. */
+    LAGON(
+        listOf(
+            ShortcutKind.NAVIGATION,
+            ShortcutKind.MUSIC,
+            ShortcutKind.RADIO,
+            ShortcutKind.PHONE,
+            ShortcutKind.VEHICLE,
+            ShortcutKind.VIDEO,
+            ShortcutKind.SETTINGS,
+        ),
+    ),
 }
 
 /**

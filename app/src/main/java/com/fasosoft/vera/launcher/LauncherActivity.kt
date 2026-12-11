@@ -219,6 +219,7 @@ class LauncherActivity :
         fun styleOf(theme: VeraTheme): LauncherStyle = when (theme) {
             VeraTheme.CARBONE -> LauncherStyle.CARBONE
             VeraTheme.HARMATTAN -> LauncherStyle.HARMATTAN
+            VeraTheme.LAGON -> LauncherStyle.LAGON
             else -> LauncherStyle.AURORE
         }
 
