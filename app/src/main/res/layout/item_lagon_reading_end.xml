@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.50 : une mesure à gauche de la voiture du cadran Lagon, alignée sur la voiture -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:gravity="center_vertical|end"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/lagonKey"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="6dp"
+        android:drawableTint="?attr/veraAccent"
+        android:ellipsize="end"
+        android:fontFamily="?attr/veraFontBody"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:textColor="?attr/veraTextSecondary"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/lagonValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/veraFontNumbersRegular"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="?attr/veraText"
+        android:textSize="21sp" />
+</LinearLayout>

@@ -246,7 +246,7 @@
                 <!-- Autour de la voiture : moteur, batterie, carburant, entretien -->
                 <LinearLayout
                     android:id="@+id/launcherVehicle"
-                    android:layout_width="500dp"
+                    android:layout_width="520dp"
                     android:layout_height="132dp"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="290dp"
@@ -256,26 +256,26 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
+                        android:gravity="end"
                         android:orientation="vertical">
 
                         <include
                             android:id="@+id/lagonEngine"
-                            layout="@layout/item_lagon_reading" />
+                            layout="@layout/item_lagon_reading_end" />
 
                         <include
                             android:id="@+id/lagonFuel"
-                            layout="@layout/item_lagon_reading" />
+                            layout="@layout/item_lagon_reading_end" />
                     </LinearLayout>
 
                     <Space
-                        android:layout_width="140dp"
+                        android:layout_width="110dp"
                         android:layout_height="0dp" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:gravity="end"
                         android:orientation="vertical">
 
                         <include
@@ -407,7 +407,7 @@
 
             <LinearLayout
                 android:id="@+id/homeProfiles"
-                android:layout_width="390dp"
+                android:layout_width="360dp"
                 android:layout_height="50dp"
                 android:orientation="horizontal"
                 android:tag="compact" />
@@ -438,11 +438,11 @@
                 android:gravity="center_vertical"
                 android:maxLines="1"
                 android:textColor="?attr/veraText"
-                android:textSize="17sp" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/launcherDockCar"
-                android:layout_width="150dp"
+                android:layout_width="140dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="12dp"
                 android:background="@drawable/bg_lagon_pill"
@@ -456,7 +456,7 @@
 
             <TextView
                 android:id="@+id/launcherDockSettings"
-                android:layout_width="168dp"
+                android:layout_width="158dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="10dp"
                 android:background="@drawable/bg_lagon_pill"

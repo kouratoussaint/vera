@@ -28,5 +28,5 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:textColor="?attr/veraText"
-        android:textSize="22sp" />
+        android:textSize="21sp" />
 </LinearLayout>

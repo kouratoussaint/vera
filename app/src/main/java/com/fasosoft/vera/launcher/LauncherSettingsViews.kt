@@ -19,41 +19,56 @@ import com.fasosoft.vera.ui.views.ToggleView
 
 /* Personnaliser l'accueil : vignettes de thème et lignes à interrupteur (maquette LanceurReglages). */
 
-/** Trois vignettes de thème (104 dp) ; un choix redessine tout de suite l'écran. */
+/**
+ * Vignettes de thème, deux par ligne depuis Lagon (v0.50 : quatre thèmes, noms en entier) ;
+ * un choix redessine tout de suite l'écran.
+ */
 internal fun Activity.themeCards(container: LinearLayout, current: VeraTheme) {
-    VeraTheme.entries.forEachIndexed { index, theme ->
-        val card = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            val padding = dp(CARD_PADDING).toInt()
-            setPadding(padding, padding, padding, padding)
-            background = panel(
-                getColor(theme.preview.background),
-                dp(CARD_RADIUS),
-                if (theme == current) getColor(theme.preview.accent) else themeColor(R.attr.veraPanelStroke),
-                strokeDp = 2f,
-            )
-            contentDescription = getString(theme.label)
-            setOnClickListener { VeraState.updateTheme(theme) }
-        }
-        card.addView(
-            ImageView(this).apply { background = panel(getColor(theme.preview.accent), dp(DOT / 2)) },
-            LinearLayout.LayoutParams(dp(DOT).toInt(), dp(DOT).toInt()),
-        )
-        card.addView(View(this), LinearLayout.LayoutParams(0, 0, 1f))
-        card.addView(
-            TextView(this).apply {
-                text = getString(theme.label)
-                style(THEME_SP, R.attr.veraFontStrong)
-                setTextColor(getColor(theme.preview.text))
-            },
-        )
+    container.orientation = LinearLayout.VERTICAL
+    VeraTheme.entries.chunked(THEMES_PER_ROW).forEachIndexed { rowIndex, themes ->
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         container.addView(
-            card,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
-                if (index > 0) marginStart = dp(CARD_GAP).toInt()
+            row,
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f).apply {
+                if (rowIndex > 0) topMargin = dp(CARD_GAP).toInt()
             },
         )
+        themes.forEachIndexed { index, theme -> row.addView(themeCard(theme, current), cardParams(index)) }
     }
+}
+
+private fun Activity.cardParams(index: Int) =
+    LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
+        if (index > 0) marginStart = dp(CARD_GAP).toInt()
+    }
+
+private fun Activity.themeCard(theme: VeraTheme, current: VeraTheme): View {
+    val card = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        val padding = dp(CARD_PADDING).toInt()
+        setPadding(padding, padding, padding, padding)
+        background = panel(
+            getColor(theme.preview.background),
+            dp(CARD_RADIUS),
+            if (theme == current) getColor(theme.preview.accent) else themeColor(R.attr.veraPanelStroke),
+            strokeDp = 2f,
+        )
+        contentDescription = getString(theme.label)
+        setOnClickListener { VeraState.updateTheme(theme) }
+    }
+    card.addView(
+        ImageView(this).apply { background = panel(getColor(theme.preview.accent), dp(DOT / 2)) },
+        LinearLayout.LayoutParams(dp(DOT).toInt(), dp(DOT).toInt()),
+    )
+    card.addView(View(this), LinearLayout.LayoutParams(0, 0, 1f))
+    card.addView(
+        TextView(this).apply {
+            text = getString(theme.label)
+            style(THEME_SP, R.attr.veraFontStrong)
+            setTextColor(getColor(theme.preview.text))
+        },
+    )
+    return card
 }
 
 /** Ligne de 64 dp au moins : texte et interrupteur ; toute la ligne bascule l'interrupteur. */
@@ -100,6 +115,7 @@ private const val CARD_RADIUS = 18f
 private const val CARD_GAP = 10f
 private const val DOT = 30f
 private const val THEME_SP = 16f
+private const val THEMES_PER_ROW = 2
 private const val TOGGLE_ROW = 64f
 private const val TOGGLE_SP = 16f
 private const val TOGGLE_LINE = 1.1f
