@@ -115,13 +115,13 @@ class LagonDialView @JvmOverloads constructor(context: Context, attrs: Attribute
         const val GLOW_RADIUS = 0.6f
         const val LANE_WIDTH = 4f
         const val LANE_ALPHA = 140
-        const val LANE_SIDE = 56f
-        const val LANE_TOP = -82f
-        const val LANE_BOTTOM = 64f
+        const val LANE_SIDE = 50f
+        const val LANE_TOP = -54f
+        const val LANE_BOTTOM = 80f
         const val DASH = 22f
-        const val CAR_WIDTH = 68f
-        const val CAR_HEIGHT = 136f
-        const val CAR_CENTER = -8f
+        const val CAR_WIDTH = 60f
+        const val CAR_HEIGHT = 120f
+        const val CAR_CENTER = 10f
         const val BOB = 1.5f
         const val BOB_RATE = 0.9f
     }

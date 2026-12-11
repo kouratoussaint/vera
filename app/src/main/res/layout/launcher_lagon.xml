@@ -47,7 +47,7 @@
                     android:orientation="horizontal">
 
                     <LinearLayout
-                        android:layout_width="360dp"
+                        android:layout_width="340dp"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
@@ -108,35 +108,29 @@
                         android:layout_weight="1" />
 
                     <LinearLayout
-                        android:layout_width="360dp"
+                        android:layout_width="420dp"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical|end"
                         android:orientation="horizontal">
 
-                        <LinearLayout
+                        <TextView
+                            android:id="@+id/launcherDate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:gravity="end"
-                            android:orientation="vertical">
+                            android:layout_marginEnd="12dp"
+                            android:fontFamily="?attr/veraFontBody"
+                            android:maxLines="1"
+                            android:textColor="?attr/veraTextSecondary"
+                            android:textSize="16sp" />
 
-                            <TextView
-                                android:id="@+id/launcherTime"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="?attr/veraFontDisplay"
-                                android:includeFontPadding="false"
-                                android:textColor="?attr/veraText"
-                                android:textSize="34sp" />
-
-                            <TextView
-                                android:id="@+id/launcherDate"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="?attr/veraFontBody"
-                                android:maxLines="1"
-                                android:textColor="?attr/veraTextSecondary"
-                                android:textSize="16sp" />
-                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/launcherTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="?attr/veraFontDisplay"
+                            android:includeFontPadding="false"
+                            android:textColor="?attr/veraText"
+                            android:textSize="34sp" />
 
                         <include layout="@layout/include_launcher_settings" />
                     </LinearLayout>
@@ -222,7 +216,7 @@
                     android:layout_width="340dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="146dp"
+                    android:layout_marginTop="124dp"
                     android:gravity="center_horizontal"
                     android:orientation="vertical">
 
@@ -252,10 +246,10 @@
                 <!-- Autour de la voiture : moteur, batterie, carburant, entretien -->
                 <LinearLayout
                     android:id="@+id/launcherVehicle"
-                    android:layout_width="460dp"
-                    android:layout_height="140dp"
+                    android:layout_width="500dp"
+                    android:layout_height="132dp"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="268dp"
+                    android:layout_marginTop="290dp"
                     android:orientation="horizontal">
 
                     <LinearLayout
@@ -274,7 +268,7 @@
                     </LinearLayout>
 
                     <Space
-                        android:layout_width="150dp"
+                        android:layout_width="140dp"
                         android:layout_height="0dp" />
 
                     <LinearLayout
@@ -299,7 +293,7 @@
                     android:layout_width="320dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="416dp"
+                    android:layout_marginTop="428dp"
                     android:gravity="center_horizontal"
                     android:orientation="vertical">
 
@@ -331,7 +325,7 @@
                     android:layout_width="360dp"
                     android:layout_height="64dp"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="478dp"
+                    android:layout_marginTop="490dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -448,7 +442,7 @@
 
             <TextView
                 android:id="@+id/launcherDockCar"
-                android:layout_width="wrap_content"
+                android:layout_width="150dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="12dp"
                 android:background="@drawable/bg_lagon_pill"
@@ -456,15 +450,13 @@
                 android:drawablePadding="10dp"
                 android:fontFamily="?attr/veraFontMedium"
                 android:gravity="center_vertical"
-                android:paddingStart="18dp"
-                android:paddingEnd="20dp"
                 android:text="@string/nav_car"
                 android:textColor="?attr/veraText"
                 android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/launcherDockSettings"
-                android:layout_width="wrap_content"
+                android:layout_width="168dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="10dp"
                 android:background="@drawable/bg_lagon_pill"
@@ -472,8 +464,6 @@
                 android:drawablePadding="10dp"
                 android:fontFamily="?attr/veraFontMedium"
                 android:gravity="center_vertical"
-                android:paddingStart="18dp"
-                android:paddingEnd="20dp"
                 android:text="@string/nav_settings"
                 android:textColor="?attr/veraText"
                 android:textSize="18sp" />
