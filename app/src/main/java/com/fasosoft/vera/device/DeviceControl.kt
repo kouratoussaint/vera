@@ -31,7 +31,7 @@ object DeviceControl {
 
     /** Son : par le service FYT s'il répond, sinon par le volume média d'Android. */
     private fun sound(context: Context, command: String, level: Int?): String? {
-        val current = SyuToolkit.value(SyuToolkit.SOUND, Syu.U_SOUND_VOL)
+        val current = Autoradio.current.value(Autoradio.SOUND, Syu.U_SOUND_VOL)
         val target = when (command) {
             "volume-plus" -> current?.plus(STEP)
             "volume-moins" -> current?.minus(STEP)
@@ -44,13 +44,13 @@ object DeviceControl {
 
     /** Volume ou sourdine par le service FYT ; faux s'il ne répond pas ou ne dit pas son volume. */
     private fun fyt(command: String, current: Int?, target: Int?): Boolean {
-        val muted = SyuToolkit.value(SyuToolkit.SOUND, Syu.U_SOUND_MUTE) == 1
+        val muted = Autoradio.current.value(Autoradio.SOUND, Syu.U_SOUND_MUTE) == 1
         val value = when (command) {
             "muet" -> Syu.SOUND_TOGGLE_MUTE.takeUnless { muted }
             "son-on" -> Syu.SOUND_TOGGLE_MUTE.takeIf { muted }
             else -> target.takeIf { current != null }
         }
-        return value != null && SyuToolkit.cmd(SyuToolkit.SOUND, Syu.C_SOUND_VOL, intArrayOf(value))
+        return value != null && Autoradio.current.cmd(Autoradio.SOUND, Syu.C_SOUND_VOL, intArrayOf(value))
     }
 
     /** Repli : volume média d'Android, avec son curseur à l'écran. */
@@ -77,7 +77,7 @@ object DeviceControl {
             mhz?.let {
                 Step(
                     Syu.APP_RADIO,
-                    SyuToolkit.RADIO,
+                    Autoradio.RADIO,
                     Syu.C_RADIO_FREQ,
                     Syu.RADIO_FREQ_DIRECT,
                     (it * CENTI).roundToInt(),
@@ -88,7 +88,7 @@ object DeviceControl {
         }
         val done = step != null &&
             source(step.app) &&
-            (step.module == null || SyuToolkit.cmd(step.module, step.code, step.ints.takeIf { it.isNotEmpty() }))
+            (step.module == null || Autoradio.current.cmd(step.module, step.code, step.ints.takeIf { it.isNotEmpty() }))
         return if (done) speech.say(command, "f" to speech.frequency(mhz ?: 0.0)) else null
     }
 
@@ -96,17 +96,17 @@ object DeviceControl {
     private class Step(val app: Int, val module: Int? = null, val code: Int = 0, vararg val ints: Int)
 
     private val STEPS = mapOf(
-        "station-suivante" to Step(Syu.APP_RADIO, SyuToolkit.RADIO, Syu.C_RADIO_NEXT),
-        "station-precedente" to Step(Syu.APP_RADIO, SyuToolkit.RADIO, Syu.C_RADIO_PREVIOUS),
-        "recherche-stations" to Step(Syu.APP_RADIO, SyuToolkit.RADIO, Syu.C_RADIO_SEARCH, Syu.RADIO_SEARCH_AUTO),
+        "station-suivante" to Step(Syu.APP_RADIO, Autoradio.RADIO, Syu.C_RADIO_NEXT),
+        "station-precedente" to Step(Syu.APP_RADIO, Autoradio.RADIO, Syu.C_RADIO_PREVIOUS),
+        "recherche-stations" to Step(Syu.APP_RADIO, Autoradio.RADIO, Syu.C_RADIO_SEARCH, Syu.RADIO_SEARCH_AUTO),
         "source-radio" to Step(Syu.APP_RADIO),
-        "source-bluetooth" to Step(Syu.APP_BLUETOOTH, SyuToolkit.BT, Syu.C_BT_PLAY),
+        "source-bluetooth" to Step(Syu.APP_BLUETOOTH, Autoradio.BT, Syu.C_BT_PLAY),
         "source-musique" to Step(Syu.APP_PLAYER),
     )
 
     /** Choisit la source audio de l'autoradio, si elle ne l'est pas déjà. */
-    private fun source(app: Int): Boolean = SyuToolkit.value(SyuToolkit.MAIN, Syu.U_APP_ID) == app ||
-        SyuToolkit.cmd(SyuToolkit.MAIN, Syu.C_APP_ID, intArrayOf(app))
+    private fun source(app: Int): Boolean = Autoradio.current.value(Autoradio.MAIN, Syu.U_APP_ID) == app ||
+        Autoradio.current.cmd(Autoradio.MAIN, Syu.C_APP_ID, intArrayOf(app))
 
     private val SOUND = setOf("volume-plus", "volume-moins", "muet", "son-on", DeviceCommands.VOLUME)
     private const val STEP = 3

@@ -20,21 +20,21 @@ object UnitMedia {
     @Volatile private var artist: String? = null
 
     @Volatile private var station: String? = null
-    private var watching = false
+    private var watched: Autoradio? = null
 
-    /** Suit la source, la radio et la musique Bluetooth ; appelé une fois, avant la liaison. */
-    fun watch() {
-        if (watching) return
-        watching = true
-        SyuToolkit.listen { module, code, ints, strings ->
+    /** Suit la source, la radio et la musique Bluetooth de [radio] ; appelé une fois, avant la liaison. */
+    fun watch(radio: Autoradio) {
+        if (watched === radio) return
+        watched = radio
+        radio.listen { module, code, _, strings ->
             val text = Syu.text(strings)
             when {
-                module == SyuToolkit.BT && code == Syu.U_BT_TITLE -> title = text
-                module == SyuToolkit.BT && code == Syu.U_BT_ARTIST -> artist = text
-                module == SyuToolkit.RADIO && code == Syu.U_RADIO_PS -> station = text
+                module == Autoradio.BT && code == Syu.U_BT_TITLE -> title = text
+                module == Autoradio.BT && code == Syu.U_BT_ARTIST -> artist = text
+                module == Autoradio.RADIO && code == Syu.U_RADIO_PS -> station = text
             }
             val media =
-                module == SyuToolkit.MAIN || module == SyuToolkit.RADIO || module == SyuToolkit.BT && code in BT_MUSIC
+                module == Autoradio.MAIN || module == Autoradio.RADIO || module == Autoradio.BT && code in BT_MUSIC
             if (media) publish()
         }
     }
@@ -46,11 +46,11 @@ object UnitMedia {
             RADIO_PACKAGE -> RADIO_KEYS[keyCode]
             else -> null
         } ?: return false
-        return SyuToolkit.cmd(if (source == BT_PACKAGE) SyuToolkit.BT else SyuToolkit.RADIO, code)
+        return Autoradio.current.cmd(if (source == BT_PACKAGE) Autoradio.BT else Autoradio.RADIO, code)
     }
 
     private fun publish() {
-        val track = when (SyuToolkit.value(SyuToolkit.MAIN, Syu.U_APP_ID)) {
+        val track = when (Autoradio.current.value(Autoradio.MAIN, Syu.U_APP_ID)) {
             Syu.APP_RADIO -> radio()
             Syu.APP_BLUETOOTH -> bluetooth()
             else -> null
@@ -60,7 +60,7 @@ object UnitMedia {
     }
 
     private fun radio(): PlayerTrack? {
-        val frequency = SyuToolkit.value(SyuToolkit.RADIO, Syu.U_RADIO_FREQ)?.let(::frequency) ?: return null
+        val frequency = Autoradio.current.value(Autoradio.RADIO, Syu.U_RADIO_FREQ)?.let(::frequency) ?: return null
         val name = station?.takeIf { it.isNotBlank() }
         return PlayerTrack(
             RADIO_PACKAGE,
@@ -81,15 +81,15 @@ object UnitMedia {
 
     private fun bluetooth(): PlayerTrack? {
         val song = title?.takeIf { it.isNotBlank() } ?: return null
-        val total = SyuToolkit.value(SyuToolkit.BT, Syu.U_BT_TOTAL)?.toLong() ?: 0
+        val total = Autoradio.current.value(Autoradio.BT, Syu.U_BT_TOTAL)?.toLong() ?: 0
         val seconds = total in 1 until SECONDS_LIMIT // certains services donnent des secondes
         val scale = if (seconds) MILLIS else 1
         return PlayerTrack(
             packageName = BT_PACKAGE,
             title = song,
             artist = artist,
-            playing = SyuToolkit.value(SyuToolkit.BT, Syu.U_BT_STATE)?.let { it == 1 },
-            position = (SyuToolkit.value(SyuToolkit.BT, Syu.U_BT_TIME)?.toLong() ?: 0) * scale,
+            playing = Autoradio.current.value(Autoradio.BT, Syu.U_BT_STATE)?.let { it == 1 },
+            position = (Autoradio.current.value(Autoradio.BT, Syu.U_BT_TIME)?.toLong() ?: 0) * scale,
             duration = total * scale,
             at = SystemClock.elapsedRealtime(),
             steady = true,

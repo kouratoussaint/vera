@@ -18,28 +18,28 @@ object PhoneBook {
     private val contacts = linkedMapOf<String, Contact>()
     private var resetOnNextEntry = false
     private var asked = false
-    private var watching = false
+    private var watched: Autoradio? = null
     private val digitsOnly = Regex("\\d{3,}")
     private val notDigit = Regex("\\D")
 
     /** Vrai si un téléphone est relié, faux s'il ne l'est pas, null si l'autoradio ne l'a pas dit. */
     val connected: Boolean?
-        get() = SyuToolkit.value(SyuToolkit.BT, Syu.U_PHONE_STATE)?.let { it in CONNECTED..TALKING }
+        get() = Autoradio.current.value(Autoradio.BT, Syu.U_PHONE_STATE)?.let { it in CONNECTED..TALKING }
 
     val isEmpty: Boolean get() = synchronized(contacts) { contacts.isEmpty() }
 
-    /** Suit le module Bluetooth du service FYT ; appelé une fois, avant la liaison. */
-    fun watch() {
-        if (watching) return
-        watching = true
-        SyuToolkit.listen { module, code, ints, strings ->
-            if (module == SyuToolkit.BT && code == Syu.U_PHONE_STATE) stateChanged(ints?.firstOrNull())
-            if (module == SyuToolkit.BT && code == Syu.U_BOOK) entry(strings)
+    /** Suit le module Bluetooth de [radio] ; appelé une fois, avant la liaison. */
+    fun watch(radio: Autoradio) {
+        if (watched === radio) return
+        watched = radio
+        radio.listen { module, code, ints, strings ->
+            if (module == Autoradio.BT && code == Syu.U_PHONE_STATE) stateChanged(ints?.firstOrNull())
+            if (module == Autoradio.BT && code == Syu.U_BOOK) entry(strings)
         }
     }
 
     /** Demande le répertoire au téléphone ; il arrive fiche par fiche. */
-    fun request(): Boolean = SyuToolkit.cmd(SyuToolkit.BT, Syu.C_DOWNLOAD_BOOK).also {
+    fun request(): Boolean = Autoradio.current.cmd(Autoradio.BT, Syu.C_DOWNLOAD_BOOK).also {
         if (it) {
             resetOnNextEntry = true
             asked = true
@@ -78,7 +78,8 @@ object PhoneBook {
         val size = synchronized(contacts) {
             if (resetOnNextEntry) contacts.clear()
             resetOnNextEntry = false
-            contacts["$name|${number.replace(notDigit, "")}"] = Contact(name, number)
+            // v0.41 : répertoire borné, un nombre anormal de fiches est ignoré
+            if (contacts.size < MAX_CONTACTS) contacts["$name|${number.replace(notDigit, "")}"] = Contact(name, number)
             contacts.size
         }
         if (size % LOG_EVERY == 1) DiagnosticLog.info(Area.APP, "Téléphone : répertoire reçu ($size contacts)")
@@ -106,4 +107,5 @@ object PhoneBook {
     private const val TALKING = 5
     private const val LOG_EVERY = 50
     private const val MATCH_DIGITS = 8
+    private const val MAX_CONTACTS = 5_000
 }

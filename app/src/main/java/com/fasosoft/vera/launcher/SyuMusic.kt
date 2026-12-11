@@ -13,6 +13,8 @@ import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.InputGuard
+import com.fasosoft.vera.core.support.RateGate
 import com.fasosoft.vera.device.UnitMedia
 import com.fasosoft.vera.support.DiagnosticLog
 
@@ -88,6 +90,10 @@ object SyuMusic {
         private set
     private var onChange: () -> Unit = {}
     private val heard = mutableSetOf<String>()
+
+    /** v0.41 : le lecteur parle environ une fois par seconde ; au-delà de 20 messages par seconde, on ignore. */
+    private val gate = RateGate(MAX_PER_SECOND, SECOND_MS)
+    private var floodLogged = false
     private var receiver: BroadcastReceiver? = null
 
     /** Écoute les diffusions des lecteurs ; [changed] redessine le bloc musique. */
@@ -120,14 +126,12 @@ object SyuMusic {
 
     /** Message du lecteur (service ou diffusion) : seuls titre, artiste, état et position sont lus. */
     fun received(intent: Intent, via: String) {
-        val extras = try {
-            intent.extras?.also { it.size() } ?: return
-        } catch (_: RuntimeException) {
-            return // message mal formé : ignoré
-        }
+        // Message mal formé (extras illisibles) ou rythme anormal : ignoré
+        val extras = runCatching { intent.extras?.also { it.size() } }.getOrNull()
+        if (extras == null || flooded(via)) return
 
         @Suppress("DEPRECATION")
-        val read = parse(intent.getStringExtra("package") ?: PACKAGE) { key -> extras.get(key) }
+        val read = parse(InputGuard.text(intent.getStringExtra("package")) ?: PACKAGE) { key -> extras.get(key) }
         if (heard.add(via)) {
             DiagnosticLog.info(
                 Area.APP,
@@ -138,12 +142,24 @@ object SyuMusic {
         onChange()
     }
 
-    /** Morceau lu dans les extras ([value] donne l'extra d'une clé) ; « Unknown » vaut sans titre. */
+    /** Vrai si les messages arrivent à un rythme anormal (une ligne au journal, la première fois). */
+    private fun flooded(via: String): Boolean {
+        val flooded = !gate.allow(SystemClock.elapsedRealtime())
+        if (flooded && !floodLogged) DiagnosticLog.warn(Area.APP, "Musique : rythme anormal ($via), messages ignorés")
+        floodLogged = floodLogged || flooded
+        return flooded
+    }
+
+    /**
+     * Morceau lu dans les extras ([value] donne l'extra d'une clé) ; « Unknown » vaut sans titre.
+     * v0.41 : textes coupés à 200 caractères, durées entre 0 et 24 h.
+     */
     fun parse(packageName: String, value: (String) -> Any?): PlayerTrack {
         fun text(keys: List<String>) = keys.firstNotNullOfOrNull { key ->
-            value(key)?.toString()?.trim()?.takeIf { it.isNotEmpty() && !it.contains("unknown", ignoreCase = true) }
+            InputGuard.text(value(key)?.toString())?.takeIf { !it.contains("unknown", ignoreCase = true) }
         }
-        fun number(keys: List<String>) = keys.firstNotNullOfOrNull { (value(it) as? Number)?.toLong() } ?: 0L
+        fun number(keys: List<String>) =
+            InputGuard.millis(keys.firstNotNullOfOrNull { (value(it) as? Number)?.toLong() } ?: 0L)
         val title = text(TITLE_KEYS) ?: fileName(value("play_path")?.toString())
         return PlayerTrack(
             packageName = packageName,
@@ -157,7 +173,7 @@ object SyuMusic {
 
     /** Nom du fichier sans dossier ni extension, quand le morceau n'a pas de titre. */
     fun fileName(path: String?): String? =
-        path?.substringAfterLast('/')?.substringBeforeLast('.')?.trim()?.takeIf { it.isNotEmpty() }
+        InputGuard.text(path?.takeLast(MAX_PATH)?.substringAfterLast('/')?.substringBeforeLast('.'))
 
     /**
      * Morceau annoncé par une autre source de l'autoradio (radio, musique du téléphone, v0.37) :
@@ -184,6 +200,10 @@ object SyuMusic {
     } catch (_: RuntimeException) {
         false // service absent ou démarrage refusé
     }
+
+    private const val MAX_PER_SECOND = 20
+    private const val SECOND_MS = 1_000L
+    private const val MAX_PATH = 1_024
 
     private fun homeLine(context: Context): String {
         val home = context.packageManager.resolveActivity(

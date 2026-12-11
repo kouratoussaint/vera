@@ -22,5 +22,9 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0016](0016-direction-artistique-sans-maquette.md) | Direction artistique des écrans sans maquette | Acceptée |
 | [0017](0017-comprehension-souple.md) | Compréhension souple des commandes | Acceptée |
 | [0018](0018-plein-soleil.md) | Thèmes de jour lisibles en plein soleil (P1) | Acceptée |
+| [0019](0019-service-fyt-com-syu-ms.md) | Parler au service système des autoradios FYT (`com.syu.ms`) | Acceptée |
+| [0020](0020-alerte-de-vitesse-en-boucle.md) | Alerte de vitesse en boucle | Acceptée |
+| [0021](0021-partage-bluetooth-et-cle.md) | Partage par Bluetooth, avec la clé USB en secours | Acceptée |
+| [0022](0022-repertoire-en-memoire.md) | Répertoire du téléphone en mémoire seulement | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

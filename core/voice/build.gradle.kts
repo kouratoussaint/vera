@@ -10,6 +10,11 @@ android {
         minSdk = 26
     }
 
+    // v0.41 : la synthèse est testée sous Robolectric (moteur simulé)
+    testOptions {
+        unitTests.isReturnDefaultValues = false
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -25,4 +30,6 @@ kotlin {
 
 dependencies {
     implementation(libs.vosk.android)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }

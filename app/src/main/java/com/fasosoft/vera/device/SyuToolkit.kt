@@ -7,7 +7,10 @@ import android.content.ServiceConnection
 import android.os.Binder
 import android.os.IBinder
 import android.os.Parcel
+import android.os.SystemClock
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.InputGuard
+import com.fasosoft.vera.core.support.RateGate
 import com.fasosoft.vera.support.DiagnosticLog
 
 /**
@@ -16,8 +19,11 @@ import com.fasosoft.vera.support.DiagnosticLog
  * transactions `com.syu.ipc` (IRemoteToolkit → IRemoteModule.cmd / register → IModuleCallback.update),
  * comme les lanceurs libres faits pour ces autoradios, sans aucune classe du firmware. Rien n'est
  * envoyé si le service n'est pas celui de SYU ; rien de ce qu'il dit n'est enregistré.
+ *
+ * v0.41 : c'est l'[Autoradio] des appareils FYT ; ses messages sont bornés ([InputGuard]) et un
+ * module qui en envoie à un rythme anormal est ignoré le temps d'une seconde.
  */
-object SyuToolkit {
+object SyuToolkit : Autoradio {
     const val PACKAGE = "com.syu.ms"
     private const val SERVICE = "app.ToolkitService"
     private const val TOOLKIT = "com.syu.ipc.IRemoteToolkit"
@@ -27,10 +33,10 @@ object SyuToolkit {
     private const val T_CMD = 1
     private const val T_REGISTER = 3
 
-    const val MAIN = 0
-    const val RADIO = 1
-    const val BT = 2
-    const val SOUND = 4
+    private const val MAIN = Autoradio.MAIN
+    private const val RADIO = Autoradio.RADIO
+    private const val BT = Autoradio.BT
+    private const val SOUND = Autoradio.SOUND
     private val MODULES = intArrayOf(MAIN, RADIO, BT, SOUND)
 
     /** Mises à jour suivies, par module (codes du firmware). */
@@ -50,17 +56,18 @@ object SyuToolkit {
     private val values = Array(SOUND + 1) { mutableMapOf<Int, Int>() }
 
     /** Abonnés supplémentaires (répertoire du téléphone, v0.34). */
-    private val listeners = mutableListOf<(module: Int, code: Int, ints: IntArray?, strings: Array<String?>?) -> Unit>()
+    private val listeners = mutableListOf<UnitListener>()
 
-    val available: Boolean get() = toolkit?.isBinderAlive == true
+    /** Rythme admis par module (le répertoire, envoyé fiche par fiche, a sa propre limite). */
+    private val gates = Array(SOUND + 1) { RateGate(MAX_PER_SECOND, SECOND_MS) }
+    private val bookGate = RateGate(MAX_BOOK_PER_SECOND, SECOND_MS)
+    private val warned = BooleanArray(SOUND + 2)
+
+    override val available: Boolean get() = toolkit?.isBinderAlive == true
 
     /** Relie Vera au service, une fois ; sans service SYU, une ligne au journal et rien d'autre. */
-    fun connect(context: Context) {
+    override fun connect(context: Context) {
         if (bound) return
-        PhoneBook.watch() // v0.34 : répertoire du téléphone, en mémoire
-        CallAnnouncer.watch(context) // v0.37 : appels entrants annoncés
-        UnitMedia.watch() // v0.37 : radio et musique du téléphone dans le bloc musique
-
         bound = try {
             context.applicationContext.bindService(
                 Intent().setClassName(PACKAGE, SERVICE),
@@ -75,15 +82,15 @@ object SyuToolkit {
     }
 
     /** Dernière valeur connue d'une mise à jour, ou null. */
-    fun value(module: Int, code: Int): Int? = synchronized(values) { values[module][code] }
+    override fun value(module: Int, code: Int): Int? = synchronized(values) { values.getOrNull(module)?.get(code) }
 
-    fun listen(listener: (Int, Int, IntArray?, Array<String?>?) -> Unit) {
+    override fun listen(listener: UnitListener) {
         synchronized(listeners) { listeners += listener }
     }
 
     /** IRemoteModule.cmd(code, ints, null, strings) ; faux si le service ou le module manque. */
-    fun cmd(module: Int, code: Int, ints: IntArray? = null, strings: Array<String>? = null): Boolean {
-        val target = modules[module]?.takeIf { available } ?: return false
+    override fun cmd(module: Int, code: Int, ints: IntArray?, strings: Array<String>?): Boolean {
+        val target = modules.getOrNull(module)?.takeIf { available } ?: return false
         val data = Parcel.obtain()
         return try {
             data.writeInterfaceToken(MODULE)
@@ -165,11 +172,27 @@ object SyuToolkit {
     private val callbacks = Array(SOUND + 1) { Callback(it) }
 
     private fun updated(module: Int, code: Int, ints: IntArray?, strings: Array<String?>?) {
-        ints?.firstOrNull()?.let { first -> synchronized(values) { values[module][code] = first } }
-        synchronized(listeners) { listeners.toList() }.forEach { it(module, code, ints, strings) }
+        val book = module == BT && code == Syu.U_BOOK
+        val gate = if (book) bookGate else gates[module]
+        if (!gate.allow(SystemClock.elapsedRealtime())) {
+            val slot = if (book) SOUND + 1 else module
+            if (!warned[slot]) {
+                warned[slot] = true
+                DiagnosticLog.warn(Area.APP, "Autoradio : rythme anormal du module $module, messages ignorés")
+            }
+            return
+        }
+        val safeInts = InputGuard.ints(ints)
+        val safeStrings = InputGuard.strings(strings)
+        safeInts?.firstOrNull()?.let { first -> synchronized(values) { values[module][code] = first } }
+        synchronized(listeners) { listeners.toList() }.forEach { it(module, code, safeInts, safeStrings) }
     }
 
     /** IModuleCallback.update(code, ints, floats, strings), appelé par le service. */
+    private const val MAX_PER_SECOND = 100
+    private const val MAX_BOOK_PER_SECOND = 1_000
+    private const val SECOND_MS = 1_000L
+
     private class Callback(private val module: Int) : Binder() {
         init {
             attachInterface(null, CALLBACK)
