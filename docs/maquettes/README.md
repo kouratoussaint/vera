@@ -26,6 +26,15 @@ Rendus automatiques des écrans reproduits d'après le Labo Vera, à 1280 × 800
 
 Les autres écrans en Lagon suivent les couleurs du thème (`moteur_lagon`, `sante_lagon`, `reglages_lagon`…, artefact CI `captures-maquettes`).
 
+## Néon, Cadran, Horizon et Course (v0.51, ADR 0032)
+
+| Thème | Nuit | Jour | Alerte |
+| --- | --- | --- | --- |
+| Néon | ![](captures/lanceur_neon.png) | ![](captures/lanceur_neon_jour.png) | ![](captures/lanceur_neon_alerte.png) |
+| Cadran | ![](captures/lanceur_cadran.png) | ![](captures/lanceur_cadran_jour.png) | ![](captures/lanceur_cadran_alerte.png) |
+| Horizon | ![](captures/lanceur_horizon.png) | ![](captures/lanceur_horizon_jour.png) | ![](captures/lanceur_horizon_alerte.png) |
+| Course | ![](captures/lanceur_course.png) | ![](captures/lanceur_course_jour.png) | ![](captures/lanceur_course_alerte.png) |
+
 Tests `MaquettesScreenshotTest` et `LanceurScreenshotTest`. Données d'exemple : celles des maquettes (72 km/h sur profil Route, 62 % de carburant, vidange dans 1 240 km, code P0171 sur l'écran Moteur).
 
 Depuis la v0.25, les thèmes de jour suivent P1 « Clair renforcé » (ADR 0018).
