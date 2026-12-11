@@ -90,6 +90,7 @@
     <string name="cd_speech_faster">Voix plus rapide</string>
     <string name="night_soft">Plus doux la nuit (22 h à 6 h)</string>
     <string name="announce_calls">Annoncer les appels entrants</string>
+    <string name="announce_air">Annoncer les changements de la clim</string>
     <string name="voice_interrupt">Interrompre Vera à la voix (essai) : dis « stop » pendant qu\'elle parle</string>
     <string name="diagnostic_keep_missed">Garder les 20 dernières phrases non comprises (sur l\'autoradio seulement)</string>
     <string name="diagnostic_missed_title">Dernières phrases non comprises :</string>

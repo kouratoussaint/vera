@@ -60,19 +60,19 @@ class CanAirTest {
     @Test
     fun `corolla air outlets and defrosts`() {
         assertEquals(
-            "Clim allumée, ventilation 2, 78 Fahrenheit, soit 26 degrés, air vers le visage.",
+            "Clim allumée, ventilation 2, 26 degrés, air vers le visage.",
             CanAir.sentence(CanAir.read(corolla())!!),
         )
         assertEquals(
-            "Clim allumée, ventilation 2, 76 Fahrenheit, soit 24 degrés, air vers le visage et les pieds.",
+            "Clim allumée, ventilation 2, 24 degrés, air vers le visage et les pieds.",
             CanAir.sentence(CanAir.read(corolla(20 to 1, 27 to 760))!!),
         )
         assertEquals(
-            "Clim coupée, ventilation 4, 64,5 Fahrenheit, soit 18 degrés, air vers les pieds et le pare-brise.",
+            "Clim coupée, ventilation 4, 18 degrés, air vers les pieds et le pare-brise.",
             CanAir.sentence(CanAir.read(corolla(11 to 0, 21 to 4, 18 to 1, 19 to 0, 20 to 1, 27 to 645))!!),
         )
         assertEquals(
-            "Clim allumée, ventilation 2, 78 Fahrenheit, soit 26 degrés, désembuage du pare-brise, " +
+            "Clim allumée, ventilation 2, 26 degrés, désembuage du pare-brise, " +
                 "dégivrage de la lunette arrière.",
             CanAir.sentence(CanAir.read(corolla(19 to 0, 65 to 1, 16 to 1))!!),
         )
@@ -101,5 +101,23 @@ class CanAirTest {
         assertFalse(temperature.isCounter)
         val text = CanLog.markdown(2490480, mapOf(105 to 4, 134 to 14), emptyList(), "Vera", setOf(105, 134))
         assertTrue(text.contains("code 105 = 4 (compteur, ignoré)"))
+    }
+
+    @Test
+    fun `changes of the air said in a few words`() {
+        val before = CanAir.read(corolla())!!
+        fun said(vararg changed: Pair<Int, Int>) = AirChanges.describe(before, CanAir.read(corolla(*changed))!!)
+        assertNull(said())
+        assertEquals("Ventilation 3.", said(21 to 3))
+        assertEquals("24 degrés.", said(27 to 760))
+        assertEquals("Clim coupée, air vers le visage et les pieds.", said(11 to 0, 20 to 1))
+        assertEquals("Désembuage du pare-brise.", said(19 to 0, 65 to 1))
+        assertEquals("Dégivrage de la lunette arrière.", said(16 to 1))
+        assertEquals("La clim est éteinte.", said(10 to 0))
+        assertEquals(
+            "Clim allumée, ventilation 2, 26 degrés, air vers le visage.",
+            AirChanges.describe(CanAir.read(corolla(10 to 0))!!, before),
+        )
+        assertEquals(setOf(10, 11, 12, 13, 15, 16, 18, 19, 20, 21, 27, 65), CanAir.AIR_CODES)
     }
 }

@@ -1,3 +1,8 @@
+## 0.54.0 Annonces de la clim
+- La température de la clim est dite en degrés seulement : « 24 degrés ».
+- Nouveau réglage dans Son : « Annoncer les changements de la clim » (désactivé au départ). Ou dis « annonce la clim ».
+- Vera dit alors ce que tu viens de changer une fois la molette posée : « Ventilation 3. », « 24 degrés. », « Désembuage du pare-brise. »
+
 ## 0.53.0 Température de la clim
 - « État de la clim » donne aussi la température réglée : en Fahrenheit comme sur ta voiture, puis en degrés, par exemple « 76 Fahrenheit, soit 24 degrés ».
 

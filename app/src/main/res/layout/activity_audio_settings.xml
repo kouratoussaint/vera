@@ -338,6 +338,18 @@
                             android:textColor="?attr/veraText"
                             android:textSize="20sp" />
 
+                        <!-- v0.54 : changements de la clim annoncés, désactivé par défaut -->
+                        <Button
+                            android:id="@+id/announceAir"
+                            style="@style/Widget.Vera.Button"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_profile_card"
+                            android:text="@string/announce_air"
+                            android:textColor="?attr/veraText"
+                            android:textSize="20sp" />
+
                         <!-- v0.42 (essai) : interrompre Vera à la voix, désactivé par défaut -->
                         <Button
                             android:id="@+id/voiceInterrupt"

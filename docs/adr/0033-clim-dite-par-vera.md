@@ -25,3 +25,9 @@ Le relevé confirme les codes génériques des autoradios FYT : marche (10), AC 
 ## Suite (v0.53, 11 déc. 2026)
 
 Le porteur indique que la consigne est en Fahrenheit : 760 = 76 °F, 780 = 78 °F. Le code 27 entre 600 et 900 est donc lu en dixièmes de degré Fahrenheit (`AirTemp.Fahrenheit`) et dit « 76 Fahrenheit, soit 24 degrés » (Celsius arrondi au degré). Les autres échelles (demi-degrés, dixièmes de degré Celsius, LO et HI) restent lues comme avant. Le recyclage attend toujours un relevé.
+
+## Suite (v0.54, 11 déc. 2026)
+
+- À la demande du porteur, la température est dite en degrés Celsius seulement (« 24 degrés ») ; la lecture du code 27 en dixièmes de °F ne change pas.
+- Annonce des changements (`AirChanges`, `device/AirAnnouncer`) : réglage « Annoncer les changements de la clim » dans Son, désactivé par défaut ; à la voix « annonce la clim » / « n'annonce plus la clim » (`SETTING` `clim-on` / `clim-off`, annulable). Vera attend 2,5 s sans changement d'un code de clim (`CanAir.AIR_CODES`, les compteurs du boîtier ne comptent pas), puis dit seulement ce qui a changé depuis sa dernière annonce ; le premier état après le démarrage n'est pas annoncé.
+- Le recyclage n'est pas fait, à la demande du porteur.

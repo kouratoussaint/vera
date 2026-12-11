@@ -920,6 +920,16 @@
       "phrases": ["annonce les appels", "active l'annonce des appels", "remets l'annonce des appels"]
     },
     {
+      "intention": "SETTING",
+      "argument": "clim-off",
+      "phrases": ["coupe l'annonce de la clim", "désactive l'annonce de la clim", "n'annonce plus la clim", "arrête d'annoncer la clim"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "clim-on",
+      "phrases": ["annonce la clim", "annonce les changements de la clim", "active l'annonce de la clim"]
+    },
+    {
       "intention": "SCREEN",
       "argument": "essais",
       "phrases": ["ouvre les essais", "liste des essais", "essais sur l'autoradio", "montre les essais"]

@@ -58,6 +58,8 @@
     "conduite-off": "Le mode conduite est désactivé.",
     "appels-on": "D'accord, j'annoncerai les appels entrants.",
     "appels-off": "D'accord, je n'annoncerai plus les appels.",
+    "clim-on": "D'accord, je te dirai quand la clim change.",
+    "clim-off": "D'accord, je n'annoncerai plus la clim.",
     "interruption-on": "D'accord. Pendant que je parle, dis stop pour me faire taire. C'est un essai.",
     "interruption-off": "D'accord, je ne t'écoute plus pendant que je parle."
   },

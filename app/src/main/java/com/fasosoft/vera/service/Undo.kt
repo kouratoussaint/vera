@@ -54,12 +54,14 @@ object Undo {
         val textSize = preferences.textSize
         val driving = preferences.drivingMode
         val calls = preferences.announceCalls
+        val air = preferences.announceAir
         val interrupt = preferences.voiceInterrupt
         return Step {
             preferences.dayNight = dayNight
             VoiceTuningState.update { tuning }
             preferences.drivingMode = driving
             preferences.announceCalls = calls
+            preferences.announceAir = air
             preferences.voiceInterrupt = interrupt
             if (preferences.textSize != textSize) {
                 preferences.textSize = textSize
