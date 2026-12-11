@@ -6,7 +6,7 @@ Vera est une assistante vocale en français pour autoradio Android, éditée par
 
 ## 1. Licence
 
-Vera est un logiciel libre et gratuit, publié sous la [licence Apache 2.0](https://github.com/kouratoussaint/vera/blob/main/LICENSE). Tu peux l'utiliser, le copier, le modifier et le redistribuer dans le respect de cette licence. Les polices et composants tiers gardent leur propre licence (liste dans l'appli : Réglages › Avancé › Licences).
+Vera est un logiciel libre et gratuit, publié sous la [licence Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Tu peux l'utiliser, le copier, le modifier et le redistribuer dans le respect de cette licence. Les polices et composants tiers gardent leur propre licence (liste dans l'appli : Réglages › Avancé › Licences).
 
 ## 2. Sécurité au volant
 
@@ -21,7 +21,7 @@ Vera est conçue pour les autoradios Android (notamment FYT). Son fonctionnement
 
 ## 4. Données et confidentialité
 
-Le traitement des données est décrit dans les [règles de confidentialité](https://kouratoussaint.github.io/vera/confidentialite.html). Vera fonctionne sans internet ; internet est coupé par défaut.
+Le traitement des données est décrit dans les [règles de confidentialité](confidentialite.html). Vera fonctionne sans internet ; internet est coupé par défaut.
 
 ## 5. Sauvegardes
 
@@ -31,7 +31,7 @@ Le traitement des données est décrit dans les [règles de confidentialité](ht
 
 ## 6. Mises à jour
 
-Les mises à jour se font par clé USB ou, si tu autorises internet, depuis les versions publiées sur GitHub. Vera vérifie que chaque mise à jour est signée par la clé du projet avant de l'installer. Une version « essai » peut contenir des défauts.
+Les mises à jour se font par clé USB ou, si tu autorises internet, par téléchargement depuis Vera. Vera vérifie que chaque mise à jour est signée par la clé du projet avant de l'installer. Une version « essai » peut contenir des défauts.
 
 ## 7. Absence de garantie
 
@@ -39,7 +39,7 @@ Vera est fournie **« telle quelle »**, sans garantie d'aucune sorte, comme le 
 
 ## 8. Modifications
 
-Ces conditions peuvent changer avec les nouvelles versions de Vera. La version en vigueur est publiée sur cette page, avec sa date, et reste visible dans l'historique du dépôt GitHub.
+Ces conditions peuvent changer avec les nouvelles versions de Vera. La version en vigueur est publiée sur cette page, avec sa date.
 
 ## 9. Droit applicable
 
@@ -47,4 +47,4 @@ Ces conditions sont soumises au droit du Burkina Faso.
 
 ## 10. Contact
 
-FasoSoft, Ouagadougou, Burkina Faso — par un ticket sur https://github.com/kouratoussaint/vera/issues.
+FasoSoft, Ouagadougou, Burkina Faso.
