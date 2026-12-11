@@ -17,18 +17,18 @@ import com.fasosoft.vera.support.DiagnosticLog
 object CallAnnouncer {
     private val handler by lazy { Handler(Looper.getMainLooper()) }
     private var ringing = false
-    private var watching = false
+    private var watched: Autoradio? = null
 
     @Volatile private var number: String? = null
 
     /** Suit l'état du téléphone ; appelé une fois, avant la liaison au service. */
-    fun watch(context: Context) {
-        if (watching) return
-        watching = true
+    fun watch(context: Context, radio: Autoradio) {
+        if (watched === radio) return
+        watched = radio
         val app = context.applicationContext
-        SyuToolkit.listen { module, code, ints, strings ->
-            if (module == SyuToolkit.BT && code == Syu.U_PHONE_NUMBER) number = Syu.text(strings)
-            if (module == SyuToolkit.BT && code == Syu.U_PHONE_STATE) handler.post { state(app, ints?.firstOrNull()) }
+        radio.listen { module, code, ints, strings ->
+            if (module == Autoradio.BT && code == Syu.U_PHONE_NUMBER) number = Syu.text(strings)
+            if (module == Autoradio.BT && code == Syu.U_PHONE_STATE) handler.post { state(app, ints?.firstOrNull()) }
         }
     }
 

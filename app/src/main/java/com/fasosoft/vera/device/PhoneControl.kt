@@ -38,7 +38,7 @@ object PhoneControl {
 
     private fun simple(command: String): String? {
         val codes = SIMPLE[command] ?: return speech.say("injoignable")
-        val done = codes.map { SyuToolkit.cmd(SyuToolkit.BT, it) }.any { it }
+        val done = codes.map { Autoradio.current.cmd(Autoradio.BT, it) }.any { it }
         return when {
             PhoneBook.connected == false -> speech.say("pasDeTelephone")
             done -> speech.say(command)
@@ -53,7 +53,7 @@ object PhoneControl {
             number == null && PhoneBook.isEmpty -> speech.say("repertoireVide")
             number == null -> speech.say("contactInconnu", "nom" to action.name.orEmpty())
             PhoneBook.connected == false -> speech.say("pasDeTelephone")
-            SyuToolkit.cmd(SyuToolkit.BT, Syu.C_DIAL, strings = arrayOf(number)) ->
+            Autoradio.current.cmd(Autoradio.BT, Syu.C_DIAL, strings = arrayOf(number)) ->
                 contact?.let { speech.say("appel", "nom" to it.name) }
                     ?: speech.say("appelNumero", "numero" to PhoneCommands.spoken(number))
             else -> keypad(context, number)

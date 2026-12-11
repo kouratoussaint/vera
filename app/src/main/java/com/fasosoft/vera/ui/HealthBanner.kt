@@ -16,6 +16,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.device.Autoradio
 import com.fasosoft.vera.device.SyuToolkit
 import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.MicrophonePermission
@@ -75,7 +76,7 @@ internal object HealthBanner {
             R.string.health_obd.takeIf {
                 preferences.obdEnabled && obd in setOf(ObdStatus.UNREACHABLE, ObdStatus.NO_PERMISSION, ObdStatus.NO_CAR)
             },
-            R.string.health_unit.takeIf { unitPresent(context) && !SyuToolkit.available },
+            R.string.health_unit.takeIf { unitPresent(context) && !Autoradio.current.available },
         )
     }
 

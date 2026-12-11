@@ -4,6 +4,25 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.41.0] — Architecture et tests
+
+Rien ne change à l'écran : ce lot rend Vera plus solide et plus facile à faire évoluer.
+
+### Modifié
+
+- Le service de Vera est découpé en quatre parties : voix et commandes (`CommandRouter`), conduite (`Driving` : vitesse, alerte, OBD, compagnon de route, carnet), autoradio (`Autoradio`) et rappels (`Greeter` : salutation, entretiens, échéances, score de santé).
+- Interface `Autoradio` : son, radio, téléphone, appels annoncés et bloc musique ne parlent plus directement au service FYT ; une version simulée permet de les tester sans autoradio.
+
+### Sécurité
+
+- Entrées venues d'autres applis bornées : messages du lecteur de l'autoradio et diffusions « metachanged » (textes coupés à 200 caractères, durées de 0 à 24 h, au plus 20 messages par seconde), messages du service FYT (200 caractères, 8 textes, 16 entiers, au plus 100 par seconde et par module), répertoire limité à 5 000 fiches. Un rythme anormal est ignoré et noté une fois au journal.
+
+### Tests et documentation
+
+- Tests de la synthèse vocale (file d'attente, alerte prioritaire, garde-fou, relance du moteur), des commandes vocales et de la salutation, du son, de la radio, du téléphone et du bloc musique contre l'autoradio simulé, et des bornes d'entrée.
+- Fiches de décision 0019 (service `com.syu.ms`), 0020 (alerte en boucle), 0021 (partage Bluetooth et clé), 0022 (répertoire en mémoire).
+- R8 (réduction du code) n'est pas dans ce lot : reporté sans date à la demande du porteur.
+
 ## [0.40.0] — Stabilité et diagnostic
 
 ### Ajouté
