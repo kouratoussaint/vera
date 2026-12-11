@@ -4,6 +4,20 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.47.0] — Sauvegarde Google Drive
+
+### Ajouté
+
+- **Sauvegarde Google Drive** (F69, ADR 0028), choix du porteur : Réglages › Sauvegarde › Google Drive, ou « sauvegarde Google Drive ». Liaison par un code tapé sur le téléphone (flux OAuth Google des appareils à saisie limitée, portée `drive.file` : Vera ne voit que ses propres fichiers). La sauvegarde envoyée est celle de la clé, déjà chiffrée par le mot de passe ; une par jour, 7 gardées ; « Envoyer maintenant », « Restaurer depuis Drive » (mot de passe demandé), « Délier » (jeton révoqué chez Google).
+- Le jeton de renouvellement est chiffré par la clé du coffre d'Android, n'entre ni dans les sauvegardes ni dans le journal ; le jeton d'accès reste en mémoire.
+- `oauth2.googleapis.com` et `www.googleapis.com` ajoutés aux services joignables quand internet est autorisé ; `Online.send` (méthode, en-têtes, corps ; en-têtes jamais transmis à une redirection).
+- Identifiant OAuth fourni par la CI (secrets `VERA_GOOGLE_CLIENT_ID`, `VERA_GOOGLE_CLIENT_SECRET`) ; marche à suivre dans [docs/google-drive.md](docs/google-drive.md). Sans eux, l'écran Google Drive affiche « non configuré ».
+- 2 nouveaux essais sur l'autoradio (46 en tout).
+
+### Modifié
+
+- Internet, Tes données, guide du conducteur et page de présentation mentionnent Google Drive.
+
 ## [0.46.0] — Internet en option et distribution
 
 ### Ajouté

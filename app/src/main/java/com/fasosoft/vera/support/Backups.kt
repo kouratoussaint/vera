@@ -61,6 +61,11 @@ object Backups {
         if (ok) BackupResult.DONE else BackupResult.FAILED
     }
 
+    /** v0.47 : la sauvegarde chiffrée du moment, pour Google Drive ; `null` sans mot de passe. */
+    suspend fun bytes(context: Context): ByteArray? = mutex.withLock {
+        BackupKeys.load(context)?.let { encrypted(context, it) }
+    }
+
     /** Dossiers de Vera sur les clés USB et cartes SD montées ; ils ne demandent aucune autorisation. */
     fun removableDirs(context: Context): List<File> = context.getExternalFilesDirs(null).filterNotNull().filter {
         runCatching {
@@ -82,6 +87,8 @@ object Backups {
         val prefs = File(context.applicationInfo.dataDir, "shared_prefs").listFiles().orEmpty()
             .filter { it.name.startsWith(PREFS_PREFIX) && it.name.endsWith(".xml") }
             .filter { it.name != "${BackupKeys.FILE}.xml" }
+            // v0.47 : la liaison Google Drive reste propre à cet autoradio
+            .filter { it.name != "${DriveTokens.FILE}.xml" }
             // v0.42 : les phrases non comprises restent sur l'autoradio
             .filter { it.name != "${UnderstandingRecord.FILE}.xml" }
             .map { "shared_prefs/${it.name}" to it }

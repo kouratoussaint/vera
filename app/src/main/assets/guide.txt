@@ -22,7 +22,8 @@ Vera, par FasoSoft : ton assistante de route, en français, qui marche sans int
 ## Tes données
 - Tout reste sur l'autoradio. Réglages › Avancé › Tes données montre ce qui est gardé, et « Tout effacer ».
 - Sauvegarde chaque jour sur la clé USB, chiffrée avec ton mot de passe. Vérifie-le de temps en temps : sans lui, pas de restauration.
-- Internet est coupé par défaut. Autorisé (Réglages › Avancé › Internet), il sert seulement aux mises à jour.
+- Internet est coupé par défaut. Autorisé (Réglages › Avancé › Internet), il sert seulement aux mises à jour et à la sauvegarde sur ton Google Drive.
+- Google Drive : Réglages › Sauvegarde › Google Drive, puis tape sur ton téléphone le code affiché. La sauvegarde part chiffrée.
 
 ## Mises à jour
 - Par internet : Réglages › Avancé › Mise à jour › Chercher une mise à jour. Canal « stable » conseillé.

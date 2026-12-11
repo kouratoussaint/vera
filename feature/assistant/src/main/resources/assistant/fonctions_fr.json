@@ -39,7 +39,8 @@
     "licences": "les licences",
     "demarrage": "le démarrage guidé",
     "internet": "les réglages d'internet",
-    "guide": "le guide du conducteur"
+    "guide": "le guide du conducteur",
+    "drive": "la sauvegarde Google Drive"
   },
   "reglages": {
     "jour": "C'est noté, je passe en mode jour.",

@@ -78,6 +78,15 @@
                         android:layout_height="64dp"
                         android:layout_marginStart="12dp"
                         android:text="@string/backup_send" />
+
+                    <!-- v0.47 : sauvegarde sur Google Drive -->
+                    <Button
+                        android:id="@+id/drive"
+                        style="@style/Widget.Vera.Button.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="64dp"
+                        android:layout_marginStart="12dp"
+                        android:text="@string/drive_title" />
                 </LinearLayout>
 
                 <LinearLayout

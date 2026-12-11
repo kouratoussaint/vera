@@ -42,7 +42,7 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
 - **Lanceur** (sur option) : Vera devient l'écran d'accueil de l'autoradio, avec la musique en cours, la navigation, le véhicule, huit raccourcis et toutes les applis. **Réglages › Écran d'accueil de l'autoradio**, puis « Utiliser Vera comme écran d'accueil ». « Revenir au lanceur d'origine » rend la main à l'autre lanceur.
 - **Entretien de l'appli** : journal de diagnostic à joindre à un ticket, mise à jour par clé USB avec vérification de la signature.
 
-Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture. **Internet est coupé par défaut** ; si le conducteur l'autorise (Réglages › Avancé › Internet), Vera ne joint que GitHub, en HTTPS, pour ses mises à jour. Sinon, l'accès réseau sert uniquement à joindre un boîtier OBD Wi-Fi sur son réseau local. La page « Tes données » de l'appli montre tout ce qui est gardé, et « Tout effacer ».
+Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture. **Internet est coupé par défaut** ; si le conducteur l'autorise (Réglages › Avancé › Internet), Vera ne joint que GitHub (mises à jour) et, si le conducteur l'a relié, son Google Drive (sauvegarde chiffrée par son mot de passe), en HTTPS. Sinon, l'accès réseau sert uniquement à joindre un boîtier OBD Wi-Fi sur son réseau local. La page « Tes données » de l'appli montre tout ce qui est gardé, et « Tout effacer ».
 
 ## Installer sur l'autoradio
 

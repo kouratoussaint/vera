@@ -1,3 +1,10 @@
+## 0.47.0 Sauvegarde Google Drive
+- Sauvegarde sur ton Google Drive, une fois par jour, si internet est autorisé et Drive relié.
+- La sauvegarde part chiffrée avec ton mot de passe : Google ne voit qu'un fichier illisible. Les 7 dernières sont gardées.
+- Relier Drive : un code à taper sur ton téléphone, rien à taper sur l'autoradio.
+- « Restaurer depuis Drive », sur cet autoradio ou un autre.
+- À la voix : « sauvegarde Google Drive ».
+
 ## 0.46.0 Internet en option et distribution
 - Nouveau réglage « Internet », coupé par défaut : rien ne sort de l'autoradio tant que tu ne l'autorises pas.
 - Internet autorisé, Vera cherche ses mises à jour sur GitHub une fois par jour et les télécharge quand tu le demandes.

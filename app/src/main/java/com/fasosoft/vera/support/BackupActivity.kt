@@ -2,6 +2,7 @@ package com.fasosoft.vera.support
 
 import android.app.AlertDialog
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -68,6 +69,11 @@ class BackupActivity : VeraActivity() {
         }
         binding.restore.setOnClickListener { chooseBackup() }
         binding.checkPassword.setOnClickListener { PasswordCheckDialog.show(this) { render() } }
+        // v0.47 : Google Drive ; une sauvegarde téléchargée de Drive arrive ici pour être restaurée
+        binding.drive.setOnClickListener { startActivity(Intent(this, DriveActivity::class.java)) }
+        intent.getStringExtra(EXTRA_FILE)?.takeIf {
+            savedInstanceState == null
+        }?.let { path -> load { File(path).readBytes() } }
         binding.stop.setOnClickListener {
             AlertDialog.Builder(this)
                 .setMessage(R.string.backup_stop_confirm)
@@ -233,8 +239,10 @@ class BackupActivity : VeraActivity() {
 
     private fun toast(message: Int) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 
-    private companion object {
-        val DATE_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy 'à' HH:mm", Locale.FRENCH)
+    companion object {
+        /** v0.47 : chemin d'une sauvegarde à restaurer (téléchargée de Google Drive). */
+        const val EXTRA_FILE = "file"
+        private val DATE_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy 'à' HH:mm", Locale.FRENCH)
     }
 }
 

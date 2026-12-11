@@ -21,6 +21,14 @@ class OnlinePolicyTest {
     }
 
     @Test
+    fun `google drive since v0_47, not the rest of google`() {
+        assertTrue(OnlinePolicy.allows(GoogleAuth.TOKEN_URL, true))
+        assertTrue(OnlinePolicy.allows(GoogleDrive.UPLOAD_URL, true))
+        assertFalse(OnlinePolicy.allows("https://www.google.com/device", true))
+        assertFalse(OnlinePolicy.allows("https://googleapis.com/x", true))
+    }
+
+    @Test
     fun `unknown or look-alike hosts are refused`() {
         assertFalse(OnlinePolicy.allows("https://example.com/vera.apk", true))
         assertFalse(OnlinePolicy.allows("https://github.com.evil.example/vera.apk", true))

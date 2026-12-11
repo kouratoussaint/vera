@@ -30,6 +30,14 @@ android {
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a")
         }
+
+        // v0.47 : identifiant OAuth Google (type « TV et appareils à saisie limitée ») pour la
+        // sauvegarde Google Drive, fourni par la CI (secrets VERA_GOOGLE_CLIENT_ID et
+        // VERA_GOOGLE_CLIENT_SECRET) ; vide en local : Drive s'affiche alors « non configuré ».
+        fun googleValue(name: String): String =
+            (System.getenv(name) ?: providers.gradleProperty(name).orNull ?: "").replace("\"", "")
+        buildConfigField("String", "GOOGLE_CLIENT_ID", "\"${googleValue("VERA_GOOGLE_CLIENT_ID")}\"")
+        buildConfigField("String", "GOOGLE_CLIENT_SECRET", "\"${googleValue("VERA_GOOGLE_CLIENT_SECRET")}\"")
     }
 
     // Signature de publication : fournie par la CI via des variables d'environnement

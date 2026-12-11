@@ -44,6 +44,9 @@ jobs:
       - name: Vérifications et compilation signée
         env:
           VERA_KEYSTORE_PASSWORD: ${{ secrets.VERA_KEYSTORE_PASSWORD }}
+          # v0.47 : identifiant OAuth Google pour la sauvegarde Drive (facultatif)
+          VERA_GOOGLE_CLIENT_ID: ${{ secrets.VERA_GOOGLE_CLIENT_ID }}
+          VERA_GOOGLE_CLIENT_SECRET: ${{ secrets.VERA_GOOGLE_CLIENT_SECRET }}
           VERA_KEY_ALIAS: ${{ secrets.VERA_KEY_ALIAS }}
           VERA_KEY_PASSWORD: ${{ secrets.VERA_KEY_PASSWORD }}
         run: |

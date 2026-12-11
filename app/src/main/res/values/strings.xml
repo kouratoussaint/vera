@@ -1067,13 +1067,13 @@
     <string name="internet_turn_on">Autoriser internet</string>
     <string name="internet_turn_off">Couper internet</string>
     <string name="internet_state_off">Coupé (réglage par défaut). Vera ne joint que le boîtier OBD, sur son réseau local.</string>
-    <string name="internet_state_on">Autorisé. Vera ne joint que GitHub, pour les mises à jour, et seulement en connexion chiffrée (HTTPS).</string>
+    <string name="internet_state_on">Autorisé. Vera ne joint que GitHub (mises à jour) et Google Drive (sauvegarde, si tu l\'as relié), seulement en connexion chiffrée (HTTPS).</string>
     <string name="internet_tile_off">Coupé</string>
     <string name="internet_tile_on">Autorisé</string>
     <string name="internet_uses">À quoi sert internet</string>
     <string-array name="internet_uses_items">
         <item>Mises à jour : Vera regarde une fois par jour sur GitHub s\'il y a une nouvelle version, et la télécharge quand tu le demandes. Elle vérifie qu\'elle est signée par la clé de Vera avant de proposer l\'installation.</item>
-        <item>Bientôt (v0.47) : la sauvegarde sur ton Google Drive, déjà chiffrée avec ton mot de passe.</item>
+        <item>Sauvegarde sur ton Google Drive, une fois par jour si tu l\'as relié (Réglages › Sauvegarde › Google Drive). Elle part déjà chiffrée avec ton mot de passe : Google ne voit qu\'un fichier illisible.</item>
     </string-array>
     <string name="internet_never">Ce qui ne passe jamais par internet</string>
     <string-array name="internet_never_items">
@@ -1088,9 +1088,9 @@
     <string name="internet_channel_trial_detail">Chaque nouvelle version dès sa sortie, pour l\'essayer avant les autres.</string>
     <string name="internet_connection">L\'autoradio doit être connecté : partage de connexion du téléphone, Wi-Fi ou clé 4G.</string>
     <string name="internet_confirm_title">Autoriser internet ?</string>
-    <string name="internet_confirm">Vera pourra joindre GitHub pour chercher et télécharger ses mises à jour, en connexion chiffrée. Rien de personnel n\'est envoyé. Tu peux couper internet à tout moment.</string>
+    <string name="internet_confirm">Vera pourra joindre GitHub pour ses mises à jour, et Google Drive pour ta sauvegarde chiffrée si tu le relies, en connexion chiffrée. Tu peux couper internet à tout moment.</string>
     <string name="data_internet_off">Rien n\'est envoyé sur internet : il est coupé. Seul le boîtier OBD en Wi-Fi est joint, sur son réseau local.</string>
-    <string name="data_internet_on">Internet est autorisé, mais seulement pour joindre GitHub (mises à jour). Rien de personnel n\'est envoyé.</string>
+    <string name="data_internet_on">Internet est autorisé, seulement pour GitHub (mises à jour) et Google Drive (sauvegarde chiffrée par ton mot de passe, si tu l\'as relié).</string>
     <string name="settings_hub_update_available">Version %1$s disponible par internet.</string>
     <string name="online_update_title">Par internet</string>
     <string name="online_off">Internet est coupé. Autorise-le pour que Vera cherche ses mises à jour elle-même.</string>
@@ -1113,4 +1113,39 @@
     <string name="online_back_uninstall">Désinstaller Vera</string>
     <string name="guide_title">Guide du conducteur</string>
     <string name="settings_hub_guide_value">L\'essentiel de Vera sur une page</string>
+
+    <!-- v0.47 : sauvegarde Google Drive -->
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_not_configured">Cette version de Vera n\'a pas d\'identifiant Google : la sauvegarde sur Drive n\'est pas disponible.</string>
+    <string name="drive_no_internet">Internet est coupé. Autorise-le pour relier Google Drive.</string>
+    <string name="drive_no_password">Choisis d\'abord un mot de passe de sauvegarde : la sauvegarde part chiffrée avec lui.</string>
+    <string name="drive_connected">Relié. Vera y envoie ta sauvegarde chiffrée une fois par jour et garde les 7 dernières.</string>
+    <string name="drive_not_connected">Pas encore relié.</string>
+    <string name="drive_last">Dernier envoi</string>
+    <string name="drive_back">Retour</string>
+    <string name="drive_backup_screen">Choisir un mot de passe</string>
+    <string name="drive_upload">Envoyer maintenant</string>
+    <string name="drive_restore">Restaurer depuis Drive</string>
+    <string name="drive_restore_detail">Choisis une sauvegarde ; il faudra ton mot de passe.</string>
+    <string name="drive_disconnect">Délier Google Drive</string>
+    <string name="drive_disconnect_detail">Vera n\'enverra plus rien ; les sauvegardes déjà sur Drive restent.</string>
+    <string name="drive_disconnect_confirm">Délier Google Drive ? Les sauvegardes déjà envoyées restent sur ton Drive.</string>
+    <string name="drive_connect">Relier Google Drive</string>
+    <string name="drive_how">Comment ça marche</string>
+    <string-array name="drive_how_items">
+        <item>Tu relies Drive une fois, en tapant sur ton téléphone le code affiché ici : rien à taper sur l\'autoradio.</item>
+        <item>La sauvegarde est chiffrée avec ton mot de passe avant de partir : Google ne voit qu\'un fichier illisible.</item>
+        <item>Vera ne voit que les fichiers qu\'elle a créés sur ton Drive (dossier racine, « vera-sauvegarde-… »).</item>
+        <item>Pour restaurer sur un autre autoradio : relie le même compte, puis « Restaurer depuis Drive ».</item>
+    </string-array>
+    <string name="drive_unreachable">Google Drive ne répond pas. Vérifie la connexion de l\'autoradio.</string>
+    <string name="drive_link_failed">La liaison n\'a pas abouti (code refusé ou expiré). Recommence.</string>
+    <string name="drive_code_title">Sur ton téléphone</string>
+    <string name="drive_code_step1">1. Ouvre « %1$s » dans le navigateur, avec ton compte Google.</string>
+    <string name="drive_code_step2">2. Tape ce code, puis accepte que Vera crée ses fichiers de sauvegarde. Cet écran se met à jour tout seul.</string>
+    <string name="drive_sending">Envoi de la sauvegarde…</string>
+    <string name="drive_sent">Sauvegarde envoyée sur Google Drive.</string>
+    <string name="drive_send_failed">L\'envoi n\'a pas abouti. Vera réessaiera demain.</string>
+    <string name="drive_none">Aucune sauvegarde de Vera sur ce Drive.</string>
+    <string name="data_kept_drive">Relié : une sauvegarde chiffrée par jour sur ton Drive ; le jeton de liaison reste chiffré sur l\'autoradio.</string>
 </resources>
