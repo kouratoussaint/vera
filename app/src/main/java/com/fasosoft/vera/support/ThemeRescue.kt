@@ -9,8 +9,8 @@ import java.time.Instant
 
 /**
  * v0.51.1 : si Vera a planté deux fois en quelques minutes, le thème choisi est remis à Aurore
- * avant d'ouvrir le moindre écran. Un thème qui ne s'ouvre pas sur un autoradio (comme Lagon et
- * Course sous Android 8.1 en v0.50 et v0.51) ne peut plus bloquer Vera : elle repart en Aurore et
+ * avant d'ouvrir le moindre écran. Un thème qui ne s'ouvre pas sur un autoradio (comme Lagon,
+ * Cadran et Course sous Android 8.1 en v0.50 et v0.51) ne peut plus bloquer Vera : elle repart en Aurore et
  * le dit au journal.
  */
 object ThemeRescue {
