@@ -8,6 +8,8 @@ build/
 *.iml
 .kotlin/
 captures/
+# v0.46 : captures de référence utilisées par le README et la page de présentation
+!docs/maquettes/captures/
 .externalNativeBuild/
 .cxx/
 
