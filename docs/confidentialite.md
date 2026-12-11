@@ -27,7 +27,7 @@ Ces données restent dans la mémoire privée de l'appli, sur l'autoradio.
 - **Les positions GPS** : seules la vitesse et la distance parcourue sont calculées.
 - **Les sons du micro** : les phrases sont reconnues sur place, hors ligne, puis oubliées.
 - **Le répertoire du téléphone** (Bluetooth) : gardé en mémoire le temps de la connexion, jamais écrit ; ni nom ni numéro au journal.
-- Les valeurs du boîtier CAN de la voiture (clim) et du boîtier OBD (moteur) : lues en mémoire, jamais envoyées.
+- Les valeurs du boîtier CAN de la voiture (clim) et du boîtier OBD (moteur) : lues en mémoire ; seul le relevé que le conducteur choisit d'envoyer en sort.
 
 ## Autorisations Android
 
