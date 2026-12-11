@@ -263,11 +263,10 @@
                         android:drawableTint="?attr/veraAccent"
                         android:ellipsize="end"
                         android:fontFamily="?attr/veraFontBody"
-                        android:gravity="center_vertical"
+                        android:gravity="center"
                         android:maxLines="2"
                         android:textColor="?attr/veraText"
-                        android:textSize="17sp"
-                        android:textAlignment="center" />
+                        android:textSize="17sp" />
                 </LinearLayout>
 
                 <LinearLayout
