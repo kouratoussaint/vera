@@ -79,6 +79,16 @@ class SpeedAlertController(private val signals: SignalledSpeech, private val set
         }
     }
 
+    /**
+     * v0.44 : « Essayer le signal » : la phrase d'alerte pour la limite du profil actif dépassée de
+     * 12 km/h, puis le signal en boucle pendant quelques secondes, comme en roulant.
+     */
+    fun tryAlert() {
+        val limit = settings().activeProfile.limitKmh
+        signals.startLoop(VeraSound.SPEED_ALERT, TRY_LOOP_MS, PHRASE_MS)
+        speech.speak(phrases.alert(limit + TRY_EXCESS_KMH, limit), SpeechOutput.Priority.URGENT)
+    }
+
     /** Met à jour l'état du GPS au démarrage ou après une nouvelle autorisation. */
     fun onGpsStarted(permitted: Boolean, providerEnabled: Boolean) {
         val current = VeraState.speed.value.gps
@@ -96,5 +106,7 @@ class SpeedAlertController(private val signals: SignalledSpeech, private val set
 
         /** Le temps de dire « Attention, 65 pour une limite de 50 » avant que la boucle commence. */
         const val PHRASE_MS = 3_500L
+        const val TRY_LOOP_MS = 7_000L
+        const val TRY_EXCESS_KMH = 12
     }
 }

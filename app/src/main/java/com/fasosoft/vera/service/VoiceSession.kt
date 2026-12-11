@@ -145,6 +145,21 @@ class VoiceSession(
         }
     }
 
+    /**
+     * v0.44 : une suggestion touchée à l'écran d'écoute vaut une phrase dite : l'écoute en cours
+     * s'arrête, la phrase part comme si on l'avait dite, puis la conversation continue.
+     */
+    fun suggested(text: String) {
+        if (mode == Mode.COMMAND || mode == Mode.WAKE) input.cancel()
+        mode = Mode.IDLE
+        conversation = true
+        ConversationState.update(true)
+        lastHeardAt = SystemClock.elapsedRealtime()
+        errors = 0
+        onCommand(text)
+        finishCommand(ListeningState.Heard(text))
+    }
+
     /** « C'est terminé », le bouton Terminer, ou trop longtemps sans parole : l'écoute s'arrête. */
     fun endConversation() {
         val wasListening = mode == Mode.COMMAND
@@ -230,7 +245,7 @@ class VoiceSession(
             val isWakeWord = { result: String ->
                 WakeWord.detectedIn(result, VeraState.wakeSensitivity.value.minConfidence)
             }
-            input.listenForKeyword(WakeWord.grammar, isWakeWord, ::onWakeWord, onError = {
+            input.listenForKeyword(WakeWord.grammar, isWakeWord, onWakeWord, onError = {
                 // Micro occupé par une autre appli (appel, navigation…) : on réessaie un peu plus tard
                 StateLog.wakeWord(detected = false)
                 mode = Mode.IDLE
@@ -247,7 +262,7 @@ class VoiceSession(
         VeraState.updateWakeWordActive(false)
     }
 
-    private fun onWakeWord() {
+    private val onWakeWord: () -> Unit = {
         StateLog.wakeWord(detected = true)
         mode = Mode.IDLE
         VeraState.updateWakeWordActive(false)

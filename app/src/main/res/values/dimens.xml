@@ -5,4 +5,6 @@
     <dimen name="hush_bottom">132dp</dimen>
     <!-- v0.40 : pastille « À vérifier » en haut de l'accueil et du lanceur -->
     <dimen name="health_top">8dp</dimen>
+    <!-- v0.44 : écart entre les suggestions de l'écran d'écoute -->
+    <dimen name="suggestion_gap">10dp</dimen>
 </resources>

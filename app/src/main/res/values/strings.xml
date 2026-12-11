@@ -150,7 +150,15 @@
     <string name="listening_preparing">Préparation de la voix…</string>
     <string name="listening_title">Je t\'écoute…</string>
     <string name="listening_heard">« %1$s »</string>
-    <string name="listening_hint">Essaie : « mode ville » · « quelle heure » · « aide »</string>
+    <string name="listening_hint">Parle, ou touche une suggestion.</string>
+    <string-array name="listening_suggestions">
+        <item>Quelle heure est-il</item>
+        <item>Mon autonomie</item>
+        <item>Mets la musique</item>
+        <item>Qu\'est-ce que je peux dire ici</item>
+    </string-array>
+    <string name="cd_suggestion">Dire : %1$s</string>
+    <string name="speed_try_alert">Essayer le signal</string>
     <string name="listening_nothing">Je n\'ai rien entendu.</string>
     <string name="listening_error">La reconnaissance vocale n\'a pas pu démarrer.</string>
     <string name="listening_need_mic">Vera a besoin du micro pour t\'écouter.</string>
