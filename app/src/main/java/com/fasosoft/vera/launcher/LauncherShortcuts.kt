@@ -18,20 +18,24 @@ import com.fasosoft.vera.ui.themeResource
 
 /**
  * « Toutes les applis » (le huitième) est dessiné en premier, à gauche, dans tous les thèmes
- * (v0.21) ; [index] reste celui du raccourci, pour le toucher et pour le réglage.
+ * (v0.21) ; [index] reste celui du raccourci, pour le toucher et pour le réglage. v0.50 : avec
+ * plusieurs [containers] (Lagon), les raccourcis sont répartis à parts égales, dans l'ordre.
  */
-internal fun HomeViews.shortcutViews(container: LinearLayout, buttons: List<ShortcutButton>, actions: LauncherActions) {
-    container.removeAllViews()
+internal fun HomeViews.shortcutViews(
+    containers: List<LinearLayout>,
+    buttons: List<ShortcutButton>,
+    actions: LauncherActions,
+) {
+    containers.forEach { it.removeAllViews() }
     val inflater = LayoutInflater.from(context)
     val layout = context.themeResource(R.attr.veraShortcutLayout)
     val order = listOf(buttons.lastIndex) + (0 until buttons.lastIndex)
+    val perContainer = (order.size + containers.size - 1) / containers.size
     order.forEachIndexed { position, index ->
+        val container = containers[position / perContainer]
         val button = buttons[index]
         val item = inflater.inflate(layout, container, false)
-        if (position > 0) {
-            (item.layoutParams as LinearLayout.LayoutParams).marginStart =
-                context.dp(item.tagValue("gap")?.toFloatOrNull() ?: 0f).toInt()
-        }
+        if (position % perContainer > 0) gap(item, container)
         if (item.tagValue("divider") != null && position < buttons.lastIndex) {
             item.background = context.getDrawable(R.drawable.bg_l_rule_end)
         }
@@ -45,6 +49,13 @@ internal fun HomeViews.shortcutViews(container: LinearLayout, buttons: List<Shor
         }
         container.addView(item)
     }
+}
+
+/** Écart de la maquette (« gap:10 ») : à gauche dans une ligne, au-dessus dans une colonne. */
+private fun HomeViews.gap(item: View, container: LinearLayout) {
+    val space = context.dp(item.tagValue("gap")?.toFloatOrNull() ?: 0f).toInt()
+    val params = item.layoutParams as LinearLayout.LayoutParams
+    if (container.orientation == LinearLayout.VERTICAL) params.topMargin = space else params.marginStart = space
 }
 
 private fun HomeViews.fill(item: View, button: ShortcutButton) {

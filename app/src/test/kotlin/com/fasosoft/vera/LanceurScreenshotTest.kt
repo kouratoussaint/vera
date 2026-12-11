@@ -223,6 +223,7 @@ class LanceurScreenshotTest {
         val (source, title, subtitle) = when (theme) {
             VeraTheme.CARBONE -> Triple("Radio FM", "98,0 MHz", "[Nom de la station]")
             VeraTheme.HARMATTAN -> Triple("Clé USB", "[Titre du morceau]", "[Artiste]")
+            VeraTheme.LAGON -> Triple("Clé USB", "Only You", "Ada Ehi")
             else -> Triple("Bluetooth", "[Titre du morceau]", "[Artiste]")
         }
         val position = if (theme == VeraTheme.HARMATTAN) 54_000L else 38_000L

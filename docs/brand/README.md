@@ -46,20 +46,20 @@ L'icône Android est adaptative (Android 8 et plus, la version minimale de Vera)
 
 ## Thèmes de l'application
 
-Depuis la v0.8, l'interface existe en trois thèmes (ADR 0008). Les couleurs ci-dessus restent celles du logo et de l'icône.
+Depuis la v0.8, l'interface existe en trois thèmes (ADR 0008), quatre depuis la v0.50 avec Lagon (ADR 0031). Les couleurs ci-dessus restent celles du logo et de l'icône.
 
-| Rôle | Aurore (par défaut) | Carbone | Harmattan |
-| --- | --- | --- | --- |
-| Fond | `#070B1A` | `#050505` | `#17110C` |
-| Surfaces | `#121A2E` | `#111214` | `#221912` |
-| Action (boutons) | Cyan `#22D3EE` | Ambre `#F59E0B` | Terracotta `#E2673A` |
-| Texte | `#EAF0FF` | `#F5F5F4` | `#F3E6CF` |
-| Tout va bien | Cyan `#22D3EE` | Vert `#22C55E` | Vert `#6CC486` |
-| Ça approche | Ambre `#FBBF24` | Jaune `#FACC15` | Or `#E9B44C` |
-| Danger | Rouge `#F87171` | Rouge `#EF4444` | Rouge `#FF5A4F` |
-| Grands chiffres | Roboto Thin | Roboto Condensed | Roboto Light |
-| Arrondis | Doux (24 dp) | Vifs (12 dp) | Ronds (28 dp) |
-| Décor | Halos cyan et violet | Aucun | Liseré tissé inspiré du Faso Dan Fani |
+| Rôle | Aurore (par défaut) | Carbone | Harmattan | Lagon (v0.50) |
+| --- | --- | --- | --- | --- |
+| Fond | `#070B1A` | `#050505` | `#17110C` | `#051416` |
+| Surfaces | `#121A2E` | `#111214` | `#221912` | `#0B2629` |
+| Action (boutons) | Cyan `#22D3EE` | Ambre `#F59E0B` | Terracotta `#E2673A` | Turquoise `#2DD4BF` |
+| Texte | `#EAF0FF` | `#F5F5F4` | `#F3E6CF` | `#E6FBF8` |
+| Tout va bien | Cyan `#22D3EE` | Vert `#22C55E` | Vert `#6CC486` | Vert `#34D399` |
+| Ça approche | Ambre `#FBBF24` | Jaune `#FACC15` | Or `#E9B44C` | Ambre `#FBBF24` |
+| Danger | Rouge `#F87171` | Rouge `#EF4444` | Rouge `#FF5A4F` | Rouge `#F87171` |
+| Grands chiffres | Roboto Thin | Roboto Condensed | Roboto Light | Sora |
+| Arrondis | Doux (24 dp) | Vifs (12 dp) | Ronds (28 dp) | Pilules (36 dp) |
+| Décor | Halos cyan et violet | Aucun | Liseré tissé inspiré du Faso Dan Fani | Cadran et voiture animée |
 
 ## Typographie
 

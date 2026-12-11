@@ -58,6 +58,21 @@ enum class VeraTheme(
             "sans-serif-light",
         ),
     ),
+
+    /** v0.50 : turquoise, cadran au centre et voiture vue de dessus (ADR 0031). */
+    LAGON(
+        R.style.Theme_Vera_Lagon,
+        R.style.Theme_Vera_Lagon_Jour,
+        R.string.theme_lagon,
+        R.string.theme_lagon_description,
+        Preview(
+            R.color.lagon_background,
+            R.color.lagon_surface,
+            R.color.lagon_accent,
+            R.color.lagon_text,
+            "sans-serif-thin",
+        ),
+    ),
     ;
 
     /** Couleurs et police montrées dans la vignette d'aperçu. */

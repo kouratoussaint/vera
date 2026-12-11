@@ -133,6 +133,11 @@
     },
     {
       "intention": "THEME",
+      "argument": "lagon",
+      "phrases": ["thème lagon", "mets le thème lagon"]
+    },
+    {
+      "intention": "THEME",
       "argument": "suivant",
       "phrases": ["change de thème", "change d'apparence", "thème suivant", "autre thème"]
     },

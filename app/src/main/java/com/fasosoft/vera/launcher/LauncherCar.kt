@@ -41,6 +41,8 @@ internal fun HomeViews.carAlert(home: HomeUi) {
     val item = CarBoard.banner(home)
     banner.visibility = if (item == null) View.GONE else View.VISIBLE
     banner.tag = item
+    // v0.50 : en Lagon, le bandeau prend la place du logo dans l'en-tête
+    show(R.id.launcherBrand, item == null)
     if (item != null) banner.text = context.carBanner(item)
 }
 
