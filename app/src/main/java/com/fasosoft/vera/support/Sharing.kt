@@ -9,6 +9,7 @@ import com.fasosoft.vera.core.support.DiagnosticReport
 import com.fasosoft.vera.core.support.Trials
 import com.fasosoft.vera.feature.assistant.pro.GarageReportBuilder
 import com.fasosoft.vera.feature.followup.TripEntry
+import com.fasosoft.vera.feature.followup.TripPeriod
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.ReportPdf
@@ -37,9 +38,9 @@ enum class ShareOutcome { BLUETOOTH, KEY, NOTHING, NO_PASSWORD }
  * le Bluetooth mains libres : Vera enregistre alors le fichier sur la clé USB.
  */
 object Sharing {
-    /** Prépare [kind], l'envoie par Bluetooth, sinon l'enregistre sur la clé. */
-    suspend fun send(context: Context, kind: ShareKind): ShareOutcome {
-        val file = withContext(Dispatchers.IO) { prepare(context, kind) } ?: return ShareOutcome.NO_PASSWORD
+    /** Prépare [kind], l'envoie par Bluetooth, sinon l'enregistre sur la clé ; v0.44 : carnet de [period]. */
+    suspend fun send(context: Context, kind: ShareKind, period: TripPeriod = TripPeriod.ALL): ShareOutcome {
+        val file = withContext(Dispatchers.IO) { prepare(context, kind, period) } ?: return ShareOutcome.NO_PASSWORD
         return when {
             bluetooth(context, file, kind.mime) -> ShareOutcome.BLUETOOTH
             withContext(Dispatchers.IO) { toKey(context, file) } != null -> ShareOutcome.KEY
@@ -73,7 +74,7 @@ object Sharing {
         runCatching { file.copyTo(File(dir, file.name), overwrite = true) }.getOrNull()
     }
 
-    private suspend fun prepare(context: Context, kind: ShareKind): File? {
+    private suspend fun prepare(context: Context, kind: ShareKind, period: TripPeriod): File? {
         val dir = File(context.cacheDir, FOLDER).apply { mkdirs() }
         val vehicle = Garages.garage.value.vehicle.name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
         val today = LocalDate.now()
@@ -82,8 +83,8 @@ object Sharing {
                 val report = GarageReportBuilder.french().build(reportInput())
                 file.outputStream().use { ReportPdf(report).write(it) }
             }
-            ShareKind.TRIPS -> File(dir, "carnet-$vehicle-$today.csv").also {
-                it.writeText(tripsCsv(VeraState.followUp.trips.value))
+            ShareKind.TRIPS -> File(dir, "carnet-$vehicle-${period.month(today) ?: today}.csv").also {
+                it.writeText(tripsCsv(period.keep(VeraState.followUp.trips.value, today)))
             }
             ShareKind.TRIAL -> File(dir, "essai-vera-$today.txt").also { it.writeText(trialReport(context)) }
             ShareKind.BACKUP -> File(dir, BackupFiles.name(today)).takeIf { file ->

@@ -4,6 +4,25 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.44.0] — Écrans finis
+
+### Ajouté
+
+- Écoute : sous-titres plus grands (ce que tu dis, ce que Vera répond) et quatre suggestions à toucher (« Quelle heure est-il », « Mon autonomie », « Mets la musique », « Qu'est-ce que je peux dire ici ») : une suggestion touchée vaut une phrase dite.
+- Suivi : une jauge d'usure par entretien, de la couleur de son état (part de l'intervalle en kilomètres ou en mois déjà consommée).
+- Carburant : courbe de consommation (un point par plein complet, les 12 derniers), prix moyen du litre, coût du mois ; « Modifier » un plein (fenêtre déjà remplie).
+- « Annuler » pendant 5 secondes après « Supprimer » un plein ou effacer un trajet (appui long) : plus de fenêtre de confirmation, une erreur se rattrape.
+- Carnet de trajets : bilan du mois avec les kilomètres pro et le carburant payé ; « Envoyer le carnet » au choix pour ce mois-ci, le mois dernier ou tout le carnet.
+- Vitesse : « Essayer le signal » fait entendre la phrase d'alerte puis le signal en boucle, comme en roulant.
+- 3 nouveaux essais sur l'autoradio (39 en tout).
+
+### Modifié
+
+- Suivi : « Fait » est le seul bouton d'un entretien ; toucher la ligne règle l'intervalle ou la dernière fois. La consigne est écrite une seule fois sous « Entretien ».
+- Mon véhicule, santé : la voiture et les points du moteur mènent à l'écran Moteur, les entretiens et les papiers au Suivi.
+- États vides utiles : le carnet d'entretien et la liste des pleins disent quoi toucher ou quoi dire.
+- Contraste : le contrôle 7:1 des variantes de jour couvre aussi l'accent clair, l'onglet actif, les pastilles d'action et le panneau de limitation ; un test vérifie sur tous les écrans que chaque couleur de texte vient du thème et que chaque image touchable a une description.
+
 ## [0.43.0] — Navigation unique
 
 ### Modifié

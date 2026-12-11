@@ -8,7 +8,7 @@
     android:baselineAligned="false"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="?attr/selectableItemBackground"
+    android:foreground="?android:attr/selectableItemBackground"
     android:minHeight="84dp">
 
     <LinearLayout

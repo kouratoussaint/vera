@@ -1,7 +1,10 @@
 package com.fasosoft.vera.vehicle
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.res.ColorStateList
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -16,6 +19,8 @@ import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FollowUpPlanner
 import com.fasosoft.vera.feature.followup.Urgency
 import com.fasosoft.vera.feature.obd.VehicleSheet
+import com.fasosoft.vera.followup.FollowUpActivity
+import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.ObdUiState
 import com.fasosoft.vera.ui.Formats
@@ -39,7 +44,14 @@ data class HealthUi(
 )
 
 /** Un point de contrôle de la colonne du milieu : icône, libellé, valeur, couleur d'état. */
-private data class Check(@DrawableRes val icon: Int, val label: String, val value: String, @AttrRes val color: Int)
+private data class Check(
+    @DrawableRes val icon: Int,
+    val label: String,
+    val value: String,
+    @AttrRes val color: Int,
+    /** v0.44 : écran ouvert quand on touche le point de contrôle. */
+    val opens: Class<out Activity> = EngineActivity::class.java,
+)
 
 /**
  * « Mon véhicule », santé (maquette FasoVehicule) : voiture et points de contrôle, score sur 100
@@ -71,6 +83,9 @@ class HealthScreen(private val root: View, private val onRow: (SheetField) -> Un
             points = carPoints(ui, connected)
         }
         list(root.findViewById(R.id.healthChecks), checks.map { check(it) })
+        // v0.44 : cartes touchables : la voiture mène au moteur, les papiers au suivi
+        root.findViewById<View>(R.id.healthCar).opens(EngineActivity::class.java)
+        (root.findViewById<View>(R.id.healthPapers).parent as View).opens(FollowUpActivity::class.java)
         list(
             root.findViewById(R.id.healthPapers),
             papers(ui).map { (name, value, color) ->
@@ -131,7 +146,7 @@ class HealthScreen(private val root: View, private val onRow: (SheetField) -> Un
                 Urgency.SOON -> R.attr.veraWarning
                 else -> R.attr.veraPositive
             }
-            Check(R.drawable.ic_m_wrench, status.task.name, value, color)
+            Check(R.drawable.ic_m_wrench, status.task.name, value, color, FollowUpActivity::class.java)
         }
 
     /** Points de la voiture : moteur à l'avant, batterie à côté, à la couleur de leur état. */
@@ -214,6 +229,8 @@ class HealthScreen(private val root: View, private val onRow: (SheetField) -> Un
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             background = context.getDrawable(R.drawable.bg_m_rule_top)
+            opens(check.opens)
+            contentDescription = "${check.label} : ${check.value}"
             addView(
                 ImageView(context).apply {
                     setImageResource(check.icon)
@@ -310,4 +327,14 @@ private fun Context.text(value: String, @AttrRes font: Int, @AttrRes color: Int,
 private fun list(container: LinearLayout, views: List<View>) {
     container.removeAllViews()
     views.forEach(container::addView)
+}
+
+/** v0.44 : la carte ou la ligne ouvre [screen] quand on la touche, avec l'effet d'appui. */
+private fun View.opens(screen: Class<out Activity>) {
+    isClickable = true
+    isFocusable = true
+    val ripple = TypedValue()
+    context.theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
+    foreground = context.getDrawable(ripple.resourceId)
+    setOnClickListener { context.startActivity(Intent(context, screen)) }
 }
