@@ -12,6 +12,7 @@ import android.provider.Settings
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityReadingBinding
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.Reading
@@ -49,6 +50,9 @@ class DataActivity : VeraActivity() {
         kept().forEach { (title, detail) -> reading.row(title, detail) }
         reading.section(getString(R.string.data_never))
         resources.getStringArray(R.array.data_never_items).forEach { reading.paragraph("•  $it") }
+        // v0.46 : internet, coupé par défaut
+        val internet = VeraPreferences(this).internetAllowed
+        reading.paragraph("•  " + getString(if (internet) R.string.data_internet_on else R.string.data_internet_off))
         reading.section(getString(R.string.data_permissions))
         permissions().forEach { permission ->
             val state = getString(if (permission.granted) R.string.data_granted else R.string.data_refused)
@@ -58,6 +62,11 @@ class DataActivity : VeraActivity() {
                 if (permission.granted) R.attr.veraPositive else R.attr.veraTextSecondary,
             ).setOnClickListener { appSettings() }
         }
+        reading.row(
+            getString(R.string.internet_title),
+            getString(if (internet) R.string.internet_tile_on else R.string.internet_tile_off),
+            if (internet) R.attr.veraPositive else R.attr.veraTextSecondary,
+        ).setOnClickListener { startActivity(Intent(this, InternetActivity::class.java)) }
         reading.paragraph(getString(R.string.data_permissions_change))
         reading.section(getString(R.string.data_erase))
         reading.paragraph(getString(R.string.data_erase_explain))

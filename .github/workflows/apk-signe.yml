@@ -1,7 +1,9 @@
 name: APK signé de test
 
 # Compile l'APK signé par la clé de publication, vérifie sa signature et le met
-# à disposition dans les artefacts, sans rien publier dans Releases.
+# à disposition dans les artefacts. v0.46 : à chaque fusion dans main d'une nouvelle version
+# (vera.versionName), la publie aussi dans Releases sur le canal « essai » (pre-release) ;
+# promotion.yml la passe en « stable » après 3 jours sans problème signalé.
 # Se lance à chaque fusion dans main, ou à la main : onglet Actions › APK signé de test › Run workflow.
 on:
   push:
@@ -26,6 +28,9 @@ jobs:
   apk-signe:
     name: APK signé et vérifié
     runs-on: ubuntu-latest
+    # v0.46 : publication sur le canal essai (seulement sur main, voir l'étape « Publier »)
+    permissions:
+      contents: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -94,6 +99,26 @@ jobs:
           name: vera-apk-signe
           path: ${{ env.APK_NAME }}
           retention-days: 30
+
+      - name: Publier sur le canal essai (nouvelle version seulement)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep '^vera.versionName=' gradle.properties | cut -d= -f2)
+          TAG="v$VERSION"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG déjà publiée : rien à faire"
+            exit 0
+          fi
+          cp "$APK_NAME" "vera-$VERSION.apk"
+          sha256sum "vera-$VERSION.apk" > "vera-$VERSION.apk.sha256"
+          # Notes : la section de la version dans les nouveautés de l'appli
+          awk -v v="$VERSION" '/^## /{p = ($2 == v)} p' app/src/main/assets/nouveautes.txt > notes.md
+          test -s notes.md || echo "Vera $VERSION" > notes.md
+          gh release create "$TAG" "vera-$VERSION.apk" "vera-$VERSION.apk.sha256" \
+            --target "$GITHUB_SHA" --title "Vera $VERSION" --notes-file notes.md --prerelease
+          echo "$TAG publiée sur le canal essai"
 
       - name: Effacer la clé du runner
         if: always()

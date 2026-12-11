@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.android.lint)
     alias(libs.plugins.kover)
+    // v0.46 : lecture des versions publiées sur GitHub
+    alias(libs.plugins.kotlin.serialization)
 }
 
 java {
@@ -21,6 +23,7 @@ lint {
 }
 
 dependencies {
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }
 

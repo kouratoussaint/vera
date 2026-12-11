@@ -1,0 +1,53 @@
+name: Page de présentation
+
+# v0.46 : publie site/ sur GitHub Pages (https://kouratoussaint.github.io/vera/), avec le logo,
+# quelques captures et le guide du conducteur.
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - docs/guide-conducteur.pdf
+      - docs/maquettes/captures/**
+      - docs/brand/svg/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Assembler la page
+        run: |
+          mkdir -p _site/img
+          cp site/index.html _site/
+          cp docs/guide-conducteur.pdf _site/
+          cp docs/brand/svg/vera-logo-horizontal-fond-sombre.svg _site/img/vera-logo.svg
+          cp docs/brand/svg/vera-symbole-fond-sombre.svg _site/img/vera-icone.svg
+          for f in lanceur_aurore ecran_suivi lanceur_harmattan_jour; do
+            cp "docs/maquettes/captures/$f.png" _site/img/
+          done
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -13,6 +13,8 @@ import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
 import com.fasosoft.vera.support.DataActivity
 import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.GuideActivity
+import com.fasosoft.vera.support.InternetActivity
 import com.fasosoft.vera.support.LicencesActivity
 import com.fasosoft.vera.support.TrialStore
 import com.fasosoft.vera.support.UpdateActivity
@@ -86,11 +88,24 @@ class AdvancedSettingsActivity : VeraActivity() {
         screen(R.string.settings_hub_trials, trialsValue(), TrialsActivity::class.java),
         screen(
             R.string.settings_hub_update,
-            getString(R.string.settings_hub_update_value, BuildConfig.VERSION_NAME),
+            // v0.46 : la version trouvée par internet, s'il y en a une
+            VeraPreferences(this).availableVersion
+                ?.let { getString(R.string.settings_hub_update_available, it) }
+                ?: getString(R.string.settings_hub_update_value, BuildConfig.VERSION_NAME),
             UpdateActivity::class.java,
         ),
         // v0.45 : confiance
+        // v0.46 : le guide d'une page
+        screen(R.string.guide_title, getString(R.string.settings_hub_guide_value), GuideActivity::class.java),
         screen(R.string.data_title, getString(R.string.settings_hub_data_value), DataActivity::class.java),
+        // v0.46 : internet, coupé par défaut
+        screen(
+            R.string.internet_title,
+            getString(
+                if (VeraPreferences(this).internetAllowed) R.string.internet_tile_on else R.string.internet_tile_off,
+            ),
+            InternetActivity::class.java,
+        ),
         screen(R.string.whats_new_title, getString(R.string.settings_hub_news_value), WhatsNewActivity::class.java),
         screen(R.string.licences_title, getString(R.string.settings_hub_licences_value), LicencesActivity::class.java),
     )

@@ -6,6 +6,8 @@ import androidx.activity.ComponentActivity
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DataActivity
+import com.fasosoft.vera.support.GuideActivity
+import com.fasosoft.vera.support.InternetActivity
 import com.fasosoft.vera.support.LicencesActivity
 import com.fasosoft.vera.support.WhatsNewActivity
 import com.fasosoft.vera.ui.VeraTheme
@@ -44,6 +46,13 @@ class DemarrageScreenshotTest {
 
     @Test
     fun licences() = screen(LicencesActivity::class.java, "ecran_licences.png")
+
+    /** v0.46 : internet (coupé par défaut) et guide du conducteur. */
+    @Test
+    fun internet() = screen(InternetActivity::class.java, "ecran_internet.png")
+
+    @Test
+    fun guide() = screen(GuideActivity::class.java, "ecran_guide.png")
 
     private fun <T : ComponentActivity> screen(type: Class<T>, file: String, before: (View) -> Unit = {}) {
         VeraPreferences(RuntimeEnvironment.getApplication()).theme = VeraTheme.AURORE

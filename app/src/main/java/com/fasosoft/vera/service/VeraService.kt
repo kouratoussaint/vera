@@ -25,6 +25,7 @@ import com.fasosoft.vera.listening.VoiceRecognition
 import com.fasosoft.vera.support.Backups
 import com.fasosoft.vera.support.BluetoothInbox
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.support.OnlineUpdates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -103,6 +104,8 @@ class VeraService : Service() {
         tts.connect(voiceSession::onSpeakingChanged)
         cues = ListeningCues(this, sounds)
         scope.autoBackups(this, BACKUP_CHECK_MS)
+        // v0.46 : une recherche de mise à jour par jour, seulement si internet est autorisé
+        OnlineUpdates.daily(this, scope)
         ContextCompat.registerReceiver(this, screenOnReceiver, SCREEN_EVENTS, ContextCompat.RECEIVER_NOT_EXPORTED)
         // v0.33, v0.41 : autoradio FYT (son, radio, source, téléphone)
         Autoradio.current.start(this)

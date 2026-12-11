@@ -4,6 +4,23 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.46.0] — Internet en option et distribution
+
+### Ajouté
+
+- Réglage **Internet** (Réglages › Avancé › Internet, ou « réglages internet »), **coupé par défaut** (F68, ADR 0027) : coupé, Vera ne joint que le boîtier OBD sur son réseau local ; autorisé (après confirmation), seulement GitHub, en HTTPS. Un seul passage (`Online`) contrôle chaque adresse et chaque redirection (`OnlinePolicy`) ; le trafic non chiffré est interdit (`network_security_config`).
+- **Mises à jour par internet** : recherche une fois par jour quand internet est autorisé, et « Chercher une mise à jour » dans Mise à jour ; téléchargement puis même vérification que par clé (Vera, même signature, plus récente). Canaux **stable** (par défaut) et **essai**. La tuile Mise à jour annonce la version trouvée.
+- « Revenir à la version précédente » : copie la dernière version stable plus ancienne sur la clé et explique les étapes (Android n'installe pas une version plus ancienne par-dessus).
+- Publication : chaque nouvelle version fusionnée est publiée sur GitHub en « pre-release » (canal essai), avec ses nouveautés ; elle passe en stable après 3 jours sans ticket « autoradio » (`promotion.yml`).
+- **Guide du conducteur** d'une page dans l'appli (Réglages › Avancé, « guide du conducteur ») et en PDF (`docs/guide-conducteur.pdf`, `scripts/guide/generer_guide.py`).
+- Fiche [installer sur un autoradio FYT](docs/installation-fyt.md), [liste des autoradios compatibles](docs/autoradios-compatibles.md), page de présentation (`site/`, GitHub Pages), modèle de ticket « Problème sur l'autoradio ».
+- 2 nouveaux essais sur l'autoradio (44 en tout).
+
+### Modifié
+
+- « Tes données » indique l'état d'internet ; l'écran Mise à jour et les licences portent l'éditeur FasoSoft.
+- README à jour (statut, captures, documentation, internet en option).
+
 ## [0.45.0] — Premier démarrage et confiance
 
 ### Ajouté

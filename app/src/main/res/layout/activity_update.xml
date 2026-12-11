@@ -113,10 +113,42 @@
                         android:orientation="vertical"
                         android:padding="24dp">
 
+                        <!-- v0.46 : mise à jour par internet, si le conducteur l'a autorisé -->
                         <TextView
                             style="@style/TextAppearance.Vera.Label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:text="@string/online_update_title" />
+
+                        <TextView
+                            android:id="@+id/onlineStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textColor="?attr/veraText"
+                            android:textSize="18sp" />
+
+                        <Button
+                            android:id="@+id/onlineMain"
+                            style="@style/Widget.Vera.Button.Primary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp" />
+
+                        <Button
+                            android:id="@+id/onlineBack"
+                            style="@style/Widget.Vera.Button.Secondary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/online_back"
+                            android:visibility="gone" />
+
+                        <TextView
+                            style="@style/TextAppearance.Vera.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="24dp"
                             android:text="@string/update_detection_title" />
 
                         <TextView

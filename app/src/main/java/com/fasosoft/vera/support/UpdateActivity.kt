@@ -24,12 +24,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Mise à jour par clé USB (F33) : choix de l'APK, vérification (Vera, même signature, plus
- * récente), puis installation confirmée par Android.
+ * Mise à jour par clé USB (F33) ou, v0.46, par internet ([OnlineUpdatePanel]) : choix de l'APK,
+ * vérification (Vera, même signature, plus récente), puis installation confirmée par Android.
  */
 class UpdateActivity : VeraActivity() {
     private lateinit var binding: ActivityUpdateBinding
     private var ready: File? = null
+    private lateinit var online: OnlineUpdatePanel
 
     private val pickApk = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let { source -> verify { UsbUpdater.copy(this, source) } }
@@ -59,6 +60,8 @@ class UpdateActivity : VeraActivity() {
             }
             .orEmpty()
         binding.whatsNew.setOnClickListener { startActivity(WhatsNewActivity.intent(this)) }
+        // v0.46 : par internet, si le conducteur l'a autorisé ; même vérification que la clé
+        online = OnlineUpdatePanel(this, binding) { file -> verify { file } }
         binding.choose.setOnClickListener { if (!pickApk.tryLaunch(APK_TYPES)) searchStorage() }
         binding.install.setOnClickListener { install() }
         binding.detection.setOnClickListener { storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE) }
@@ -70,6 +73,7 @@ class UpdateActivity : VeraActivity() {
         super.onResume()
         // Retour des réglages « Sources inconnues » : on peut maintenant installer
         if (ready != null) binding.install.isEnabled = true
+        online.render()
     }
 
     /** Pas de sélecteur de fichiers sur l'autoradio : Vera cherche elle-même sur les clés (v0.23). */

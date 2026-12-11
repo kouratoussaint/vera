@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 INTRO = """Vera — licences
 
-Vera est un logiciel libre, publié sous licence Apache 2.0. Elle marche sans internet.
+Vera, éditée par FasoSoft, est un logiciel libre, publié sous licence Apache 2.0.
+Elle marche sans internet ; internet, coupé par défaut, ne sert qu'aux mises à jour si tu l'autorises.
 
 Composants inclus dans l'appli :
 - Vosk (reconnaissance vocale hors ligne), Alpha Cephei : Apache 2.0

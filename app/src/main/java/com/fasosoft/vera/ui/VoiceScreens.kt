@@ -17,6 +17,8 @@ import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.DataActivity
 import com.fasosoft.vera.support.DiagnosticActivity
+import com.fasosoft.vera.support.GuideActivity
+import com.fasosoft.vera.support.InternetActivity
 import com.fasosoft.vera.support.LicencesActivity
 import com.fasosoft.vera.support.UpdateActivity
 import com.fasosoft.vera.support.WhatsNewActivity
@@ -64,6 +66,8 @@ object VoiceScreens {
         "nouveautes" to WhatsNewActivity::class.java,
         "licences" to LicencesActivity::class.java,
         "demarrage" to WelcomeActivity::class.java,
+        "internet" to InternetActivity::class.java,
+        "guide" to GuideActivity::class.java,
     )
 
     private val current = MutableStateFlow<String?>(null)

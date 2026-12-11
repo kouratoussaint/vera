@@ -12,9 +12,16 @@
   <a href="LICENSE"><img alt="Licence Apache 2.0" src="https://img.shields.io/badge/licence-Apache--2.0-22D3EE"></a>
 </p>
 
-Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM).
+Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM). Éditeur : **FasoSoft**.
 
-> **Statut : v0.11, avec le contenu de la v1.1 « Véhicule ».** Toutes les fonctions de la v1.0 sont là ; la v1.0 sera publiée après deux semaines d'usage quotidien sans plantage sur l'autoradio de référence.
+> **Statut : v0.46.** Toutes les fonctions de la v1.0 sont là ; la v1.0 sera publiée après deux semaines d'usage quotidien sans plantage sur l'autoradio de référence et tous les essais validés.
+
+<p align="center">
+  <img alt="Accueil de Vera, thème Aurore" src="docs/maquettes/captures/lanceur_aurore.png" width="48%">
+  <img alt="Suivi de la voiture" src="docs/maquettes/captures/ecran_suivi.png" width="48%">
+</p>
+
+**Documentation** : [guide du conducteur (PDF, une page)](docs/guide-conducteur.pdf) · [installer sur un autoradio FYT](docs/installation-fyt.md) · [autoradios compatibles](docs/autoradios-compatibles.md) · [page de présentation](https://kouratoussaint.github.io/vera/) · [captures de tous les écrans](docs/maquettes/README.md)
 
 ## Ce que fait Vera
 
@@ -35,18 +42,20 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
 - **Lanceur** (sur option) : Vera devient l'écran d'accueil de l'autoradio, avec la musique en cours, la navigation, le véhicule, huit raccourcis et toutes les applis. **Réglages › Écran d'accueil de l'autoradio**, puis « Utiliser Vera comme écran d'accueil ». « Revenir au lanceur d'origine » rend la main à l'autre lanceur.
 - **Entretien de l'appli** : journal de diagnostic à joindre à un ticket, mise à jour par clé USB avec vérification de la signature.
 
-Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture. L'accès réseau demandé par Android sert uniquement à joindre un boîtier OBD Wi-Fi sur son réseau local.
+Rien n'est envoyé sur internet : ni son, ni position, ni donnée de la voiture. **Internet est coupé par défaut** ; si le conducteur l'autorise (Réglages › Avancé › Internet), Vera ne joint que GitHub, en HTTPS, pour ses mises à jour. Sinon, l'accès réseau sert uniquement à joindre un boîtier OBD Wi-Fi sur son réseau local. La page « Tes données » de l'appli montre tout ce qui est gardé, et « Tout effacer ».
 
 ## Installer sur l'autoradio
 
-1. Sur un ordinateur, télécharge le dernier fichier `vera-vX.Y.Z.apk` depuis la page [Releases](https://github.com/kouratoussaint/vera/releases).
+Fiche détaillée : [installer sur un autoradio FYT](docs/installation-fyt.md).
+
+1. Sur un ordinateur, télécharge le dernier fichier `vera-X.Y.Z.apk` depuis la page [Releases](https://github.com/kouratoussaint/vera/releases) : la dernière version stable (sans « Pre-release »), ou la plus récente pour le canal essai.
 2. Copie-le sur une clé USB, branche-la sur l'autoradio, ouvre le fichier avec le gestionnaire de fichiers et accepte l'installation d'applis de cette source.
-3. Ouvre Vera une première fois et accepte les autorisations : localisation (vitesse), notifications, et micro si tu veux le mot de réveil.
+3. Ouvre Vera : le démarrage guidé explique chaque autorisation à son étape (écran d'accueil, position et notification, micro, boîtier OBD, véhicule).
 4. Dans **Réglages › Son et mot de réveil**, essaie chaque canal : garde celui où tu entends la phrase de test. Si tu n'entends rien sur aucun, choisis Vera comme application de navigation (ou active le mixage GPS) dans les réglages de l'autoradio.
-5. Au premier lancement, l'assistant de compatibilité vérifie le son, le micro, le GPS, le Bluetooth et la touche du volant.
+5. Réglages › Avancé › Compatibilité vérifie le son, le micro, le GPS, le Bluetooth et la touche du volant ; Réglages › Avancé › Essais sur l'autoradio liste ce qu'il faut essayer.
 6. Écris ton prénom, puis renseigne le kilométrage et tes échéances dans **Suivi**. Avec un boîtier OBD, la fiche du véhicule se remplit toute seule.
 
-Les mises à jour suivantes se font depuis Vera : **Réglages › Mise à jour par clé USB**, puis choisis le nouvel APK sur la clé. Vera n'installe que Vera, signée par la même clé et plus récente.
+Les mises à jour suivantes se font depuis Vera, **Réglages › Avancé › Mise à jour** : par internet si tu l'as autorisé (canal **stable** : versions sans problème signalé pendant 3 jours ; canal **essai** : chaque version dès sa sortie), ou par clé USB. Vera n'installe que Vera, signée par la même clé et plus récente.
 
 ## Parler à Vera
 

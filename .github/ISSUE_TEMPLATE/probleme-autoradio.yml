@@ -1,0 +1,44 @@
+name: Problème sur l'autoradio
+description: Vera plante, se trompe ou ne fait pas ce qu'elle devrait, sur l'autoradio.
+labels: [autoradio]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Un problème signalé ici garde la version sur le canal « essai » (elle ne passe pas en « stable »).
+        Le plus utile : le **rapport d'essai** (Réglages › Avancé › Essais sur l'autoradio › Envoyer le rapport d'essai), qui contient le journal sans nom ni numéro de téléphone.
+  - type: input
+    id: version
+    attributes:
+      label: Version de Vera
+      description: Réglages › Avancé › Mise à jour.
+      placeholder: ex. 0.46.0
+    validations:
+      required: true
+  - type: input
+    id: autoradio
+    attributes:
+      label: Autoradio
+      placeholder: ex. FYT UIS8141E, Android 8.1, 1280 × 800
+    validations:
+      required: true
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Que s'est-il passé ?
+      description: Ce que tu as fait ou dit, ce que tu attendais, ce que Vera a fait. À l'arrêt ou en roulant ?
+    validations:
+      required: true
+  - type: textarea
+    id: rapport
+    attributes:
+      label: Rapport d'essai ou journal
+      description: Colle le texte du rapport, ou glisse le fichier ici.
+      render: text
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Vérification
+      options:
+        - label: Le rapport ne contient ni nom, ni numéro, ni adresse (Vera n'en écrit pas, mais vérifie ce que tu ajoutes).
+          required: true
