@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.51 : raccourci du lanceur Course : bouton incliné, icône et nom en capitales ; espacés de 10 dp -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:background="@drawable/bg_course_button"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:tag="gap:10">
+
+    <FrameLayout
+        android:id="@+id/shortcutTile"
+        android:layout_width="40dp"
+        android:layout_height="40dp">
+
+        <ImageView
+            android:id="@+id/shortcutIcon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/shortcutLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:fontFamily="?attr/veraFontBrand"
+        android:letterSpacing="0.04"
+        android:maxLines="1"
+        android:tag="short"
+        android:textAllCaps="true"
+        android:textColor="?attr/veraText"
+        android:textSize="17sp" />
+</LinearLayout>

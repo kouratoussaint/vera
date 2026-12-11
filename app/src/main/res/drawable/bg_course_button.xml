@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.51 : bouton incliné du lanceur Course (parallélogramme, liseré rouge en bas) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="?attr/veraSurface"
+        android:pathData="M22,1 L119,1 L98,119 L1,119 Z"
+        android:strokeColor="?attr/veraPanelStroke"
+        android:strokeWidth="1.5" />
+    <path
+        android:fillColor="?attr/veraAccent"
+        android:pathData="M2.3,113 L99,113 L98,119 L1,119 Z" />
+</vector>

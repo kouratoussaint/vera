@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.51 : une case Voiture de la barre du bas de Cadran (libellé, valeur colorée) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:gravity="center_vertical"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/launcherCarKey"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="?attr/veraFontBody"
+        android:maxLines="1"
+        android:textColor="?attr/veraTextSecondary"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/launcherCarValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="?attr/veraFontStrong"
+        android:maxLines="1"
+        android:textColor="?attr/veraText"
+        android:textSize="18sp" />
+</LinearLayout>

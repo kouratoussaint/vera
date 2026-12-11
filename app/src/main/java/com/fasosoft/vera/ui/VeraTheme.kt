@@ -73,6 +73,66 @@ enum class VeraTheme(
             "sans-serif-thin",
         ),
     ),
+
+    /** v0.51 : route en perspective animée (ADR 0032). */
+    NEON(
+        R.style.Theme_Vera_Neon,
+        R.style.Theme_Vera_Neon_Jour,
+        R.string.theme_neon,
+        R.string.theme_neon_description,
+        Preview(
+            R.color.neon_background,
+            R.color.neon_surface,
+            R.color.neon_accent,
+            R.color.neon_text,
+            "sans-serif",
+        ),
+    ),
+
+    /** v0.51 : grand cadran noir et or (ADR 0032). */
+    CADRAN(
+        R.style.Theme_Vera_Cadran,
+        R.style.Theme_Vera_Cadran_Jour,
+        R.string.theme_cadran,
+        R.string.theme_cadran_description,
+        Preview(
+            R.color.cadran_background,
+            R.color.cadran_surface,
+            R.color.cadran_accent,
+            R.color.cadran_text,
+            "sans-serif-condensed",
+        ),
+    ),
+
+    /** v0.51 : paysage et cartes claires (ADR 0032). */
+    HORIZON(
+        R.style.Theme_Vera_Horizon,
+        R.style.Theme_Vera_Horizon_Jour,
+        R.string.theme_horizon,
+        R.string.theme_horizon_description,
+        Preview(
+            R.color.horizon_background,
+            R.color.horizon_surface,
+            R.color.horizon_accent,
+            R.color.horizon_text,
+            "sans-serif-light",
+        ),
+    ),
+
+    /** v0.51 : compteur à aiguille, rouge et carbone (ADR 0032). */
+    COURSE(
+        R.style.Theme_Vera_Course,
+        R.style.Theme_Vera_Course_Jour,
+        R.string.theme_course,
+        R.string.theme_course_description,
+        Preview(
+            R.color.course_background,
+            R.color.course_surface,
+            R.color.course_accent,
+            R.color.course_text,
+            "sans-serif-condensed",
+        ),
+    ),
     ;
 
     /** Couleurs et police montrées dans la vignette d'aperçu. */

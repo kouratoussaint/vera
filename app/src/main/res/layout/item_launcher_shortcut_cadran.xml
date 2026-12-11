@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.51 : raccourci du lanceur Cadran, pilule noir et or : nom en capitales et icône dans un rond -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="@drawable/bg_cadran_pill"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="26dp"
+    android:paddingEnd="12dp"
+    android:tag="gap:12">
+
+    <TextView
+        android:id="@+id/shortcutLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="?attr/veraFontBrand"
+        android:letterSpacing="0.06"
+        android:maxLines="1"
+        android:textAllCaps="true"
+        android:textColor="?attr/veraText"
+        android:textSize="24sp" />
+
+    <FrameLayout
+        android:id="@+id/shortcutTile"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:tag="radius:26">
+
+        <ImageView
+            android:id="@+id/shortcutIcon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</LinearLayout>

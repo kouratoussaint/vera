@@ -220,6 +220,10 @@ class LauncherActivity :
             VeraTheme.CARBONE -> LauncherStyle.CARBONE
             VeraTheme.HARMATTAN -> LauncherStyle.HARMATTAN
             VeraTheme.LAGON -> LauncherStyle.LAGON
+            VeraTheme.NEON -> LauncherStyle.NEON
+            VeraTheme.CADRAN -> LauncherStyle.CADRAN
+            VeraTheme.HORIZON -> LauncherStyle.HORIZON
+            VeraTheme.COURSE -> LauncherStyle.COURSE
             else -> LauncherStyle.AURORE
         }
 

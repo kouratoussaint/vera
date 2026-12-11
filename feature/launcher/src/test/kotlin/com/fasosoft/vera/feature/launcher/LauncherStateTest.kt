@@ -29,6 +29,11 @@ class LauncherStateTest {
         // v0.50 : Lagon, Navigation d'abord (sous « Toutes les applis », dessiné en tête)
         assertEquals(ShortcutTarget.Auto(ShortcutKind.NAVIGATION), config.shortcuts(LauncherStyle.LAGON)[0])
         assertEquals(ShortcutTarget.Auto(ShortcutKind.ALL), config.shortcuts(LauncherStyle.LAGON).last())
+        // v0.51 : chaque style a ses sept raccourcis réglables, puis Toutes les applis
+        LauncherStyle.entries.forEach { style ->
+            assertEquals(LauncherConfig.SETTABLE + 1, config.shortcuts(style).size)
+            assertEquals(ShortcutTarget.Auto(ShortcutKind.ALL), config.shortcuts(style).last())
+        }
     }
 
     @Test

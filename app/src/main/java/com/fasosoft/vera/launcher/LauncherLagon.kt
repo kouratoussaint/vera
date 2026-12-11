@@ -17,14 +17,19 @@ import com.fasosoft.vera.ui.home.HomeViews
 import com.fasosoft.vera.ui.home.carValue
 import com.fasosoft.vera.ui.home.remainingText
 import com.fasosoft.vera.ui.stateColor
-import com.fasosoft.vera.ui.views.LagonDialView
+import com.fasosoft.vera.ui.views.SpeedDial
 
-/* v0.50 : cadran du thème Lagon (ADR 0031) — voiture animée, quatre mesures, codes et échéance. */
+/*
+ * v0.50 : cadran du thème Lagon (ADR 0031) — voiture animée, quatre mesures, codes et échéance.
+ * v0.51 : vitesse des cadrans des autres thèmes et mesures de Course.
+ */
 
-/** Vitesse du cadran (animation de la route), quatre mesures et ligne d'état sous la voiture. */
+/**
+ * Vitesse du cadran ou de la route (animation), quatre mesures et ligne d'état sous la voiture
+ * (Lagon), aussi les mesures de Course (v0.51) ; une vue absente est ignorée.
+ */
 internal fun HomeViews.lagon(home: HomeUi) {
-    val dial = root.findViewById<LagonDialView>(R.id.launcherDial) ?: return
-    dial.speedKmh = home.speedKmh ?: 0
+    (root.findViewById<View>(R.id.launcherDial) as? SpeedDial)?.speedKmh = home.speedKmh ?: 0
     engine(home)
     fuelAndService(home)
     status(home)
