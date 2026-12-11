@@ -8,6 +8,9 @@ Vera, par FasoSoft : ton assistante de route, en français, qui marche sans int
 - « Annule » dans les 10 secondes défait la dernière action. « C'est terminé » ferme la conversation.
 - Pour la faire taire : touche « Arrête de parler » ou la touche voix du volant.
 
+## L'accueil
+- Le bloc « Voiture » montre ce qui presse ; un bandeau rouge signale une alerte. Touche Ville, Route ou Autoroute pour changer de limite.
+
 ## En roulant
 - Au-dessus de 10 km/h, l'écran se simplifie et le clavier est bloqué : dis les choses à Vera.
 - Alerte de vitesse : une phrase puis un bip jusqu'à ce que tu ralentisses. Règle les limites dans Voiture › Vitesse, et « Essayer le signal » pour l'entendre.

@@ -11,6 +11,7 @@ Rendus automatiques des écrans reproduits d'après le Labo Vera, à 1280 × 800
 | Lanceur | ![](captures/lanceur_aurore.png) | ![](captures/lanceur_carbone.png) | ![](captures/lanceur_harmattan.png) |
 | Accueil, de jour | ![](captures/accueil_aurore_jour.png) | ![](captures/accueil_carbone_jour.png) | ![](captures/accueil_harmattan_jour.png) |
 | Lanceur, de jour | ![](captures/lanceur_aurore_jour.png) | ![](captures/lanceur_carbone_jour.png) | ![](captures/lanceur_harmattan_jour.png) |
+| Lanceur, alerte (v0.49) | ![](captures/lanceur_aurore_alerte.png) | ![](captures/lanceur_carbone_alerte.png) | ![](captures/lanceur_harmattan_alerte.png) |
 | Moteur, de jour | ![](captures/moteur_aurore_jour.png) | ![](captures/moteur_carbone_jour.png) | ![](captures/moteur_harmattan_jour.png) |
 | Réglages, de jour | ![](captures/ecran_reglages_aurore_jour.png) | ![](captures/ecran_reglages_carbone_jour.png) | ![](captures/ecran_reglages_harmattan_jour.png) |
 | Personnaliser l'accueil, de jour | ![](captures/reglages_aurore_jour.png) | ![](captures/reglages_carbone_jour.png) | ![](captures/reglages_harmattan_jour.png) |

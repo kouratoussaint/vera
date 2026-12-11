@@ -1,3 +1,10 @@
+## 0.49.0 Accueil complet
+- Accueil : un bloc « Voiture » vivant montre ce qui presse — code défaut, assurance ou visite proche, carburant, entretien, moteur.
+- Un bandeau rouge apparaît en haut en cas de code défaut, de surchauffe, de batterie faible ou d'échéance à 7 jours ; touche-le pour voir le détail.
+- Le trajet en cours et les profils Ville, Route, Autoroute sont sur l'accueil des trois thèmes ; un appui change de profil.
+- Aurore : le lecteur passe à gauche, Vera au centre.
+- Voiture : les tuiles Suivi, Carburant et Moteur affichent leur valeur du moment.
+
 ## 0.48.0 PDF partout et boîtier CAN
 - Carnet de trajets et rapport d'essai : envoi en PDF (lisible sur tous les téléphones), ou en tableur ou texte au choix.
 - Nouvel écran « Boîtier CAN » (Réglages › Avancé) : ce que le boîtier envoie à l'autoradio, en lecture seule.
