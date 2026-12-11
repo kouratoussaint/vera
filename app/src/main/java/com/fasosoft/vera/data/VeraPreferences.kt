@@ -179,6 +179,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_ANNOUNCE_CALLS, true)
         set(value) = prefs.edit { putBoolean(KEY_ANNOUNCE_CALLS, value) }
 
+    /** Changements de la clim annoncés à voix haute (v0.54), désactivé par défaut. */
+    var announceAir: Boolean
+        get() = prefs.getBoolean(KEY_ANNOUNCE_AIR, false)
+        set(value) = prefs.edit { putBoolean(KEY_ANNOUNCE_AIR, value) }
+
     /** Interrompre Vera à la voix (« stop ») pendant qu'elle parle (v0.42, essai), désactivé par défaut. */
     var voiceInterrupt: Boolean
         get() = prefs.getBoolean(KEY_VOICE_INTERRUPT, false)
@@ -227,6 +232,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_HEALTH_DAY = "health_day"
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ANNOUNCE_CALLS = "announce_calls"
+        private const val KEY_ANNOUNCE_AIR = "announce_air"
         private const val KEY_VOICE_INTERRUPT = "voice_interrupt"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val KEY_TEXT_SIZE = "text_size"

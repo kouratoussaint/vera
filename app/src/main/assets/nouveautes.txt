@@ -1,3 +1,9 @@
+## 0.54.0 Clim annoncée, Google Drive en vue
+- La température de la clim est dite en degrés seulement, par exemple « 24 degrés ».
+- Nouveau réglage dans Son et mot de réveil : « Annoncer les changements de la clim » (coupé par défaut). Ou dis « Vera, annonce la clim ».
+- Quand tu tournes une molette, Vera attend qu'elle s'arrête puis dit seulement ce qui a changé : « Ventilation 3. », « 22 degrés. »
+- Google Drive a sa tuile dans Réglages, avec son état. « Mise à jour par clé USB » s'appelle maintenant « Mise à jour ».
+
 ## 0.53.0 Température de la clim
 - « État de la clim » donne aussi la température réglée : en Fahrenheit comme sur ta voiture, puis en degrés, par exemple « 76 Fahrenheit, soit 24 degrés ».
 

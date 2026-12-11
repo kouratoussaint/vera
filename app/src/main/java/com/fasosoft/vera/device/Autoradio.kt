@@ -52,5 +52,6 @@ fun Autoradio.start(context: Context) {
     CallAnnouncer.watch(context, this) // v0.37 : appels entrants annoncés
     UnitMedia.watch(this) // v0.37 : radio et musique du téléphone dans le bloc musique
     CarCan.watch(this) // v0.48 : boîtier CAN, en lecture seule (relevé, clim)
+    AirAnnouncer.watch(context, this) // v0.54 : changements de la clim annoncés (option)
     connect(context)
 }

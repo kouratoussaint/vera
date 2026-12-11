@@ -41,7 +41,7 @@
     <string name="settings_hub_sound_value">Canal de la voix, test du son, sensibilité du mot de réveil.</string>
     <string name="settings_hub_log">Journal de diagnostic</string>
     <string name="settings_hub_log_value">À joindre à un ticket quand quelque chose ne va pas.</string>
-    <string name="settings_hub_update">Mise à jour par clé USB</string>
+    <string name="settings_hub_update">Mise à jour</string>
     <string name="settings_hub_vehicle_value">VIN, constructeur, année, carburant, export par QR code.</string>
     <string name="settings_hub_driving">Mode conduite</string>
     <string name="settings_hub_driving_on">Activé : écran simplifié au-dessus de 10 km/h. Touche pour le désactiver.</string>
@@ -90,6 +90,7 @@
     <string name="cd_speech_faster">Voix plus rapide</string>
     <string name="night_soft">Plus doux la nuit (22 h à 6 h)</string>
     <string name="announce_calls">Annoncer les appels entrants</string>
+    <string name="announce_air">Annoncer les changements de la clim</string>
     <string name="voice_interrupt">Interrompre Vera à la voix (essai) : dis « stop » pendant qu\'elle parle</string>
     <string name="diagnostic_keep_missed">Garder les 20 dernières phrases non comprises (sur l\'autoradio seulement)</string>
     <string name="diagnostic_missed_title">Dernières phrases non comprises :</string>
@@ -365,7 +366,7 @@
     <string name="diagnostic_saved_at">Rapport enregistré dans %1$s</string>
     <string name="diagnostic_save_failed">Impossible d\'enregistrer le rapport</string>
     <string name="diagnostic_no_share">Aucune appli pour partager sur cet appareil : enregistre plutôt le rapport.</string>
-    <string name="update_title">Mise à jour par clé USB</string>
+    <string name="update_title">Mise à jour</string>
     <string name="update_installed">Vera %1$s · FasoSoft</string>
     <string name="update_steps">1. Sur un ordinateur, télécharge le fichier vera-vX.Y.Z.apk depuis github.com/kouratoussaint/vera/releases.\n2. Copie-le à la racine d\'une clé USB ou d\'une carte SD.\n3. Branche la clé sur l\'autoradio et choisis le fichier ici.</string>
     <string name="update_choose">Choisir l\'APK sur la clé</string>
@@ -1118,7 +1119,11 @@
 
     <!-- v0.47 : sauvegarde Google Drive -->
     <string name="drive_title">Google Drive</string>
-    <string name="drive_not_configured">Cette version de Vera n\'a pas d\'identifiant Google : la sauvegarde sur Drive n\'est pas disponible.</string>
+    <string name="drive_not_configured">Pas encore disponible : il manque à Vera son identifiant Google. Il se crée une seule fois sur console.cloud.google.com, puis se range dans les secrets du dépôt GitHub (voir docs/google-drive.md). La version suivante de Vera l\'aura.</string>
+    <string name="settings_tile_drive_off">Pas encore disponible</string>
+    <string name="settings_tile_drive_not_linked">Pas encore relié</string>
+    <string name="settings_tile_drive_on">Relié, dernier envoi le %1$s</string>
+    <string name="settings_tile_drive_never">Relié, rien d\'envoyé encore</string>
     <string name="drive_no_internet">Internet est coupé. Autorise-le pour relier Google Drive.</string>
     <string name="drive_no_password">Choisis d\'abord un mot de passe de sauvegarde : la sauvegarde part chiffrée avec lui.</string>
     <string name="drive_connected">Relié. Vera y envoie ta sauvegarde chiffrée une fois par jour et garde les 7 dernières.</string>

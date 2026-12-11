@@ -13,6 +13,9 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
+import com.fasosoft.vera.support.DriveActivity
+import com.fasosoft.vera.support.DriveBackup
+import com.fasosoft.vera.support.DriveTokens
 import com.fasosoft.vera.support.PasswordChecks
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.Garages
@@ -22,8 +25,8 @@ import java.time.format.DateTimeFormatter
 private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
 /**
- * Réglages (v0.43) : six grandes tuiles (véhicules et conducteurs, vitesse et alertes, son et
- * voix, apparence, écran d'accueil, sauvegarde) et « Avancé » pour le reste
+ * Réglages (v0.43) : grandes tuiles (véhicules et conducteurs, vitesse et alertes, son et voix,
+ * apparence, écran d'accueil, sauvegarde, Google Drive depuis la v0.54) et « Avancé » pour le reste
  * ([AdvancedSettingsActivity]).
  */
 class SettingsActivity : VeraActivity() {
@@ -89,6 +92,8 @@ class SettingsActivity : VeraActivity() {
                 open(LauncherSettingsActivity::class.java)
             },
             Tile(R.string.backup_title, R.drawable.ic_m_restore, backupValue()) { open(BackupActivity::class.java) },
+            // v0.54 : Google Drive en tuile, plus seulement au fond de l'écran Sauvegarde
+            Tile(R.string.drive_title, R.drawable.ic_m_cloud, driveValue()) { open(DriveActivity::class.java) },
         )
     }
 
@@ -105,9 +110,19 @@ class SettingsActivity : VeraActivity() {
         }
     }
 
+    private fun driveValue(): String {
+        val last = DriveTokens.lastUpload(this)?.atZone(ZoneId.systemDefault())?.toLocalDate()
+        return when {
+            !DriveBackup.configured() -> getString(R.string.settings_tile_drive_off)
+            !DriveTokens.connected(this) -> getString(R.string.settings_tile_drive_not_linked)
+            last == null -> getString(R.string.settings_tile_drive_never)
+            else -> getString(R.string.settings_tile_drive_on, last.format(DATE))
+        }
+    }
+
     private fun open(target: Class<*>) = startActivity(Intent(this, target))
 
     private companion object {
-        const val COLUMNS = 3
+        const val COLUMNS = 4
     }
 }
