@@ -53,7 +53,7 @@ class ObdActivity : VeraActivity() {
         binding = ActivityObdBinding.inflate(layoutInflater)
         setContentView(binding.root)
         preferences = VeraPreferences(this)
-        binding.dock.bind(this, DockView.Destination.ENGINE)
+        binding.dock.bind(this, DockView.Destination.CAR)
 
         binding.enabled.isChecked = preferences.obdEnabled
         binding.enabled.setOnCheckedChangeListener { _, checked ->

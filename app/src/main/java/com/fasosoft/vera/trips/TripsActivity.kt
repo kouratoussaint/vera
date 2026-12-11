@@ -48,7 +48,7 @@ class TripsActivity : VeraActivity() {
             setOnClickListener { finish() }
             expandTouch()
         }
-        findViewById<DockView>(R.id.dock).bind(this, DockView.Destination.FOLLOW_UP)
+        findViewById<DockView>(R.id.dock).bind(this, DockView.Destination.CAR)
         findViewById<View>(R.id.tripsSend).setOnClickListener { share(this, ShareKind.TRIPS) }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

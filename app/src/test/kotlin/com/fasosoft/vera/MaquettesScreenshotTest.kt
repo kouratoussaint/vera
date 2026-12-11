@@ -7,41 +7,28 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
-import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.feature.followup.Deadline
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.MaintenanceTask
 import com.fasosoft.vera.feature.followup.Odometer
-import com.fasosoft.vera.feature.greeting.GreetingBuilder
-import com.fasosoft.vera.feature.greeting.GreetingPhrases
 import com.fasosoft.vera.feature.obd.DtcCatalog
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.ObdSnapshot
 import com.fasosoft.vera.feature.obd.Readiness
 import com.fasosoft.vera.feature.obd.VehicleSheet
-import com.fasosoft.vera.feature.speed.SpeedPhrases
-import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.obd.EngineScreen
 import com.fasosoft.vera.obd.EngineUi
-import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.ObdUiState
 import com.fasosoft.vera.service.Sensor
-import com.fasosoft.vera.service.TripState
-import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraTheme
-import com.fasosoft.vera.ui.home.HomeScreen
-import com.fasosoft.vera.ui.home.HomeUi
-import com.fasosoft.vera.ui.themeResource
-import com.fasosoft.vera.ui.views.OrbState
 import com.fasosoft.vera.vehicle.HealthScreen
 import com.fasosoft.vera.vehicle.HealthUi
 import com.fasosoft.vera.vehicle.SheetUi
 import com.fasosoft.vera.vehicle.VehicleSheetScreen
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.LocalDate
-import java.time.LocalDateTime
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -59,8 +46,6 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w1280dp-h800dp-land-mdpi")
 class MaquettesScreenshotTest {
     private val today = LocalDate.of(2026, 12, 9)
-    private val now = LocalDateTime.of(2026, 12, 9, 16, 51)
-    private val greetings = GreetingBuilder(GreetingPhrases.loadFrench())
 
     private val readings = EngineReadings(
         coolantC = 89,
@@ -126,33 +111,6 @@ class MaquettesScreenshotTest {
         tires = "195/65 R15 · 2,2 bar",
         plate = "11 GH 4521",
     )
-
-    @Test
-    fun accueil() = each("accueil") { context, activity ->
-        val root = inflate(context, context.themeResource(R.attr.veraHomeLayout))
-        val home = HomeScreen(root, greetings, {}, {})
-        root.findViewById<DockView>(R.id.dock).bind(activity, DockView.Destination.HOME, withTalk = !home.hasTalkButton)
-        val settings = SpeedSettings.defaults(SpeedPhrases.loadFrench()).withActiveProfile("route")
-        home.render(
-            HomeUi(
-                now = now,
-                firstName = "",
-                speedKmh = 72,
-                settings = settings,
-                alerting = false,
-                gps = GpsStatus.OK,
-                obd = obd,
-                trip = TripState(24, 18.4, 1.27),
-                followUp = followUp,
-                tankLiters = 50,
-                voice = VoiceStatus.READY,
-                wakeWord = true,
-                backgroundLocation = true,
-                orb = OrbState.IDLE,
-            ),
-        )
-        root
-    }
 
     @Test
     fun moteur() = each("moteur") { context, _ ->

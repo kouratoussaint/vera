@@ -39,5 +39,5 @@
         android:minWidth="96dp"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
-        android:textSize="14sp" />
+        android:textSize="16sp" />
 </LinearLayout>

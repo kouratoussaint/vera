@@ -108,7 +108,7 @@
                                 android:letterSpacing="0.07"
                                 android:text="@string/launcher_vera"
                                 android:textColor="?attr/veraOnHeroAccent"
-                                android:textSize="15sp" />
+                                android:textSize="16sp" />
 
                             <TextView
                                 android:id="@+id/homeGreeting"
@@ -192,7 +192,7 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="?attr/veraFontBody"
                                 android:textColor="?attr/veraOnHeroSoft"
-                                android:textSize="15sp" />
+                                android:textSize="16sp" />
                         </LinearLayout>
                     </FrameLayout>
 
@@ -257,7 +257,7 @@
                                         android:fontFamily="?attr/veraFontBody"
                                         android:maxLines="1"
                                         android:textColor="?attr/veraTextSecondary"
-                                        android:textSize="14sp" />
+                                        android:textSize="16sp" />
 
                                     <TextView
                                         android:id="@+id/launcherMediaTitle"
@@ -397,7 +397,7 @@
                                         android:fontFamily="?attr/veraFontBody"
                                         android:text="@string/launcher_navigation_open"
                                         android:textColor="?attr/veraTextSecondary"
-                                        android:textSize="14sp" />
+                                        android:textSize="16sp" />
                                 </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>
@@ -427,6 +427,7 @@
             android:layout_marginTop="16dp"
             android:orientation="horizontal">
 
+            <!-- v0.43 : les cinq entrées de tous les écrans -->
             <TextView
                 android:id="@+id/launcherDockHome"
                 style="@style/Vera.L.DockHarmattan"
@@ -434,13 +435,6 @@
                 android:drawableStart="@drawable/ic_m_home"
                 android:text="@string/nav_home"
                 android:textColor="?attr/veraOnNavActive" />
-
-            <TextView
-                android:id="@+id/launcherDockNav"
-                style="@style/Vera.L.DockHarmattan"
-                android:layout_marginStart="10dp"
-                android:drawableStart="@drawable/ic_m_navigation"
-                android:text="@string/launcher_navigation" />
 
             <TextView
                 android:id="@+id/launcherDockTalk"
@@ -452,11 +446,11 @@
                 android:textColor="?attr/veraOnAccent" />
 
             <TextView
-                android:id="@+id/launcherDockMedia"
+                android:id="@+id/launcherDockCar"
                 style="@style/Vera.L.DockHarmattan"
                 android:layout_marginStart="10dp"
-                android:drawableStart="@drawable/ic_m_music"
-                android:text="@string/launcher_music" />
+                android:drawableStart="@drawable/ic_m_car"
+                android:text="@string/nav_car" />
 
             <TextView
                 android:id="@+id/launcherDockApps"
@@ -464,6 +458,13 @@
                 android:layout_marginStart="10dp"
                 android:drawableStart="@drawable/ic_m_grid"
                 android:text="@string/launcher_apps" />
+
+            <TextView
+                android:id="@+id/launcherDockSettings"
+                style="@style/Vera.L.DockHarmattan"
+                android:layout_marginStart="10dp"
+                android:drawableStart="@drawable/ic_m_sliders"
+                android:text="@string/nav_settings" />
         </LinearLayout>
     </LinearLayout>
 

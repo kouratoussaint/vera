@@ -33,7 +33,7 @@
             android:layout_marginTop="2dp"
             android:fontFamily="?attr/veraFontBody"
             android:textColor="?attr/veraTextSecondary"
-            android:textSize="15sp" />
+            android:textSize="16sp" />
     </LinearLayout>
 
     <TextView
@@ -49,7 +49,7 @@
         android:paddingEnd="18dp"
         android:text="@string/settings_open"
         android:textColor="?attr/veraAccentLight"
-        android:textSize="15sp" />
+        android:textSize="16sp" />
 
     <com.fasosoft.vera.ui.views.ToggleView
         android:id="@+id/toggle"

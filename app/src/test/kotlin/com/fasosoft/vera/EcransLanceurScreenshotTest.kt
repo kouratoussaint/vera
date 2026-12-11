@@ -133,6 +133,27 @@ class EcransLanceurScreenshotTest {
     @Test
     fun reglages() = screen(SettingsActivity::class.java, "ecran_reglages.png")
 
+    /** v0.43 : Voiture, huit tuiles. */
+    @Test
+    fun voiture() = screen(com.fasosoft.vera.ui.CarActivity::class.java, "ecran_voiture.png")
+
+    /** v0.43 : réglages avancés. */
+    @Test
+    fun reglagesAvances() =
+        screen(com.fasosoft.vera.ui.AdvancedSettingsActivity::class.java, "ecran_reglages_avances.png")
+
+    /** v0.43 : le mode conduite couvre un écran ordinaire au-dessus de 10 km/h. */
+    @Test
+    fun conduiteSurUnEcran() {
+        useTheme()
+        com.fasosoft.vera.service.VeraState.updateSpeed(com.fasosoft.vera.service.LiveSpeed(speedKmh = 72))
+        val controller = Robolectric.buildActivity(com.fasosoft.vera.fuel.FuelActivity::class.java).setup()
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3))
+        controller.get().window.decorView.capture("ecran_conduite_partout.png")
+        controller.pause().stop().destroy()
+        com.fasosoft.vera.service.VeraState.updateSpeed(com.fasosoft.vera.service.LiveSpeed())
+    }
+
     private fun <T : ComponentActivity> screen(type: Class<T>, file: String) {
         useTheme()
         val controller = Robolectric.buildActivity(type).setup()

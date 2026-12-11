@@ -83,7 +83,7 @@
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:fontFamily">?attr/veraFontBody</item>
         <item name="android:textColor">?attr/veraTextSecondary</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <!-- Action secondaire : pilule « Changer » de Personnaliser l'accueil -->

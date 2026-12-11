@@ -53,7 +53,7 @@
                 android:layout_marginStart="10dp"
                 android:fontFamily="?attr/veraFontBody"
                 android:textColor="?attr/veraTextSecondary"
-                android:textSize="15sp" />
+                android:textSize="16sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -177,7 +177,7 @@
                         style="@style/Vera.M.Caps"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:textSize="13sp" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:id="@+id/codeLight"
@@ -185,7 +185,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="?attr/veraFontBody"
                         android:textColor="?attr/veraTextSecondary"
-                        android:textSize="13sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -230,7 +230,7 @@
                     android:fontFamily="?attr/veraFontBody"
                     android:lineSpacingMultiplier="1.15"
                     android:textColor="?attr/veraTextSoft"
-                    android:textSize="15sp" />
+                    android:textSize="16sp" />
 
                 <LinearLayout
                     android:id="@+id/codeActions"
@@ -292,7 +292,7 @@
                 <TextView
                     style="@style/Vera.M.Caps"
                     android:text="@string/engine_readiness"
-                    android:textSize="13sp" />
+                    android:textSize="16sp" />
 
                 <LinearLayout
                     android:id="@+id/readinessRows"

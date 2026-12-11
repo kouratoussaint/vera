@@ -2,6 +2,8 @@
 <resources>
     <!-- Thème de base = Aurore, le thème par défaut (ADR 0008). -->
     <style name="Theme.Vera" parent="android:Theme.Material.NoActionBar">
+        <!-- v0.43 : transitions de 180 ms entre les écrans -->
+        <item name="android:windowAnimationStyle">@style/Animation.Vera.Screens</item>
         <item name="veraOnHero">?attr/veraText</item>
         <item name="veraOnHeroSoft">?attr/veraTextSoft</item>
         <item name="veraOnHeroAccent">?attr/veraAccent2</item>
@@ -599,6 +601,18 @@
     <style name="TextAppearance.Vera.DialogItem" parent="android:TextAppearance.Material.Subhead">
         <item name="android:textSize">20sp</item>
         <item name="android:textColor">?attr/veraText</item>
+    </style>
+
+    <!-- v0.43 : transitions entre les écrans, en fondu de 180 ms (150 à 200 ms voulus) -->
+    <style name="Animation.Vera.Screens" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/vera_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/vera_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/vera_exit</item>
+        <item name="android:activityCloseExitAnimation">@anim/vera_close</item>
+        <item name="android:taskOpenEnterAnimation">@anim/vera_enter</item>
+        <item name="android:taskOpenExitAnimation">@anim/vera_exit</item>
+        <item name="android:taskToFrontEnterAnimation">@anim/vera_enter</item>
+        <item name="android:taskToFrontExitAnimation">@anim/vera_exit</item>
     </style>
 
     <style name="TextAppearance.Vera.Title" parent="android:TextAppearance.Material">

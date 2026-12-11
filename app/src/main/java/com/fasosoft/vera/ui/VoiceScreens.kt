@@ -3,7 +3,6 @@ package com.fasosoft.vera.ui
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import com.fasosoft.vera.MainActivity
 import com.fasosoft.vera.audio.AudioSettingsActivity
 import com.fasosoft.vera.core.support.SoundMode
 import com.fasosoft.vera.data.VeraPreferences
@@ -34,7 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 object VoiceScreens {
     private val screens: Map<String, Class<out Activity>> = mapOf(
-        "accueil" to MainActivity::class.java,
+        "accueil" to LauncherActivity::class.java,
         "suivi" to FollowUpActivity::class.java,
         "carburant" to FuelActivity::class.java,
         "trajets" to TripsActivity::class.java,
@@ -53,6 +52,9 @@ object VoiceScreens {
         "essais" to TrialsActivity::class.java,
         "mise-a-jour" to UpdateActivity::class.java,
         "compatibilite" to CompatibilityActivity::class.java,
+        // v0.43 : Voiture (barre du bas) et réglages avancés
+        "voiture" to CarActivity::class.java,
+        "avance" to AdvancedSettingsActivity::class.java,
     )
 
     private val current = MutableStateFlow<String?>(null)

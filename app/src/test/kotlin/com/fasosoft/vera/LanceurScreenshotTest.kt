@@ -288,7 +288,9 @@ class LanceurScreenshotTest {
 
         override fun navigation() = Unit
 
-        override fun media(radio: Boolean) = Unit
+        override fun car() = Unit
+
+        override fun settings() = Unit
 
         override fun apps() = Unit
 

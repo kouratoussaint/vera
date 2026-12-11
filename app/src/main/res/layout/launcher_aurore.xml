@@ -430,6 +430,7 @@
             android:paddingStart="12dp"
             android:paddingEnd="12dp">
 
+            <!-- v0.43 : les cinq entrées de tous les écrans -->
             <TextView
                 android:id="@+id/launcherDockHome"
                 style="@style/Vera.L.DockAurore"
@@ -437,13 +438,6 @@
                 android:drawableStart="@drawable/ic_m_home"
                 android:text="@string/nav_home"
                 android:textColor="?attr/veraText" />
-
-            <TextView
-                android:id="@+id/launcherDockNav"
-                style="@style/Vera.L.DockAurore"
-                android:layout_marginStart="12dp"
-                android:drawableStart="@drawable/ic_m_navigation"
-                android:text="@string/launcher_navigation" />
 
             <TextView
                 android:id="@+id/launcherDockTalk"
@@ -455,11 +449,11 @@
                 android:textColor="?attr/veraOnAccent" />
 
             <TextView
-                android:id="@+id/launcherDockMedia"
+                android:id="@+id/launcherDockCar"
                 style="@style/Vera.L.DockAurore"
                 android:layout_marginStart="12dp"
-                android:drawableStart="@drawable/ic_m_music"
-                android:text="@string/launcher_music" />
+                android:drawableStart="@drawable/ic_m_car"
+                android:text="@string/nav_car" />
 
             <TextView
                 android:id="@+id/launcherDockApps"
@@ -467,6 +461,13 @@
                 android:layout_marginStart="12dp"
                 android:drawableStart="@drawable/ic_m_grid"
                 android:text="@string/launcher_apps" />
+
+            <TextView
+                android:id="@+id/launcherDockSettings"
+                style="@style/Vera.L.DockAurore"
+                android:layout_marginStart="12dp"
+                android:drawableStart="@drawable/ic_m_sliders"
+                android:text="@string/nav_settings" />
         </LinearLayout>
     </LinearLayout>
 

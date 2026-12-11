@@ -44,7 +44,7 @@ class GarageReportActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGarageReportBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.dock.bind(this, DockView.Destination.SETTINGS)
+        binding.dock.bind(this, DockView.Destination.CAR)
         binding.savePdf.setOnClickListener {
             val name = Garages.garage.value.vehicle.name.replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-')
             // v0.30 : sans sélecteur de fichiers (autoradio), le rapport part par Bluetooth ou sur la clé

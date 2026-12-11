@@ -6,7 +6,6 @@ import android.media.session.MediaController
 import android.os.SystemClock
 import android.view.KeyEvent
 import androidx.annotation.StringRes
-import com.fasosoft.vera.MainActivity
 import com.fasosoft.vera.R
 import com.fasosoft.vera.device.DeviceControl
 import com.fasosoft.vera.device.NavigationControl
@@ -69,7 +68,7 @@ class VoiceApps(context: Context, private val speech: LauncherSpeech) {
     /** L'accueil ou toutes les applis : des écrans de Vera. */
     private fun openScreen(kindName: String): String? {
         val screen = when (kindName) {
-            HOME -> if (LauncherMode.enabled(appContext)) LauncherActivity::class.java else MainActivity::class.java
+            HOME -> LauncherActivity::class.java
             ShortcutKind.ALL.name -> LauncherAppsActivity::class.java
             else -> null
         } ?: return null

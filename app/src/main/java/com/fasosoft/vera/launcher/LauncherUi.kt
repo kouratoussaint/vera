@@ -19,8 +19,10 @@ interface LauncherActions {
 
     fun navigation()
 
-    /** Barre du bas : Musique (Aurore, Harmattan) ou Radio (Carbone). */
-    fun media(radio: Boolean)
+    /** Barre du bas (v0.43) : Voiture, puis Réglages. */
+    fun car()
+
+    fun settings()
 
     fun apps()
 

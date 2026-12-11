@@ -23,7 +23,7 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:maxLines="1"
-            android:textSize="13sp" />
+            android:textSize="16sp" />
 
         <ImageView
             android:id="@+id/sensorIcon"
@@ -71,5 +71,5 @@
         android:layout_height="wrap_content"
         android:fontFamily="?attr/veraFontBody"
         android:maxLines="1"
-        android:textSize="14sp" />
+        android:textSize="16sp" />
 </LinearLayout>
