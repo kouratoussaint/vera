@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
+import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.text.inSpans
@@ -50,12 +51,30 @@ class DiagnosticActivity : VeraActivity() {
         binding.share.setOnClickListener { share() }
         binding.trials.setOnClickListener { startActivity(Intent(this, TrialsActivity::class.java)) }
         binding.trialReport.setOnClickListener { share(this, ShareKind.TRIAL) }
+        binding.keepMissed.isActivated = UnderstandingRecord.keepMissed(this)
+        binding.keepMissed.setOnClickListener { button ->
+            button.isActivated = !button.isActivated
+            UnderstandingRecord.setKeepMissed(this, button.isActivated)
+            showMissed()
+        }
+        showMissed()
         binding.clear.setOnClickListener {
             DiagnosticLog.clear()
             Toast.makeText(this, R.string.diagnostic_cleared, Toast.LENGTH_SHORT).show()
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { DiagnosticLog.entries.collect(::render) }
+        }
+    }
+
+    /** v0.42 : les dernières phrases non comprises, à l'écran seulement. */
+    private fun showMissed() {
+        val recent = UnderstandingRecord.current(this).recent.takeIf { UnderstandingRecord.keepMissed(this) }
+        binding.missed.visibility = if (recent == null) View.GONE else View.VISIBLE
+        binding.missed.text = if (recent.isNullOrEmpty()) {
+            getString(R.string.diagnostic_missed_none)
+        } else {
+            getString(R.string.diagnostic_missed_title) + "\n" + recent.joinToString("\n") { "« $it »" }
         }
     }
 

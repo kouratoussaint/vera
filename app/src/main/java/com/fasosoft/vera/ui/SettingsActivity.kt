@@ -145,7 +145,7 @@ class SettingsActivity : VeraActivity() {
     private fun trialsValue(): String {
         val counts = Trials.counts(TrialStore.results(this))
         val done = Trials.all.size - (counts[TrialResult.TODO] ?: 0)
-        return getString(R.string.settings_hub_trials_value, done, counts[TrialResult.PROBLEM] ?: 0)
+        return getString(R.string.settings_hub_trials_value, done, counts[TrialResult.PROBLEM] ?: 0, Trials.all.size)
     }
 
     private fun backupValue(): String {

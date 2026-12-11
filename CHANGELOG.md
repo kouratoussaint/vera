@@ -4,6 +4,26 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.42.0] — Voix sobre
+
+Sans limite de mots dans les réponses (décision du porteur : le bouton « Arrête de parler » suffit).
+
+### Ajouté
+
+- Dialogue à deux tours (F64) : « Appelle » → « Qui veux-tu appeler ? » → « Maman » ; de même « Emmène-moi » → « Où veux-tu aller ? » et « Volume à » → « À quel niveau ? ». La réponse vaut pendant 20 secondes ; une autre demande est comprise normalement ; « non » laisse tomber.
+- Confirmation des actions à risque : couper le Bluetooth (coupe le téléphone), couper le Wi-Fi (coupe le boîtier OBD), volume à 35 ou plus. « Oui » fait l'action, « non » laisse tomber. Aucune suppression ne se fait à la voix.
+- Contact incertain : quand plusieurs contacts répondent au nom dit (« appelle Moussa »), Vera les cite et demande lequel (« le premier », « le deuxième », ou un mot du nom).
+- Doute entre deux commandes : au lieu de « je n'ai pas compris », Vera demande « Tu veux dire … ou … ? ».
+- « Annule » dans les 10 secondes : profil de vitesse, thème, réglages dictés, volume, luminosité, Wi-Fi, Bluetooth, sourdine, source, radio, échéance, entretien, compteur, plein, usage du dernier trajet ; un appel lancé est raccroché.
+- Mesure de la compréhension : part des phrases comprises dans le Journal et le rapport (compteurs seulement). Option dans le Journal : garder les 20 dernières phrases non comprises, sur l'autoradio seulement (hors rapports et sauvegardes) ; la désactiver les efface.
+- Interrompre Vera à la voix (essai, désactivé par défaut, Son) : pendant qu'elle parle, « stop », « tais-toi », « chut » ou « silence » la font taire ; l'annulation d'écho d'Android est utilisée si l'autoradio la propose (le journal le dit).
+- 4 nouveaux essais sur l'autoradio (34 en tout) : deux tours, confirmation, annuler, interruption.
+
+### Modifié
+
+- L'humour reste réservé aux demandes (« raconte-moi une blague ») ; un test le vérifie.
+- Les noms des contacts entrent seuls dans la grammaire, pour répondre à « Qui ? ».
+
 ## [0.41.0] — Architecture et tests
 
 Rien ne change à l'écran : ce lot rend Vera plus solide et plus facile à faire évoluer.

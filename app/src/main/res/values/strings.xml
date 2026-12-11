@@ -66,6 +66,10 @@
     <string name="cd_speech_faster">Voix plus rapide</string>
     <string name="night_soft">Plus doux la nuit (22 h à 6 h)</string>
     <string name="announce_calls">Annoncer les appels entrants</string>
+    <string name="voice_interrupt">Interrompre Vera à la voix (essai) : dis « stop » pendant qu\'elle parle</string>
+    <string name="diagnostic_keep_missed">Garder les 20 dernières phrases non comprises (sur l\'autoradio seulement)</string>
+    <string name="diagnostic_missed_title">Dernières phrases non comprises :</string>
+    <string name="diagnostic_missed_none">Aucune phrase non comprise gardée pour l\'instant.</string>
     <string name="hush">Arrête de parler</string>
     <!-- v0.40 : essais sur l'autoradio, rapport d'essai, état dégradé -->
     <string name="trials_title">Essais sur l\'autoradio</string>
@@ -77,7 +81,7 @@
     <string name="trials_send">Envoyer le rapport d\'essai</string>
     <string name="trials_reset">Tout remettre à faire</string>
     <string name="settings_hub_trials">Essais sur l\'autoradio</string>
-    <string name="settings_hub_trials_value">%1$d sur 30 faits · %2$d problème(s)</string>
+    <string name="settings_hub_trials_value">%1$d sur %3$d faits · %2$d problème(s)</string>
     <string name="diagnostic_trials">Essais</string>
     <string name="diagnostic_trial_report">Rapport d\'essai</string>
     <string name="health_prefix">À vérifier :</string>

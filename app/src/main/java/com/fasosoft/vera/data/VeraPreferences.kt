@@ -142,6 +142,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_ANNOUNCE_CALLS, true)
         set(value) = prefs.edit { putBoolean(KEY_ANNOUNCE_CALLS, value) }
 
+    /** Interrompre Vera à la voix (« stop ») pendant qu'elle parle (v0.42, essai), désactivé par défaut. */
+    var voiceInterrupt: Boolean
+        get() = prefs.getBoolean(KEY_VOICE_INTERRUPT, false)
+        set(value) = prefs.edit { putBoolean(KEY_VOICE_INTERRUPT, value) }
+
     /** Sons de Vera, vitesse de parole, douceur de nuit et voix choisie (v0.16). */
     var voiceTuning: VoiceTuning
         get() = VoiceTuning(
@@ -179,6 +184,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_HEALTH_DAY = "health_day"
         private const val KEY_SCREEN_SAVER = "screen_saver"
         private const val KEY_ANNOUNCE_CALLS = "announce_calls"
+        private const val KEY_VOICE_INTERRUPT = "voice_interrupt"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val KEY_TEXT_SIZE = "text_size"
         private const val KEY_WALLPAPER = "wallpaper"

@@ -130,13 +130,19 @@ object VoiceScreens {
             }
             "texte-plus", "texte-moins" -> textSize(preferences, if (id == "texte-plus") 1 else -1)
             "conduite-on", "conduite-off" -> preferences.drivingMode = id == "conduite-on"
-            "appels-on", "appels-off" -> preferences.announceCalls = id == "appels-on"
+            "appels-on", "appels-off", "interruption-on", "interruption-off" -> toggle(preferences, id)
         }
     }
 
     /** Redessine tous les écrans ouverts (fond d'écran changé, v0.31). */
     fun refreshAll() {
         refreshes.value += 1
+    }
+
+    /** Interrupteurs : annonce des appels (v0.39), interruption à la voix (v0.42, essai). */
+    private fun toggle(preferences: VeraPreferences, id: String) {
+        val on = id.endsWith("-on")
+        if (id.startsWith("appels")) preferences.announceCalls = on else preferences.voiceInterrupt = on
     }
 
     private fun textSize(preferences: VeraPreferences, step: Int) {

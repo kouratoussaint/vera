@@ -47,13 +47,7 @@ object PhoneBook {
     }
 
     /** Contact nommé (« maman », « moussa », « awa ouedraogo »), le plus proche du nom dit, ou null. */
-    fun find(said: String): Contact? {
-        val heard = TextNormalizer.normalize(said)
-        val all = synchronized(contacts) { contacts.values.toList() }.map { TextNormalizer.normalize(it.name) to it }
-        return all.firstOrNull { it.first == heard }?.second
-            ?: all.filter { (name, _) -> name.startsWith("$heard ") || name.split(' ').containsAll(heard.split(' ')) }
-                .minByOrNull { it.first.length }?.second
-    }
+    fun find(said: String): Contact? = matches(said).firstOrNull()
 
     /** Nom du contact qui a ce numéro (mêmes 8 derniers chiffres), ou null. */
     fun nameFor(number: String): String? {
@@ -92,13 +86,28 @@ object PhoneBook {
         publish()
     }
 
-    /** « appelle <nom> » pour chaque contact, dans la grammaire de la reconnaissance vocale. */
+    /**
+     * « appelle <nom> » pour chaque contact, dans la grammaire de la reconnaissance vocale ; v0.42 :
+     * le nom seul et ses mots aussi, pour répondre à « Qui veux-tu appeler ? ».
+     */
     private fun publish() {
-        VoiceRecognition.contactPhrases = synchronized(contacts) { contacts.values.map { it.name } }
+        val names = synchronized(contacts) { contacts.values.map { it.name } }
             .map { it.lowercase(Locale.FRENCH).replace(letters, " ").replace(spaces, " ").trim() }
             .filter { it.isNotEmpty() }
             .distinct()
-            .map { "appelle $it" }
+        VoiceRecognition.contactPhrases =
+            (names.map { "appelle $it" } + names + names.flatMap { it.split(' ') }.filter { it.length > 1 }).distinct()
+    }
+
+    /** v0.42 : tous les contacts qui répondent au nom dit (pour demander lequel), le plus court d'abord. */
+    fun matches(said: String): List<Contact> {
+        val heard = TextNormalizer.normalize(said)
+        val all = synchronized(contacts) { contacts.values.toList() }.map { TextNormalizer.normalize(it.name) to it }
+        all.firstOrNull { it.first == heard }?.let { return listOf(it.second) }
+        return all.filter { (name, _) -> name.startsWith("$heard ") || name.split(' ').containsAll(heard.split(' ')) }
+            .sortedBy { it.first.length }
+            .map { it.second }
+            .distinctBy { it.name }
     }
 
     private val letters = Regex("[^\\p{L}0-9 ]")

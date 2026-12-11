@@ -1,6 +1,7 @@
 package com.fasosoft.vera.feature.assistant
 
 import com.fasosoft.vera.core.nlu.Command
+import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.core.nlu.SpokenValues
 import kotlinx.serialization.json.Json
 
@@ -25,7 +26,10 @@ object DeviceCommands {
         return when (argument) {
             VOLUME -> SpokenValues.firstNumber(command.heard)?.takeIf { it in 0..VOLUME_MAX }
                 ?.let { device(VOLUME, it.toDouble()) }
-                ?: AssistantReply(DeviceSpeech.french.say("volumeQuel"))
+                ?: AssistantReply(
+                    DeviceSpeech.french.say("volumeQuel"),
+                    question = Question.Fill(Intent.DEVICE, VOLUME, "volume à"),
+                )
             FREQUENCY -> tuning(command) ?: AssistantReply(DeviceSpeech.french.say("frequenceIncomprise"))
             else -> device(argument)
         }

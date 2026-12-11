@@ -898,6 +898,43 @@
       "intention": "SHARE",
       "argument": "essai",
       "phrases": ["envoie le rapport d'essai", "envoie les essais", "partage le rapport d'essai", "rapport d'essai par bluetooth"]
+    },
+    {
+      "intention": "YES",
+      "phrases": ["oui", "ouais", "oui vas-y", "vas-y", "d'accord", "ok", "okay", "je confirme", "confirme", "c'est ça", "exactement", "bien sûr", "oui s'il te plaît", "c'est bon"]
+    },
+    {
+      "intention": "NO",
+      "phrases": ["non", "non merci", "laisse tomber", "laisse", "pas la peine", "oublie", "c'est pas ça", "non c'est pas ça", "surtout pas"]
+    },
+    {
+      "intention": "UNDO",
+      "phrases": ["annule", "annule ça", "annuler", "annule la dernière action", "reviens en arrière", "défais ça", "remets comme avant", "annule le dernier réglage"]
+    },
+    {
+      "intention": "CHOICE",
+      "argument": "1",
+      "phrases": ["le premier", "la première", "premier", "première", "le premier choix", "la première proposition"]
+    },
+    {
+      "intention": "CHOICE",
+      "argument": "2",
+      "phrases": ["le deuxième", "la deuxième", "deuxième", "le second", "la seconde", "second", "l'autre", "le deuxième choix", "la deuxième proposition"]
+    },
+    {
+      "intention": "CHOICE",
+      "argument": "3",
+      "phrases": ["le troisième", "la troisième", "troisième", "le dernier", "la dernière"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "interruption-on",
+      "phrases": ["active l'interruption à la voix", "laisse-moi t'interrompre", "active l'interruption"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "interruption-off",
+      "phrases": ["désactive l'interruption à la voix", "désactive l'interruption", "coupe l'interruption à la voix"]
     }
   ]
 }

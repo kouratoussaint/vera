@@ -14,13 +14,18 @@ interface SpeechInput {
     /**
      * Écoute en continu, sans délai, jusqu'à ce que [isDetected] accepte un résultat
      * (JSON de la reconnaissance avec le détail et la confiance de chaque mot) : mot de réveil (F07).
+     * v0.42 : [echoCancel] retire la voix de Vera du micro, si l'appareil le permet.
      */
     fun listenForKeyword(
         grammar: List<String>,
         isDetected: (String) -> Boolean,
         onDetected: () -> Unit,
         onError: () -> Unit,
+        echoCancel: Boolean = false,
     )
+
+    /** v0.42 : vrai si l'appareil propose l'annulation d'écho (essai d'interruption à la voix). */
+    val echoCancellation: Boolean get() = false
 
     /** Arrête l'écoute en cours sans résultat. */
     fun cancel()

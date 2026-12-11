@@ -16,10 +16,15 @@ package com.fasosoft.vera.core.nlu
  *
  * Garde-fous : une formulation d'un seul mot-clé n'est reconnue que mot pour mot ; une phrase négative
  * (« ne mets pas la musique ») n'est jamais reconnue de façon souple ; deux intentions différentes à
- * égalité dans la tolérance donnent « pas compris » plutôt qu'un pari.
+ * égalité dans la tolérance donnent « pas compris » plutôt qu'un pari ; v0.42 : ces deux demandes
+ * sont rendues ([Outcome.rivals]) pour que Vera demande laquelle était voulue.
  */
 internal class KeywordMatcher(entries: List<Entry>) {
-    data class Entry(val words: String, val intent: Intent, val argument: String?)
+    /** [phrase] : la formulation telle qu'écrite, pour la redire au conducteur. */
+    data class Entry(val words: String, val intent: Intent, val argument: String?, val phrase: String = words)
+
+    /** Meilleure formulation, ou les deux rivales à égalité. */
+    data class Outcome(val best: Hit?, val rivals: List<Entry> = emptyList())
 
     data class Hit(val entry: Entry, val covered: Int, val missing: Int, val exact: Boolean)
 
@@ -28,19 +33,26 @@ internal class KeywordMatcher(entries: List<Entry>) {
     private val indexed = entries.map { Indexed(it, keywords(it.words)) }
 
     /** Meilleure formulation pour un texte déjà normalisé, ou null. */
-    fun best(text: String): Hit? {
+    fun best(text: String): Hit? = outcome(text).best
+
+    /** Meilleure formulation, ou, si deux demandes différentes sont à égalité, ces deux rivales. */
+    fun outcome(text: String): Outcome {
         val padded = " $text "
         val heard = keywords(text)
         val negative = text.split(' ').any { it in NEGATIONS }
-        val hits = indexed.mapNotNull { hit(it, padded, heard, negative) }
-        val ranked = hits.sortedWith(ORDER)
-        val first = ranked.firstOrNull() ?: return null
-        val second = ranked.getOrNull(1)
-        val ambiguous = first.missing > 0 &&
-            second != null &&
-            ORDER.compare(first, second) == 0 &&
-            (second.entry.intent != first.entry.intent || second.entry.argument != first.entry.argument)
-        return first.takeUnless { ambiguous }
+        val ranked = indexed.mapNotNull { hit(it, padded, heard, negative) }.sortedWith(ORDER)
+        val first = ranked.firstOrNull() ?: return Outcome(null)
+        val rival = ranked.getOrNull(1)?.takeIf {
+            ORDER.compare(first, it) == 0 &&
+                (it.entry.intent != first.entry.intent || it.entry.argument != first.entry.argument)
+        }
+        return if (first.missing > 0 &&
+            rival != null
+        ) {
+            Outcome(null, listOf(first.entry, rival.entry))
+        } else {
+            Outcome(first)
+        }
     }
 
     private fun hit(indexed: Indexed, padded: String, heard: Set<String>, negative: Boolean): Hit? {
