@@ -1,10 +1,14 @@
 package com.fasosoft.vera.core.support
 
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /** Température de consigne lue sur le boîtier CAN. */
 sealed interface AirTemp {
     data class Degrees(val celsius: Double) : AirTemp
+
+    /** v0.53 : consigne en degrés Fahrenheit (boîtier de la Corolla du porteur, en dixièmes). */
+    data class Fahrenheit(val fahrenheit: Double) : AirTemp
     data object Low : AirTemp
     data object High : AirTemp
 }
@@ -31,8 +35,9 @@ data class AirState(
  * aux molettes, Vera ne peut que dire l'état. Codes génériques du module CAN (7) des autoradios FYT
  * (`FinalCanbus`). v0.52 : relevé du porteur du 11 déc. 2026 (boîtier de type 2490480) — marche 10,
  * AC 11, dégivrage arrière 16, ventilation 21 (0 à 4), désembuage avant 65 et sorties d'air 18
- * (pare-brise), 19 (visage), 20 (pieds) confirmés ; la consigne (27) de la molette de température
- * vaut 760 à 780 sur cette voiture, une échelle pas encore connue : Vera ne la dit pas.
+ * (pare-brise), 19 (visage), 20 (pieds) confirmés. v0.53 : la consigne (27) est en dixièmes de
+ * degré Fahrenheit sur cette voiture (760 = 76 °F, d'après le porteur) ; Vera la dit en Fahrenheit
+ * puis en degrés Celsius.
  */
 object CanAir {
     const val CANBUS_ID = 1000
@@ -58,6 +63,11 @@ object CanAir {
     private const val HALF_MAX = 70
     private const val TENTH_MIN = 150
     private const val TENTH_MAX = 350
+    private const val F_TENTH_MIN = 600
+    private const val F_TENTH_MAX = 900
+    private val F_TENTH_DEGREES = F_TENTH_MIN..F_TENTH_MAX
+    private const val F_ZERO = 32.0
+    private const val F_PER_C = 1.8
     private val HALF_DEGREES = HALF_MIN..HALF_MAX
     private val TENTH_DEGREES = TENTH_MIN..TENTH_MAX
     private const val HALF = 2.0
@@ -89,12 +99,16 @@ object CanAir {
         return codes.filterValues { (values[it] ?: 0) != 0 }.keys
     }
 
-    /** Consigne : en demi-degrés (Toyota et la plupart), ou en dixièmes ; LO et HI à part. */
+    /**
+     * Consigne : en demi-degrés (Toyota et la plupart), en dixièmes, ou en dixièmes de degré
+     * Fahrenheit (600 à 900, v0.53) ; LO et HI à part.
+     */
     fun temperature(raw: Int): AirTemp? = when (raw) {
         LOW -> AirTemp.Low
         HIGH -> AirTemp.High
         in HALF_DEGREES -> AirTemp.Degrees(raw / HALF)
         in TENTH_DEGREES -> AirTemp.Degrees(raw / TENTH)
+        in F_TENTH_DEGREES -> AirTemp.Fahrenheit(raw / TENTH)
         else -> null
     }
 
@@ -131,11 +145,15 @@ object CanAir {
     private fun spoken(temp: AirTemp): String = when (temp) {
         AirTemp.Low -> "froid au maximum"
         AirTemp.High -> "chaud au maximum"
-        is AirTemp.Degrees -> if (temp.celsius % 1.0 == 0.0) {
-            "${temp.celsius.toInt()} degrés"
-        } else {
-            "${String.format(Locale.FRENCH, "%.1f", temp.celsius)} degrés"
-        }
+        is AirTemp.Degrees -> "${number(temp.celsius)} degrés"
+        is AirTemp.Fahrenheit ->
+            "${number(temp.fahrenheit)} Fahrenheit, soit ${((temp.fahrenheit - F_ZERO) / F_PER_C).roundToInt()} degrés"
+    }
+
+    private fun number(value: Double): String = if (value % 1.0 == 0.0) {
+        value.toInt().toString()
+    } else {
+        String.format(Locale.FRENCH, "%.1f", value)
     }
 }
 

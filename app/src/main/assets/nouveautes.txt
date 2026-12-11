@@ -1,3 +1,6 @@
+## 0.53.0 Température de la clim
+- « État de la clim » donne aussi la température réglée : en Fahrenheit comme sur ta voiture, puis en degrés, par exemple « 76 Fahrenheit, soit 24 degrés ».
+
 ## 0.52.0 Clim dite par Vera
 - Demande « état de la clim », « où va l'air » ou « à combien est la ventilation » : Vera dit ce que lit le boîtier CAN de ta Corolla.
 - Elle dit la clim (AC), la ventilation, d'où sort l'air (visage, pieds, pare-brise), le désembuage et le dégivrage de la lunette arrière.
