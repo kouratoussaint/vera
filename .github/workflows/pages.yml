@@ -2,7 +2,7 @@ name: Page de présentation
 
 # v0.46 : publie site/ sur GitHub Pages (https://kouratoussaint.github.io/vera/), avec le logo,
 # quelques captures et le guide du conducteur ; règles de confidentialité et conditions d'utilisation
-# (pages demandées par l'écran de consentement Google, v0.54) ; vera.apk, sans lien vers le dépôt.
+# (pages demandées par l'écran de consentement Google, v0.54) ; pas de téléchargement de l'APK sur le site (décision du porteur).
 on:
   push:
     branches: [main]
@@ -13,9 +13,6 @@ on:
       - docs/brand/svg/**
       - .github/workflows/pages.yml
   workflow_dispatch:
-  # Chaque jour après la promotion des versions (promotion.yml, 6 h 07) : vera.apk suit la dernière stable
-  schedule:
-    - cron: "37 6 * * *"
 
 permissions:
   contents: read
@@ -46,20 +43,6 @@ jobs:
           for f in lanceur_aurore ecran_suivi lanceur_harmattan_jour; do
             cp "docs/maquettes/captures/$f.png" _site/img/
           done
-
-      # La page propose vera.apk sans renvoyer vers le dépôt : dernière version stable,
-      # sinon la plus récente (essai), avec son empreinte SHA-256.
-      - name: Joindre la dernière version de Vera
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null \
-            || gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName --jq '.[0].tagName')
-          echo "Version jointe : $tag"
-          mkdir -p apk
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'vera-*.apk' --dir apk
-          cp apk/vera-*.apk _site/vera.apk
-          (cd _site && sha256sum vera.apk > vera.apk.sha256)
 
       - uses: actions/configure-pages@v5
 
