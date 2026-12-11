@@ -8,9 +8,12 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.launcher.BigBlock
 import com.fasosoft.vera.feature.launcher.MediaBlock
+import com.fasosoft.vera.followup.FollowUpActivity
+import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.SettingsActivity
 import com.fasosoft.vera.ui.dp
+import com.fasosoft.vera.ui.home.CarItem
 import com.fasosoft.vera.ui.home.HomeViews
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.CompactGaugeView
@@ -124,6 +127,14 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         root.findViewById<View>(R.id.launcherOrb)?.setOnClickListener { actions.talk() }
         root.findViewById<View>(R.id.launcherNav)?.setOnClickListener { actions.navigation() }
         root.findViewById<View>(R.id.launcherVehicle)?.setOnClickListener { actions.vehicle() }
+        // v0.49 : le bandeau voiture ouvre le moteur, ou le suivi pour une échéance
+        root.findViewById<View>(R.id.launcherCarAlert)?.setOnClickListener { banner ->
+            val target = when (banner.tag) {
+                is CarItem.Deadline -> FollowUpActivity::class.java
+                else -> EngineActivity::class.java
+            }
+            banner.context.startActivity(Intent(banner.context, target))
+        }
         root.findViewById<View>(R.id.launcherSide)?.takeIf { root.findViewById<View>(R.id.launcherLiveRpm) != null }
             ?.setOnClickListener { actions.vehicle() }
         root.findViewById<View>(R.id.launcherMedia)?.setOnClickListener { actions.mediaBlock() }

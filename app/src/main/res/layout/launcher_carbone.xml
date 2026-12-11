@@ -86,6 +86,9 @@
                     </LinearLayout>
                 </FrameLayout>
 
+                <!-- v0.49 : bandeau voiture en cas d'alerte -->
+                <include layout="@layout/include_launcher_car_alert" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="370dp"
@@ -388,45 +391,18 @@
                                 style="@style/Vera.L.LiveValue" />
                         </LinearLayout>
 
-                        <LinearLayout
-                            android:id="@+id/launcherLiveEngine"
-                            style="@style/Vera.L.LiveRow">
+                        <!-- v0.49 : trois lignes choisies par Vera selon ce qui presse -->
+                        <include
+                            android:id="@+id/launcherCar1"
+                            layout="@layout/item_launcher_car_carbone" />
 
-                            <TextView
-                                style="@style/Vera.L.LiveKey"
-                                android:text="@string/launcher_live_engine" />
+                        <include
+                            android:id="@+id/launcherCar2"
+                            layout="@layout/item_launcher_car_carbone" />
 
-                            <TextView
-                                android:id="@+id/launcherLiveEngineValue"
-                                style="@style/Vera.L.LiveValue" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/launcherLiveFuel"
-                            style="@style/Vera.L.LiveRow">
-
-                            <TextView
-                                style="@style/Vera.L.LiveKey"
-                                android:text="@string/launcher_live_fuel" />
-
-                            <TextView
-                                android:id="@+id/launcherLiveFuelValue"
-                                style="@style/Vera.L.LiveValue" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/launcherLiveService"
-                            style="@style/Vera.L.LiveRow">
-
-                            <TextView
-                                android:id="@+id/launcherLiveServiceKey"
-                                style="@style/Vera.L.LiveKey"
-                                android:text="@string/launcher_live_service" />
-
-                            <TextView
-                                android:id="@+id/launcherLiveServiceValue"
-                                style="@style/Vera.L.LiveValue" />
-                        </LinearLayout>
+                        <include
+                            android:id="@+id/launcherCar3"
+                            layout="@layout/item_launcher_car_carbone" />
                     </LinearLayout>
                 </LinearLayout>
 

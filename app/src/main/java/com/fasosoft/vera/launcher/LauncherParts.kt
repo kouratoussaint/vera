@@ -9,13 +9,11 @@ import android.widget.TextView
 import androidx.annotation.AttrRes
 import androidx.annotation.IdRes
 import com.fasosoft.vera.R
-import com.fasosoft.vera.feature.followup.Urgency
 import com.fasosoft.vera.feature.launcher.SideBlock
 import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.ui.Formats
 import com.fasosoft.vera.ui.home.HomeViews
-import com.fasosoft.vera.ui.home.remaining
 import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.ui.themeColor
 import java.time.format.DateTimeFormatter
@@ -86,44 +84,27 @@ internal fun HomeViews.veraLine() {
     line.text = listOf(greeting, message).filter { it.isNotBlank() }.joinToString(" ")
 }
 
-/** Bloc de droite : navigation et véhicule (Aurore), données moteur (Carbone), navigation (Harmattan). */
+/**
+ * Bloc de droite : navigation et bloc Voiture (Aurore, Harmattan), régime et bloc Voiture
+ * (Carbone). v0.49 : les lignes du bloc Voiture viennent de [com.fasosoft.vera.ui.home.CarBoard].
+ */
 internal fun HomeViews.side(ui: LauncherUi) {
     val side = ui.config.side
     val vehicle = side == SideBlock.BOTH || side == SideBlock.VEHICLE
     show(R.id.launcherNav, side == SideBlock.BOTH || side == SideBlock.NAVIGATION)
     show(R.id.launcherVehicle, vehicle)
-    vehicleDetail(ui)
-    live(ui, vehicle)
+    rpm(ui, vehicle)
+    carLines(ui.home, vehicle)
+    carAlert(ui.home)
     val container = root.findViewById<ViewGroup>(R.id.launcherSide) ?: return
     val any = (0 until container.childCount).any { container.getChildAt(it).visibility == View.VISIBLE }
     container.visibility = if (any) View.VISIBLE else View.GONE
 }
 
-private fun HomeViews.vehicleDetail(ui: LauncherUi) {
-    val detail = root.findViewById<TextView>(R.id.launcherVehicleDetail) ?: return
-    val task = ui.home.maintenance
-    if (task == null) {
-        detail.text = context.getString(R.string.launcher_vehicle_ok)
-        detail.stateColor(R.attr.veraTextSecondary)
-        return
-    }
-    detail.text = if (task.urgency == Urgency.DUE) {
-        context.getString(R.string.launcher_vehicle_late, task.task.name)
-    } else {
-        context.getString(
-            R.string.launcher_vehicle_task,
-            task.task.name,
-            remaining(task.remainingKm, task.remainingDays),
-        )
-    }
-    detail.stateColor(if (task.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning)
-}
-
-/** Carbone : régime, moteur, carburant et prochain entretien ; une ligne sans donnée disparaît. */
-private fun HomeViews.live(ui: LauncherUi, visible: Boolean) {
+/** Carbone : le régime reste en tête de colonne ; une ligne sans donnée disparaît. */
+private fun HomeViews.rpm(ui: LauncherUi, visible: Boolean) {
     if (root.findViewById<View>(R.id.launcherLiveRpm) == null) return
     val readings = ui.home.readings?.takeIf { visible }
-    val task = ui.home.maintenance?.takeIf { visible }
     liveRow(
         R.id.launcherLiveRpm,
         R.id.launcherLiveRpmValue,
@@ -131,27 +112,6 @@ private fun HomeViews.live(ui: LauncherUi, visible: Boolean) {
             context.getString(R.string.launcher_live_rpm_value, Formats.grouped(it))
         },
         R.attr.veraText,
-    )
-    val hot = (readings?.coolantC ?: 0) >= HOT_COOLANT_C
-    liveRow(
-        R.id.launcherLiveEngine,
-        R.id.launcherLiveEngineValue,
-        readings?.coolantC?.let { "$it °C" },
-        if (hot) R.attr.veraDanger else R.attr.veraPositive,
-    )
-    val fuel = readings?.fuelLevelPercent?.let { percent ->
-        listOfNotNull("$percent %", ui.home.rangeKm?.let(Formats::km)).joinToString(" · ")
-    }
-    liveRow(R.id.launcherLiveFuel, R.id.launcherLiveFuelValue, fuel, R.attr.veraText)
-    text(R.id.launcherLiveServiceKey, task?.task?.name?.uppercase(Locale.FRENCH).orEmpty())
-    liveRow(
-        R.id.launcherLiveService,
-        R.id.launcherLiveServiceValue,
-        task?.let {
-            it.remainingKm?.takeIf { km -> km > 0 }?.let(Formats::km)
-                ?: remaining(it.remainingKm, it.remainingDays)
-        },
-        if (task?.urgency == Urgency.DUE) R.attr.veraDanger else R.attr.veraWarning,
     )
 }
 
@@ -166,4 +126,3 @@ private fun HomeViews.liveRow(@IdRes row: Int, @IdRes value: Int, text: String?,
 private val TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 private val SHORT_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM", Locale.FRENCH)
 private const val STATUS_ICON_DP = 24f
-private const val HOT_COOLANT_C = 105

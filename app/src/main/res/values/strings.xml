@@ -774,11 +774,6 @@
     <string name="launcher_vera_short">Vera</string>
     <string name="launcher_talk">Parler à Vera</string>
     <string name="launcher_navigation">Navigation</string>
-    <string name="launcher_navigation_open">Ouvrir le GPS</string>
-    <string name="launcher_vehicle">Véhicule</string>
-    <string name="launcher_vehicle_task">%1$s %2$s</string>
-    <string name="launcher_vehicle_late">%1$s en retard</string>
-    <string name="launcher_vehicle_ok">Santé du véhicule</string>
     <string name="launcher_music">Musique</string>
     <string name="launcher_radio">Radio</string>
     <string name="launcher_apps">Applis</string>
@@ -798,9 +793,6 @@
     <string name="launcher_media_access_detail">Touche pour autoriser Vera à la lire</string>
     <string name="launcher_media_listener">Musique en cours sur l\'accueil de Vera</string>
     <string name="launcher_live_rpm">RÉGIME</string>
-    <string name="launcher_live_engine">MOTEUR</string>
-    <string name="launcher_live_fuel">CARBURANT</string>
-    <string name="launcher_live_service">ENTRETIEN</string>
     <string name="launcher_live_rpm_value">%1$s tr/min</string>
     <string name="launcher_back_home">Retour à l\'accueil</string>
     <string name="launcher_all_apps">Toutes les applis</string>
@@ -1175,4 +1167,27 @@
     <string name="can_clear">Effacer la liste</string>
     <string name="can_clear_detail">Pour repartir de zéro avant de tourner une molette.</string>
     <string name="settings_hub_can_value">Clim et portes lues sur le boîtier, relevé à envoyer</string>
+    <!-- v0.49 : bloc Voiture vivant et bandeau voiture du lanceur -->
+    <string name="car_key_code">Code défaut</string>
+    <string name="car_key_overheat">Surchauffe</string>
+    <string name="car_key_battery">Batterie</string>
+    <string name="car_key_fuel">Carburant</string>
+    <string name="car_key_trip">Trajet en cours</string>
+    <string name="car_key_engine">Moteur</string>
+    <string name="car_value_percent">%1$d %%</string>
+    <string name="car_value_l100">%1$s L/100</string>
+    <string name="car_value_trip">%1$d min · %2$s km</string>
+    <string name="car_value_temp">%1$d °C</string>
+    <string name="car_value_volts">%1$s V</string>
+    <plurals name="car_value_codes">
+        <item quantity="one">%d code défaut</item>
+        <item quantity="other">%d codes défaut</item>
+    </plurals>
+    <string name="car_banner_code">Code défaut %1$s : touche ici pour voir le moteur</string>
+    <string name="car_banner_hot">Moteur à %1$d °C : arrête-toi dès que possible</string>
+    <string name="car_banner_battery">Batterie à %1$s moteur tournant : charge à vérifier</string>
+    <string name="car_banner_deadline">%1$s à renouveler %2$s</string>
+    <string name="car_engine_ok">Aucun code défaut · %1$s</string>
+    <string name="car_engine_codes">%1$s · touche pour lire</string>
+    <string name="car_engine_off">Boîtier OBD non relié</string>
 </resources>

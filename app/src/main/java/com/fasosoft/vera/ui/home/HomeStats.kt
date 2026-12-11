@@ -137,17 +137,7 @@ internal fun HomeViews.tile(
     }
 }
 
-internal fun HomeViews.remaining(km: Int?, days: Long?): String = when {
-    km != null && km > 0 -> context.getString(R.string.home_in_km, Formats.km(km))
-    km != null -> context.getString(R.string.home_late_km, Formats.km(-km))
-    days != null && days > 0 -> context.resources.getQuantityString(R.plurals.home_in_days, days.toInt(), days.toInt())
-    days != null && days < 0 -> context.resources.getQuantityString(
-        R.plurals.home_late_days,
-        (-days).toInt(),
-        (-days).toInt(),
-    )
-    else -> context.getString(R.string.home_today)
-}
+internal fun HomeViews.remaining(km: Int?, days: Long?): String = context.remainingText(km, days)
 
 private const val HOT_ENGINE_C = 105
 private const val WEAK_V = 12.0

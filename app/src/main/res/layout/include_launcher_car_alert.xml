@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.49 : bandeau voiture, visible seulement en cas d'alerte ; un appui ouvre l'écran concerné -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/launcherCarAlert"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_l_car_alert"
+    android:drawableStart="@drawable/ic_m_alert"
+    android:drawablePadding="14dp"
+    android:drawableTint="?attr/veraDanger"
+    android:ellipsize="end"
+    android:fontFamily="?attr/veraFontStrong"
+    android:gravity="center_vertical"
+    android:maxLines="1"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:textColor="?attr/veraText"
+    android:textSize="19sp"
+    android:visibility="gone" />
