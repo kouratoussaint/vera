@@ -25,6 +25,7 @@ import com.fasosoft.vera.listening.VoiceRecognition
 import com.fasosoft.vera.support.Backups
 import com.fasosoft.vera.support.BluetoothInbox
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.support.DriveBackup
 import com.fasosoft.vera.support.OnlineUpdates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -274,6 +275,8 @@ private fun CoroutineScope.autoBackups(context: Context, periodMs: Long) {
     launch {
         while (true) {
             Backups.autoIfDue(context)
+            // v0.47 : et sur Google Drive, si internet est autorisé et Drive relié
+            DriveBackup.autoIfDue(context)
             delay(periodMs)
         }
     }

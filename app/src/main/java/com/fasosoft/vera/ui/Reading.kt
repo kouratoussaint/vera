@@ -35,6 +35,9 @@ internal class Reading(private val activity: VeraActivity, val binding: Activity
 
     fun paragraph(text: String) = add(R.layout.item_reading_paragraph, text)
 
+    /** v0.47 : un code à recopier, en très grand. */
+    fun code(text: String) = add(R.layout.item_reading_code, text)
+
     /** Une ligne : titre, puis détail à la couleur d'état [color]. */
     fun row(title: String, detail: String, @AttrRes color: Int = R.attr.veraTextSecondary): View {
         val row = activity.layoutInflater.inflate(R.layout.item_reading_row, content, false)

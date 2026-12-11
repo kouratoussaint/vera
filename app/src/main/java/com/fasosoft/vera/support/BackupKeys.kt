@@ -89,7 +89,7 @@ object BackupKeys {
 }
 
 /** Clé AES du coffre d'Android : elle ne sort jamais de l'appareil, même pour Vera. */
-private object KeystoreWrap {
+internal object KeystoreWrap {
     private const val ALIAS = "vera_backup_wrap"
     private const val KEY_BITS = 256
     private const val TAG_BITS = 128

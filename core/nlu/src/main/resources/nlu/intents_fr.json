@@ -975,6 +975,11 @@
       "intention": "SCREEN",
       "argument": "guide",
       "phrases": ["guide du conducteur", "ouvre le guide", "ouvre le guide du conducteur", "montre le guide"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "drive",
+      "phrases": ["google drive", "ouvre google drive", "sauvegarde google drive", "sauvegarde en ligne"]
     }
   ]
 }

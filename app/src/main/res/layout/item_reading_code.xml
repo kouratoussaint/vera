@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.47 : code à taper sur le téléphone, en très grand -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="10dp"
+    android:fontFamily="?attr/veraFontDisplay"
+    android:gravity="center"
+    android:letterSpacing="0.12"
+    android:textColor="?attr/veraText"
+    android:textSize="56sp" />

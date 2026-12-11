@@ -249,6 +249,13 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.47 : sauvegarde Google Drive -->
+        <activity
+            android:name=".support.DriveActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- v0.46 : internet (coupé par défaut), guide du conducteur -->
         <activity
             android:name=".support.GuideActivity"

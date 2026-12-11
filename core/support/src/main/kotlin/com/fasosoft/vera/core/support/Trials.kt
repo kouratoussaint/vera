@@ -11,7 +11,7 @@ data class TrialCase(val id: String, val version: String, val title: String, val
 
 /**
  * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39, v0.45 : 42,
- * v0.46 : 44) : ce qui doit marcher avant la v1.0, à cocher dans l'appli et joint au rapport
+ * v0.46 : 44, v0.47 : 46) : ce qui doit marcher avant la v1.0, à cocher dans l'appli et joint au rapport
  * d'essai.
  */
 object Trials {
@@ -179,6 +179,18 @@ object Trials {
             "v0.46",
             "Mise à jour par internet",
             "Internet autorisé (partage du téléphone) : « Chercher une mise à jour », télécharger, installer",
+        ),
+        TrialCase(
+            "drive-relier",
+            "v0.47",
+            "Relier Google Drive",
+            "Sauvegarde › Google Drive : code tapé sur le téléphone, puis « Sauvegarde envoyée »",
+        ),
+        TrialCase(
+            "drive-restaurer",
+            "v0.47",
+            "Restaurer depuis Drive",
+            "Google Drive › Restaurer depuis Drive : choisir la sauvegarde du jour, mot de passe, données revenues",
         ),
     )
 

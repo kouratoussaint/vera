@@ -14,6 +14,9 @@ object OnlinePolicy {
         "github.com",
         "objects.githubusercontent.com",
         "release-assets.githubusercontent.com",
+        // v0.47 : sauvegarde sur Google Drive (connexion, puis fichiers créés par Vera)
+        "oauth2.googleapis.com",
+        "www.googleapis.com",
     )
 
     /** Vrai si [url] peut être jointe : internet autorisé, HTTPS, service connu, sans identifiant dans l'adresse. */

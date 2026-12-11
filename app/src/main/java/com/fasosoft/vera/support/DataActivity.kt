@@ -75,7 +75,10 @@ class DataActivity : VeraActivity() {
     private fun kept(): List<Pair<String, String>> {
         val followUp = VeraState.followUp.snapshot.value?.followUp
         val garage = Garages.garage.value
-        return listOf(
+        // v0.47 : la liaison Google Drive, si elle existe
+        val drive = (getString(R.string.drive_title) to getString(R.string.data_kept_drive))
+            .takeIf { DriveTokens.connected(this) }
+        return listOfNotNull(
             getString(R.string.data_kept_followup) to
                 getString(R.string.data_kept_followup_value, VeraState.followUp.log.value.size),
             getString(R.string.data_kept_fuel) to getString(R.string.data_count, followUp?.fuel?.size ?: 0),
@@ -88,6 +91,7 @@ class DataActivity : VeraActivity() {
             getString(R.string.data_kept_backup) to getString(
                 if (BackupKeys.isSet(this)) R.string.data_kept_backup_on else R.string.data_kept_backup_off,
             ),
+            drive,
         )
     }
 

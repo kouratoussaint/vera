@@ -55,7 +55,9 @@ object OnlineUpdates {
         val dir = File(context.cacheDir, "maj").apply { mkdirs() }
         dir.listFiles()?.forEach(File::delete)
         val target = File(dir, "vera-${release.version}.apk")
-        return target.takeIf { Online.download(context, release.apkUrl, it, Releases.MAX_APK_BYTES, progress) }
+        return target.takeIf {
+            Online.download(context, OnlineRequest(release.apkUrl), it, Releases.MAX_APK_BYTES, progress)
+        }
     }
 }
 

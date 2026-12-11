@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DataActivity
+import com.fasosoft.vera.support.DriveActivity
 import com.fasosoft.vera.support.GuideActivity
 import com.fasosoft.vera.support.InternetActivity
 import com.fasosoft.vera.support.LicencesActivity
@@ -53,6 +54,10 @@ class DemarrageScreenshotTest {
 
     @Test
     fun guide() = screen(GuideActivity::class.java, "ecran_guide.png")
+
+    /** v0.47 : Google Drive (sans identifiant Google dans les tests : « non configuré »). */
+    @Test
+    fun drive() = screen(DriveActivity::class.java, "ecran_drive.png")
 
     private fun <T : ComponentActivity> screen(type: Class<T>, file: String, before: (View) -> Unit = {}) {
         VeraPreferences(RuntimeEnvironment.getApplication()).theme = VeraTheme.AURORE
