@@ -21,6 +21,13 @@
                 android:layout_weight="1"
                 android:text="@string/settings_title" />
 
+            <!-- v0.44 : entendre l'alerte telle qu'elle sonnera en roulant -->
+            <Button
+                android:id="@+id/tryAlert"
+                style="@style/Vera.D.Action"
+                android:layout_marginEnd="24dp"
+                android:text="@string/speed_try_alert" />
+
             <Switch
                 android:id="@+id/enabled"
                 android:layout_width="wrap_content"

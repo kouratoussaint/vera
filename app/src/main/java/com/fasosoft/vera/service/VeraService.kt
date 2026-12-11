@@ -133,16 +133,28 @@ class VeraService : Service() {
             }
             ACTION_CANCEL_LISTENING -> voiceSession.endConversation()
             ACTION_TEST_VOICE -> testVoice()
+            ACTION_SET_WAKE_WORD -> Unit
+            null -> greeter.greetIfDue()
+            else -> request(intent)
+        }
+        return START_STICKY
+    }
+
+    /** Demandes d'un écran : parler, se taire, suggestion, essai du signal, codes défaut. */
+    private fun request(intent: Intent) {
+        val text = intent.getStringExtra(EXTRA_TEXT)
+        when (intent.action) {
             // v0.39 : bouton « Arrête de parler » ou touche voix pendant que Vera parle
             ACTION_HUSH -> voice.stop().also { DiagnosticLog.info(Area.VOIX, "Voix : coupée par le conducteur") }
-            ACTION_SAY -> intent.getStringExtra(EXTRA_TEXT)?.let(voice::speak)
+            ACTION_SAY -> text?.let(voice::speak)
+            // v0.44 : suggestion touchée à l'écran d'écoute ; « Essayer le signal » de l'écran Vitesse
+            ACTION_SUGGEST -> text?.let(voiceSession::suggested)
+            ACTION_TRY_ALERT -> driving.tryAlert()
             ACTION_OBD -> intent.getStringExtra(EXTRA_REQUEST)
                 ?.let { name -> ObdMonitor.Request.entries.firstOrNull { it.name == name } }
                 ?.let(driving.obd::request)
-            ACTION_SET_WAKE_WORD -> Unit
             else -> greeter.greetIfDue()
         }
-        return START_STICKY
     }
 
     override fun onDestroy() {
@@ -195,7 +207,9 @@ class VeraService : Service() {
         private const val ACTION_TEST_VOICE = "com.fasosoft.vera.action.TEST_VOICE"
         private const val ACTION_SAY = "com.fasosoft.vera.action.SAY"
         private const val ACTION_HUSH = "com.fasosoft.vera.action.HUSH"
-        private const val EXTRA_TEXT = "text"
+        internal const val ACTION_SUGGEST = "com.fasosoft.vera.action.SUGGEST"
+        internal const val ACTION_TRY_ALERT = "com.fasosoft.vera.action.TRY_ALERT"
+        internal const val EXTRA_TEXT = "text"
         private const val ACTION_OBD = "com.fasosoft.vera.action.OBD"
         private const val EXTRA_REQUEST = "request"
         private const val BACKUP_CHECK_MS = 60 * 60_000L
@@ -234,13 +248,20 @@ class VeraService : Service() {
             ContextCompat.startForegroundService(context, Intent(context, VeraService::class.java))
         }
 
-        private fun send(context: Context, action: String?, extras: Intent.() -> Unit = {}) {
+        internal fun send(context: Context, action: String?, extras: Intent.() -> Unit = {}) {
             val intent = Intent(context, VeraService::class.java).setAction(action).putExtra(EXTRA_FROM_SCREEN, true)
             intent.extras()
             ContextCompat.startForegroundService(context, intent)
         }
     }
 }
+
+/** v0.44 : une suggestion touchée à l'écran d'écoute vaut une phrase dite. */
+fun VeraService.Companion.suggest(context: Context, text: String) =
+    send(context, VeraService.ACTION_SUGGEST) { putExtra(VeraService.EXTRA_TEXT, text) }
+
+/** v0.44 : fait entendre l'alerte de vitesse telle qu'elle sonnera en roulant. */
+fun VeraService.Companion.tryAlert(context: Context) = send(context, VeraService.ACTION_TRY_ALERT)
 
 /**
  * F30 : sauvegarde du jour sur la clé ou la carte déjà branchée, vérifiée toutes les [periodMs] ;

@@ -83,6 +83,10 @@ interface FuelDao {
     @Insert
     suspend fun insert(row: FuelRow)
 
+    /** v0.44 : plein modifié, ou remis après « Annuler » (même identifiant). */
+    @Upsert
+    suspend fun upsert(row: FuelRow)
+
     @Query("DELETE FROM fuel_fill WHERE id = :id")
     suspend fun deleteFuel(id: Long)
 }
@@ -109,6 +113,10 @@ interface TripDao {
 
     @Insert
     suspend fun insert(row: TripRow)
+
+    /** v0.44 : trajet remis après « Annuler » (même identifiant). */
+    @Upsert
+    suspend fun upsert(row: TripRow)
 
     @Query("DELETE FROM trip WHERE id = :id")
     suspend fun delete(id: Long)

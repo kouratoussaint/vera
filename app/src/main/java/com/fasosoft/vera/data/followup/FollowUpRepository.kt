@@ -159,17 +159,7 @@ class FollowUpRepository(context: Context, internal val scope: CoroutineScope, v
     fun addTrip(trip: TripEntry) {
         val tripDao = store.tripDao
         scope.launch {
-            tripDao.insert(
-                TripRow(
-                    day = trip.date.toEpochDay(),
-                    startMinute = trip.start.toSecondOfDay() / SECONDS_PER_MINUTE,
-                    minutes = trip.minutes,
-                    meters = (trip.km * METERS_PER_KM).roundToInt(),
-                    liters = trip.liters,
-                    amount = trip.amount,
-                    purpose = trip.purpose?.name,
-                ),
-            )
+            tripDao.insert(trip.toRow())
             tripDao.deleteBefore(TripLog.oldest(trip.date).toEpochDay())
         }
     }
@@ -260,6 +250,18 @@ fun FollowUpRepository.setTripPurpose(id: Long, purpose: TripPurpose?) {
     val tripDao = store.tripDao
     scope.launch { tripDao.setPurpose(id, purpose?.name) }
 }
+
+/** Ligne de la base d'un trajet ; garde son identifiant (0 pour un nouveau). */
+internal fun TripEntry.toRow() = TripRow(
+    id = id,
+    day = date.toEpochDay(),
+    startMinute = start.toSecondOfDay() / SECONDS_PER_MINUTE,
+    minutes = minutes,
+    meters = (km * METERS_PER_KM).roundToInt(),
+    liters = liters,
+    amount = amount,
+    purpose = purpose?.name,
+)
 
 private fun FuelRow.toFill() = FuelFill(id, LocalDate.ofEpochDay(day), km, liters, amount, full)
 

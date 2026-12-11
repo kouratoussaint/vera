@@ -12,7 +12,9 @@ import com.fasosoft.vera.databinding.ActivitySpeedSettingsBinding
 import com.fasosoft.vera.databinding.ItemSpeedProfileBinding
 import com.fasosoft.vera.databinding.ItemStepperBinding
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.service.tryAlert
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import kotlinx.coroutines.launch
@@ -27,6 +29,8 @@ class SpeedSettingsActivity : VeraActivity() {
         binding = ActivitySpeedSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.dock.bind(this, DockView.Destination.CAR)
+        // v0.44 : la phrase d'alerte puis le signal en boucle, quelques secondes
+        binding.tryAlert.setOnClickListener { VeraService.tryAlert(this) }
 
         binding.enabled.setOnCheckedChangeListener { _, checked ->
             VeraState.updateSpeedSettings { it.withEnabled(checked) }

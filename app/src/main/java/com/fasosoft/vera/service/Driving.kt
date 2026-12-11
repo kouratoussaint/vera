@@ -62,6 +62,9 @@ class Driving(
         obd.configure(obdEnabled, obdTarget)
     }
 
+    /** v0.44 : « Essayer le signal » de l'écran Vitesse. */
+    fun tryAlert() = speedAlerts.tryAlert()
+
     /** v0.29 : contact coupé, le trajet en cours va au carnet sans attendre. */
     fun endTripNow() = endTripNow(trip)
 

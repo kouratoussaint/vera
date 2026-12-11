@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un plein (DA, ADR 0016) : date et kilométrage, litres et prix, consommation, « Effacer » -->
+<!-- Un plein (DA, ADR 0016) : date et kilométrage, litres et prix, consommation ; v0.44 : « Modifier », « Supprimer » -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Vera.D.Row"
     android:baselineAligned="false">
@@ -27,9 +27,18 @@
     </LinearLayout>
 
     <TextView
-        android:id="@+id/delete"
+        android:id="@+id/edit"
         style="@style/Vera.D.Action"
         android:layout_marginStart="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:minWidth="96dp"
+        android:text="@string/fuel_edit" />
+
+    <TextView
+        android:id="@+id/delete"
+        style="@style/Vera.D.Action"
+        android:layout_marginStart="10dp"
         android:clickable="true"
         android:focusable="true"
         android:minWidth="96dp"

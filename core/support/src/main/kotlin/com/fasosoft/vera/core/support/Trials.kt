@@ -10,8 +10,8 @@ enum class TrialResult { TODO, OK, PROBLEM }
 data class TrialCase(val id: String, val version: String, val title: String, val how: String)
 
 /**
- * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36) : ce qui doit marcher avant la v1.0, à cocher dans
- * l'appli et joint au rapport d'essai.
+ * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39) : ce qui doit marcher
+ * avant la v1.0, à cocher dans l'appli et joint au rapport d'essai.
  */
 object Trials {
     val all: List<TrialCase> = listOf(
@@ -135,6 +135,24 @@ object Trials {
             "v0.43",
             "Mode conduite partout",
             "Ouvrir Carburant à l'arrêt, puis rouler : l'écran de conduite le couvre",
+        ),
+        TrialCase(
+            "suggestion",
+            "v0.44",
+            "Suggestion touchée",
+            "Écoute : toucher « Quelle heure est-il » : Vera répond comme si on l'avait dit",
+        ),
+        TrialCase(
+            "essai-signal",
+            "v0.44",
+            "Essayer le signal",
+            "Vitesse : « Essayer le signal » : phrase d'alerte puis bip, assez fort en roulant",
+        ),
+        TrialCase(
+            "annuler-suppression",
+            "v0.44",
+            "Annuler une suppression",
+            "Carburant : « Supprimer » un plein, puis « Annuler » : le plein revient",
         ),
     )
 

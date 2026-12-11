@@ -1,7 +1,10 @@
 package com.fasosoft.vera.followup
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
+import android.widget.ProgressBar
+import androidx.annotation.AttrRes
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -19,9 +22,11 @@ import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.stateColor
+import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.VehicleHealthActivity
 import java.time.LocalDate
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -90,19 +95,21 @@ class FollowUpActivity : VeraActivity() {
             texts.task(status).let { (text, color) ->
                 row.status.text = text
                 row.status.stateColor(color)
+                row.gauge.show(status.wear, color)
             }
             row.done.setOnClickListener {
                 val km = followUp.odometer.estimateKm
                 dialogs.confirmDone(task, km) { repository.recordDone(task.id, km, LocalDate.now()) }
             }
-            row.edit.setOnClickListener { dialogs.task(task, repository::updateTask) }
+            // v0.44 : toucher la ligne règle l'entretien ; « Fait » reste le seul bouton
+            row.root.setOnClickListener { dialogs.task(task, repository::updateTask) }
         }
     }
 
     private fun taskRow(name: String): ItemFollowUpTaskBinding {
         val row = ItemFollowUpTaskBinding.inflate(layoutInflater, binding.tasks, false)
         row.done.contentDescription = getString(R.string.cd_task_done, name)
-        row.edit.contentDescription = getString(R.string.cd_task_edit, name)
+        row.root.contentDescription = getString(R.string.cd_task_edit, name)
         binding.tasks.addView(row.root)
         return row
     }
@@ -113,6 +120,13 @@ class FollowUpActivity : VeraActivity() {
         binding.deadlines.addView(row.root)
         return row
     }
+}
+
+/** v0.44 : jauge d'usure de l'entretien, de la couleur de son état ; vide si rien n'est connu. */
+private fun ProgressBar.show(wear: Double?, @AttrRes color: Int) {
+    progress = ((wear ?: 0.0).coerceAtMost(1.0) * max).roundToInt()
+    progressTintList = ColorStateList.valueOf(context.themeColor(color))
+    progressBackgroundTintList = ColorStateList.valueOf(context.themeColor(R.attr.veraTrack))
 }
 
 /** Couleur du score de santé : vert, ambre ou rouge. */

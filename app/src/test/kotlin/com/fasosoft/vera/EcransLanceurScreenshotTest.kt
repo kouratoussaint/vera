@@ -162,12 +162,15 @@ class EcransLanceurScreenshotTest {
         controller.pause().stop().destroy()
     }
 
-    /** Compteur, deux pleins et quelques trajets ; attend que Room les ait rendus. */
+    /** Compteur, une vidange faite, quatre pleins (courbe) et quelques trajets ; attend que Room les ait rendus. */
     private fun sampleData() {
         val repository = VeraState.followUp
         if (repository.trips.value.size >= TRIPS) return
         val today = LocalDate.now()
         repository.setOdometer(148_320, today)
+        repository.recordDone("vidange", 145_000, today.minusMonths(2))
+        repository.addFuel(FuelFill(0, today.minusDays(50), 145_900, 38.0, 32_300))
+        repository.addFuel(FuelFill(0, today.minusDays(35), 146_450, 44.5, 37_800))
         repository.addFuel(FuelFill(0, today.minusDays(19), 147_000, 40.0, 34_000))
         repository.addFuel(FuelFill(0, today.minusDays(4), 147_600, 45.4, 38_600))
         listOf(
@@ -177,7 +180,7 @@ class EcransLanceurScreenshotTest {
             TripEntry(date = today.minusDays(3), start = LocalTime.of(12, 10), minutes = 95, km = 102.5, liters = 7.8),
         ).forEach(repository::addTrip)
         repeat(WAIT_STEPS) {
-            if (repository.trips.value.size >= TRIPS && repository.snapshot.value?.followUp?.fuel?.size == 2) return
+            if (repository.trips.value.size >= TRIPS && repository.snapshot.value?.followUp?.fuel?.size == FILLS) return
             idle()
             Thread.sleep(WAIT_MS)
         }
@@ -203,6 +206,7 @@ class EcransLanceurScreenshotTest {
         const val WIDTH = 1280
         const val HEIGHT = 800
         const val TRIPS = 4
+        const val FILLS = 4
         const val WAIT_STEPS = 50
         const val WAIT_MS = 100L
     }

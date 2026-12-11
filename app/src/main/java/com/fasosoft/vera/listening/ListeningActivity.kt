@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.lifecycle.Lifecycle
@@ -18,6 +20,7 @@ import com.fasosoft.vera.service.ListeningState
 import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.service.suggest
 import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.home.orbState
@@ -48,6 +51,7 @@ class ListeningActivity : VeraActivity() {
             finish()
         }
         binding.retry.setOnClickListener { listen() }
+        suggestions()
         if (savedInstanceState == null) listen()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -61,6 +65,19 @@ class ListeningActivity : VeraActivity() {
                     Triple(state, talking, reply)
                 }.collect { (state, talking, reply) -> render(state, talking, reply) }
             }
+        }
+    }
+
+    /** v0.44 : suggestions à toucher ; une suggestion touchée vaut une phrase dite. */
+    private fun suggestions() {
+        val gap = resources.getDimensionPixelSize(R.dimen.suggestion_gap)
+        resources.getStringArray(R.array.listening_suggestions).forEachIndexed { index, phrase ->
+            val chip = layoutInflater.inflate(R.layout.item_suggestion, binding.suggestions, false) as TextView
+            chip.text = phrase
+            chip.contentDescription = getString(R.string.cd_suggestion, phrase)
+            chip.setOnClickListener { VeraService.suggest(this, phrase) }
+            (chip.layoutParams as LinearLayout.LayoutParams).marginStart = if (index > 0) gap else 0
+            binding.suggestions.addView(chip)
         }
     }
 

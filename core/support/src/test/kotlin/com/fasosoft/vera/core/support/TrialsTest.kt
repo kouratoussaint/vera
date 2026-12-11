@@ -9,8 +9,8 @@ import org.junit.Test
 class TrialsTest {
     @Test
     fun `thirty distinct trials`() {
-        assertEquals(36, Trials.all.size)
-        assertEquals(36, Trials.all.map { it.id }.toSet().size)
+        assertEquals(39, Trials.all.size)
+        assertEquals(39, Trials.all.map { it.id }.toSet().size)
     }
 
     @Test
@@ -20,9 +20,9 @@ class TrialsTest {
         val counts = Trials.counts(results)
         assertEquals(1, counts[TrialResult.OK])
         assertEquals(1, counts[TrialResult.PROBLEM])
-        assertEquals(34, counts[TrialResult.TODO])
+        assertEquals(37, counts[TrialResult.TODO])
         val report = Trials.report(results)
-        assertTrue(report.contains("1 OK, 1 problème(s), 34 à faire."))
+        assertTrue(report.contains("1 OK, 1 problème(s), 37 à faire."))
         assertTrue(report.contains("| v0.33 | Couper et remettre le son | **Problème** |"))
         assertEquals(emptyMap<String, TrialResult>(), Trials.decode("n'importe quoi;son=PEUT-ETRE"))
     }

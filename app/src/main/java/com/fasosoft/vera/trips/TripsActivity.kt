@@ -11,16 +11,19 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.data.followup.restoreTrip
 import com.fasosoft.vera.data.followup.setTripPurpose
 import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripLog
+import com.fasosoft.vera.feature.followup.TripPeriod
 import com.fasosoft.vera.feature.followup.TripPurpose
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.ShareKind
 import com.fasosoft.vera.support.share
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.Motion
+import com.fasosoft.vera.ui.UndoBar
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.expandTouch
 import com.fasosoft.vera.ui.stateColor
@@ -38,6 +41,7 @@ class TripsActivity : VeraActivity() {
     private lateinit var list: LinearLayout
     private lateinit var preferences: VeraPreferences
     private var trips: List<TripEntry> = emptyList()
+    private val undo by lazy { UndoBar(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,7 +53,14 @@ class TripsActivity : VeraActivity() {
             expandTouch()
         }
         findViewById<DockView>(R.id.dock).bind(this, DockView.Destination.CAR)
-        findViewById<View>(R.id.tripsSend).setOnClickListener { share(this, ShareKind.TRIPS) }
+        // v0.44 : envoi par période
+        findViewById<View>(R.id.tripsSend).setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.trips_send)
+                .setItems(R.array.trips_periods) { _, which -> share(this, ShareKind.TRIPS, TripPeriod.entries[which]) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 VeraState.followUp.trips.collect {
@@ -71,9 +82,13 @@ class TripsActivity : VeraActivity() {
             R.id.monthRow,
             listOf(month.count.toString() to R.string.trips_count, km(month.km) to R.string.trips_km),
         )
+        // v0.44 : bilan du mois, kilomètres pro et carburant payé
         findViewById<TextView>(R.id.monthPro).apply {
-            text = getString(R.string.trips_month_pro, km(month.proKm))
-            visibility = if (month.proKm > 0) View.VISIBLE else View.GONE
+            text = listOfNotNull(
+                getString(R.string.trips_month_pro, km(month.proKm)).takeIf { month.proKm > 0 },
+                month.amount?.let { getString(R.string.trips_month_cost, it) },
+            ).joinToString(" · ")
+            visibility = if (text.isEmpty()) View.GONE else View.VISIBLE
         }
         findViewById<DailyBarsView>(R.id.tripChart).setValues(TripLog.daily(trips, today).map { it.second })
         sorts(findViewById(R.id.tripSorts), preferences.tripSort, preferences.tripMerge) { sort, merge ->
@@ -128,12 +143,12 @@ class TripsActivity : VeraActivity() {
             stateColor(if (trip.purpose == TripPurpose.PRO) R.attr.veraAccent else R.attr.veraTextSecondary)
         }
         view.setOnClickListener { VeraState.followUp.setTripPurpose(trip.id, trip.purpose.next()) }
+        // v0.44 : effacé tout de suite, « Annuler » le remet pendant cinq secondes
         view.setOnLongClickListener {
-            AlertDialog.Builder(this)
-                .setMessage(getString(R.string.trips_delete, trip.date.format(DAY)))
-                .setPositiveButton(R.string.trips_delete_ok) { _, _ -> VeraState.followUp.deleteTrip(trip.id) }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
+            VeraState.followUp.deleteTrip(trip.id)
+            undo.show(getString(R.string.trips_deleted, trip.date.format(DAY), hours)) {
+                VeraState.followUp.restoreTrip(trip)
+            }
             true
         }
         Motion.pressable(view)

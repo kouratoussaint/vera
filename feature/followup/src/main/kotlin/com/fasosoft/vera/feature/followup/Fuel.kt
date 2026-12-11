@@ -31,6 +31,8 @@ data class FuelSummary(
     val monthLiters: Double,
     val monthAmount: Int?,
     val lastFill: FuelFill?,
+    /** v0.44 : prix moyen du litre, sur les pleins dont le montant est connu. */
+    val averagePrice: Double? = null,
 )
 
 /** Calcul de la consommation par la méthode « plein à plein ». Sans Android, entièrement testable. */
@@ -71,8 +73,13 @@ object FuelStats {
             monthLiters = month.sumOf { it.liters },
             monthAmount = monthAmounts.takeIf { it.isNotEmpty() }?.sum(),
             lastFill = fills.maxWithOrNull(compareBy({ it.date }, { it.km }, { it.id })),
+            averagePrice = fills.filter { it.amount != null }.takeIf { p -> p.sumOf { it.liters } > 0 }
+                ?.let { p -> p.sumOf { it.amount ?: 0 } / p.sumOf { it.liters } },
         )
     }
+
+    /** v0.44 : courbe de l'écran Carburant, une consommation par plein complet, dans l'ordre. */
+    fun curve(fills: List<FuelFill>): List<Double> = segments(fills).map { it.consumption }
 }
 
 private const val HUNDRED_KM = 100.0
