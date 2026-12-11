@@ -60,19 +60,19 @@ class CanAirTest {
     @Test
     fun `corolla air outlets and defrosts`() {
         assertEquals(
-            "Clim allumée, ventilation 2, 78 Fahrenheit, soit 26 degrés, air vers le visage.",
+            "Clim allumée, ventilation 2, 26 degrés, air vers le visage.",
             CanAir.sentence(CanAir.read(corolla())!!),
         )
         assertEquals(
-            "Clim allumée, ventilation 2, 76 Fahrenheit, soit 24 degrés, air vers le visage et les pieds.",
+            "Clim allumée, ventilation 2, 24 degrés, air vers le visage et les pieds.",
             CanAir.sentence(CanAir.read(corolla(20 to 1, 27 to 760))!!),
         )
         assertEquals(
-            "Clim coupée, ventilation 4, 64,5 Fahrenheit, soit 18 degrés, air vers les pieds et le pare-brise.",
+            "Clim coupée, ventilation 4, 18 degrés, air vers les pieds et le pare-brise.",
             CanAir.sentence(CanAir.read(corolla(11 to 0, 21 to 4, 18 to 1, 19 to 0, 20 to 1, 27 to 645))!!),
         )
         assertEquals(
-            "Clim allumée, ventilation 2, 78 Fahrenheit, soit 26 degrés, désembuage du pare-brise, " +
+            "Clim allumée, ventilation 2, 26 degrés, désembuage du pare-brise, " +
                 "dégivrage de la lunette arrière.",
             CanAir.sentence(CanAir.read(corolla(19 to 0, 65 to 1, 16 to 1))!!),
         )

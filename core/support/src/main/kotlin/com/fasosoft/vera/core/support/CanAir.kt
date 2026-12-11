@@ -36,8 +36,8 @@ data class AirState(
  * (`FinalCanbus`). v0.52 : relevé du porteur du 11 déc. 2026 (boîtier de type 2490480) — marche 10,
  * AC 11, dégivrage arrière 16, ventilation 21 (0 à 4), désembuage avant 65 et sorties d'air 18
  * (pare-brise), 19 (visage), 20 (pieds) confirmés. v0.53 : la consigne (27) est en dixièmes de
- * degré Fahrenheit sur cette voiture (760 = 76 °F, d'après le porteur) ; Vera la dit en Fahrenheit
- * puis en degrés Celsius.
+ * degré Fahrenheit sur cette voiture (760 = 76 °F, d'après le porteur) ; Vera la dit en degrés
+ * Celsius seulement (v0.54).
  */
 object CanAir {
     const val CANBUS_ID = 1000
@@ -137,17 +137,17 @@ object CanAir {
     }
 
     /** « air vers le visage et les pieds » ; rien pendant le désembuage, qui se dit à part. */
-    private fun outletWords(state: AirState): String? {
+    internal fun outletWords(state: AirState): String? {
         val outlets = state.outlets?.takeIf { it.isNotEmpty() && state.frontDefrost != true } ?: return null
         return "air vers " + AirOutlet.entries.filter(outlets::contains).joinToString(" et ") { it.spoken }
     }
 
-    private fun spoken(temp: AirTemp): String = when (temp) {
+    internal fun spoken(temp: AirTemp): String = when (temp) {
         AirTemp.Low -> "froid au maximum"
         AirTemp.High -> "chaud au maximum"
         is AirTemp.Degrees -> "${number(temp.celsius)} degrés"
-        is AirTemp.Fahrenheit ->
-            "${number(temp.fahrenheit)} Fahrenheit, soit ${((temp.fahrenheit - F_ZERO) / F_PER_C).roundToInt()} degrés"
+        // v0.54 : en degrés Celsius seulement (demande du porteur), arrondis au degré
+        is AirTemp.Fahrenheit -> "${((temp.fahrenheit - F_ZERO) / F_PER_C).roundToInt()} degrés"
     }
 
     private fun number(value: Double): String = if (value % 1.0 == 0.0) {
