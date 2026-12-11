@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="card_gap">12dp</dimen>
+    <!-- v0.39 : bouton « Arrête de parler », au-dessus de la barre du bas -->
+    <dimen name="hush_bottom">132dp</dimen>
 </resources>

@@ -12,6 +12,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceKeys
+import com.fasosoft.vera.service.ConversationState
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
 import kotlinx.coroutines.flow.combine
@@ -76,11 +77,13 @@ abstract class VeraActivity : ComponentActivity() {
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
         Motion.pressableTree(window.decorView)
+        HushButton.attach(this)
     }
 
     /**
      * Touche voix du volant (F06), sur tous les écrans : appui court, parler à Vera ; appui long
-     * ([VoiceKeys.LONG_PRESS_MS]), finir la conversation sans parler ni toucher l'écran (v0.17).
+     * ([VoiceKeys.LONG_PRESS_MS]), finir la conversation sans parler ni toucher l'écran (v0.17) ;
+     * pendant que Vera parle, n'importe quel appui la fait taire (v0.39).
      */
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         if (!handlesVoiceKey || !VoiceKeys.isVoiceKey(keyCode)) return super.onKeyDown(keyCode, event)
@@ -90,7 +93,12 @@ abstract class VeraActivity : ComponentActivity() {
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
         if (!handlesVoiceKey || !VoiceKeys.isVoiceKey(keyCode) || event == null) return super.onKeyUp(keyCode, event)
-        if (VoiceKeys.isLongPress(event)) VeraService.cancelListening(this) else onVoiceKey()
+        // v0.39 : pendant que Vera parle, la touche voix la fait taire
+        when {
+            ConversationState.speaking.value -> VeraService.hush(this)
+            VoiceKeys.isLongPress(event) -> VeraService.cancelListening(this)
+            else -> onVoiceKey()
+        }
         return true
     }
 

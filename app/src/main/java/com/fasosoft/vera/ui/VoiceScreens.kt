@@ -128,6 +128,7 @@ object VoiceScreens {
             }
             "texte-plus", "texte-moins" -> textSize(preferences, if (id == "texte-plus") 1 else -1)
             "conduite-on", "conduite-off" -> preferences.drivingMode = id == "conduite-on"
+            "appels-on", "appels-off" -> preferences.announceCalls = id == "appels-on"
         }
     }
 

@@ -13,6 +13,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.voice.AudioChannel
 import com.fasosoft.vera.core.voice.VoiceStatus
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityAudioSettingsBinding
 import com.fasosoft.vera.databinding.ItemAudioChannelBinding
 import com.fasosoft.vera.feature.assistant.wake.WakeSensitivity
@@ -54,6 +55,12 @@ class AudioSettingsActivity : VeraActivity() {
         binding.ttsSettings.setOnClickListener { SystemScreens.open(this, Intent(SystemScreens.TTS_SETTINGS)) }
         wake = WakeWordSwitch(this, binding.wakeWord, binding.wakeStatus)
         VoiceTuningPanel(this, binding).observe(this)
+        // v0.39 : annonce des appels entrants
+        binding.announceCalls.isActivated = VeraPreferences(this).announceCalls
+        binding.announceCalls.setOnClickListener { button ->
+            button.isActivated = !button.isActivated
+            VeraPreferences(this).announceCalls = button.isActivated
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

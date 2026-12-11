@@ -191,6 +191,8 @@ class VeraService : Service() {
             }
             ACTION_CANCEL_LISTENING -> voiceSession.endConversation()
             ACTION_TEST_VOICE -> testVoice()
+            // v0.39 : bouton « Arrête de parler » ou touche voix pendant que Vera parle
+            ACTION_HUSH -> voice.stop().also { DiagnosticLog.info(Area.VOIX, "Voix : coupée par le conducteur") }
             ACTION_SAY -> intent.getStringExtra(EXTRA_TEXT)?.let(voice::speak)
             ACTION_OBD -> intent.getStringExtra(EXTRA_REQUEST)
                 ?.let { name -> ObdMonitor.Request.entries.firstOrNull { it.name == name } }
@@ -392,6 +394,7 @@ class VeraService : Service() {
         private const val ACTION_SET_WAKE_WORD = "com.fasosoft.vera.action.SET_WAKE_WORD"
         private const val ACTION_TEST_VOICE = "com.fasosoft.vera.action.TEST_VOICE"
         private const val ACTION_SAY = "com.fasosoft.vera.action.SAY"
+        private const val ACTION_HUSH = "com.fasosoft.vera.action.HUSH"
         private const val EXTRA_TEXT = "text"
         private const val ACTION_OBD = "com.fasosoft.vera.action.OBD"
         private const val EXTRA_REQUEST = "request"
@@ -418,6 +421,9 @@ class VeraService : Service() {
 
         /** Fait dire une phrase par Vera (explication d'un code défaut depuis l'écran Moteur). */
         fun say(context: Context, text: String) = send(context, ACTION_SAY) { putExtra(EXTRA_TEXT, text) }
+
+        /** v0.39 : Vera se tait tout de suite (phrase en cours et phrases en attente). */
+        fun hush(context: Context) = send(context, ACTION_HUSH)
 
         /** Active ou coupe l'écoute du mot de réveil « Vera ». */
         fun setWakeWord(context: Context, enabled: Boolean) = send(context, ACTION_SET_WAKE_WORD) {

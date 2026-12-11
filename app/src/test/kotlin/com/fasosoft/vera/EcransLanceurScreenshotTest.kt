@@ -62,6 +62,18 @@ class EcransLanceurScreenshotTest {
         VeraState.updateListening(ListeningState.Idle)
     }
 
+    /** v0.39 : pendant que Vera parle, le bouton « Arrête de parler » flotte au-dessus de la barre. */
+    @Test
+    fun vitesseQuandVeraParle() {
+        useTheme()
+        ConversationState.speaking(true)
+        val controller = Robolectric.buildActivity(SpeedSettingsActivity::class.java).setup()
+        idle()
+        controller.get().window.decorView.capture("ecran_vera_parle.png")
+        controller.pause().stop().destroy()
+        ConversationState.speaking(false)
+    }
+
     @Test
     fun conduite() {
         useTheme()
