@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.DeviceSpeech
 import com.fasosoft.vera.feature.assistant.PhoneCommands
 import com.fasosoft.vera.service.VeraService
@@ -41,7 +42,8 @@ object CallAnnouncer {
     }
 
     private fun announce(context: Context) {
-        if (!ringing) return
+        // v0.39 : réglage « Annoncer les appels entrants » (Son), actif par défaut
+        if (!ringing || !VeraPreferences(context).announceCalls) return
         val speech = DeviceSpeech.french
         val caller = number?.filter(Char::isDigit)?.takeIf { it.isNotEmpty() }
         val name = caller?.let(PhoneBook::nameFor)

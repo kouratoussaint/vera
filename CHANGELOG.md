@@ -4,6 +4,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 
 ## [Non publié]
 
+## [0.39.0] — Faire taire Vera, annonce des appels réglable
+
+### Ajouté
+
+- Bouton « Arrête de parler » (F62) : il apparaît en bas de tous les écrans de Vera pendant qu'elle parle ; un appui la fait taire tout de suite (phrase en cours et phrases en attente). La touche voix du volant fait de même pendant qu'elle parle.
+- Réglage « Annoncer les appels entrants » dans Son, actif par défaut ; aussi à la voix : « coupe l'annonce des appels », « annonce les appels ».
+- Nouvelles façons de dire stop : « arrête de parler », « chut », « tais-toi Vera ».
+
+### Modifié
+
+- L'aide (« aide », « qu'est-ce que tu sais faire ») est beaucoup plus courte : quelques exemples, puis « qu'est-ce que je peux dire ici » pour l'écran ouvert.
+
 ## [0.38.0] — Alerte de vitesse en boucle
 
 ### Modifié

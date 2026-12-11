@@ -89,4 +89,14 @@ class TravelCommandsTest {
     fun `spoken number in pairs`() {
         assertEquals("70 12 34 56", PhoneCommands.spoken("70123456"))
     }
+
+    @Test
+    fun `call announcement setting and hush`() {
+        assertEquals(Action.ChangeSetting("appels-off"), action("coupe l'annonce des appels"))
+        assertEquals(Action.ChangeSetting("appels-off"), action("n'annonce plus les appels"))
+        assertEquals(Action.ChangeSetting("appels-on"), action("annonce les appels"))
+        assertEquals(Action.Phone("raccrocher"), action("coupe l'appel"))
+        assertEquals(Action.Stop, action("arrête de parler"))
+        assertEquals(Action.Stop, action("chut"))
+    }
 }

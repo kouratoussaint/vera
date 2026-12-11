@@ -65,6 +65,9 @@
     <string name="cd_speech_slower">Voix plus lente</string>
     <string name="cd_speech_faster">Voix plus rapide</string>
     <string name="night_soft">Plus doux la nuit (22 h à 6 h)</string>
+    <string name="announce_calls">Annoncer les appels entrants</string>
+    <string name="hush">Arrête de parler</string>
+    <string name="hush_cd">Faire taire Vera</string>
     <string name="voice_choose">Choisir la voix de Vera</string>
     <string name="voice_choose_title">Voix françaises hors ligne</string>
     <string name="voice_automatic">Choix automatique</string>

@@ -326,6 +326,18 @@
                             android:textColor="?attr/veraText"
                             android:textSize="20sp" />
 
+                        <!-- v0.39 : annonce des appels entrants, active par défaut -->
+                        <Button
+                            android:id="@+id/announceCalls"
+                            style="@style/Widget.Vera.Button"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_profile_card"
+                            android:text="@string/announce_calls"
+                            android:textColor="?attr/veraText"
+                            android:textSize="20sp" />
+
                         <Button
                             android:id="@+id/chooseVoice"
                             style="@style/Widget.Vera.Button.Secondary"

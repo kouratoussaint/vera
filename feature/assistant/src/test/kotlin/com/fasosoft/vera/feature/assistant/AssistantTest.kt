@@ -137,7 +137,7 @@ class AssistantTest {
     fun `politesse, aide et phrase inconnue`() {
         assertEquals("Bonsoir Awa !", reply("bonsoir Vera").text)
         assertEquals("Avec plaisir.", reply("merci").text)
-        assertEquals(true, reply("aide").text?.startsWith("Tu peux me demander l'heure"))
+        assertEquals(true, reply("aide").text?.startsWith("Tu peux me demander par exemple"))
         assertEquals("Je n'ai pas compris. Dis « aide » pour connaître mes commandes.", reply("chante").text)
         assertEquals(false, reply("chante").understood)
         assertEquals(true, reply("merci").understood)

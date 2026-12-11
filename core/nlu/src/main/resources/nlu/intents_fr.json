@@ -174,7 +174,7 @@
     },
     {
       "intention": "STOP",
-      "phrases": ["tais-toi", "stop", "silence", "arrête", "ça suffit"]
+      "phrases": ["tais-toi", "stop", "silence", "arrête", "ça suffit", "arrête de parler", "chut", "tais-toi vera"]
     },
     {
       "intention": "HELP",
@@ -878,6 +878,16 @@
       "intention": "SMALL_TALK",
       "argument": "stress",
       "phrases": ["je suis stressé", "je suis énervé", "je suis en colère", "je suis en retard"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "appels-off",
+      "phrases": ["coupe l'annonce des appels", "désactive l'annonce des appels", "n'annonce plus les appels", "arrête d'annoncer les appels"]
+    },
+    {
+      "intention": "SETTING",
+      "argument": "appels-on",
+      "phrases": ["annonce les appels", "active l'annonce des appels", "remets l'annonce des appels"]
     }
   ]
 }
