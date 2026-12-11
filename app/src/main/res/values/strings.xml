@@ -155,7 +155,7 @@
         <item>Quelle heure est-il</item>
         <item>Mon autonomie</item>
         <item>Mets la musique</item>
-        <item>Qu\'est-ce que je peux dire ici</item>
+        <item>Que puis-je dire ?</item>
     </string-array>
     <string name="cd_suggestion">Dire : %1$s</string>
     <string name="speed_try_alert">Essayer le signal</string>
@@ -228,7 +228,7 @@
     <string name="follow_up_deadlines">Échéances</string>
     <string name="follow_up_maintenance">Entretien</string>
     <string name="follow_up_log">Carnet</string>
-    <string name="follow_up_log_empty">Rien de noté pour l\'instant. Touche « Fait » sur un entretien, ou dis « Vera, j\'ai fait la vidange ».</string>
+    <string name="follow_up_log_empty">Rien de noté pour l\'instant. Touche « Fait » sur un entretien, ou dis « Vera, j\'ai fait la vidange ».</string>
     <string name="follow_up_log_line">%1$s · %2$s · %3$s</string>
     <string name="follow_up_km_unknown">km inconnu</string>
     <string name="follow_up_done">Fait</string>
@@ -276,7 +276,7 @@
     <string name="fuel_average_price">Prix moyen du litre : %1$s F</string>
     <string name="fuel_add">Ajouter un plein</string>
     <string name="fuel_list">Pleins</string>
-    <string name="fuel_empty">Aucun plein noté. Touche « Ajouter un plein » à la pompe, ou dis « Vera, j\'ai fait le plein ». Deux pleins complets suffisent pour connaître ta consommation.</string>
+    <string name="fuel_empty">Aucun plein noté. Touche « Ajouter un plein » à la pompe, ou dis « Vera, j\'ai fait le plein ». Deux pleins complets suffisent pour connaître ta consommation.</string>
     <string name="fuel_row_title">%1$s · %2$s km</string>
     <string name="fuel_row_liters">%1$s L</string>
     <string name="fuel_row_amount">%1$s F</string>
