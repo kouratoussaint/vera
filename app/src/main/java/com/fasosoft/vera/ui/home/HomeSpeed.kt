@@ -58,7 +58,8 @@ internal fun HomeViews.profiles(container: LinearLayout, settings: SpeedSettings
         val fill = context.themeColor(if (active) R.attr.veraAccent2 else R.attr.veraBackground)
         val stroke = context.themeColor(if (active) R.attr.veraAccent2 else R.attr.veraPanelStroke)
         val fg = context.themeColor(if (active) R.attr.veraOnNavActive else R.attr.veraTextSoft)
-        val label = SpannableStringBuilder(profile.name).append("\n")
+        // v0.49 : sur le lanceur (tag « compact »), « Route 90 » sur une ligne
+        val label = SpannableStringBuilder(profile.name).append(if (container.tag == COMPACT) " " else "\n")
             .append(
                 profile.limitKmh.toString(),
                 SpanSet(context.themeFont(R.attr.veraFontNumbersRegular), context.dp(PROFILE_LIMIT_SP).toInt()),
@@ -86,6 +87,7 @@ private const val PROFILE_LIMIT_SP = 20f
 private const val PROFILE_LINE = 1.2f
 private const val PROFILE_RADIUS = 18f
 private const val PROFILE_GAP = 8f
+private const val COMPACT = "compact"
 
 /** Repère d'un texte posé sur le paysage d'Harmattan. */
 private const val HERO = "hero"

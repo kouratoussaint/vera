@@ -83,14 +83,13 @@ class CarBoardTest {
     }
 
     @Test
-    fun `le trajet en cours passe avant l'entretien, trois lignes au plus`() {
+    fun `trois lignes au plus, le trajet en cours a sa propre place`() {
         val items = CarBoard.items(ui(codes = listOf("P0171"), deadlineIn = 5, trip = TripState(24, 18.4, 1.3)))
         assertEquals(
             listOf(CarItem.EngineAlert::class, CarItem.Deadline::class, CarItem.Fuel::class),
             items.map { it::class },
         )
-        val calm = CarBoard.items(ui(trip = TripState(24, 18.4, 1.3)))
-        assertEquals(CarItem.Trip(24, 18.4), calm[1])
+        assertTrue(CarBoard.items(ui(trip = TripState(24, 18.4, 1.3)), max = 6).none { it is CarItem.Trip })
     }
 
     @Test

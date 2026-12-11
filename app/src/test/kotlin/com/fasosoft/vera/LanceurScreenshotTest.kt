@@ -132,14 +132,12 @@ class LanceurScreenshotTest {
     }
 
     /**
-     * v0.49 : bloc Voiture et bandeau en cas d'alerte — code défaut P0171, assurance dans 5 jours,
-     * trajet en cours.
+     * v0.49 : bloc Voiture et bandeau en cas d'alerte — code défaut P0171, assurance dans 5 jours.
      */
     @Test
     fun lanceurAlerte() = VeraTheme.entries.forEach { theme ->
         val ui = homeUi().copy(
             obd = obd.copy(snapshot = obd.snapshot.copy(codes = listOf("P0171"), milOn = true)),
-            trip = TripState(minutes = 24, km = 18.4, liters = 1.3),
             followUp = followUp.copy(
                 deadlines = listOf(Deadline("assurance", "Assurance", "l'assurance", today.plusDays(5))),
             ),
@@ -211,7 +209,7 @@ class LanceurScreenshotTest {
         alerting = false,
         gps = GpsStatus.OK,
         obd = obd,
-        trip = null,
+        trip = TripState(minutes = 24, km = 18.4, liters = 1.27),
         followUp = followUp,
         tankLiters = 50,
         voice = VoiceStatus.READY,

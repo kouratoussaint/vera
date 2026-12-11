@@ -96,6 +96,7 @@ internal fun HomeViews.side(ui: LauncherUi) {
     rpm(ui, vehicle)
     carLines(ui.home, vehicle)
     carAlert(ui.home)
+    tripLine(ui.home)
     val container = root.findViewById<ViewGroup>(R.id.launcherSide) ?: return
     val any = (0 until container.childCount).any { container.getChildAt(it).visibility == View.VISIBLE }
     container.visibility = if (any) View.VISIBLE else View.GONE

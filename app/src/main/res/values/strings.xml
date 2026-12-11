@@ -1187,6 +1187,12 @@
     <string name="car_banner_hot">Moteur à %1$d °C : arrête-toi dès que possible</string>
     <string name="car_banner_battery">Batterie à %1$s moteur tournant : charge à vérifier</string>
     <string name="car_banner_deadline">%1$s à renouveler %2$s</string>
+    <string name="car_trip_line">Trajet en cours · %1$s</string>
+    <string name="car_trip_none">Aucun trajet en cours</string>
+    <string name="car_trip_key_minutes">Trajet · %1$d min</string>
+    <string name="car_trip_none_short">aucun</string>
+    <string name="car_key_trip_short">Trajet</string>
+    <string name="car_value_trip_l100">%1$s · %2$s L/100</string>
     <string name="car_engine_ok">Aucun code défaut · %1$s</string>
     <string name="car_engine_codes">%1$s · touche pour lire</string>
     <string name="car_engine_off">Boîtier OBD non relié</string>

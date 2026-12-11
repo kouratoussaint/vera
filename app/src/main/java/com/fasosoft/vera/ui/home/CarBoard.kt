@@ -30,7 +30,7 @@ sealed interface CarItem {
         }
     }
 
-    /** Trajet en cours. */
+    /** Trajet en cours (affiché à part, à côté du profil de route). */
     data class Trip(val minutes: Int, val km: Double) : CarItem {
         override val level = CarLevel.OK
     }
@@ -48,7 +48,8 @@ sealed interface CarItem {
 
 /**
  * Bloc Voiture vivant du lanceur (v0.49) : ce qui presse le plus, dans cet ordre — alerte moteur,
- * échéance proche, carburant, trajet en cours, entretien, moteur en bonne santé. Une information
+ * échéance proche, carburant, entretien, moteur en bonne santé. Le trajet en cours a sa propre
+ * place dans chaque thème, à côté du profil de route. Une information
  * sans donnée laisse sa place à la suivante. Sans Android, donc entièrement testable.
  */
 object CarBoard {
@@ -63,7 +64,6 @@ object CarBoard {
         engineAlert(ui),
         deadline(ui),
         fuel(ui),
-        ui.trip?.let { CarItem.Trip(it.minutes, it.km) },
         ui.maintenance?.let {
             CarItem.Service(it.task.name, it.remainingKm, it.remainingDays, it.urgency == Urgency.DUE)
         },
