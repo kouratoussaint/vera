@@ -182,6 +182,7 @@ internal fun canReport(): String {
         CarCan.values.value,
         lines,
         "Vera ${BuildConfig.VERSION_NAME} · ${LocalDate.now()}",
+        CarCan.counters(),
     )
 }
 

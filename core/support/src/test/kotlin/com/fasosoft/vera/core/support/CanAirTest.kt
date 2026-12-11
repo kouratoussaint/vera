@@ -1,6 +1,7 @@
 package com.fasosoft.vera.core.support
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -30,10 +31,11 @@ class CanAirTest {
         assertEquals("Clim allumée, ventilation 3, 22 degrés, air recyclé.", CanAir.sentence(state))
         assertEquals("La clim est éteinte.", CanAir.sentence(AirState(on = false, fan = 2)))
         assertEquals(
-            "Ventilation sans clim, ventilation 2, 21,5 degrés.",
+            "Clim coupée, ventilation 2, 21,5 degrés.",
             CanAir.sentence(AirState(ac = false, fan = 2, temperature = AirTemp.Degrees(21.5))),
         )
-        assertEquals("Ventilation, chaud au maximum.", CanAir.sentence(AirState(temperature = AirTemp.High)))
+        assertEquals("Chaud au maximum.", CanAir.sentence(AirState(temperature = AirTemp.High)))
+        assertEquals("La clim ne donne pas encore son état.", CanAir.sentence(AirState()))
     }
 
     @Test
@@ -46,6 +48,53 @@ class CanAirTest {
         assertTrue(text.startsWith("# Relevé du boîtier CAN"))
         assertTrue(text.contains("Type de boîtier (code 1000) : 294"))
         assertTrue(text.contains("code 10 = 1\ncode 21 = 3"))
-        assertTrue(text.contains("Ventilation, ventilation 3."))
+        assertTrue(text.contains("Ventilation 3."))
+    }
+
+    /** v0.52 : valeurs du relevé de la Corolla du porteur (11 déc. 2026, boîtier 2490480). */
+    private fun corolla(vararg changed: Pair<Int, Int>) = mapOf(
+        10 to 1, 11 to 1, 12 to 0, 13 to 0, 15 to 0, 16 to 0, 18 to 0, 19 to 1, 20 to 0, 21 to 2, 27 to 780, 65 to 0,
+    ) + changed
+
+    @Test
+    fun `corolla air outlets and defrosts`() {
+        assertEquals("Clim allumée, ventilation 2, air vers le visage.", CanAir.sentence(CanAir.read(corolla())!!))
+        assertEquals(
+            "Clim allumée, ventilation 2, air vers le visage et les pieds.",
+            CanAir.sentence(CanAir.read(corolla(20 to 1))!!),
+        )
+        assertEquals(
+            "Clim coupée, ventilation 4, air vers les pieds et le pare-brise.",
+            CanAir.sentence(CanAir.read(corolla(11 to 0, 21 to 4, 18 to 1, 19 to 0, 20 to 1))!!),
+        )
+        assertEquals(
+            "Clim allumée, ventilation 2, désembuage du pare-brise, dégivrage de la lunette arrière.",
+            CanAir.sentence(CanAir.read(corolla(19 to 0, 65 to 1, 16 to 1))!!),
+        )
+        assertEquals("La clim est éteinte.", CanAir.sentence(CanAir.read(corolla(10 to 0))!!))
+    }
+
+    @Test
+    fun `counters of the box are recognised, knobs are not`() {
+        var counter = CanCounterStats()
+        var step = 0
+        repeat(4 * 5) {
+            val next = (step + 1) % 5
+            counter = CanCounters.next(counter, CanChange(0, 105, step, next))
+            step = next
+        }
+        assertTrue(counter.isCounter)
+        var fan = CanCounterStats()
+        listOf(0 to 1, 1 to 2, 2 to 3, 3 to 4, 4 to 3, 3 to 2, 2 to 1, 1 to 0, 0 to 1, 1 to 2).forEach { (a, b) ->
+            fan = CanCounters.next(fan, CanChange(0, 21, a, b))
+        }
+        assertFalse(fan.isCounter)
+        var temperature = CanCounterStats()
+        listOf(760 to 770, 770 to 780, 780 to 770, 770 to 760).forEach { (a, b) ->
+            temperature = CanCounters.next(temperature, CanChange(0, 27, a, b))
+        }
+        assertFalse(temperature.isCounter)
+        val text = CanLog.markdown(2490480, mapOf(105 to 4, 134 to 14), emptyList(), "Vera", setOf(105, 134))
+        assertTrue(text.contains("code 105 = 4 (compteur, ignoré)"))
     }
 }

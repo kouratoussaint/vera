@@ -36,5 +36,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0030](0030-bloc-voiture-vivant.md) | Bloc Voiture vivant sur l'accueil du lanceur | Acceptée |
 | [0031](0031-theme-lagon.md) | Thème Lagon | Acceptée |
 | [0032](0032-quatre-themes.md) | Thèmes Néon, Cadran, Horizon et Course | Acceptée |
+| [0033](0033-clim-dite-par-vera.md) | Clim dite par Vera | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

@@ -1,5 +1,6 @@
 package com.fasosoft.vera.feature.assistant
 
+import com.fasosoft.vera.core.nlu.Intent
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.ObdSnapshot
@@ -95,5 +96,19 @@ class DayAndEngineTest {
         assertEquals("En ce moment, tu consommes 7,0 litres aux cent.", say("consommation instantanée", car))
         assertEquals("La voiture ne donne pas la température d'admission.", say("température d'admission", car))
         assertEquals("Le boîtier OBD n'est pas relié : je ne peux pas lire le moteur.", say("régime moteur"))
+    }
+
+    @Test
+    fun `air state said from the CAN box`() {
+        val air = "Clim allumée, ventilation 2, air vers le visage."
+        val withAir = context().copy(air = air)
+        listOf("état de la clim", "est-ce que la clim est allumée", "où va l'air", "à combien est la ventilation")
+            .forEach { assertEquals(it, air, say(it, withAir)) }
+        assertEquals(
+            "Je ne reçois pas l'état de la clim : le boîtier CAN de l'autoradio ne l'envoie pas pour l'instant. " +
+                "Le contact est-il mis ?",
+            say("comment est la clim"),
+        )
+        assertEquals(Intent.SCREEN, assistant.understand("ouvre le boîtier can").intent)
     }
 }

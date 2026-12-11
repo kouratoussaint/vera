@@ -97,6 +97,11 @@
       "phrases": ["batterie", "tension batterie", "état de la batterie"]
     },
     {
+      "intention": "OBD",
+      "argument": "clim",
+      "phrases": ["état de la clim", "comment est la clim", "la clim est allumée", "est-ce que la clim est allumée", "où va l'air", "d'où sort l'air", "la ventilation est à combien", "à combien est la ventilation", "le dégivrage est allumé", "état de la climatisation"]
+    },
+    {
       "intention": "SMALL_TALK",
       "argument": "ca-va",
       "phrases": ["comment ça va", "ça va", "comment vas-tu", "tu vas bien"]
@@ -1009,7 +1014,7 @@
     {
       "intention": "SCREEN",
       "argument": "can",
-      "phrases": ["boîtier can", "ouvre le boîtier can", "relevé can", "état de la clim", "comment est la clim"]
+      "phrases": ["boîtier can", "ouvre le boîtier can", "relevé can", "relevé du boîtier can", "ouvre le relevé can"]
     }
   ]
 }

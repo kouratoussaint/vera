@@ -6,8 +6,10 @@ import android.os.Looper
 import android.os.SystemClock
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.CanAir
 import com.fasosoft.vera.core.support.VeraSound
 import com.fasosoft.vera.data.followup.setOdometer
+import com.fasosoft.vera.device.CarCan
 import com.fasosoft.vera.device.PhoneBook
 import com.fasosoft.vera.feature.assistant.Assistant
 import com.fasosoft.vera.feature.assistant.AssistantContext
@@ -128,6 +130,7 @@ class CommandRouter(
         trips = VeraState.followUp.trips.value,
         screen = VoiceScreens.screen.value,
         tankLiters = VehicleState.vehicle.value?.tankLiters,
+        air = CanAir.read(CarCan.values.value)?.let(CanAir::sentence),
     )
 
     private fun perform(reply: AssistantReply) {

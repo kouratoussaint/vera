@@ -9,6 +9,9 @@ sealed interface AirTemp {
     data object High : AirTemp
 }
 
+/** Sortie d'air choisie à la molette de répartition (v0.52), dans l'ordre où Vera les dit. */
+enum class AirOutlet(val spoken: String) { FACE("le visage"), FEET("les pieds"), WINDSHIELD("le pare-brise") }
+
 /** État de la clim tel que le boîtier CAN l'envoie à l'autoradio ; `null` = pas envoyé. */
 data class AirState(
     val on: Boolean? = null,
@@ -19,13 +22,17 @@ data class AirState(
     val temperature: AirTemp? = null,
     val frontDefrost: Boolean? = null,
     val rearDefrost: Boolean? = null,
+    /** v0.52 : sorties d'air ouvertes ; vide pendant le désembuage du pare-brise. */
+    val outlets: Set<AirOutlet>? = null,
 )
 
 /**
  * Clim lue sur le boîtier CAN (v0.48), **en lecture seule** : la Corolla LE 2014 du porteur se règle
  * aux molettes, Vera ne peut que dire l'état. Codes génériques du module CAN (7) des autoradios FYT
- * (`FinalCanbus`) ; chaque marque de boîtier peut en utiliser d'autres : le relevé de l'écran
- * « Boîtier CAN » sert à les confirmer pour une voiture donnée.
+ * (`FinalCanbus`). v0.52 : relevé du porteur du 11 déc. 2026 (boîtier de type 2490480) — marche 10,
+ * AC 11, dégivrage arrière 16, ventilation 21 (0 à 4), désembuage avant 65 et sorties d'air 18
+ * (pare-brise), 19 (visage), 20 (pieds) confirmés ; la consigne (27) de la molette de température
+ * vaut 760 à 780 sur cette voiture, une échelle pas encore connue : Vera ne la dit pas.
  */
 object CanAir {
     const val CANBUS_ID = 1000
@@ -35,6 +42,9 @@ object CanAir {
     const val AUTO = 13
     const val MAX_FRONT = 15
     const val REAR_DEFROST = 16
+    const val WINDSHIELD = 18
+    const val FACE = 19
+    const val FEET = 20
     const val FAN = 21
     const val TEMP_LEFT = 27
     const val FRONT_DEFROST = 65
@@ -56,7 +66,7 @@ object CanAir {
 
     /** État lu dans les dernières valeurs ; `null` si le boîtier n'envoie aucun code de clim connu. */
     fun read(values: Map<Int, Int>): AirState? {
-        val known = listOf(POWER, AC, RECYCLE, AUTO, FAN, TEMP_LEFT, FRONT_DEFROST, REAR_DEFROST, MAX_FRONT)
+        val known = listOf(POWER, AC, RECYCLE, AUTO, FAN, TEMP_LEFT, FRONT_DEFROST, REAR_DEFROST, MAX_FRONT, FACE)
         if (known.none(values::containsKey)) return null
         fun flag(code: Int) = values[code]?.let { it != 0 }
         return AirState(
@@ -68,7 +78,15 @@ object CanAir {
             temperature = values[TEMP_LEFT]?.let(::temperature),
             frontDefrost = flag(FRONT_DEFROST) ?: flag(MAX_FRONT),
             rearDefrost = flag(REAR_DEFROST),
+            outlets = outlets(values),
         )
+    }
+
+    /** v0.52 : sorties d'air ouvertes, si le boîtier les envoie. */
+    fun outlets(values: Map<Int, Int>): Set<AirOutlet>? {
+        val codes = mapOf(AirOutlet.FACE to FACE, AirOutlet.FEET to FEET, AirOutlet.WINDSHIELD to WINDSHIELD)
+        if (codes.values.none(values::containsKey)) return null
+        return codes.filterValues { (values[it] ?: 0) != 0 }.keys
     }
 
     /** Consigne : en demi-degrés (Toyota et la plupart), ou en dixièmes ; LO et HI à part. */
@@ -80,23 +98,34 @@ object CanAir {
         else -> null
     }
 
-    /** Phrase dite par Vera : « Clim allumée, ventilation 3, 22 degrés, air recyclé. » */
+    /** Phrase dite par Vera : « Clim allumée, ventilation 2, air vers le visage et les pieds. » */
     fun sentence(state: AirState): String {
         if (state.on == false) return "La clim est éteinte."
         val parts = listOfNotNull(
             when (state.ac) {
-                true -> "Clim allumée"
-                false -> "Ventilation sans clim"
-                null -> "Ventilation"
+                true -> "clim allumée"
+                false -> "clim coupée"
+                null -> null
             },
             state.fan?.let { if (it == 0) "ventilation arrêtée" else "ventilation $it" },
             state.temperature?.let(::spoken),
             "réglage automatique".takeIf { state.auto == true },
+            outletWords(state),
             "air recyclé".takeIf { state.recycle == true },
-            "désembuage avant".takeIf { state.frontDefrost == true },
-            "dégivrage arrière".takeIf { state.rearDefrost == true },
+            "désembuage du pare-brise".takeIf { state.frontDefrost == true },
+            "dégivrage de la lunette arrière".takeIf { state.rearDefrost == true },
         )
-        return parts.joinToString(", ") + "."
+        return if (parts.isEmpty()) {
+            "La clim ne donne pas encore son état."
+        } else {
+            parts.joinToString(", ").replaceFirstChar { it.uppercase() } + "."
+        }
+    }
+
+    /** « air vers le visage et les pieds » ; rien pendant le désembuage, qui se dit à part. */
+    private fun outletWords(state: AirState): String? {
+        val outlets = state.outlets?.takeIf { it.isNotEmpty() && state.frontDefrost != true } ?: return null
+        return "air vers " + AirOutlet.entries.filter(outlets::contains).joinToString(" et ") { it.spoken }
     }
 
     private fun spoken(temp: AirTemp): String = when (temp) {
@@ -126,15 +155,23 @@ object CanLog {
     fun line(change: CanChange, time: String): String =
         "$time  code ${change.code} : ${change.before ?: "—"} → ${change.after ?: "—"}"
 
-    fun markdown(canbusId: Int?, values: Map<Int, Int>, changes: List<String>, header: String): String = buildString {
+    fun markdown(
+        canbusId: Int?,
+        values: Map<Int, Int>,
+        changes: List<String>,
+        header: String,
+        counters: Set<Int> = emptySet(),
+    ): String = buildString {
         appendLine("# Relevé du boîtier CAN")
         appendLine(header)
         appendLine("Type de boîtier (code ${CanAir.CANBUS_ID}) : ${canbusId ?: "inconnu"}")
-        appendLine("## Clim lue (codes génériques, à confirmer)")
+        appendLine("## Clim lue")
         appendLine(CanAir.read(values)?.let(CanAir::sentence) ?: "Aucun code de clim connu reçu.")
         appendLine("## Dernières valeurs")
         if (values.isEmpty()) appendLine("Rien reçu du module CAN.")
-        values.toSortedMap().forEach { (code, value) -> appendLine("code $code = $value") }
+        values.toSortedMap().forEach { (code, value) ->
+            appendLine("code $code = $value" + if (code in counters) " (compteur, ignoré)" else "")
+        }
         appendLine("## Changements, du plus récent au plus ancien")
         if (changes.isEmpty()) appendLine("Aucun changement noté : tourne une molette, l'écran Boîtier CAN ouvert.")
         changes.forEach(::appendLine)

@@ -47,6 +47,8 @@ data class AssistantContext(
     val screen: String? = null,
     /** Capacité du réservoir de la fiche du véhicule, pour l'autonomie (v0.27). */
     val tankLiters: Int? = null,
+    /** v0.52 : état de la clim lu sur le boîtier CAN, déjà en phrase ; `null` s'il n'arrive pas. */
+    val air: String? = null,
 )
 
 /** Phrases du suivi de la voiture, du carburant, du moteur, des petites conversations et de la v1.2. */
@@ -256,6 +258,7 @@ class Assistant(
                     obd,
                     context.tankLiters,
                 )
+                command.argument == "clim" -> context.air ?: days.phrases.getValue("climInconnue")
                 command.argument == "temperature" -> engine.temperature(readings?.coolantC, obd.connected)
                 command.argument == "batterie" -> engine.battery(readings?.voltage, readings?.rpm, obd.connected)
                 else -> engine.codes(obd.codes.takeIf { obd.connected }, obd.milOn)
