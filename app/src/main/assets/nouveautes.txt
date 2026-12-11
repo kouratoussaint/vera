@@ -1,3 +1,9 @@
+## 0.55.0 Bilan de trajet et pause
+- À l'arrivée d'un trajet d'au moins 3 km, Vera donne une note de conduite sur 10 et affiche le bilan une minute.
+- Le bilan montre la distance, la durée, la vitesse moyenne, le carburant, les alertes de vitesse et les gestes brusques.
+- Sur l'accueil, la ligne de trajet garde le dernier trajet et sa note pendant 30 minutes ; touche-la, ou dis « bilan du trajet ».
+- Un arrêt de moins d'un quart d'heure ne compte plus comme une pause : après 2 h de route (1 h 30 la nuit), Vera propose de s'arrêter.
+
 ## 0.54.0 Clim annoncée, Google Drive en vue
 - La température de la clim est dite en degrés seulement, par exemple « 24 degrés ».
 - Nouveau réglage dans Son et mot de réveil : « Annoncer les changements de la clim » (coupé par défaut). Ou dis « Vera, annonce la clim ».

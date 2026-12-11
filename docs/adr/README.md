@@ -37,5 +37,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0031](0031-theme-lagon.md) | Thème Lagon | Acceptée |
 | [0032](0032-quatre-themes.md) | Thèmes Néon, Cadran, Horizon et Course | Acceptée |
 | [0033](0033-clim-dite-par-vera.md) | Clim dite par Vera | Acceptée |
+| [0034](0034-bilan-de-trajet-et-pause.md) | Bilan de fin de trajet et pause après 2 h | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

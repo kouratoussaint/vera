@@ -204,6 +204,24 @@ object Trials {
             "Relevé du boîtier CAN",
             "Réglages › Avancé › Boîtier CAN : tourner chaque molette de la clim, puis Envoyer le relevé",
         ),
+        TrialCase(
+            "clim-voix",
+            "v0.54",
+            "Clim dite par Vera",
+            "Contact mis : « Vera, état de la clim » ; changer une molette et redemander (degrés, ventilation, air)",
+        ),
+        TrialCase(
+            "bilan-trajet",
+            "v0.55",
+            "Bilan de fin de trajet",
+            "Rouler au moins 3 km puis rester arrêté 4 min : Vera dit la note et le bilan s'ouvre une minute",
+        ),
+        TrialCase(
+            "pause-fatigue",
+            "v0.55",
+            "Pause après 2 h de route",
+            "Long trajet : après 2 h (1 h 30 de nuit), Vera propose une pause et la station la plus proche",
+        ),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */

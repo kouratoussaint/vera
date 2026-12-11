@@ -62,6 +62,7 @@ fun homeChanges(): Flow<Unit> = merge(
     VeraState.speedSettings.map { },
     VeraState.obd.map { },
     VeraState.trip.map { },
+    VeraState.lastTrip.map { },
     VeraState.followUp.snapshot.map { },
     VeraState.voice.map { },
     VeraState.listening.map { },

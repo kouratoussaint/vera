@@ -1023,6 +1023,11 @@
     },
     {
       "intention": "SCREEN",
+      "argument": "bilan-trajet",
+      "phrases": ["bilan du trajet", "montre le bilan du trajet", "note du trajet", "ma note de conduite", "affiche le bilan du trajet"]
+    },
+    {
+      "intention": "SCREEN",
       "argument": "can",
       "phrases": ["boîtier can", "ouvre le boîtier can", "relevé can", "relevé du boîtier can", "ouvre le relevé can"]
     }

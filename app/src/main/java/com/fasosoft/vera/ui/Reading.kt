@@ -11,13 +11,17 @@ import com.fasosoft.vera.databinding.ActivityReadingBinding
  * v0.45 : contenu d'une page à lire ([ActivityReadingBinding]) : titres de section, paragraphes
  * et lignes « titre + détail », toutes les couleurs venant du thème.
  */
-internal class Reading(private val activity: VeraActivity, val binding: ActivityReadingBinding) {
+internal class Reading(
+    private val activity: VeraActivity,
+    val binding: ActivityReadingBinding,
+    destination: DockView.Destination = DockView.Destination.SETTINGS,
+) {
     private val content: LinearLayout get() = binding.content
 
     init {
         binding.back.setOnClickListener { activity.finish() }
         binding.back.expandTouch()
-        binding.dock.bind(activity, DockView.Destination.SETTINGS)
+        binding.dock.bind(activity, destination)
     }
 
     fun title(text: Int) = binding.title.setText(text)

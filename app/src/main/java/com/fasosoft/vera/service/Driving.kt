@@ -6,13 +6,18 @@ import com.fasosoft.vera.core.support.SoundPolicy
 import com.fasosoft.vera.core.support.VeraSound
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.feature.assistant.pro.EcoDriving
+import com.fasosoft.vera.feature.assistant.pro.EcoSummary
 import com.fasosoft.vera.feature.assistant.pro.ProSpeech
 import com.fasosoft.vera.feature.assistant.trip.TalkSpeech
 import com.fasosoft.vera.feature.assistant.trip.TripCompanion
+import com.fasosoft.vera.feature.assistant.trip.TripReport
+import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.trips.TripReportActivity
 import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.vehicle.Garages
+import java.time.LocalDateTime
 import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -65,8 +70,12 @@ class Driving(
     /** v0.44 : « Essayer le signal » de l'écran Vitesse. */
     fun tryAlert() = speedAlerts.tryAlert()
 
-    /** v0.29 : contact coupé, le trajet en cours va au carnet sans attendre. */
-    fun endTripNow() = endTripNow(trip)
+    /** v0.29 : contact coupé, le trajet en cours va au carnet sans attendre ; v0.55 : sans bilan. */
+    fun endTripNow() {
+        endTripNow(trip)
+        eco.take()
+        speedAlerts.takeAlerts()
+    }
 
     fun stop() {
         gps.stop()
@@ -88,14 +97,34 @@ class Driving(
         val event = trip.onTick(now, speed, SoundPolicy.isNight(LocalTime.now().hour))
         val before = VeraState.tripState.value
         VeraState.tripState.value = trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar) }
-        // v0.19 : carnet de trajets
-        trip.takeEnded()?.let { recordTrip(it, before) }
-        event?.let { ended ->
-            // F23 : conseil d'éco-conduite à l'arrivée
-            val tip = (ended as? TripCompanion.Event.Arrived)?.let { pro.ecoTip(eco.take()) }
-            val text = listOfNotNull(talk.event(ended, Garages.firstName), tip).joinToString(" ")
-            if (ended is TripCompanion.Event.Break) signals.say(VeraSound.REMINDER, text) else voice.speak(text)
+        // v0.19 : carnet de trajets ; v0.55 : gestes et alertes du trajet, pour son bilan
+        val ended = trip.takeEnded()
+        val entry = ended?.let { recordTrip(it, before) }
+        val ecoSummary = ended?.let { eco.take() }
+        val alerts = ended?.let { speedAlerts.takeAlerts() } ?: 0
+        when (event) {
+            is TripCompanion.Event.Break -> signals.say(VeraSound.REMINDER, talk.event(event, Garages.firstName))
+            is TripCompanion.Event.Arrived -> arrived(event, entry, ecoSummary ?: EcoSummary(), alerts)
+            null -> Unit
         }
+    }
+
+    /** F23 : conseil d'éco-conduite à l'arrivée ; v0.55 : note dite, et bilan à l'écran. */
+    private fun arrived(event: TripCompanion.Event.Arrived, entry: TripEntry?, summary: EcoSummary, alerts: Int) {
+        val report = TripReport(
+            endedAt = LocalDateTime.now(),
+            km = entry?.km ?: event.km.toDouble(),
+            minutes = event.minutes,
+            liters = entry?.liters,
+            amount = entry?.amount,
+            speedAlerts = alerts,
+            eco = summary,
+        )
+        VeraState.lastTripState.value = report
+        voice.speak(
+            listOf(talk.event(event, Garages.firstName), pro.ecoTip(summary), talk.score(report)).joinToString(" "),
+        )
+        TripReportActivity.showAtArrival(context)
     }
 
     private companion object {

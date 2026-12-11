@@ -7,6 +7,8 @@ package com.fasosoft.vera.feature.assistant.trip
  * - Le trajet commence quand la voiture roule à plus de [MOVING_KMH] (6 km/h depuis la v0.29, pour
  *   noter aussi les petits déplacements).
  * - Après [BREAK_AFTER_MS] de conduite, propose une pause, puis toutes les [BREAK_REMINDER_MS].
+ *   v0.55 : un arrêt de moins de [REST_MS] (plein, course rapide) n'est pas une vraie pause : le
+ *   temps de conduite continue de compter d'un trajet au suivant.
  * - Arrêt d'au moins [ARRIVAL_STOP_MS], ou [finish] (écran éteint, contact coupé) : fin du trajet,
  *   gardée pour le carnet dans [takeEnded] quelle que soit sa longueur (v0.29) ; au moins
  *   [MIN_TRIP_METERS] : Vera salue l'arrivée.
@@ -15,7 +17,8 @@ package com.fasosoft.vera.feature.assistant.trip
  */
 class TripCompanion {
     sealed interface Event {
-        data class Break(val drivingMinutes: Int) : Event
+        /** [night] : de 22 h à 6 h, Vera insiste sur la vigilance (v0.55). */
+        data class Break(val drivingMinutes: Int, val night: Boolean = false) : Event
 
         data class Arrived(val km: Int, val minutes: Int) : Event
     }
@@ -36,6 +39,10 @@ class TripCompanion {
     private var meters = 0.0
     private var nextBreakAt: Long? = null
     private var breakProposed = false
+
+    /** v0.55 : début de la conduite sans vraie pause, et dernier mouvement du trajet précédent. */
+    private var drivingSince: Long? = null
+    private var previousMovingAt: Long? = null
 
     /** Vrai entre le départ et la fin du trajet. */
     val inProgress: Boolean get() = startedAt != null
@@ -71,7 +78,7 @@ class TripCompanion {
             moving && nowMillis >= (nextBreakAt ?: Long.MAX_VALUE) -> {
                 nextBreakAt = nowMillis + BREAK_REMINDER_MS
                 breakProposed = true
-                Event.Break(((nowMillis - start) / MINUTE_MS).toInt())
+                Event.Break(((nowMillis - (drivingSince ?: start)) / MINUTE_MS).toInt(), night)
             }
             else -> null
         }
@@ -79,14 +86,23 @@ class TripCompanion {
 
     /** De nuit, la première pause vient après 1 h 30 de route. */
     private fun earlierAtNight(start: Long) {
-        if (!breakProposed) nextBreakAt = minOf(nextBreakAt ?: Long.MAX_VALUE, start + NIGHT_BREAK_AFTER_MS)
+        if (!breakProposed) {
+            nextBreakAt = minOf(nextBreakAt ?: Long.MAX_VALUE, (drivingSince ?: start) + NIGHT_BREAK_AFTER_MS)
+        }
     }
 
     private fun start(nowMillis: Long) {
         startedAt = nowMillis
         meters = 0.0
-        breakProposed = false
-        nextBreakAt = nowMillis + BREAK_AFTER_MS
+        // v0.55 : arrêt court depuis le trajet précédent : la conduite continue, la pause reste due
+        val rested = previousMovingAt?.let { nowMillis - it >= REST_MS } ?: true
+        if (rested) {
+            drivingSince = nowMillis
+            breakProposed = false
+            nextBreakAt = nowMillis + BREAK_AFTER_MS
+        } else {
+            nextBreakAt = nextBreakAt ?: ((drivingSince ?: nowMillis) + BREAK_AFTER_MS)
+        }
     }
 
     private fun arrive(start: Long, lastMoving: Long, nowMillis: Long): Event? {
@@ -95,7 +111,7 @@ class TripCompanion {
         val event = if (meters >= MIN_TRIP_METERS) Event.Arrived((meters / METERS_PER_KM).toInt(), minutes) else null
         startedAt = null
         lastMovingAt = null
-        nextBreakAt = null
+        previousMovingAt = lastMoving
         meters = 0.0
         return event
     }
@@ -107,6 +123,9 @@ class TripCompanion {
         const val BREAK_AFTER_MS = 2 * 60 * 60_000L
         const val NIGHT_BREAK_AFTER_MS = 90 * 60_000L
         const val BREAK_REMINDER_MS = 30 * 60_000L
+
+        /** v0.55 : arrêt qui compte comme une vraie pause. */
+        const val REST_MS = 15 * 60_000L
         private const val MINUTE_MS = 60_000L
         private const val METERS_PER_KM = 1_000.0
     }
