@@ -2,14 +2,14 @@
 
 Dernière mise à jour : 11 décembre 2026
 
-Vera est une assistante vocale en français pour autoradio Android, éditée par **FasoSoft** (Ouagadougou, Burkina Faso) et publiée comme logiciel libre sous licence Apache 2.0 : https://github.com/kouratoussaint/vera. Ces règles décrivent ce que Vera fait des données de ses utilisateurs.
+Vera est une assistante vocale en français pour autoradio Android, éditée par **FasoSoft** (Ouagadougou, Burkina Faso) et publiée comme logiciel libre sous licence Apache 2.0. Ces règles décrivent ce que Vera fait des données de ses utilisateurs.
 
 ## En bref
 
 - Vera fonctionne **sans internet** : tout se passe sur l'autoradio.
 - FasoSoft **n'exploite aucun serveur** pour Vera et **ne reçoit aucune donnée** de ses utilisateurs.
 - Vera ne contient **ni publicité, ni mesure d'audience, ni traceur**.
-- Internet est **coupé par défaut**. S'il est autorisé par le conducteur, Vera ne joint que GitHub (mises à jour) et, si le conducteur la relie, sa sauvegarde Google Drive.
+- Internet est **coupé par défaut**. S'il est autorisé par le conducteur, Vera ne joint que GitHub, qui héberge ses mises à jour, et, si le conducteur la relie, sa sauvegarde Google Drive.
 
 ## Ce que Vera garde, sur l'autoradio seulement
 
@@ -49,7 +49,7 @@ Vera n'envoie un fichier (rapport, carnet de trajets, relevé, sauvegarde) que l
 
 Le conducteur peut autoriser internet dans Réglages › Avancé › Internet. Vera ne joint alors que :
 
-- **GitHub** (api.github.com, github.com et ses serveurs de fichiers) : chercher et télécharger une nouvelle version de Vera. Aucune donnée personnelle n'est envoyée ; GitHub voit, comme pour toute page web, l'adresse IP de la connexion.
+- **GitHub**, qui héberge les mises à jour de Vera (api.github.com, github.com et ses serveurs de fichiers) : chercher et télécharger une nouvelle version de Vera. Aucune donnée personnelle n'est envoyée ; GitHub voit, comme pour toute page web, l'adresse IP de la connexion.
 - **Google** (oauth2.googleapis.com, www.googleapis.com) : seulement si le conducteur relie sa sauvegarde Google Drive (voir ci-dessous).
 
 Toutes les connexions sont chiffrées (HTTPS). Vera refuse toute autre adresse.
@@ -79,8 +79,8 @@ Vera est faite pour les conducteurs et ne s'adresse pas aux enfants.
 
 ## Modifications
 
-Toute modification de ces règles est publiée sur cette page, avec sa date, et reste visible dans l'historique du dépôt GitHub.
+Toute modification de ces règles est publiée sur cette page, avec sa date.
 
 ## Contact
 
-FasoSoft, Ouagadougou, Burkina Faso — par un ticket sur https://github.com/kouratoussaint/vera/issues.
+FasoSoft, Ouagadougou, Burkina Faso.
