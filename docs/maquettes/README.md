@@ -18,6 +18,14 @@ Rendus automatiques des écrans reproduits d'après le Labo Vera, à 1280 × 800
 | Toutes les applis | ![](captures/applis_aurore.png) | ![](captures/applis_carbone.png) | ![](captures/applis_harmattan.png) |
 | Personnaliser l'accueil | ![](captures/reglages_aurore.png) | ![](captures/reglages_carbone.png) | ![](captures/reglages_harmattan.png) |
 
+## Lagon (v0.50, ADR 0031)
+
+| Lanceur, nuit | Lanceur, jour | Lanceur, alerte |
+| --- | --- | --- |
+| ![](captures/lanceur_lagon.png) | ![](captures/lanceur_lagon_jour.png) | ![](captures/lanceur_lagon_alerte.png) |
+
+Les autres écrans en Lagon suivent les couleurs du thème (`moteur_lagon`, `sante_lagon`, `reglages_lagon`…, artefact CI `captures-maquettes`).
+
 Tests `MaquettesScreenshotTest` et `LanceurScreenshotTest`. Données d'exemple : celles des maquettes (72 km/h sur profil Route, 62 % de carburant, vidange dans 1 240 km, code P0171 sur l'écran Moteur).
 
 Depuis la v0.25, les thèmes de jour suivent P1 « Clair renforcé » (ADR 0018).
