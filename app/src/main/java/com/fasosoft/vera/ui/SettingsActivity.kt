@@ -65,7 +65,7 @@ class SettingsActivity : VeraActivity() {
         }
         return listOf(
             Tile(
-                R.string.garage_title,
+                R.string.settings_tile_garage_title,
                 R.drawable.ic_m_vehicle,
                 getString(R.string.settings_tile_garage, garage.vehicle.name, driver),
             ) {

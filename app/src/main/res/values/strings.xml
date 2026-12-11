@@ -1120,6 +1120,8 @@
     <!-- v0.47 : sauvegarde Google Drive -->
     <string name="drive_title">Google Drive</string>
     <string name="drive_not_configured">Pas encore disponible : il manque à Vera son identifiant Google. Il se crée une seule fois sur console.cloud.google.com, puis se range dans les secrets du dépôt GitHub (voir docs/google-drive.md). La version suivante de Vera l\'aura.</string>
+    <!-- v0.54 : titre court de la tuile, pour tenir sur quatre colonnes -->
+    <string name="settings_tile_garage_title">Véhicules</string>
     <string name="settings_tile_drive_off">Pas encore disponible</string>
     <string name="settings_tile_drive_not_linked">Pas encore relié</string>
     <string name="settings_tile_drive_on">Relié, dernier envoi le %1$s</string>
