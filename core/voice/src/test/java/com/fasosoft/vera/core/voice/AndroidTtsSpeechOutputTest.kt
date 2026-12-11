@@ -46,6 +46,9 @@ class AndroidTtsSpeechOutputTest {
         idle(Duration.ZERO)
     }
 
+    /** Moteur bloqué : il ne signale plus la fin des phrases. */
+    private fun stuck() = engine.setOnUtteranceProgressListener(null)
+
     private fun idle(duration: Duration) = shadowOf(Looper.getMainLooper()).idleFor(duration)
 
     @Test
@@ -84,8 +87,19 @@ class AndroidTtsSpeechOutputTest {
     }
 
     @Test
+    fun `une phrase finie libère la parole sans attendre le garde-fou`() {
+        ready()
+        output.speak("Bonjour", SpeechOutput.Priority.NORMAL)
+        idle(Duration.ofMillis(100))
+        assertEquals(listOf(true, false), speaking)
+        idle(Duration.ofSeconds(10))
+        assertTrue(stalls.isEmpty())
+    }
+
+    @Test
     fun `une phrase sans fin libère la parole après le délai de garde`() {
         ready()
+        stuck()
         output.speak("Bonjour", SpeechOutput.Priority.NORMAL)
         idle(Duration.ofSeconds(2))
         assertEquals(listOf(true), speaking)
@@ -98,6 +112,7 @@ class AndroidTtsSpeechOutputTest {
     @Test
     fun `deux phrases sans fin de suite relancent le moteur`() {
         ready()
+        stuck()
         val first = engine
         output.speak("Bonjour", SpeechOutput.Priority.NORMAL)
         idle(Duration.ofSeconds(10))
@@ -134,8 +149,8 @@ class AndroidTtsSpeechOutputTest {
     fun `chaque canal a ses attributs de parole`() {
         AudioChannel.entries.forEach { channel ->
             val attributes = channel.attributes()
-            assertEquals(channel.usage, attributes.usage)
-            assertEquals(android.media.AudioAttributes.CONTENT_TYPE_SPEECH, attributes.contentType)
+            // Le flux à l'ancienne, lu par les moteurs d'Android 8, décide du volume utilisé
+            assertEquals(channel.stream, attributes.volumeControlStream)
         }
         assertEquals(AudioChannel.NAVIGATION, AudioChannel.fromName("inconnu"))
         assertEquals(AudioChannel.ALARM, AudioChannel.fromName("ALARM"))
