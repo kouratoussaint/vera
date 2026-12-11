@@ -133,9 +133,30 @@ class EcransLanceurScreenshotTest {
     @Test
     fun reglages() = screen(SettingsActivity::class.java, "ecran_reglages.png")
 
-    /** v0.43 : Voiture, huit tuiles. */
+    /** v0.43 : Voiture, huit tuiles ; v0.49 : Suivi, Carburant et Moteur avec leur valeur. */
     @Test
-    fun voiture() = screen(com.fasosoft.vera.ui.CarActivity::class.java, "ecran_voiture.png")
+    fun voiture() {
+        sampleData()
+        val before = VeraState.obd.value
+        VeraState.updateObd {
+            it.copy(
+                status = com.fasosoft.vera.service.ObdStatus.CONNECTED,
+                snapshot = com.fasosoft.vera.feature.obd.ObdSnapshot(
+                    connected = true,
+                    readings = com.fasosoft.vera.feature.obd.EngineReadings(
+                        coolantC = 89,
+                        rpm = 2_150,
+                        speedKmh = 0,
+                        voltage = 14.1,
+                        fuelLevelPercent = 62,
+                    ),
+                    codes = emptyList(),
+                ),
+            )
+        }
+        screen(com.fasosoft.vera.ui.CarActivity::class.java, "ecran_voiture.png")
+        VeraState.updateObd { before }
+    }
 
     /** v0.43 : réglages avancés. */
     @Test

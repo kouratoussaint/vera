@@ -3,6 +3,7 @@ package com.fasosoft.vera.ui
 import android.content.Intent
 import android.os.Bundle
 import com.fasosoft.vera.R
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityTilesBinding
 import com.fasosoft.vera.followup.FollowUpActivity
 import com.fasosoft.vera.fuel.FuelActivity
@@ -10,6 +11,7 @@ import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.trips.TripsActivity
+import com.fasosoft.vera.ui.home.homeUi
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.VehicleActivity
 import com.fasosoft.vera.vehicle.VehicleHealthActivity
@@ -17,6 +19,7 @@ import com.fasosoft.vera.vehicle.VehicleHealthActivity
 /**
  * Voiture (v0.43, entrée de la barre du bas) : tout ce qui concerne le véhicule, en huit grandes
  * tuiles : vitesse, suivi, carburant, moteur, trajets, santé, fiche et rapport pour le garagiste.
+ * v0.49 : Suivi, Carburant et Moteur montrent leur valeur du moment (voir CarTiles.kt).
  */
 class CarActivity : VeraActivity() {
     private lateinit var binding: ActivityTilesBinding
@@ -37,6 +40,7 @@ class CarActivity : VeraActivity() {
     private fun tiles(): List<Tile> {
         val profile = VeraState.speedSettings.value.activeProfile
         val trips = VeraState.followUp.trips.value.size
+        val home = homeUi(this, VeraPreferences(this))
         return listOf(
             Tile(
                 R.string.nav_speed,
@@ -45,13 +49,13 @@ class CarActivity : VeraActivity() {
             ) {
                 open(SpeedSettingsActivity::class.java)
             },
-            Tile(R.string.nav_follow_up, R.drawable.ic_m_calendar, getString(R.string.car_follow_up)) {
+            Tile(R.string.nav_follow_up, R.drawable.ic_m_calendar, followUpText(home)) {
                 open(FollowUpActivity::class.java)
             },
-            Tile(R.string.nav_fuel, R.drawable.ic_m_fuel, getString(R.string.car_fuel)) {
+            Tile(R.string.nav_fuel, R.drawable.ic_m_fuel, fuelText(home)) {
                 open(FuelActivity::class.java)
             },
-            Tile(R.string.nav_engine, R.drawable.ic_m_activity, getString(R.string.car_engine)) {
+            Tile(R.string.nav_engine, R.drawable.ic_m_activity, engineText(home)) {
                 open(EngineActivity::class.java)
             },
             Tile(R.string.settings_hub_trips, R.drawable.ic_m_route, getString(R.string.car_trips, trips)) {

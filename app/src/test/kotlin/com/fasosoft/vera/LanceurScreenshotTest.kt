@@ -16,6 +16,7 @@ import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import com.fasosoft.vera.core.voice.VoiceStatus
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.feature.followup.Deadline
 import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.MaintenanceTask
@@ -42,6 +43,7 @@ import com.fasosoft.vera.launcher.MediaNow
 import com.fasosoft.vera.service.GpsStatus
 import com.fasosoft.vera.service.ObdStatus
 import com.fasosoft.vera.service.ObdUiState
+import com.fasosoft.vera.service.TripState
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.VeraTheme
 import com.fasosoft.vera.ui.home.HomeScreen
@@ -126,6 +128,24 @@ class LanceurScreenshotTest {
     /** Lanceur dans chaque thème, de nuit puis de jour (v0.24 : contrôle du logo D). */
     @Test
     fun lanceur() = VeraTheme.entries.flatMap { listOf(it to false, it to true) }.forEach { (theme, day) ->
+        launcher(theme, day, homeUi(), "lanceur_${theme.name.lowercase()}${if (day) "_jour" else ""}.png")
+    }
+
+    /**
+     * v0.49 : bloc Voiture et bandeau en cas d'alerte — code défaut P0171, assurance dans 5 jours.
+     */
+    @Test
+    fun lanceurAlerte() = VeraTheme.entries.forEach { theme ->
+        val ui = homeUi().copy(
+            obd = obd.copy(snapshot = obd.snapshot.copy(codes = listOf("P0171"), milOn = true)),
+            followUp = followUp.copy(
+                deadlines = listOf(Deadline("assurance", "Assurance", "l'assurance", today.plusDays(5))),
+            ),
+        )
+        launcher(theme, false, ui, "lanceur_${theme.name.lowercase()}_alerte.png")
+    }
+
+    private fun launcher(theme: VeraTheme, day: Boolean, ui: HomeUi, file: String) {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         val context = ContextThemeWrapper(activity, if (day) theme.dayStyle else theme.style)
         val root = LayoutInflater.from(
@@ -133,7 +153,6 @@ class LanceurScreenshotTest {
         ).inflate(context.themeResource(R.attr.veraLauncherLayout), FrameLayout(context), false)
         val home = HomeScreen(root, greetings, {}, {})
         val screen = LauncherScreen(root, greetings, NoActions)
-        val ui = homeUi()
         home.render(ui)
         val targets = LauncherTargets(context, InstalledApps(context)).apply { this.apps = entries() }
         screen.render(
@@ -146,7 +165,7 @@ class LanceurScreenshotTest {
                 shortcuts = LauncherConfig().shortcuts(LauncherActivity.styleOf(theme)).map(targets::button),
             ),
         )
-        capture(activity, context, root, "lanceur_${theme.name.lowercase()}${if (day) "_jour" else ""}.png")
+        capture(activity, context, root, file)
     }
 
     @Test
@@ -190,7 +209,7 @@ class LanceurScreenshotTest {
         alerting = false,
         gps = GpsStatus.OK,
         obd = obd,
-        trip = null,
+        trip = TripState(minutes = 24, km = 18.4, liters = 1.27),
         followUp = followUp,
         tankLiters = 50,
         voice = VoiceStatus.READY,

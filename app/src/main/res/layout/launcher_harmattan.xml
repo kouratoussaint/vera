@@ -73,6 +73,9 @@
                     <include layout="@layout/include_launcher_settings" />
                 </LinearLayout>
 
+                <!-- v0.49 : bandeau voiture en cas d'alerte -->
+                <include layout="@layout/include_launcher_car_alert" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="372dp"
@@ -130,6 +133,30 @@
                                 android:lineSpacingMultiplier="1.075"
                                 android:textColor="?attr/veraOnHeroSoft"
                                 android:textSize="18sp" />
+
+                            <!-- v0.49 : profil de route et trajet en cours -->
+                            <LinearLayout
+                                android:id="@+id/homeProfiles"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:layout_marginTop="18dp"
+                                android:orientation="horizontal"
+                                android:tag="compact" />
+
+                            <TextView
+                                android:id="@+id/launcherTrip"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:drawableStart="@drawable/ic_m_route"
+                                android:drawablePadding="10dp"
+                                android:drawableTint="?attr/veraOnHeroAccent"
+                                android:ellipsize="end"
+                                android:fontFamily="?attr/veraFontBody"
+                                android:gravity="center_vertical"
+                                android:maxLines="1"
+                                android:textColor="?attr/veraOnHero"
+                                android:textSize="16sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -350,55 +377,54 @@
                         </LinearLayout>
 
                         <!-- C : navigation -->
+                        <!-- v0.49 : Navigation devient un bouton rond, le bandeau Voiture prend la place -->
                         <LinearLayout
                             android:id="@+id/launcherSide"
                             android:layout_width="match_parent"
                             android:layout_height="76dp"
                             android:layout_marginTop="14dp"
-                            android:orientation="vertical">
+                            android:orientation="horizontal">
 
-                            <LinearLayout
+                            <FrameLayout
                                 android:id="@+id/launcherNav"
-                                android:layout_width="match_parent"
+                                android:layout_width="76dp"
                                 android:layout_height="match_parent"
                                 android:background="@drawable/bg_l_pill_38"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal"
-                                android:paddingStart="22dp"
-                                android:paddingEnd="22dp">
+                                android:contentDescription="@string/launcher_navigation">
 
                                 <ImageView
                                     android:layout_width="48dp"
                                     android:layout_height="48dp"
+                                    android:layout_gravity="center"
                                     android:background="@drawable/bg_l_round_positive"
                                     android:importantForAccessibility="no"
                                     android:padding="12dp"
                                     android:src="@drawable/ic_m_navigation"
                                     android:tint="?attr/veraPositive" />
+                            </FrameLayout>
 
-                                <LinearLayout
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="14dp"
-                                    android:orientation="vertical">
+                            <LinearLayout
+                                android:id="@+id/launcherVehicle"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_l_pill_38"
+                                android:orientation="horizontal"
+                                android:paddingStart="26dp"
+                                android:paddingEnd="18dp">
 
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:fontFamily="?attr/veraFontStrong"
-                                        android:text="@string/launcher_navigation"
-                                        android:textColor="?attr/veraText"
-                                        android:textSize="18sp" />
+                                <include
+                                    android:id="@+id/launcherCar1"
+                                    layout="@layout/item_launcher_car_harmattan" />
 
-                                    <TextView
-                                        android:id="@+id/launcherNavDetail"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:fontFamily="?attr/veraFontBody"
-                                        android:text="@string/launcher_navigation_open"
-                                        android:textColor="?attr/veraTextSecondary"
-                                        android:textSize="16sp" />
-                                </LinearLayout>
+                                <include
+                                    android:id="@+id/launcherCar2"
+                                    layout="@layout/item_launcher_car_harmattan" />
+
+                                <include
+                                    android:id="@+id/launcherCar3"
+                                    layout="@layout/item_launcher_car_harmattan" />
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>

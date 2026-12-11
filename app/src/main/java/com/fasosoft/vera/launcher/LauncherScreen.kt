@@ -7,10 +7,12 @@ import android.widget.TextView
 import com.fasosoft.vera.R
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
 import com.fasosoft.vera.feature.launcher.BigBlock
-import com.fasosoft.vera.feature.launcher.MediaBlock
+import com.fasosoft.vera.followup.FollowUpActivity
+import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.SettingsActivity
 import com.fasosoft.vera.ui.dp
+import com.fasosoft.vera.ui.home.CarItem
 import com.fasosoft.vera.ui.home.HomeViews
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.CompactGaugeView
@@ -86,21 +88,6 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
                 Motion.pressableTree(it)
             }
         }
-        widen(ui.config.media == MediaBlock.HIDDEN)
-    }
-
-    /** Sans bloc média, le grand bloc d'Aurore prend la place libre. */
-    private fun HomeViews.widen(mediaHidden: Boolean) {
-        val big = root.findViewById<View>(R.id.launcherBig)?.takeIf {
-            root.findViewById<View>(R.id.launcherOrb) != null
-        }
-        val params = big?.layoutParams as? LinearLayout.LayoutParams ?: return
-        val weight = if (mediaHidden) 1f else 0f
-        if (params.weight != weight) {
-            params.width = if (mediaHidden) 0 else context.dp(AURORE_BIG_WIDTH).toInt()
-            params.weight = weight
-            big.layoutParams = params
-        }
     }
 
     private fun dock(root: View) {
@@ -124,6 +111,14 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         root.findViewById<View>(R.id.launcherOrb)?.setOnClickListener { actions.talk() }
         root.findViewById<View>(R.id.launcherNav)?.setOnClickListener { actions.navigation() }
         root.findViewById<View>(R.id.launcherVehicle)?.setOnClickListener { actions.vehicle() }
+        // v0.49 : le bandeau voiture ouvre le moteur, ou le suivi pour une échéance
+        root.findViewById<View>(R.id.launcherCarAlert)?.setOnClickListener { banner ->
+            val target = when (banner.tag) {
+                is CarItem.Deadline -> FollowUpActivity::class.java
+                else -> EngineActivity::class.java
+            }
+            banner.context.startActivity(Intent(banner.context, target))
+        }
         root.findViewById<View>(R.id.launcherSide)?.takeIf { root.findViewById<View>(R.id.launcherLiveRpm) != null }
             ?.setOnClickListener { actions.vehicle() }
         root.findViewById<View>(R.id.launcherMedia)?.setOnClickListener { actions.mediaBlock() }
@@ -146,6 +141,5 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         const val GLOW2_Y = 1f
         const val GLOW2_RX = 520f
         const val GLOW2_RY = 320f
-        const val AURORE_BIG_WIDTH = 400f
     }
 }

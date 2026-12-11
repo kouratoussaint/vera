@@ -86,6 +86,9 @@
                     </LinearLayout>
                 </FrameLayout>
 
+                <!-- v0.49 : bandeau voiture en cas d'alerte -->
+                <include layout="@layout/include_launcher_car_alert" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="370dp"
@@ -103,15 +106,15 @@
                         <com.fasosoft.vera.ui.views.CompactGaugeView
                             android:id="@+id/launcherGauge"
                             android:layout_width="360dp"
-                            android:layout_height="300dp"
-                            android:layout_marginTop="10dp"
+                            android:layout_height="240dp"
+                            android:layout_marginTop="8dp"
                             android:importantForAccessibility="no" />
 
                         <LinearLayout
                             android:id="@+id/launcherSpeedBlock"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="96dp"
+                            android:layout_marginTop="74dp"
                             android:gravity="center_horizontal"
                             android:orientation="vertical">
 
@@ -119,12 +122,12 @@
                                 android:id="@+id/homeSpeed"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="-21dp"
-                                android:layout_marginBottom="-21dp"
+                                android:layout_marginTop="-17dp"
+                                android:layout_marginBottom="-17dp"
                                 android:fontFamily="?attr/veraFontNumbers"
                                 android:includeFontPadding="false"
                                 android:textColor="?attr/veraText"
-                                android:textSize="120sp" />
+                                android:textSize="96sp" />
 
                             <TextView
                                 android:id="@+id/launcherSpeedLine"
@@ -138,6 +141,18 @@
                                 android:textColor="?attr/veraTextSecondary"
                                 android:textSize="16sp" />
                         </LinearLayout>
+
+                        <!-- v0.49 : profil de route en un appui -->
+                        <LinearLayout
+                            android:id="@+id/homeProfiles"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginBottom="88dp"
+                            android:orientation="horizontal"
+                            android:tag="compact" />
 
                         <LinearLayout
                             android:id="@+id/homeTalk"
@@ -388,45 +403,22 @@
                                 style="@style/Vera.L.LiveValue" />
                         </LinearLayout>
 
-                        <LinearLayout
-                            android:id="@+id/launcherLiveEngine"
-                            style="@style/Vera.L.LiveRow">
+                        <!-- v0.49 : trajet en cours, puis trois lignes choisies par Vera selon ce qui presse -->
+                        <include
+                            android:id="@+id/launcherTripRow"
+                            layout="@layout/item_launcher_car_carbone" />
 
-                            <TextView
-                                style="@style/Vera.L.LiveKey"
-                                android:text="@string/launcher_live_engine" />
+                        <include
+                            android:id="@+id/launcherCar1"
+                            layout="@layout/item_launcher_car_carbone" />
 
-                            <TextView
-                                android:id="@+id/launcherLiveEngineValue"
-                                style="@style/Vera.L.LiveValue" />
-                        </LinearLayout>
+                        <include
+                            android:id="@+id/launcherCar2"
+                            layout="@layout/item_launcher_car_carbone" />
 
-                        <LinearLayout
-                            android:id="@+id/launcherLiveFuel"
-                            style="@style/Vera.L.LiveRow">
-
-                            <TextView
-                                style="@style/Vera.L.LiveKey"
-                                android:text="@string/launcher_live_fuel" />
-
-                            <TextView
-                                android:id="@+id/launcherLiveFuelValue"
-                                style="@style/Vera.L.LiveValue" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/launcherLiveService"
-                            style="@style/Vera.L.LiveRow">
-
-                            <TextView
-                                android:id="@+id/launcherLiveServiceKey"
-                                style="@style/Vera.L.LiveKey"
-                                android:text="@string/launcher_live_service" />
-
-                            <TextView
-                                android:id="@+id/launcherLiveServiceValue"
-                                style="@style/Vera.L.LiveValue" />
-                        </LinearLayout>
+                        <include
+                            android:id="@+id/launcherCar3"
+                            layout="@layout/item_launcher_car_carbone" />
                     </LinearLayout>
                 </LinearLayout>
 
