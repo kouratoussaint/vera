@@ -687,6 +687,8 @@
     <!-- v0.50 : Lagon (turquoise, ADR 0031), d'après la maquette Lagon : cadran au centre, voiture vue de dessus
          animée quand on roule, raccourcis en pilules à gauche et à droite. Mêmes rôles de couleur qu'Aurore. -->
     <style name="Theme.Vera.Lagon">
+        <!-- v0.51.1 : halo de fond radial aux couleurs fixes (Android 8.1 refuse un dégradé radial aux couleurs du thème) -->
+        <item name="veraGlowBackground">@drawable/bg_glow_lagon</item>
         <!-- v0.43 : transitions de 180 ms entre les écrans -->
                 <item name="veraOnHero">?attr/veraText</item>
         <item name="veraOnHeroSoft">?attr/veraTextSoft</item>
@@ -794,6 +796,8 @@
 
     <!-- Lagon de jour : P1 « Clair renforcé » (7:1), comme Aurore de jour -->
     <style name="Theme.Vera.Lagon.Jour">
+        <!-- v0.51.1 : halo de fond radial aux couleurs fixes (Android 8.1 refuse un dégradé radial aux couleurs du thème) -->
+        <item name="veraGlowBackground">@drawable/bg_glow_lagon_day</item>
         <item name="android:colorPrimary">@color/lagon_day_accent</item>
         <item name="android:colorAccent">@color/lagon_day_accent</item>
         <item name="android:windowBackground">@color/lagon_day_background</item>
@@ -1086,6 +1090,8 @@
 
     <!-- v0.51 : Cadran (ADR 0032), d'après la maquette Cadran du canevas des thèmes. -->
     <style name="Theme.Vera.Cadran">
+        <!-- v0.51.1 : halo de fond radial aux couleurs fixes (Android 8.1 refuse un dégradé radial aux couleurs du thème) -->
+        <item name="veraGlowBackground">@drawable/bg_glow_cadran</item>
         <!-- v0.43 : transitions de 180 ms entre les écrans -->
                 <item name="veraOnHero">?attr/veraText</item>
         <item name="veraOnHeroSoft">?attr/veraTextSoft</item>
@@ -1192,6 +1198,8 @@
     </style>
 
     <style name="Theme.Vera.Cadran.Jour">
+        <!-- v0.51.1 : halo de fond radial aux couleurs fixes (Android 8.1 refuse un dégradé radial aux couleurs du thème) -->
+        <item name="veraGlowBackground">@drawable/bg_glow_cadran_day</item>
         <item name="android:colorPrimary">@color/cadran_day_accent</item>
         <item name="android:colorAccent">@color/cadran_day_accent</item>
         <item name="android:windowBackground">@color/cadran_day_background</item>
@@ -1489,6 +1497,8 @@
 
     <!-- v0.51 : Course (ADR 0032), d'après la maquette Course du canevas des thèmes. -->
     <style name="Theme.Vera.Course">
+        <!-- v0.51.1 : halo de fond radial aux couleurs fixes (Android 8.1 refuse un dégradé radial aux couleurs du thème) -->
+        <item name="veraGlowBackground">@drawable/bg_glow_course</item>
         <!-- v0.43 : transitions de 180 ms entre les écrans -->
                 <item name="veraOnHero">?attr/veraText</item>
         <item name="veraOnHeroSoft">?attr/veraTextSoft</item>
@@ -1595,6 +1605,8 @@
     </style>
 
     <style name="Theme.Vera.Course.Jour">
+        <!-- v0.51.1 : halo de fond radial aux couleurs fixes (Android 8.1 refuse un dégradé radial aux couleurs du thème) -->
+        <item name="veraGlowBackground">@drawable/bg_glow_course_day</item>
         <item name="android:colorPrimary">@color/course_day_accent</item>
         <item name="android:colorAccent">@color/course_day_accent</item>
         <item name="android:windowBackground">@color/course_day_background</item>

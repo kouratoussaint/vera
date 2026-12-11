@@ -65,6 +65,9 @@
     <attr name="veraPleinSoleil" format="boolean" />
     <!-- Essai : image de fond de l'accueil et du lanceur, sous un fondu (Aurore) -->
     <attr name="veraWallpaper" format="reference" />
+    <!-- v0.51.1 : fond du lanceur à halo radial (Lagon, Cadran, Course) ; sous Android 8.1, un dégradé radial
+         ne peut pas prendre ses couleurs dans le thème : un dessin par thème, de nuit et de jour -->
+    <attr name="veraGlowBackground" format="reference" />
     <!-- v0.25 : petit titre posé sur le paysage d'Harmattan (couleur secondaire lisible sur fond sombre) -->
     <attr name="veraOnHeroAccent" format="color" />
     <!-- v0.25 : épaisseur des bordures des cartes, puces et boutons secondaires (1 dp la nuit, 2 dp le jour) -->
