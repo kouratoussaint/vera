@@ -260,6 +260,19 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.43 : réglages avancés, et Voiture (huit tuiles) dans la barre du bas -->
+        <activity
+            android:name=".ui.AdvancedSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".ui.CarActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <activity
             android:name=".trials.TrialsActivity"
             android:exported="false"

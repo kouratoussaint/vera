@@ -72,7 +72,7 @@ class DailyBarsView @JvmOverloads constructor(context: Context, attrs: Attribute
         const val DAYS_SHOWN = 31
         const val GAP = 0.25f
         const val RADIUS = 4f
-        const val LABEL_SP = 13f
+        const val LABEL_SP = 16f
         const val MIN_ALPHA = 140
         const val LINE = 1.6f
         val MARKS = listOf(1, 10, 20, 30)

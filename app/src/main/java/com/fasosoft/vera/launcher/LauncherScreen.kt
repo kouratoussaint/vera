@@ -104,21 +104,20 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
     }
 
     private fun dock(root: View) {
+        // v0.43 : les cinq entrées de tous les écrans (Accueil, Vera, Voiture, Applis, Réglages)
         listOf(
             R.id.launcherDockHome,
-            R.id.launcherDockNav,
             R.id.launcherDockTalk,
-            R.id.launcherDockMedia,
+            R.id.launcherDockCar,
             R.id.launcherDockApps,
+            R.id.launcherDockSettings,
         )
             .mapNotNull { root.findViewById<TextView>(it) }
             .forEach { it.centerWithIcon() }
-        root.findViewById<View>(R.id.launcherDockNav)?.setOnClickListener { actions.navigation() }
         root.findViewById<View>(R.id.launcherDockTalk)?.setOnClickListener { actions.talk() }
-        root.findViewById<View>(R.id.launcherDockMedia)?.let { media ->
-            media.setOnClickListener { actions.media(radio = media.tag == "radio") }
-        }
+        root.findViewById<View>(R.id.launcherDockCar)?.setOnClickListener { actions.car() }
         root.findViewById<View>(R.id.launcherDockApps)?.setOnClickListener { actions.apps() }
+        root.findViewById<View>(R.id.launcherDockSettings)?.setOnClickListener { actions.settings() }
     }
 
     private fun clicks(root: View) {

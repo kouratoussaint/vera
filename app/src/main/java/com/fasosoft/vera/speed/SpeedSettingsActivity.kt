@@ -26,7 +26,7 @@ class SpeedSettingsActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySpeedSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.dock.bind(this, DockView.Destination.SPEED)
+        binding.dock.bind(this, DockView.Destination.CAR)
 
         binding.enabled.setOnCheckedChangeListener { _, checked ->
             VeraState.updateSpeedSettings { it.withEnabled(checked) }

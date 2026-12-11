@@ -81,7 +81,7 @@
                         android:layout_marginStart="6dp"
                         android:text="@string/home_obd"
                         android:textColor="?attr/veraTextSecondary"
-                        android:textSize="15sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -104,7 +104,7 @@
                         android:layout_marginStart="6dp"
                         android:text="@string/home_gps"
                         android:textColor="?attr/veraTextSecondary"
-                        android:textSize="15sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
 
                 <TextView
@@ -120,7 +120,7 @@
                     android:paddingEnd="14dp"
                     android:textAllCaps="true"
                     android:textColor="?attr/veraAccent"
-                    android:textSize="15sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -200,7 +200,7 @@
                         android:fontFamily="?attr/veraFontBody"
                         android:letterSpacing="0.07"
                         android:textColor="?attr/veraTextSoft"
-                        android:textSize="15sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
             </FrameLayout>
 
@@ -276,7 +276,7 @@
                             style="@style/Vera.M.Caps"
                             android:text="@string/home_fuel"
                             android:textAllCaps="true"
-                            android:textSize="13sp" />
+                            android:textSize="16sp" />
 
                         <TextView
                             android:id="@+id/homeFuelValue"
@@ -296,7 +296,7 @@
                             style="@style/Vera.M.Caps"
                             android:text="@string/home_trip"
                             android:textAllCaps="true"
-                            android:textSize="13sp" />
+                            android:textSize="16sp" />
 
                         <TextView
                             android:id="@+id/homeTripKm"

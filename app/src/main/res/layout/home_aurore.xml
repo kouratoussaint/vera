@@ -128,7 +128,7 @@
                     android:fontFamily="?attr/veraFontBody"
                     android:includeFontPadding="false"
                     android:textColor="?attr/veraTextSecondary"
-                    android:textSize="15sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -163,7 +163,7 @@
                         android:text="@string/home_speed"
                         android:textAllCaps="true"
                         android:textColor="?attr/veraTextSecondary"
-                        android:textSize="15sp" />
+                        android:textSize="16sp" />
 
                     <Space
                         android:layout_width="0dp"
@@ -234,7 +234,7 @@
                                 android:layout_height="wrap_content"
                                 android:fontFamily="?attr/veraFontBody"
                                 android:textColor="?attr/veraTextSecondary"
-                                android:textSize="15sp" />
+                                android:textSize="16sp" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>

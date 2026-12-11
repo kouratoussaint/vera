@@ -161,7 +161,7 @@
                     android:fontFamily="?attr/veraFontBody"
                     android:text="@string/sheet_tap_to_fix"
                     android:textColor="?attr/veraTextSecondary"
-                    android:textSize="15sp" />
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <LinearLayout

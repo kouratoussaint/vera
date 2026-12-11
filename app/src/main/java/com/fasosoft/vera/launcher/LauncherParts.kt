@@ -165,5 +165,5 @@ private fun HomeViews.liveRow(@IdRes row: Int, @IdRes value: Int, text: String?,
 
 private val TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 private val SHORT_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM", Locale.FRENCH)
-private const val STATUS_ICON_DP = 18f
+private const val STATUS_ICON_DP = 24f
 private const val HOT_COOLANT_C = 105

@@ -19,6 +19,8 @@ import com.fasosoft.vera.feature.launcher.ShortcutKind
 import com.fasosoft.vera.feature.launcher.ShortcutResolver
 import com.fasosoft.vera.feature.launcher.ShortcutTarget
 import com.fasosoft.vera.listening.ListeningActivity
+import com.fasosoft.vera.ui.CarActivity
+import com.fasosoft.vera.ui.SettingsActivity
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.VeraTheme
 import com.fasosoft.vera.ui.home.HomeNotices
@@ -36,14 +38,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Vera comme écran d'accueil de l'autoradio (ADR 0014, maquettes Lanceur* du Labo) : l'accueil
- * de Vera, la musique en cours, la navigation, le véhicule, huit raccourcis et la barre du bas.
- * Ouvert par l'appui sur Accueil quand le conducteur l'a choisi ; le bouton Retour ne le ferme pas.
+ * L'accueil de Vera (v0.43 : le seul) et, sur option, l'écran d'accueil de l'autoradio (ADR 0014,
+ * maquettes Lanceur* du Labo) : Vera et la vitesse, la musique en cours, la navigation, le
+ * véhicule, huit raccourcis et la barre du bas. Quand Vera est l'écran d'accueil de l'autoradio,
+ * le bouton Retour ne le ferme pas.
  */
 class LauncherActivity :
     VeraActivity(),
     LauncherActions {
     override val showsHealth = true
+    override val showsDriving = false
     private val notices = HomeNotices(this)
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private lateinit var preferences: VeraPreferences
@@ -71,10 +75,11 @@ class LauncherActivity :
         home = HomeScreen(root, greetings, ::talk, notices::handle)
         screen = LauncherScreen(root, greetings, this)
         overlays = HomeOverlays(root, greetings, ::talk)
-        // Écran d'accueil : Retour ne mène nulle part
+        // Écran d'accueil de l'autoradio : Retour ne mène nulle part ; sinon (v0.43, accueil de
+        // Vera seulement), Retour rend la main au lanceur d'origine
         onBackPressedDispatcher.addCallback(
             this,
-            object : OnBackPressedCallback(true) {
+            object : OnBackPressedCallback(LauncherMode.isDefault(this)) {
                 override fun handleOnBackPressed() = Unit
             },
         )
@@ -159,7 +164,9 @@ class LauncherActivity :
 
     override fun navigation() = openKind(ShortcutKind.NAVIGATION)
 
-    override fun media(radio: Boolean) = openKind(if (radio) ShortcutKind.RADIO else ShortcutKind.MUSIC)
+    override fun car() = startActivity(Intent(this, CarActivity::class.java))
+
+    override fun settings() = startActivity(Intent(this, SettingsActivity::class.java))
 
     override fun apps() = startActivity(Intent(this, LauncherAppsActivity::class.java))
 

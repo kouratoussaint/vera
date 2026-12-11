@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:fontFamily="?attr/veraFontStrong"
-        android:textSize="14sp"
+        android:textSize="16sp"
         android:visibility="gone" />
 
     <TextView

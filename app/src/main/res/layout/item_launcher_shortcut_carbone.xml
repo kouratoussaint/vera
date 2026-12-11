@@ -31,5 +31,5 @@
         android:maxLines="1"
         android:textAllCaps="true"
         android:textColor="?attr/veraTextSoft"
-        android:textSize="15sp" />
+        android:textSize="16sp" />
 </LinearLayout>

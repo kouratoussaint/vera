@@ -935,6 +935,16 @@
       "intention": "SETTING",
       "argument": "interruption-off",
       "phrases": ["désactive l'interruption à la voix", "désactive l'interruption", "coupe l'interruption à la voix"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "voiture",
+      "phrases": ["ouvre l'écran voiture", "menu voiture", "ouvre le menu voiture", "écran de la voiture"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "avance",
+      "phrases": ["réglages avancés", "ouvre les réglages avancés", "paramètres avancés"]
     }
   ]
 }

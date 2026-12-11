@@ -81,7 +81,7 @@ internal fun HomeViews.profiles(container: LinearLayout, settings: SpeedSettings
     }
 }
 
-private const val PROFILE_NAME_SP = 15f
+private const val PROFILE_NAME_SP = 16f
 private const val PROFILE_LIMIT_SP = 20f
 private const val PROFILE_LINE = 1.2f
 private const val PROFILE_RADIUS = 18f

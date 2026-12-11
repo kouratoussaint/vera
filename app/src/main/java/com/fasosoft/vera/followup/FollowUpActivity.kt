@@ -42,7 +42,7 @@ class FollowUpActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFollowUpBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.dock.bind(this, DockView.Destination.FOLLOW_UP)
+        binding.dock.bind(this, DockView.Destination.CAR)
         // Le score de santé mène à « Mon véhicule », santé (maquette FasoVehicule)
         binding.health.setOnClickListener { startActivity(Intent(this, VehicleHealthActivity::class.java)) }
         // v0.19 : carnet de trajets

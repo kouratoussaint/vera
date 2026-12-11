@@ -39,7 +39,7 @@ class FuelActivity : VeraActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFuelBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.dock.bind(this, DockView.Destination.FUEL)
+        binding.dock.bind(this, DockView.Destination.CAR)
         binding.add.setOnClickListener { showAddDialog() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

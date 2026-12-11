@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
  * ou le mot de réveil « Vera ».
  */
 class ListeningActivity : VeraActivity() {
+    override val showsDriving = false
     private lateinit var binding: ActivityListeningBinding
     private var sawSession = false
 

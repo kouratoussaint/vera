@@ -171,7 +171,7 @@
                             android:fontFamily="monospace"
                             android:textColor="?attr/veraText"
                             android:textIsSelectable="true"
-                            android:textSize="14sp" />
+                            android:textSize="16sp" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

@@ -291,7 +291,7 @@ class HealthScreen(private val root: View, private val onRow: (SheetField) -> Un
         const val GAP_SMALL = 10f
         const val LABEL_SP = 17f
         const val VALUE_SP = 16f
-        const val BADGE_SP = 12f
+        const val BADGE_SP = 16f
         const val BADGE_PAD_H = 8f
         const val BADGE_PAD_V = 3f
         const val CHECK_HEIGHT = 52f

@@ -32,6 +32,12 @@ abstract class VeraActivity : ComponentActivity() {
     /** v0.40 : vrai pour l'accueil et le lanceur, qui montrent ce qui manque (micro, GPS, OBD…). */
     protected open val showsHealth: Boolean = false
 
+    /**
+     * v0.43 : mode conduite par-dessus l'écran au-dessus de 10 km/h. Faux pour le lanceur (il a le
+     * sien) et l'écran d'écoute (on parle à Vera en roulant).
+     */
+    protected open val showsDriving: Boolean = true
+
     /** Faux pour l'écran qui teste la commande au volant : il reçoit la touche voix lui-même. */
     protected open val handlesVoiceKey: Boolean = true
 
@@ -80,6 +86,7 @@ abstract class VeraActivity : ComponentActivity() {
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
         Motion.pressableTree(window.decorView)
+        if (showsDriving) DrivingOverlay.attach(this)
         HushButton.attach(this)
         if (showsHealth) HealthBanner.attach(this)
     }

@@ -31,7 +31,9 @@
     "journal": "le journal de diagnostic",
     "mise-a-jour": "la mise à jour",
     "compatibilite": "l'assistant de compatibilité",
-    "essais": "les essais sur l'autoradio"
+    "essais": "les essais sur l'autoradio",
+    "voiture": "l'écran voiture",
+    "avance": "les réglages avancés"
   },
   "reglages": {
     "jour": "C'est noté, je passe en mode jour.",
@@ -71,7 +73,8 @@
     "moteur": "Sur le moteur, tu peux dire : codes défaut, température du moteur, batterie, ou santé de la voiture.",
     "vitesse": "Sur la vitesse, tu peux dire : mode ville, mode route, mode autoroute, ou quelle est ma vitesse.",
     "reglages": "Dans les réglages, tu peux dire : mode jour, mode nuit, parle plus lentement, coupe les sons, texte plus grand, ou thème carbone.",
-    "sante": "Sur la santé, tu peux dire : santé de la voiture, quand expire mon assurance, ou codes défaut."
+    "sante": "Sur la santé, tu peux dire : santé de la voiture, quand expire mon assurance, ou codes défaut.",
+    "voiture": "Sur l'écran voiture, tu peux dire : ouvre le suivi, ouvre le carburant, ouvre le moteur, ouvre le carnet de trajets, ou santé de la voiture."
   },
   "aideGenerale": "Tu peux me demander l'heure, ta vitesse, ton autonomie, quand expire ton assurance, la prochaine vidange, ton dernier trajet, ouvrir un écran comme le suivi ou le carnet de trajets, ou régler le mode jour, le mode nuit et la vitesse de ma voix.",
   "echeanceNotee": "C'est noté : {quoi} expire le {date}.",

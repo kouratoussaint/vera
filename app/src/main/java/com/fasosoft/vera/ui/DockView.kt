@@ -15,33 +15,30 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import com.fasosoft.vera.MainActivity
 import com.fasosoft.vera.R
-import com.fasosoft.vera.followup.FollowUpActivity
-import com.fasosoft.vera.fuel.FuelActivity
+import com.fasosoft.vera.launcher.LauncherActivity
+import com.fasosoft.vera.launcher.LauncherAppsActivity
 import com.fasosoft.vera.listening.ListeningActivity
-import com.fasosoft.vera.obd.EngineActivity
-import com.fasosoft.vera.speed.SpeedSettingsActivity
 
 /**
- * Barre du bas des maquettes, à la place de la barre latérale. Les destinations sont les mêmes
- * dans les trois thèmes ; seul le dessin change, choisi par `?attr/veraDockStyle` :
+ * Barre du bas des maquettes, à la place de la barre latérale. v0.43 : cinq entrées, les mêmes
+ * sur tous les écrans et dans le lanceur : Accueil, Vera, Voiture, Applis, Réglages. Seul le
+ * dessin change selon le thème, choisi par `?attr/veraDockStyle` :
  *
- * - tuiles : icône au-dessus du libellé, « Parler » plein (Aurore) ;
- * - barre : filet en haut, « Parler » plein à gauche, destination active soulignée (Carbone) ;
- * - pilules : destination active en sable, « Parler » en terracotta (Harmattan). Sur l'accueil
- *   Harmattan, « Parler à Vera » est dans le grand bloc : la barre ne le répète pas.
+ * - tuiles : icône au-dessus du libellé, « Vera » plein (Aurore) ;
+ * - barre : filet en haut, « Vera » plein, destination active soulignée (Carbone) ;
+ * - pilules : destination active en sable, « Vera » en terracotta (Harmattan).
  */
 class DockView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
     LinearLayout(context, attrs) {
 
     enum class Destination(@StringRes val label: Int, @DrawableRes val icon: Int) {
-        TALK(R.string.dock_talk, R.drawable.ic_m_mic),
         HOME(R.string.nav_home, R.drawable.ic_m_home),
-        SPEED(R.string.nav_speed, R.drawable.ic_m_gauge),
-        FOLLOW_UP(R.string.nav_follow_up, R.drawable.ic_m_calendar),
-        FUEL(R.string.nav_fuel, R.drawable.ic_m_fuel),
-        ENGINE(R.string.nav_engine, R.drawable.ic_m_activity),
+        TALK(R.string.dock_talk, R.drawable.ic_m_mic),
+
+        /** Vitesse, suivi, carburant, moteur, trajets, santé, fiche, rapport ([CarActivity]). */
+        CAR(R.string.nav_car, R.drawable.ic_m_car),
+        APPS(R.string.launcher_apps, R.drawable.ic_m_grid),
         SETTINGS(R.string.nav_settings, R.drawable.ic_m_sliders),
     }
 
@@ -214,11 +211,9 @@ class DockView @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
             return
         }
         val screen = when (target) {
-            Destination.HOME -> MainActivity::class.java
-            Destination.SPEED -> SpeedSettingsActivity::class.java
-            Destination.FOLLOW_UP -> FollowUpActivity::class.java
-            Destination.FUEL -> FuelActivity::class.java
-            Destination.ENGINE -> EngineActivity::class.java
+            Destination.HOME -> LauncherActivity::class.java
+            Destination.CAR -> CarActivity::class.java
+            Destination.APPS -> LauncherAppsActivity::class.java
             else -> SettingsActivity::class.java
         }
         if (activity.javaClass == screen) return
