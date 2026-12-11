@@ -121,6 +121,15 @@
                     style="@style/Vera.D.Section"
                     android:text="@string/follow_up_maintenance" />
 
+                <!-- v0.44 : la consigne une seule fois, plutôt que sur chaque ligne -->
+                <TextView
+                    android:id="@+id/tasksHint"
+                    style="@style/Vera.D.RowDetail"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/follow_up_tasks_hint"
+                    android:textColor="?attr/veraTextSecondary"
+                    android:textSize="16sp" />
+
                 <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="0dp"

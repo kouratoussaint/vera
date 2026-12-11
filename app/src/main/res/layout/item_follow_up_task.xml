@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un entretien (DA, ADR 0016) : nom, état coloré, intervalle, « Fait » et « Régler » -->
+<!--
+  Un entretien (DA, ADR 0016) : nom, jauge d'usure, état coloré, intervalle et « Fait ».
+  v0.44 : « Fait » est le seul bouton ; toucher la ligne règle l'entretien.
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Vera.D.Row"
     android:baselineAligned="false"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
     android:minHeight="84dp">
 
     <LinearLayout
@@ -15,6 +21,16 @@
             android:id="@+id/name"
             style="@style/Vera.D.RowTitle"
             android:textSize="20sp" />
+
+        <ProgressBar
+            android:id="@+id/gauge"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="4dp"
+            android:importantForAccessibility="no"
+            android:max="100" />
 
         <TextView
             android:id="@+id/status"
@@ -37,13 +53,4 @@
         android:focusable="true"
         android:minWidth="96dp"
         android:text="@string/follow_up_done" />
-
-    <TextView
-        android:id="@+id/edit"
-        style="@style/Vera.D.Action"
-        android:layout_marginStart="10dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:minWidth="96dp"
-        android:text="@string/follow_up_edit" />
 </LinearLayout>

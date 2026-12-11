@@ -23,6 +23,20 @@ data class TaskStatus(
     val remainingDays: Long?,
     val urgency: Urgency,
 ) {
+    /**
+     * v0.44 : part de l'intervalle déjà consommée, de 0 (tout juste fait) à 1 (à faire), au-delà de 1
+     * en cas de retard ; la plus avancée des deux (kilomètres ou mois). `null` si rien n'est connu.
+     */
+    val wear: Double?
+        get() {
+            val byKm = remainingKm?.let { left ->
+                task.intervalKm?.takeIf { it > 0 }?.let { 1.0 - left.toDouble() / it }
+            }
+            val span = task.lastDate?.let { last -> task.dueDate?.let { ChronoUnit.DAYS.between(last, it) } }
+            val byDays = remainingDays?.let { left -> span?.takeIf { it > 0 }?.let { 1.0 - left.toDouble() / it } }
+            return listOfNotNull(byKm, byDays).maxOrNull()?.coerceAtLeast(0.0)
+        }
+
     /** Vrai quand c'est le kilométrage, plutôt que la date, qui rend l'entretien pressant. */
     val drivenByKm: Boolean
         get() = remainingKm != null &&

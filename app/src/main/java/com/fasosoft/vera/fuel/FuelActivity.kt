@@ -8,6 +8,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
+import com.fasosoft.vera.data.followup.saveFuel
 import com.fasosoft.vera.databinding.ActivityFuelBinding
 import com.fasosoft.vera.databinding.DialogFuelBinding
 import com.fasosoft.vera.databinding.ItemFuelFillBinding
@@ -16,11 +17,13 @@ import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.followup.FuelStats
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.DockView
+import com.fasosoft.vera.ui.UndoBar
 import com.fasosoft.vera.ui.VeraActivity
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
@@ -34,13 +37,14 @@ class FuelActivity : VeraActivity() {
     private val numbers = NumberFormat.getIntegerInstance(Locale.FRENCH)
     private val dates = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.FRENCH)
     private val rows = mutableListOf<View>()
+    private val undo by lazy { UndoBar(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityFuelBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.dock.bind(this, DockView.Destination.CAR)
-        binding.add.setOnClickListener { showAddDialog() }
+        binding.add.setOnClickListener { showDialog(null) }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 repository.snapshot.filterNotNull().collect { render(it.followUp.fuel) }
@@ -57,9 +61,11 @@ class FuelActivity : VeraActivity() {
             getString(R.string.fuel_need_two).takeIf { summary.average == null },
             summary.last?.let { getString(R.string.fuel_last, FuelSpeech.decimal(it)) },
             summary.costPer100Km?.let { getString(R.string.fuel_cost, numbers.format(it.toInt())) },
+            summary.averagePrice?.let { getString(R.string.fuel_average_price, numbers.format(it.roundToInt())) },
             summary.monthAmount?.let { getString(R.string.fuel_month_amount, month, numbers.format(it)) }
                 ?: getString(R.string.fuel_month, month),
         ).joinToString("\n")
+        binding.curve.setValues(FuelStats.curve(fills))
 
         rows.forEach(binding.fills::removeView)
         rows.clear()
@@ -84,22 +90,29 @@ class FuelActivity : VeraActivity() {
             row.consumption.text = getString(R.string.fuel_row_consumption, FuelSpeech.decimal(it))
             row.consumption.visibility = View.VISIBLE
         }
+        row.edit.contentDescription = getString(R.string.cd_fuel_edit, date)
+        row.edit.setOnClickListener { showDialog(fill) }
+        // v0.44 : supprimé tout de suite, « Annuler » le remet pendant cinq secondes
         row.delete.contentDescription = getString(R.string.cd_fuel_delete, date)
         row.delete.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setMessage(getString(R.string.fuel_delete_confirm, date))
-                .setPositiveButton(R.string.fuel_delete) { _, _ -> repository.deleteFuel(fill.id) }
-                .setNegativeButton(R.string.follow_up_cancel, null)
-                .show()
+            repository.deleteFuel(fill.id)
+            undo.show(getString(R.string.fuel_deleted, date)) { repository.saveFuel(fill) }
         }
         binding.fills.addView(row.root)
         return row
     }
 
-    private fun showAddDialog() {
+    /** Nouveau plein, ou v0.44 : plein [editing] à corriger, champs déjà remplis. */
+    private fun showDialog(editing: FuelFill?) {
         val view = DialogFuelBinding.inflate(layoutInflater)
-        var date = LocalDate.now()
-        repository.snapshot.value?.followUp?.odometer?.estimateKm?.let { view.km.setText(it.toString()) }
+        var date = editing?.date ?: LocalDate.now()
+        (editing?.km ?: repository.snapshot.value?.followUp?.odometer?.estimateKm)
+            ?.let { view.km.setText(it.toString()) }
+        editing?.let { fill ->
+            view.liters.setText(fill.liters.toString().replace('.', ',').removeSuffix(",0"))
+            fill.amount?.let { view.amount.setText(it.toString()) }
+            view.full.isChecked = fill.full
+        }
         view.date.text = getString(R.string.fuel_date, dates.format(date))
         view.date.setOnClickListener {
             DatePickerDialog(this, { _, year, month, day ->
@@ -108,7 +121,7 @@ class FuelActivity : VeraActivity() {
             }, date.year, date.monthValue - 1, date.dayOfMonth).show()
         }
         AlertDialog.Builder(this)
-            .setTitle(R.string.fuel_dialog_title)
+            .setTitle(if (editing == null) R.string.fuel_dialog_title else R.string.fuel_edit_title)
             .setView(view.root)
             .setPositiveButton(R.string.follow_up_save) { _, _ ->
                 val km = view.km.text.toString().trim().toIntOrNull()?.takeIf { it in 1..MAX_KM }
@@ -116,9 +129,9 @@ class FuelActivity : VeraActivity() {
                     ?.takeIf { it in MIN_LITERS..MAX_LITERS }
                 val amount = view.amount.text.toString().trim().toIntOrNull()?.takeIf { it > 0 }
                 if (km != null && liters != null) {
-                    repository.addFuel(
-                        FuelFill(date = date, km = km, liters = liters, amount = amount, full = view.full.isChecked),
-                    )
+                    val fill =
+                        FuelFill(date = date, km = km, liters = liters, amount = amount, full = view.full.isChecked)
+                    if (editing == null) repository.addFuel(fill) else repository.saveFuel(fill.copy(id = editing.id))
                 }
             }
             .setNegativeButton(R.string.follow_up_cancel, null)

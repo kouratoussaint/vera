@@ -69,6 +69,16 @@
                     android:lineSpacingExtra="8dp"
                     android:textColor="?attr/veraText"
                     android:textSize="18sp" />
+
+                <!-- v0.44 : courbe, un point par plein complet -->
+                <com.fasosoft.vera.fuel.ConsumptionCurveView
+                    android:id="@+id/curve"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_weight="1"
+                    android:minHeight="90dp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <LinearLayout

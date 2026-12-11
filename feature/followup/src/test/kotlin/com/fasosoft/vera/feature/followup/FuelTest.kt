@@ -44,6 +44,15 @@ class FuelTest {
     }
 
     @Test
+    fun `average price per litre and curve`() {
+        val summary = FuelStats.summary(fills, today)
+        val amount = 25_500 + 30_600 + 12_750 + 19_550 + 33_150
+        assertEquals(amount / 143.0, checkNotNull(summary.averagePrice), 0.001)
+        assertEquals(listOf(8.0, 38.0 / 550 * 100, 7.8), FuelStats.curve(fills))
+        assertNull(FuelStats.summary(fills.map { it.copy(amount = null) }, today).averagePrice)
+    }
+
+    @Test
     fun `order of entry does not matter`() {
         assertEquals(FuelStats.segments(fills), FuelStats.segments(fills.reversed()))
     }
