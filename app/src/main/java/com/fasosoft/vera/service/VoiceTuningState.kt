@@ -1,10 +1,12 @@
 package com.fasosoft.vera.service
 
 import android.content.Context
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.SoundPolicy
 import com.fasosoft.vera.core.support.VoiceTuning
 import com.fasosoft.vera.core.voice.AndroidTtsSpeechOutput
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.support.DiagnosticLog
 import java.time.LocalTime
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,6 +49,13 @@ internal fun AndroidTtsSpeechOutput.connect(onSpeaking: (Boolean) -> Unit) {
         onSpeaking(speaking)
     }
     wordListener = ConversationState::pulse
+    // v0.40 : une phrase sans fin signalée ; à la deuxième, le moteur de synthèse est relancé
+    stallListener = { stalls ->
+        DiagnosticLog.warn(
+            Area.VOIX,
+            "Voix : phrase sans fin signalée ($stalls de suite)" + if (stalls >= 2) ", moteur relancé" else "",
+        )
+    }
     volumeProvider = { SoundPolicy.voiceVolume(LocalTime.now().hour, VoiceTuningState.current.value.nightSoft) }
 }
 

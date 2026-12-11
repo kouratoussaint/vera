@@ -43,6 +43,7 @@ import kotlinx.coroutines.withContext
 class LauncherActivity :
     VeraActivity(),
     LauncherActions {
+    override val showsHealth = true
     private val notices = HomeNotices(this)
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private lateinit var preferences: VeraPreferences

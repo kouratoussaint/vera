@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.40 : un essai, son mode d'emploi, et deux réponses : OK ou Problème -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_m_tile"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/trialTitle"
+            style="@style/Vera.D.RowTitle" />
+
+        <TextView
+            android:id="@+id/trialHow"
+            style="@style/Vera.D.RowDetail"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/trialOk"
+        style="@style/Widget.Vera.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_profile_card"
+        android:minWidth="120dp"
+        android:text="@string/trials_ok"
+        android:textColor="?attr/veraText" />
+
+    <Button
+        android:id="@+id/trialProblem"
+        style="@style/Widget.Vera.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_profile_card"
+        android:minWidth="140dp"
+        android:text="@string/trials_problem"
+        android:textColor="?attr/veraText" />
+</LinearLayout>

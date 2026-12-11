@@ -42,7 +42,30 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     private val outstanding = mutableSetOf<String>()
 
     /** Garde-fou : si le moteur ne signale jamais la fin, Vera est considérée muette après ce délai. */
-    private val silenceWatchdog = Runnable { finishAll() }
+    /** Phrases restées sans fin signalée, de suite ; au bout de deux, le moteur est relancé (v0.40). */
+    private var stalls = 0
+
+    /**
+     * Chien de garde : une phrase qui ne finit jamais libère la parole ; deux de suite, et le moteur
+     * de synthèse, sans doute bloqué, est arrêté et relancé.
+     */
+    private val silenceWatchdog = Runnable {
+        stalls++
+        stallListener?.invoke(stalls)
+        finishAll()
+        if (stalls >= STALLS_BEFORE_RESTART) {
+            stalls = 0
+            engine?.shutdown()
+            engine = null
+            ready = false
+            attempts = 0
+            publish(VoiceStatus.STARTING)
+            startEngine()
+        }
+    }
+
+    /** Prévenu quand une phrase ne finit pas (nombre de phrases bloquées de suite), pour le journal. */
+    var stallListener: ((Int) -> Unit)? = null
 
     var status: VoiceStatus = VoiceStatus.STARTING
         private set
@@ -227,6 +250,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     }
 
     private fun onUtteranceFinished(utteranceId: String?) {
+        stalls = 0
         if (utteranceId?.startsWith(SpeechOutput.Priority.URGENT.name) == true) urgentInProgress = false
         if (utteranceId != null) outstanding -= utteranceId
         if (outstanding.isEmpty()) finishAll()
@@ -243,6 +267,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     private companion object {
         const val WATCHDOG_BASE_MS = 4_000L
+        const val STALLS_BEFORE_RESTART = 2
         const val WATCHDOG_PER_CHAR_MS = 120L
         const val MAX_ATTEMPTS = 6
         const val RETRY_DELAY_MS = 1_000L

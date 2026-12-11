@@ -36,6 +36,11 @@ internal class Startup(private val scope: CoroutineScope, private val onWakeAllo
             ConversationState.speaking.first { it }
             log("Vera parle")
         }
+        // v0.40 : la vitesse et l'alerte n'attendent pas la voix ; on mesure quand le GPS capte
+        scope.launch {
+            VeraState.speed.first { it.gps == GpsStatus.OK }
+            log("GPS capté, alerte de vitesse active")
+        }
         scope.launch {
             withTimeoutOrNull(WAKE_DEFER_MAX_MS) {
                 VeraState.voice.first { it != VoiceStatus.STARTING }

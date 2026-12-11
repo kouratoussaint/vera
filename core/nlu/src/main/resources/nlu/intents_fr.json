@@ -888,6 +888,16 @@
       "intention": "SETTING",
       "argument": "appels-on",
       "phrases": ["annonce les appels", "active l'annonce des appels", "remets l'annonce des appels"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "essais",
+      "phrases": ["ouvre les essais", "liste des essais", "essais sur l'autoradio", "montre les essais"]
+    },
+    {
+      "intention": "SHARE",
+      "argument": "essai",
+      "phrases": ["envoie le rapport d'essai", "envoie les essais", "partage le rapport d'essai", "rapport d'essai par bluetooth"]
     }
   ]
 }

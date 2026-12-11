@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
  * logique ([HomeScreen]). Par-dessus : écran de conduite (F27), écran de veille (F31) et alerte.
  */
 class MainActivity : VeraActivity() {
+    override val showsHealth = true
     private lateinit var preferences: VeraPreferences
     private lateinit var home: HomeScreen
     private lateinit var overlays: HomeOverlays

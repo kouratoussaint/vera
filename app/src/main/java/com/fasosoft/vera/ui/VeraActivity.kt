@@ -29,6 +29,9 @@ abstract class VeraActivity : ComponentActivity() {
     private var appliedDay = false
     private var appliedRefresh = 0
 
+    /** v0.40 : vrai pour l'accueil et le lanceur, qui montrent ce qui manque (micro, GPS, OBD…). */
+    protected open val showsHealth: Boolean = false
+
     /** Faux pour l'écran qui teste la commande au volant : il reçoit la touche voix lui-même. */
     protected open val handlesVoiceKey: Boolean = true
 
@@ -78,6 +81,7 @@ abstract class VeraActivity : ComponentActivity() {
         super.onPostCreate(savedInstanceState)
         Motion.pressableTree(window.decorView)
         HushButton.attach(this)
+        if (showsHealth) HealthBanner.attach(this)
     }
 
     /**
