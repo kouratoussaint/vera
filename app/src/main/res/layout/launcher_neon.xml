@@ -93,20 +93,21 @@
                     android:layout_width="88dp"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_neon_card"
+                    android:gravity="center_vertical"
                     android:orientation="vertical"
                     android:padding="8dp">
 
                     <TextView
                         android:id="@+id/launcherDockHome"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
+                        android:layout_height="104dp"
+                        android:layout_marginTop="8dp"
                         android:background="@drawable/bg_neon_rail_active"
                         android:drawableTop="@drawable/ic_m_home"
-                        android:drawablePadding="6dp"
+                        android:drawablePadding="8dp"
                         android:fontFamily="?attr/veraFontMedium"
-                        android:gravity="center"
-                        android:paddingTop="10dp"
+                        android:gravity="center_horizontal"
+                        android:paddingTop="24dp"
                         android:text="@string/nav_home"
                         android:textColor="?attr/veraText"
                         android:textSize="16sp" />
@@ -114,13 +115,13 @@
                     <TextView
                         android:id="@+id/launcherDockTalk"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
+                        android:layout_height="104dp"
+                        android:layout_marginTop="8dp"
                         android:drawableTop="@drawable/ic_m_mic"
-                        android:drawablePadding="6dp"
+                        android:drawablePadding="8dp"
                         android:fontFamily="?attr/veraFontMedium"
-                        android:gravity="center"
-                        android:paddingTop="10dp"
+                        android:gravity="center_horizontal"
+                        android:paddingTop="24dp"
                         android:text="@string/launcher_vera_short"
                         android:textColor="?attr/veraText"
                         android:textSize="16sp" />
@@ -128,13 +129,13 @@
                     <TextView
                         android:id="@+id/launcherDockCar"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
+                        android:layout_height="104dp"
+                        android:layout_marginTop="8dp"
                         android:drawableTop="@drawable/ic_m_car"
-                        android:drawablePadding="6dp"
+                        android:drawablePadding="8dp"
                         android:fontFamily="?attr/veraFontMedium"
-                        android:gravity="center"
-                        android:paddingTop="10dp"
+                        android:gravity="center_horizontal"
+                        android:paddingTop="24dp"
                         android:text="@string/nav_car"
                         android:textColor="?attr/veraText"
                         android:textSize="16sp" />
@@ -142,13 +143,13 @@
                     <TextView
                         android:id="@+id/launcherDockApps"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
+                        android:layout_height="104dp"
+                        android:layout_marginTop="8dp"
                         android:drawableTop="@drawable/ic_m_grid"
-                        android:drawablePadding="6dp"
+                        android:drawablePadding="8dp"
                         android:fontFamily="?attr/veraFontMedium"
-                        android:gravity="center"
-                        android:paddingTop="10dp"
+                        android:gravity="center_horizontal"
+                        android:paddingTop="24dp"
                         android:text="@string/launcher_apps"
                         android:textColor="?attr/veraText"
                         android:textSize="16sp" />
@@ -156,13 +157,13 @@
                     <TextView
                         android:id="@+id/launcherDockSettings"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
+                        android:layout_height="104dp"
+                        android:layout_marginTop="8dp"
                         android:drawableTop="@drawable/ic_m_sliders"
-                        android:drawablePadding="6dp"
+                        android:drawablePadding="8dp"
                         android:fontFamily="?attr/veraFontMedium"
-                        android:gravity="center"
-                        android:paddingTop="10dp"
+                        android:gravity="center_horizontal"
+                        android:paddingTop="24dp"
                         android:text="@string/nav_settings"
                         android:textColor="?attr/veraText"
                         android:textSize="16sp" />
@@ -257,7 +258,7 @@
 
                             <LinearLayout
                                 android:id="@+id/homeProfiles"
-                                android:layout_width="330dp"
+                                android:layout_width="390dp"
                                 android:layout_height="44dp"
                                 android:layout_gravity="center_horizontal"
                                 android:layout_marginTop="186dp"
@@ -308,8 +309,7 @@
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:gravity="bottom"
-                                    android:orientation="horizontal">
+                                    android:orientation="vertical">
 
                                     <TextView
                                         android:id="@+id/launcherTime"
@@ -322,13 +322,11 @@
 
                                     <TextView
                                         android:id="@+id/launcherDate"
-                                        android:layout_width="0dp"
+                                        android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginStart="14dp"
-                                        android:layout_marginBottom="6dp"
-                                        android:layout_weight="1"
+                                        android:layout_marginTop="6dp"
                                         android:fontFamily="?attr/veraFontBody"
-                                        android:maxLines="2"
+                                        android:maxLines="1"
                                         android:textColor="?attr/veraTextSecondary"
                                         android:textSize="16sp" />
                                 </LinearLayout>

@@ -8,8 +8,8 @@
     android:background="@drawable/bg_course_panel"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:paddingStart="16dp"
-    android:paddingEnd="12dp">
+    android:paddingStart="12dp"
+    android:paddingEnd="8dp">
 
     <TextView
         android:id="@+id/lagonKey"
@@ -34,5 +34,5 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:textColor="?attr/veraText"
-        android:textSize="30sp" />
+        android:textSize="25sp" />
 </LinearLayout>

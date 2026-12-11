@@ -247,10 +247,10 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="380dp"
+                    android:layout_width="440dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="384dp"
+                    android:layout_marginTop="392dp"
                     android:gravity="center_horizontal"
                     android:orientation="vertical">
 
@@ -264,17 +264,17 @@
                         android:ellipsize="end"
                         android:fontFamily="?attr/veraFontBody"
                         android:gravity="center"
-                        android:maxLines="2"
+                        android:maxLines="1"
                         android:textColor="?attr/veraText"
-                        android:textSize="17sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/launcherMedia"
-                    android:layout_width="360dp"
+                    android:layout_width="260dp"
                     android:layout_height="64dp"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="472dp"
+                    android:layout_marginTop="500dp"
                     android:orientation="horizontal">
 
                     <ImageButton

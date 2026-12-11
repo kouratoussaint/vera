@@ -73,13 +73,13 @@
                     android:id="@+id/launcherBig"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_horizon_hero_clip">
+                    android:layout_weight="1">
 
                     <com.fasosoft.vera.ui.views.HorizonHeroView
                         android:id="@+id/homeHero"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:background="@drawable/bg_horizon_hero_clip"
                         android:importantForAccessibility="no" />
 
                     <LinearLayout
@@ -142,7 +142,7 @@
                                     android:layout_height="26dp"
                                     android:importantForAccessibility="no"
                                     android:src="@drawable/ic_m_mic"
-                                    android:tint="?attr/veraAccent" />
+                                    android:tint="?attr/veraOnAccent" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -151,13 +151,13 @@
                                     android:fontFamily="?attr/veraFontStrong"
                                     android:importantForAccessibility="no"
                                     android:text="@string/launcher_talk"
-                                    android:textColor="?attr/veraAccent"
+                                    android:textColor="?attr/veraOnAccent"
                                     android:textSize="19sp" />
                             </LinearLayout>
 
                             <LinearLayout
                                 android:id="@+id/homeProfiles"
-                                android:layout_width="340dp"
+                                android:layout_width="390dp"
                                 android:layout_height="48dp"
                                 android:layout_marginStart="16dp"
                                 android:orientation="horizontal"
