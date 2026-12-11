@@ -996,13 +996,13 @@
     <string name="data_title">Tes données</string>
     <string name="data_kept">Ce que Vera garde, sur l\'autoradio seulement</string>
     <string name="data_kept_followup">Suivi et carnet d\'entretien</string>
-    <string name="data_kept_followup_value">Compteur, échéances, intervalles ; %1$d entretiens notés</string>
+    <string name="data_kept_followup_value">Compteur, échéances, intervalles ; entretiens notés : %1$d</string>
     <string name="data_kept_fuel">Pleins</string>
-    <string name="data_count">%1$d</string>
+    <string name="data_count">Pleins notés : %1$d (date, kilométrage, litres, montant)</string>
     <string name="data_kept_trips">Carnet de trajets</string>
-    <string name="data_kept_trips_value">%1$d trajets : jour, heure, durée, distance. Aucun lieu. Effacés après 13 mois.</string>
+    <string name="data_kept_trips_value">Trajets notés : %1$d. Jour, heure, durée, distance ; aucun lieu. Effacés après 13 mois.</string>
     <string name="data_kept_garage">Véhicules et conducteurs</string>
-    <string name="data_kept_garage_value">%1$d véhicules, %2$d conducteurs, avec leurs fiches et réglages de vitesse</string>
+    <string name="data_kept_garage_value">Véhicules : %1$d · conducteurs : %2$d, avec leurs fiches et réglages de vitesse</string>
     <string name="data_kept_settings">Réglages</string>
     <string name="data_kept_settings_value">Thème, son, voix, écran d\'accueil, raccourcis</string>
     <string name="data_kept_log">Journal de diagnostic</string>
