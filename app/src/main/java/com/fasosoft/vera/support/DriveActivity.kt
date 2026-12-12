@@ -6,12 +6,16 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.R
+import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.DeviceCode
 import com.fasosoft.vera.core.support.DriveFile
 import com.fasosoft.vera.core.support.TokenResult
+import com.fasosoft.vera.core.support.UpkeepNotes
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityReadingBinding
 import com.fasosoft.vera.ui.Reading
 import com.fasosoft.vera.ui.VeraActivity
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -52,12 +56,19 @@ class DriveActivity : VeraActivity() {
         }
         reading.row(getString(R.string.drive_title), getString(state), color)
         DriveTokens.lastUpload(this)?.let {
-            reading.row(getString(R.string.drive_last), DATE.format(it.atZone(ZoneId.systemDefault())))
+            val day = it.atZone(ZoneId.systemDefault())
+            val ago = UpkeepNotes.ago(UpkeepNotes.daysSince(day.toLocalDate(), LocalDate.now()) ?: 0)
+            reading.row(getString(R.string.drive_last), "${DATE.format(day)} ($ago)")
         }
         when {
             !DriveBackup.configured() -> reading.action(R.string.drive_back) { finish() }
-            !Online.allowed(this) -> reading.action(R.string.online_settings) {
-                startActivity(Intent(this, InternetActivity::class.java))
+            // v0.60 : internet s'autorise d'ici, avec la même confirmation
+            !Online.allowed(this) -> reading.action(R.string.internet_turn_on) {
+                confirmInternet {
+                    VeraPreferences(this).internetAllowed = true
+                    DiagnosticLog.info(Area.MAJ, "Internet : autorisé par le conducteur (écran Drive)")
+                    render()
+                }
             }
             !BackupKeys.isSet(this) -> reading.action(R.string.drive_backup_screen) { finish() }
             connected -> {

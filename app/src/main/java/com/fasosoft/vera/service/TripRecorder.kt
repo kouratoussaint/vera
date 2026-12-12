@@ -15,9 +15,10 @@ private const val METERS_PER_KM = 1_000.0
 /**
  * Note un trajet terminé dans le carnet (v0.19) : départ, durée, distance et carburant (mesuré
  * par l'OBD pendant le trajet, sinon estimé par les pleins). [progress] : le trajet juste avant
- * l'arrivée, pour la distance au mètre près et les litres de l'OBD. Aucune position.
+ * l'arrivée, pour la distance au mètre près et les litres de l'OBD. v0.60 : [score], la note de
+ * conduite du bilan, gardée avec le trajet. Aucune position.
  */
-fun recordTrip(ended: TripCompanion.Ended, progress: TripState?): TripEntry? {
+fun recordTrip(ended: TripCompanion.Ended, progress: TripState?, score: Int? = null): TripEntry? {
     // v0.29 : tous les trajets dès 100 m ; l'heure de départ part du dernier mouvement, même
     // si la fin est constatée bien plus tard (autoradio en veille)
     val km = ended.meters / METERS_PER_KM
@@ -34,6 +35,7 @@ fun recordTrip(ended: TripCompanion.Ended, progress: TripState?): TripEntry? {
         km = km,
         liters = fuel?.liters,
         amount = fuel?.amount,
+        score = score,
     )
     VeraState.followUp.addTrip(entry)
     return entry

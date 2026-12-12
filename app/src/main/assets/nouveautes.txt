@@ -1,3 +1,10 @@
+## 0.60.0 Sauvegarde et trajets
+- La tuile Sauvegarde dit depuis quand ta sauvegarde est partie sur Google Drive : aujourd'hui, hier, il y a 9 jours.
+- Après 7 jours sans envoi sur Drive, Vera te le rappelle à la salutation, une fois par jour.
+- Internet coupé ? L'écran Google Drive propose de l'autoriser directement.
+- La note de conduite de chaque trajet est gardée au carnet ; Trajets montre la note moyenne de la semaine.
+- Contrôles avant départ : touche deux fois un point pour signaler un problème. Vera le rappelle à chaque démarrage.
+
 ## 0.59.0 Barre du bas et Voiture
 - Moteur remplace Applis dans la barre du bas de tous les thèmes. « Toutes les applis » reste le premier raccourci.
 - Lagon et Cadran ont un bouton Moteur dans leur barre ; Horizon l'a à côté de Voiture.

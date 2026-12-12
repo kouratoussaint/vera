@@ -20,6 +20,10 @@
     <string name="car_sheet">VIN, constructeur, carburant</string>
     <string name="car_report">Carnet, codes, kilométrage, en PDF ou QR code</string>
     <string name="car_report_title">Rapport garagiste</string>
+    <!-- v0.60 : note de conduite au carnet -->
+    <string name="trips_score">Note moyenne</string>
+    <string name="trips_score_value">%1$s/10</string>
+    <string name="trips_score_row">note %1$d/10</string>
     <!-- v0.59 : Voiture, santé en bandeau et tuile Clim -->
     <string name="car_health_banner">Santé · %1$s</string>
     <string name="air_title">Clim</string>
@@ -1059,7 +1063,7 @@
     <string name="data_kept_fuel">Pleins</string>
     <string name="data_count">Pleins notés : %1$d (date, kilométrage, litres, montant)</string>
     <string name="data_kept_trips">Carnet de trajets</string>
-    <string name="data_kept_trips_value">Trajets notés : %1$d. Jour, heure, durée, distance ; aucun lieu. Effacés après 13 mois.</string>
+    <string name="data_kept_trips_value">Trajets notés : %1$d. Jour, heure, durée, distance, note de conduite ; aucun lieu. Effacés après 13 mois.</string>
     <string name="data_kept_garage">Véhicules et conducteurs</string>
     <string name="data_kept_garage_value">Véhicules : %1$d · conducteurs : %2$d, avec leurs fiches et réglages de vitesse</string>
     <string name="data_kept_settings">Réglages</string>
@@ -1270,8 +1274,8 @@
     <string name="checks_levels">Niveaux, moteur froid</string>
     <string name="checks_lights">Feux et visibilité</string>
     <string-array name="checks_tires_items">
-        <item>Pression — à froid, les quatre roues et la roue de secours</item>
-        <item>Usure — témoins d\'usure, coupures, hernies sur les flancs</item>
+        <item>Pression des pneus — à froid, les quatre roues et la roue de secours</item>
+        <item>Usure des pneus — témoins d\'usure, coupures, hernies sur les flancs</item>
     </string-array>
     <string-array name="checks_levels_items">
         <item>Huile moteur — entre les repères mini et maxi de la jauge</item>
@@ -1285,7 +1289,9 @@
         <item>Feux stop et de recul — avec l\'aide de quelqu\'un ou d\'un mur</item>
         <item>Pare-brise et essuie-glaces — pas de fissure, balais qui essuient net</item>
     </string-array>
-    <string name="checks_note">Touche un point pour le cocher, puis « C\'est fait ». Vera garde seulement la date du contrôle et le rappelle une fois par semaine.</string>
+    <string name="checks_note">Touche un point pour le cocher ; touche-le encore pour signaler un problème, et une troisième fois quand il est réglé. Puis « C\'est fait ». Vera garde la date du contrôle et les points à régler, qu\'elle rappelle à chaque démarrage.</string>
+    <string name="checks_problems">À régler</string>
+    <string name="checks_more_problems">À régler : %1$s</string>
     <string name="trip_report_title">Bilan du trajet</string>
     <string name="trip_report_close">Fermer</string>
     <string name="trip_report_none">Pas encore de trajet terminé depuis le démarrage de Vera. Le bilan s\'affiche à l\'arrivée d\'un trajet d\'au moins 3 km.</string>

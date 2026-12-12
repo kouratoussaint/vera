@@ -28,6 +28,14 @@ class TripLogTest {
     }
 
     @Test
+    fun `week score is the average of scored trips`() {
+        assertNull(TripLog.week(trips, today).score)
+        val scored = trips.mapIndexed { index, trip -> if (index >= 2) trip.copy(score = 7 + index) else trip }
+        // Trajets 3 (9) et 4 (10) notés dans la semaine, le 2 sans note
+        assertEquals(9.5, TripLog.week(scored, today).score!!, 0.001)
+    }
+
+    @Test
     fun `month keeps only december`() {
         val month = TripLog.month(trips, today)
         assertEquals(3, month.count)

@@ -159,6 +159,17 @@ class VeraPreferences(context: Context) {
         get() = prefs.getLong(KEY_CHECKS_REMINDED, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
         set(value) = prefs.edit { putLong(KEY_CHECKS_REMINDED, value?.toEpochDay() ?: NEVER) }
 
+    /** v0.60 : points des contrôles signalés « Problème », rappelés à chaque salutation jusqu'à réglage. */
+    var checksProblems: List<String>
+        get() = prefs.getString(KEY_CHECKS_PROBLEMS, null)?.split(LIST_SEPARATOR)?.filter { it.isNotBlank() }
+            .orEmpty()
+        set(value) = prefs.edit { putString(KEY_CHECKS_PROBLEMS, value.joinToString(LIST_SEPARATOR)) }
+
+    /** v0.60 : dernier jour où Vera a rappelé que la sauvegarde Drive ne part plus. */
+    var driveReminded: LocalDate?
+        get() = prefs.getLong(KEY_DRIVE_REMINDED, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
+        set(value) = prefs.edit { putLong(KEY_DRIVE_REMINDED, value?.toEpochDay() ?: NEVER) }
+
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
@@ -269,6 +280,9 @@ class VeraPreferences(context: Context) {
         private const val KEY_CHECKS_REMINDER = "checks_reminder"
         private const val KEY_BREAK_REMINDER = "break_reminder"
         private const val KEY_CHECKS_REMINDED = "checks_reminded"
+        private const val KEY_CHECKS_PROBLEMS = "checks_problems"
+        private const val KEY_DRIVE_REMINDED = "drive_reminded"
+        private const val LIST_SEPARATOR = "\n"
         private const val KEY_VOICE_INTERRUPT = "voice_interrupt"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val KEY_TEXT_SIZE = "text_size"

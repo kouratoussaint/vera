@@ -103,7 +103,7 @@ class ServicePartsTest {
     fun `la salutation part tout de suite et une seule fois`() {
         val preferences = VeraPreferences(context)
         preferences.lastGreeting = Instant.EPOCH
-        val greeter = Greeter(preferences, scope, voice, signals)
+        val greeter = Greeter(context, preferences, scope, voice, signals)
         greeter.greetIfDue()
         assertEquals(1, fake.spoken.size)
         assertNotEquals(Instant.EPOCH, preferences.lastGreeting)
