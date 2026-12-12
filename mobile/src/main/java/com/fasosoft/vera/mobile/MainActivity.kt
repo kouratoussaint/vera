@@ -1,11 +1,13 @@
 package com.fasosoft.vera.mobile
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import com.fasosoft.vera.mobile.databinding.ActivityMainBinding
 import com.fasosoft.vera.mobile.motion.Easing
 import com.fasosoft.vera.mobile.motion.enterScreen
+import com.fasosoft.vera.mobile.pairing.LinkWatch
 import com.fasosoft.vera.mobile.screens.EmptyScreen
 import com.fasosoft.vera.mobile.screens.HomeScreen
 import com.fasosoft.vera.mobile.screens.ScreenActions
@@ -17,9 +19,10 @@ import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Toaster
 
 /**
- * Vera Mobile 0.2 : l'appli d'après les maquettes du Labo, en données d'exemple. Cinq onglets
- * dans la barre du bas ; chaque changement d'onglet fait glisser l'écran depuis le côté de
- * l'onglet choisi. L'essai de liaison du lot M0 reste dans Réglages.
+ * Vera Mobile : l'appli d'après les maquettes du Labo. Sans Vera associée, elle ouvre d'abord
+ * l'association ([PairingActivity]). Cinq onglets dans la barre du bas ; chaque changement d'onglet
+ * fait glisser l'écran depuis le côté de l'onglet choisi. La liaison est vérifiée à l'ouverture ;
+ * les données restent d'exemple jusqu'à la synchronisation (lot M1).
  */
 class MainActivity :
     ComponentActivity(),
@@ -28,19 +31,29 @@ class MainActivity :
     private lateinit var sounds: SoundPlayer
     private lateinit var toaster: Toaster
     private var current = Tab.HOME
+    override val link = LinkWatch(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!PairingStore.paired(this)) {
+            startActivity(Intent(this, PairingActivity::class.java))
+            finish()
+            return
+        }
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.background = GlowDrawable(this)
         sounds = SoundPlayer(this)
-        toaster = Toaster(binding.toast, binding.toastText)
+        toaster = Toaster(binding.toast.root, binding.toast.toastText)
         current = savedInstanceState?.getString(STATE_TAB)?.let { name -> Tab.entries.firstOrNull { it.name == name } }
             ?: Tab.HOME
         binding.tabs.onSelect = ::go
         binding.tabs.select(current, animate = false)
         show(current, direction = 0)
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_PAIRED, false)) {
+            toast(getString(R.string.toast_paired))
+        }
+        link.check(asked = false)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -61,7 +74,14 @@ class MainActivity :
 
     override fun toast(text: CharSequence) = toaster.show(text)
 
+    override fun forgetVera() {
+        PairingStore.forget(this)
+        startActivity(Intent(this, PairingActivity::class.java))
+        finish()
+    }
+
     private fun show(tab: Tab, direction: Int) {
+        link.clear()
         binding.screen.removeAllViews()
         val view: View = when (tab) {
             Tab.HOME -> HomeScreen.create(layoutInflater, binding.screen, this)
@@ -72,7 +92,9 @@ class MainActivity :
         if (direction != 0) view.enterScreen(direction)
     }
 
-    private companion object {
-        const val STATE_TAB = "onglet"
+    companion object {
+        /** Ouverte juste après l'association : message « Vera associée ». */
+        const val EXTRA_PAIRED = "associee"
+        private const val STATE_TAB = "onglet"
     }
 }

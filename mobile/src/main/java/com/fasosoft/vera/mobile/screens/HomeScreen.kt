@@ -19,7 +19,8 @@ import java.time.LocalTime
 
 /**
  * Accueil (maquettes MobileAccueil et MobileAnime) : compteur qui défile, voiture qui entre puis
- * flotte, cartes en cascade, jauge et anneau qui se remplissent, prochaines échéances.
+ * flotte, cartes en cascade, jauge et anneau qui se remplissent, prochaines échéances. Les chiffres
+ * restent d'exemple jusqu'au lot M1 ; l'état de la liaison, lui, est vrai (maquette MobileHorsPortee).
  */
 internal object HomeScreen {
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
@@ -52,6 +53,11 @@ internal object HomeScreen {
             row.deadlineValue.setText(deadline.value)
             val color = if (deadline.soon) R.color.vm_warning else R.color.vm_text_soft
             row.deadlineValue.setTextColor(ContextCompat.getColor(context, color))
+        }
+        actions.link.observe { state, fresh ->
+            LinkViews.chip(b.header, state)
+            LinkViews.banner(b.banner, b.content, state, actions)
+            if (fresh) LinkViews.react(b.banner.root, state, actions)
         }
         b.seeAll.setOnClickListener {
             actions.play(Sound.TAP)

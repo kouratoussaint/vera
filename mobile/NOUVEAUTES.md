@@ -2,6 +2,19 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.3.0 — Lot M0b « Association à la maquette » (protocole 2, avec Vera 0.69 ou plus)
+
+- Vera Mobile passe au protocole 2 : elle s'associe de nouveau à Vera 0.69 et plus. Vera Mobile 0.1 et 0.2 ne peuvent plus s'associer.
+- Sans Vera associée, l'appli s'ouvre sur « Associe ta Vera » (maquette Main) : les trois étapes et « Scanner le QR code ».
+- Un QR code de plus de 2 minutes est refusé avant toute liaison : « Le code a expiré (2 minutes). »
+- Code à 6 chiffres : le téléphone l'affiche, on vérifie que l'autoradio montre le même, puis « Oui, c'est le même code ». Le conducteur accepte sur l'autoradio ; « Non, pas le même » abandonne l'association.
+- « Vera associée » (coche verte, arpège, message en haut), ou « Association impossible » (maquette MobileEchec : secousse, son d'échec, raison et choses à vérifier) : code expiré, voiture qui roule, déjà 3 téléphones, refus sur Vera, codes différents, Vera introuvable, Bluetooth coupé, versions différentes.
+- Le secret de l'association n'est enregistré qu'après le « Oui » de Vera.
+- Un seul canal Bluetooth (sans appairage Android), comme le veut le protocole 2.
+- À l'ouverture, l'appli vérifie que Vera répond. Hors de portée : pastille grise et bandeau ambre avec « Réessayer » (maquette MobileHorsPortee) ; toujours hors de portée : secousse et son d'échec ; reliée : son et message « Vera reliée ». Si Vera a retiré le téléphone : « Associer de nouveau ».
+- Réglages : le nom de la Vera associée, « Vérifier » la liaison, « Oublier cette Vera ». L'essai de liaison (une ou vingt) ne fait plus l'association.
+- Les chiffres de l'accueil restent d'exemple jusqu'à la synchronisation (lot M1, protocole 3).
+
 ## 0.2.0 — Interface des maquettes, en données d'exemple
 
 - L'appli prend l'allure des maquettes du Labo : thème Aurore, de nuit ou de jour selon le téléphone, polices Sora et Inter.

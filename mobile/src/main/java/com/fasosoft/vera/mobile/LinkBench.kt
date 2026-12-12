@@ -1,9 +1,7 @@
 package com.fasosoft.vera.mobile
 
 import android.content.Context
-import android.os.Build
 import android.os.SystemClock
-import android.provider.Settings
 import com.fasosoft.vera.core.sync.Handshake
 import com.fasosoft.vera.core.sync.LinkAttempt
 import com.fasosoft.vera.core.sync.LinkProbe
@@ -12,6 +10,7 @@ import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.core.sync.SyncException
 import com.fasosoft.vera.core.sync.SyncFailure
 import com.fasosoft.vera.core.sync.SyncMessage
+import com.fasosoft.vera.mobile.pairing.phoneName
 import java.io.IOException
 
 /**
@@ -32,7 +31,7 @@ internal class LinkBench(private val context: Context, private val code: Pairing
                     connection.socket.inputStream,
                     connection.socket.outputStream,
                     code.credentials(),
-                    SyncMessage.Auth(phoneName(), BuildConfig.VERSION_NAME),
+                    SyncMessage.Auth(phoneName(context), BuildConfig.VERSION_NAME),
                 )
                 val ready = SystemClock.elapsedRealtime() - start
                 val probe = LinkProbe.run(link)
@@ -47,7 +46,7 @@ internal class LinkBench(private val context: Context, private val code: Pairing
         } catch (error: SyncException) {
             LinkAttempt(false, failure = reason(error.reason)) to null
         } catch (error: ConnectException) {
-            LinkAttempt(false, failure = error.message) to null
+            LinkAttempt(false, failure = error.problem.words) to null
         } catch (_: IOException) {
             LinkAttempt(false, failure = "liaison coupée") to null
         }
@@ -72,9 +71,6 @@ internal class LinkBench(private val context: Context, private val code: Pairing
         }
         return attempts
     }
-
-    private fun phoneName(): String =
-        Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME) ?: Build.MODEL
 
     private fun reason(failure: SyncFailure) = when (failure) {
         SyncFailure.UNKNOWN_PHONE -> "téléphone inconnu de Vera (associer de nouveau)"

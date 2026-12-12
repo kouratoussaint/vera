@@ -46,6 +46,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/veraName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_600"
@@ -70,7 +71,7 @@
                 android:minWidth="0dp"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
-                android:text="@string/settings_sync"
+                android:text="@string/settings_check"
                 android:textAllCaps="false"
                 android:textColor="@color/vm_on_accent"
                 android:textSize="14sp" />

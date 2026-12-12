@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Association impossible (maquette MobileEchec) : raison, choses à vérifier, nouveau code -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingTop="18dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="20dp">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_header" />
+
+    <LinearLayout
+        android:id="@+id/failCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_hero_plain"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <FrameLayout
+            android:layout_width="260dp"
+            android:layout_height="150dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/pairing_description"
+                android:src="@drawable/ill_pairing" />
+
+            <ImageView
+                android:id="@+id/failBadge"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="124dp"
+                android:layout_marginTop="56dp"
+                android:background="@drawable/bg_badge_error"
+                android:contentDescription="@null"
+                android:padding="8dp"
+                android:src="@drawable/ic_vm_close"
+                android:tint="@color/vm_on_danger" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/failTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="@font/sora_300"
+            android:gravity="center"
+            android:text="@string/fail_title"
+            android:textColor="@color/vm_text"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/failReason"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textColor="@color/vm_danger_text"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/checks"
+        style="@style/VeraMobile.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical"
+        android:paddingTop="12dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            style="@style/VeraMobile.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/fail_check" />
+    </LinearLayout>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <include
+        android:id="@+id/rescan"
+        layout="@layout/view_primary_button" />
+
+    <Button
+        android:id="@+id/later"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_button_outline"
+        android:fontFamily="@font/inter_600"
+        android:text="@string/fail_later"
+        android:textAllCaps="false"
+        android:textColor="@color/vm_text"
+        android:textSize="16sp" />
+</LinearLayout>

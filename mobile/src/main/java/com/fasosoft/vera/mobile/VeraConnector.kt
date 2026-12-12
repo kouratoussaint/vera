@@ -21,14 +21,22 @@ import java.util.concurrent.TimeUnit
 /** Prise ouverte vers l'autoradio, par quel canal, et en combien de temps. */
 internal class Connection(val socket: BluetoothSocket, val channel: String, val connectMs: Long)
 
+/** Ce qui a empêché de joindre l'autoradio. */
+internal enum class ConnectProblem(val words: String) {
+    BLUETOOTH_OFF("Bluetooth coupé"),
+    NOT_FOUND("autoradio introuvable"),
+    REFUSED("liaison Bluetooth refusée"),
+}
+
 /** Pourquoi on n'a pas pu joindre l'autoradio, en mots simples. */
-internal class ConnectException(message: String, cause: Throwable? = null) : IOException(message, cause)
+internal class ConnectException(val problem: ConnectProblem, cause: Throwable? = null) :
+    IOException(problem.words, cause)
 
 /**
- * Trouve l'autoradio et ouvre la liaison RFCOMM (ADR 0041) : par l'adresse du QR code, sinon parmi
- * les appareils déjà appairés, sinon en cherchant son nom Bluetooth. Canal « ouvert » (sans
- * appairage Android) d'abord, « appairé » ensuite ; celui qui a marché passe en tête la fois suivante.
- * À appeler hors du fil principal.
+ * Trouve l'autoradio et ouvre la liaison RFCOMM : par l'adresse du QR code, sinon parmi les
+ * appareils déjà appairés, sinon en cherchant son nom Bluetooth. Protocole 2 : un seul canal, sans
+ * appairage Android (`SyncProtocol.UUID_OPEN`) ; la sécurité vient du secret du QR code, du
+ * chiffrement et du code à 6 chiffres. À appeler hors du fil principal.
  */
 @SuppressLint("MissingPermission")
 internal class VeraConnector(private val context: Context) {
@@ -36,38 +44,23 @@ internal class VeraConnector(private val context: Context) {
 
     fun connect(code: PairingCode): Connection {
         val (adapter, device) = device(code)
-        val channels = channels().sortedByDescending { it.first == PairingStore.lastChannel(context) }
-        var last: IOException? = null
-        for ((label, uuid, secure) in channels) {
-            val start = SystemClock.elapsedRealtime()
-            val socket = if (secure) {
-                device.createRfcommSocketToServiceRecord(UUID.fromString(uuid))
-            } else {
-                device.createInsecureRfcommSocketToServiceRecord(UUID.fromString(uuid))
-            }
-            try {
-                adapter.cancelDiscovery()
-                socket.connect()
-                PairingStore.channelWorked(context, label)
-                return Connection(socket, label, SystemClock.elapsedRealtime() - start)
-            } catch (error: IOException) {
-                runCatching { socket.close() }
-                last = error
-            }
+        val start = SystemClock.elapsedRealtime()
+        val socket = device.createInsecureRfcommSocketToServiceRecord(UUID.fromString(SyncProtocol.UUID_OPEN))
+        return try {
+            adapter.cancelDiscovery()
+            socket.connect()
+            Connection(socket, CHANNEL, SystemClock.elapsedRealtime() - start)
+        } catch (error: IOException) {
+            runCatching { socket.close() }
+            throw ConnectException(ConnectProblem.REFUSED, error)
         }
-        throw ConnectException("liaison Bluetooth refusée", last)
     }
 
     private fun device(code: PairingCode): Pair<BluetoothAdapter, BluetoothDevice> {
-        val adapter = adapter?.takeIf { it.isEnabled } ?: throw ConnectException("Bluetooth coupé")
-        val device = find(adapter, code) ?: throw ConnectException("autoradio introuvable")
+        val adapter = adapter?.takeIf { it.isEnabled } ?: throw ConnectException(ConnectProblem.BLUETOOTH_OFF)
+        val device = find(adapter, code) ?: throw ConnectException(ConnectProblem.NOT_FOUND)
         return adapter to device
     }
-
-    private fun channels() = listOf(
-        Triple("ouvert", SyncProtocol.UUID_OPEN, false),
-        Triple("appairé", SyncProtocol.UUID_PAIRED, true),
-    )
 
     private fun find(adapter: BluetoothAdapter, code: PairingCode): BluetoothDevice? {
         val name = code.bluetoothName
@@ -111,5 +104,6 @@ internal class VeraConnector(private val context: Context) {
 
     private companion object {
         const val DISCOVERY_S = 12L
+        const val CHANNEL = "ouvert"
     }
 }

@@ -1,53 +1,36 @@
 package com.fasosoft.vera.mobile
 
-import android.Manifest
 import android.app.AlertDialog
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.LinkStats
-import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.mobile.databinding.ActivityLinkTestBinding
-import com.journeyapps.barcodescanner.ScanContract
-import com.journeyapps.barcodescanner.ScanOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Vera Mobile, lot M0 « Liaison » (ADR 0041) : associer le téléphone à Vera avec le QR code, puis
- * essayer la liaison une fois ou vingt fois de suite, en surveillant la musique et les appels.
+ * Vera Mobile, lot M0 « Liaison » (ADR 0041) : avec la Vera associée, essayer la liaison une fois ou
+ * vingt fois de suite, en surveillant la musique et les appels. L'association se fait depuis
+ * l'accueil de l'appli ([PairingActivity]), plus ici.
  */
 class LinkTestActivity : ComponentActivity() {
     private lateinit var binding: ActivityLinkTestBinding
     private var busy = false
     private var lastText: String? = null
-    private var pendingAction: (() -> Unit)? = null
-
-    private val permissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        val action = pendingAction
-        pendingAction = null
-        if (missing().isEmpty()) action?.invoke() else binding.summary.setText(R.string.permissions_needed)
-    }
-
-    private val scanner = registerForActivityResult(ScanContract()) { result ->
-        result.contents?.let(::onScanned)
-    }
+    private val access = BluetoothAccess(this) { binding.summary.setText(R.string.permissions_needed) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLinkTestBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.version.text = getString(R.string.version, BuildConfig.VERSION_NAME)
-        binding.pair.setOnClickListener { withBluetooth(::scan) }
-        binding.testOnce.setOnClickListener { withBluetooth { testOnce(pairing = false) } }
-        binding.testTwenty.setOnClickListener { withBluetooth(::testTwenty) }
+        binding.pair.visibility = View.GONE
+        binding.testOnce.setOnClickListener { access.then(::testOnce) }
+        binding.testTwenty.setOnClickListener { access.then(::testTwenty) }
         binding.share.setOnClickListener { share() }
         binding.forget.setOnClickListener { forget() }
         render()
@@ -70,51 +53,11 @@ class LinkTestActivity : ComponentActivity() {
             it.visibility = if (code != null) View.VISIBLE else View.GONE
             it.isEnabled = !busy
         }
-        binding.pair.isEnabled = !busy
         binding.share.visibility = if (lastText != null) View.VISIBLE else View.GONE
     }
 
-    /** Bluetooth (« Appareils à proximité ») d'abord, puis l'action. */
-    private fun withBluetooth(action: () -> Unit) {
-        val needed = missing()
-        if (needed.isEmpty()) {
-            action()
-        } else {
-            pendingAction = action
-            permissions.launch(needed.toTypedArray())
-        }
-    }
-
-    private fun missing(): List<String> {
-        val wanted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            listOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
-        } else {
-            listOf(Manifest.permission.ACCESS_FINE_LOCATION)
-        }
-        return wanted.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
-    }
-
-    private fun scan() = scanner.launch(
-        ScanOptions()
-            .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-            .setPrompt(getString(R.string.scan_prompt))
-            .setBeepEnabled(false)
-            .setOrientationLocked(false),
-    )
-
-    private fun onScanned(text: String) {
-        val code = PairingCode.parse(text)
-        if (code == null) {
-            binding.summary.setText(R.string.scan_wrong)
-            return
-        }
-        PairingStore.save(this, code)
-        render()
-        testOnce(pairing = true)
-    }
-
-    /** Une liaison ; à l'association, c'est elle qui fait connaître le téléphone à Vera. */
-    private fun testOnce(pairing: Boolean) {
+    /** Une liaison, avec les mesures. */
+    private fun testOnce() {
         val code = PairingStore.load(this) ?: return
         busy = true
         binding.summary.setText(R.string.running_once)
@@ -124,11 +67,7 @@ class LinkTestActivity : ComponentActivity() {
             val (attempt, welcome) = withContext(Dispatchers.IO) { LinkBench(this@LinkTestActivity, code).attempt() }
             busy = false
             lastText = ResultTexts.once(this@LinkTestActivity, attempt, welcome)
-            binding.summary.text = when {
-                pairing && attempt.ok -> getString(R.string.pair_done) + "\n" + lastText
-                pairing -> getString(R.string.pair_failed, attempt.failure)
-                else -> lastText
-            }
+            binding.summary.text = lastText
             render()
         }
     }
@@ -176,10 +115,12 @@ class LinkTestActivity : ComponentActivity() {
             .setMessage(R.string.forget_text)
             .setPositiveButton(R.string.forget) { _, _ ->
                 PairingStore.forget(this)
-                lastText = null
-                binding.summary.text = ""
-                binding.attempts.text = ""
-                render()
+                startActivity(
+                    Intent(this, PairingActivity::class.java).addFlags(
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK,
+                    ),
+                )
+                finish()
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
