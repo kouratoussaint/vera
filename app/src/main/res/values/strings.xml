@@ -21,8 +21,7 @@
     <string name="car_report">Carnet, codes, kilométrage, en PDF ou QR code</string>
     <string name="car_report_title">Rapport garagiste</string>
     <!-- v0.60 : note de conduite au carnet -->
-    <string name="trips_score">Note moyenne</string>
-    <string name="trips_score_value">%1$s/10</string>
+    <string name="trips_score">note moyenne %1$s/10</string>
     <string name="trips_score_row">note %1$d/10</string>
     <!-- v0.59 : Voiture, santé en bandeau et tuile Clim -->
     <string name="car_health_banner">Santé · %1$s</string>

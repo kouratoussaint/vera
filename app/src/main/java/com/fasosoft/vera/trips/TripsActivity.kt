@@ -78,18 +78,12 @@ class TripsActivity : VeraActivity() {
         val today = LocalDate.now()
         val week = TripLog.week(trips, today)
         val month = TripLog.month(trips, today)
+        figures(R.id.weekRow1, listOf(week.count.toString() to R.string.trips_count, km(week.km) to R.string.trips_km))
         // v0.60 : note de conduite moyenne de la semaine (trajets avec bilan)
-        figures(
-            R.id.weekRow1,
-            listOf(
-                week.count.toString() to R.string.trips_count,
-                km(week.km) to R.string.trips_km,
-                (week.score?.let { getString(R.string.trips_score_value, FuelSpeech.decimal(it)) } ?: "—") to
-                    R.string.trips_score,
-            ),
-        )
-        findViewById<TextView>(R.id.weekMore).text =
-            getString(R.string.trips_week_more, duration(week.minutes), fuel(week.liters))
+        findViewById<TextView>(R.id.weekMore).text = listOfNotNull(
+            getString(R.string.trips_week_more, duration(week.minutes), fuel(week.liters)),
+            week.score?.let { getString(R.string.trips_score, FuelSpeech.decimal(it)) },
+        ).joinToString(" · ")
         figures(
             R.id.monthRow,
             listOf(month.count.toString() to R.string.trips_count, km(month.km) to R.string.trips_km),
