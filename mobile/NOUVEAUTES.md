@@ -2,6 +2,12 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.4.1 — Association corrigée sous Android 12 et moins (avec Vera 0.71.1 ou plus)
+
+- Scanner le QR code de Vera faisait planter l'appli sur les téléphones sous Android 13 : la lecture du QR code (`core:sync`) utilisait un appel Java qui n'existe qu'à partir d'Android 13. Corrigé par Vera 0.71.1 ; Vera Mobile est reconstruite avec ce correctif.
+- Nouveau garde-fou : un essai lit le code compilé de l'appli et de `core:sync` et refuse tout appel Java plus récent qu'Android 8 (liste des API du SDK Android).
+- Vera Mobile parle maintenant le protocole 4 (celui de Vera 0.71) : il faut Vera 0.71 ou plus sur l'autoradio (Vera 0.70 répond « Versions différentes »). Rien ne change à l'écran ; la saisie depuis le téléphone arrive au lot M2.
+
 ## 0.4.0 — Lot M1 « Lecture » (protocole 3, avec Vera 0.70 ou plus)
 
 - Vera Mobile passe au protocole 3 : à chaque liaison, elle copie les données de Vera sur le téléphone. Vera fait foi ; seul ce qui a changé repasse (empreintes), et la copie est vérifiée section par section.
