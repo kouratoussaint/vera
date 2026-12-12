@@ -133,6 +133,21 @@ enum class VeraTheme(
             "sans-serif-condensed",
         ),
     ),
+
+    /** v0.57 : style IA, accueil libre : blocs à placer et à redimensionner (ADR 0035). */
+    SYNAPSE(
+        R.style.Theme_Vera_Synapse,
+        R.style.Theme_Vera_Synapse_Jour,
+        R.string.theme_synapse,
+        R.string.theme_synapse_description,
+        Preview(
+            R.color.synapse_background,
+            R.color.synapse_surface,
+            R.color.synapse_accent,
+            R.color.synapse_text,
+            "sans-serif-medium",
+        ),
+    ),
     ;
 
     /** Couleurs et police montrées dans la vignette d'aperçu. */

@@ -100,6 +100,7 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
             R.id.launcherDockTalk,
             R.id.launcherDockCar,
             R.id.launcherDockApps,
+            R.id.launcherDockEngine,
             R.id.launcherDockSettings,
         )
             .mapNotNull { root.findViewById<TextView>(it) }
@@ -108,6 +109,10 @@ class LauncherScreen(root: View, greetings: GreetingBuilder, private val actions
         root.findViewById<View>(R.id.launcherDockCar)?.setOnClickListener { actions.car() }
         root.findViewById<View>(R.id.launcherDockApps)?.setOnClickListener { actions.apps() }
         root.findViewById<View>(R.id.launcherDockSettings)?.setOnClickListener { actions.settings() }
+        // v0.57 : Synapse a Moteur à la place d'Applis (Toutes les applis reste en tête des raccourcis)
+        root.findViewById<View>(R.id.launcherDockEngine)?.setOnClickListener {
+            it.context.startActivity(Intent(it.context, EngineActivity::class.java))
+        }
     }
 
     private fun clicks(root: View) {

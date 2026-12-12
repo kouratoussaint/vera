@@ -106,6 +106,19 @@ enum class LauncherStyle(val defaults: List<ShortcutKind>) {
             ShortcutKind.SETTINGS,
         ),
     ),
+
+    /** v0.57 : colonne de raccourcis du thème Synapse (accueil libre). */
+    SYNAPSE(
+        listOf(
+            ShortcutKind.NAVIGATION,
+            ShortcutKind.MUSIC,
+            ShortcutKind.RADIO,
+            ShortcutKind.PHONE,
+            ShortcutKind.VEHICLE,
+            ShortcutKind.VIDEO,
+            ShortcutKind.SETTINGS,
+        ),
+    ),
 }
 
 /**

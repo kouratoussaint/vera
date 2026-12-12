@@ -31,6 +31,7 @@ import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.ObdSnapshot
 import com.fasosoft.vera.feature.speed.SpeedPhrases
 import com.fasosoft.vera.feature.speed.SpeedSettings
+import com.fasosoft.vera.launcher.FreeLayoutEditor
 import com.fasosoft.vera.launcher.InstalledApps
 import com.fasosoft.vera.launcher.LauncherActions
 import com.fasosoft.vera.launcher.LauncherActivity
@@ -145,7 +146,33 @@ class LanceurScreenshotTest {
         launcher(theme, false, ui, "lanceur_${theme.name.lowercase()}_alerte.png")
     }
 
-    private fun launcher(theme: VeraTheme, day: Boolean, ui: HomeUi, file: String) {
+    /**
+     * v0.57 : accueil libre de Synapse — une disposition changée (vitesse et Vera échangées, bloc
+     * Voiture agrandi, Trajet masqué), puis le mode édition avec un bloc masqué.
+     */
+    @Test
+    fun synapseLibre() {
+        val preferences = VeraPreferences(RuntimeEnvironment.getApplication())
+        preferences.freeLayout =
+            "speed:176,96,560,330,0;core:752,96,504,330,0;car:552,446,592,254,0;trip:940,446,316,254,1"
+        launcher(VeraTheme.SYNAPSE, false, homeUi(), "lanceur_synapse_libre.png") { root ->
+            FreeLayoutEditor(root, preferences)
+        }
+        preferences.freeLayout = null
+        launcher(VeraTheme.SYNAPSE, false, homeUi(), "lanceur_synapse_edition.png") { root ->
+            FreeLayoutEditor(root, preferences).apply {
+                start()
+                show("trip")
+            }
+        }
+        preferences.freeLayout = "media:176,446,360,254,1"
+        launcher(VeraTheme.SYNAPSE, true, homeUi(), "lanceur_synapse_edition_jour.png") { root ->
+            FreeLayoutEditor(root, preferences).start()
+        }
+        preferences.freeLayout = null
+    }
+
+    private fun launcher(theme: VeraTheme, day: Boolean, ui: HomeUi, file: String, prepare: (View) -> Unit = {}) {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         val context = ContextThemeWrapper(activity, if (day) theme.dayStyle else theme.style)
         val root = LayoutInflater.from(
@@ -153,6 +180,7 @@ class LanceurScreenshotTest {
         ).inflate(context.themeResource(R.attr.veraLauncherLayout), FrameLayout(context), false)
         val home = HomeScreen(root, greetings, {}, {})
         val screen = LauncherScreen(root, greetings, NoActions)
+        prepare(root)
         home.render(ui)
         val targets = LauncherTargets(context, InstalledApps(context)).apply { this.apps = entries() }
         screen.render(
@@ -223,7 +251,7 @@ class LanceurScreenshotTest {
         val (source, title, subtitle) = when (theme) {
             VeraTheme.CARBONE -> Triple("Radio FM", "98,0 MHz", "[Nom de la station]")
             VeraTheme.HARMATTAN -> Triple("Clé USB", "[Titre du morceau]", "[Artiste]")
-            VeraTheme.LAGON -> Triple("Clé USB", "Only You", "Ada Ehi")
+            VeraTheme.LAGON, VeraTheme.SYNAPSE -> Triple("Clé USB", "Only You", "Ada Ehi")
             else -> Triple("Bluetooth", "[Titre du morceau]", "[Artiste]")
         }
         val position = if (theme == VeraTheme.HARMATTAN) 54_000L else 38_000L

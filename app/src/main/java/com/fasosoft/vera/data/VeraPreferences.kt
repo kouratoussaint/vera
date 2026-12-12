@@ -199,6 +199,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_TRIP_REPORT_AUTO, true)
         set(value) = prefs.edit { putBoolean(KEY_TRIP_REPORT_AUTO, value) }
 
+    /** v0.57 : disposition de l'accueil libre (thème Synapse), voir FreeLayout. */
+    var freeLayout: String?
+        get() = prefs.getString(KEY_FREE_LAYOUT, null)
+        set(value) = prefs.edit { putString(KEY_FREE_LAYOUT, value) }
+
     /** Interrompre Vera à la voix (« stop ») pendant qu'elle parle (v0.42, essai), désactivé par défaut. */
     var voiceInterrupt: Boolean
         get() = prefs.getBoolean(KEY_VOICE_INTERRUPT, false)
@@ -250,6 +255,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_ANNOUNCE_AIR = "announce_air"
         private const val KEY_TRIP_REPORT_AUTO = "trip_report_auto"
         private const val KEY_CHECKS_DONE = "checks_done"
+        private const val KEY_FREE_LAYOUT = "free_layout"
         private const val KEY_CHECKS_REMINDED = "checks_reminded"
         private const val KEY_VOICE_INTERRUPT = "voice_interrupt"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"

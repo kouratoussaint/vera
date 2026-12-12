@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.Lifecycle
@@ -62,6 +63,9 @@ class LauncherActivity :
     private val style by lazy { styleOf(preferences.theme) }
     private var lastUi: LauncherUi? = null
 
+    /** v0.57 : accueil libre du thème Synapse, `null` dans les autres thèmes. */
+    private var freeLayout: FreeLayoutEditor? = null
+
     private val packages = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = reloadApps()
     }
@@ -77,6 +81,7 @@ class LauncherActivity :
         home = HomeScreen(root, greetings, ::talk, notices::handle)
         screen = LauncherScreen(root, greetings, this)
         overlays = HomeOverlays(root, greetings, ::talk)
+        freeLayout = root.findViewById<View>(R.id.synapseCanvas)?.let { FreeLayoutEditor(root, preferences) }
         // Écran d'accueil de l'autoradio : Retour ne mène nulle part ; sinon (v0.43, accueil de
         // Vera seulement), Retour rend la main au lanceur d'origine
         onBackPressedDispatcher.addCallback(
@@ -111,6 +116,11 @@ class LauncherActivity :
         MusicKeeper.homeHidden()
         unregisterReceiver(packages)
         super.onStop()
+    }
+
+    override fun onPause() {
+        freeLayout?.stop()
+        super.onPause()
     }
 
     override fun onUserInteraction() {
@@ -161,6 +171,7 @@ class LauncherActivity :
             shortcuts = config.shortcuts(style).map(targets::button),
         )
         lastUi = launcherUi
+        freeLayout?.onSpeed(ui.speedKmh)
         screen.render(launcherUi)
         overlays.render(preferences)
     }
@@ -224,6 +235,7 @@ class LauncherActivity :
             VeraTheme.CADRAN -> LauncherStyle.CADRAN
             VeraTheme.HORIZON -> LauncherStyle.HORIZON
             VeraTheme.COURSE -> LauncherStyle.COURSE
+            VeraTheme.SYNAPSE -> LauncherStyle.SYNAPSE
             else -> LauncherStyle.AURORE
         }
 

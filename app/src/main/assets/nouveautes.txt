@@ -1,3 +1,10 @@
+## 0.57.0 Thème Synapse : l'accueil libre
+- Nouveau thème Synapse, style IA : cœur de Vera animé, vitesse dans un arc, grille de points, coins en équerre ; de jour aussi.
+- L'accueil est fait de six blocs : raccourcis, Vera, vitesse, musique, voiture, trajet. Tu les places où tu veux.
+- Pour modifier : bouton aux quatre flèches en haut à droite, ou appui long sur le fond, à l'arrêt seulement.
+- Glisse un bloc : il se cale sur la grille. Coin bas-droit : agrandir ou réduire, le contenu suit. Œil : masquer.
+- Un bloc ne peut pas en chevaucher un autre ; « Réinitialiser » remet la disposition de départ. Moteur remplace Applis dans la barre du bas.
+
 ## 0.56.0 Contrôles avant départ et restauration
 - Nouveau : Voiture › Contrôles avant départ. Pneus, niveaux et feux à cocher, une fois par semaine ; ou dis « Vera, les contrôles ».
 - Quand ils sont dus, Vera le rappelle à la première salutation du jour, une fois par jour au plus.
