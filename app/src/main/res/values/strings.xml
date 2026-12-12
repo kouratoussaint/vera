@@ -20,6 +20,12 @@
     <string name="car_sheet">VIN, constructeur, carburant</string>
     <string name="car_report">Carnet, codes, kilométrage, en PDF ou QR code</string>
     <string name="car_report_title">Rapport garagiste</string>
+    <!-- v0.67 : alerte par-dessus les autres applis -->
+    <string name="overlay_title">Alerte par-dessus les autres applis</string>
+    <string name="overlay_on">Autorisée : le bandeau « Ralentis » s\'affiche aussi sur le lecteur, la radio ou la navigation.</string>
+    <string name="overlay_off">Pas encore autorisée : touche ici, puis active Vera dans « Afficher par-dessus d\'autres applis ».</string>
+    <string name="data_perm_overlay">Afficher par-dessus d\'autres applis</string>
+    <string name="data_perm_overlay_why">bandeau d\'alerte de vitesse sur les autres applis</string>
     <!-- v0.62 : positions des trajets, au choix du conducteur -->
     <string name="trip_places_title">Positions des trajets</string>
     <string name="trip_places_value">%1$s. Touche pour changer.</string>

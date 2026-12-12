@@ -1,3 +1,7 @@
+## 0.67.0 Alerte par-dessus les autres applis
+- En dépassement, un bandeau « Ralentis » s'affiche en haut de l'écran sur le lecteur, la radio ou la navigation.
+- À autoriser une fois : Réglages › Conduite › Alerte par-dessus les autres applis.
+
 ## 0.66.0 Ralentis, plus visible
 - Écran « Ralentis » : la vitesse est en gras de nuit aussi, comme de jour.
 - Un triangle d'alerte bat au-dessus de « Ralentis », et le cadre rouge pulse tant que tu dépasses.

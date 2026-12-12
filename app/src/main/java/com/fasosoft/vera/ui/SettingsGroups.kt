@@ -1,6 +1,8 @@
 package com.fasosoft.vera.ui
 
 import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.SoundMode
@@ -8,6 +10,7 @@ import com.fasosoft.vera.core.support.TrialResult
 import com.fasosoft.vera.core.support.Trials
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.followup.TripPlaces
+import com.fasosoft.vera.service.AlertOverlay
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.VoiceTuningState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
@@ -51,6 +54,16 @@ class DrivingSettingsActivity : SettingsGroupActivity() {
                     getString(R.string.speed_profile_chip, profile.name, profile.limitKmh),
                     SpeedSettingsActivity::class.java,
                 ),
+                // v0.67 : l'alerte par-dessus les autres applis demande une autorisation Android
+                SettingsEntry(
+                    R.string.overlay_title,
+                    getString(if (AlertOverlay.allowed(this)) R.string.overlay_on else R.string.overlay_off),
+                ) {
+                    SystemScreens.open(
+                        this,
+                        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")),
+                    )
+                },
                 // v0.62 : positions gardées avec les trajets, au choix du conducteur
                 SettingsEntry(
                     R.string.trip_places_title,

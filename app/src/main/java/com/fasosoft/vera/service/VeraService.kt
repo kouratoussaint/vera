@@ -56,6 +56,7 @@ class VeraService : Service() {
     private lateinit var cues: ListeningCues
     private lateinit var sounds: VeraSounds
     private lateinit var driving: Driving
+    private lateinit var alertOverlay: AlertOverlay
     private lateinit var greeter: Greeter
     private lateinit var commands: CommandRouter
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -90,6 +91,8 @@ class VeraService : Service() {
         sounds = VeraSounds(this)
         val signals = SignalledSpeech(voice, sounds)
         driving = Driving(this, scope, voice, signals).also { it.start() }
+        // v0.67 : bandeau « Ralentis » par-dessus les autres applis
+        alertOverlay = AlertOverlay(this, scope).also { it.start() }
         greeter = Greeter(this, preferences, scope, voice, signals)
         commands = CommandRouter(this, scope, voice, signals, driving) { voiceSession.endConversation() }
         voiceSession = VoiceSession(
@@ -165,6 +168,7 @@ class VeraService : Service() {
         scope.cancel()
         voiceSession.release()
         driving.stop()
+        alertOverlay.stop()
         VeraState.followUp.flush()
         unregisterReceiver(screenOnReceiver)
         sounds.release()
