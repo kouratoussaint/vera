@@ -1,6 +1,8 @@
 name: Page de présentation
 
-# v0.46 : publie site/ sur GitHub Pages (https://kouratoussaint.github.io/vera/), avec le logo,
+# Désactivé depuis le 12 déc. 2026 (GitHub Pages dépublié) : le site est sur https://fasosoft.com/projets/vera/,
+# déposé à la main (zip du dossier site/). Gardé pour mémoire, à ne pas réactiver.
+# v0.46 : publiait site/ sur GitHub Pages, avec le logo,
 # quelques captures et le guide du conducteur ; règles de confidentialité et conditions d'utilisation
 # (pages demandées par l'écran de consentement Google, v0.54) ; pas de téléchargement de l'APK sur le site (décision du porteur).
 on:

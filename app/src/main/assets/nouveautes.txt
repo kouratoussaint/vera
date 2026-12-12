@@ -1,3 +1,9 @@
+## 0.71.0 Saisir depuis le téléphone
+- Vera Mobile peut envoyer à Vera un plein, un entretien fait, un intervalle, les contrôles, une échéance ou un réglage autorisé.
+- Vera les applique à l'arrêt seulement, une seule fois chacun ; en roulant, ils attendent.
+- Téléphones associés › Reçu des téléphones : « appliqué 18:40 », « attend l'arrêt » ou « refusé ».
+- Jamais depuis le téléphone : internet, sauvegarde, boîtiers OBD et CAN, essais, téléphones associés. Essais : 75 cas.
+
 ## 0.70.0 Données sur le téléphone
 - Vera Mobile peut copier les données de Vera : véhicule, entretiens, papiers, contrôles, pleins, trajets, moteur, clim et réglages.
 - Seul ce qui a changé repart à chaque liaison, et Vera vérifie que la copie du téléphone est identique.

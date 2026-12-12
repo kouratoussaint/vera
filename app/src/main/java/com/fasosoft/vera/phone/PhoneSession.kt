@@ -30,7 +30,8 @@ import kotlin.concurrent.thread
  * 20 s pour la poignée de main, 5 min par liaison. Aucune donnée du conducteur ne passe encore.
  * v0.69 (protocole 2) : à la première liaison d'un QR code, code à 6 chiffres confirmé par le
  * conducteur avant d'enregistrer l'association ; 2 min au plus pour cette étape. v0.70 (protocole 3) :
- * le téléphone demande les données de Vera ([PhoneData], [SyncDiff]).
+ * le téléphone demande les données de Vera ([PhoneData], [SyncDiff]) ; v0.71 (protocole 4) : il
+ * envoie ses changements ([PhoneChanges]).
  */
 internal object PhoneSession {
     private const val MAX_SESSIONS = 2
@@ -92,7 +93,9 @@ internal object PhoneSession {
             } else {
                 PairedPhones.seen(context, accepted.pairId, name)
             }
-            LinkResponder.serve(accepted.link, ::report) { pull -> data(context, pull) }
+            LinkResponder.serve(accepted.link, ::report, { pull -> data(context, pull) }) { change ->
+                PhoneChanges.receive(context, change)
+            }
         } catch (error: SyncException) {
             PhoneLinkState.update { it.copy(refused = it.refused + 1) }
             DiagnosticLog.warn(Area.TELEPHONE, "Téléphone : liaison refusée (${reason(error.reason)})")

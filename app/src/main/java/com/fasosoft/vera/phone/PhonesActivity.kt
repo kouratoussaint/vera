@@ -10,12 +10,14 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.VeraSound
+import com.fasosoft.vera.core.sync.ChangeStates
 import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.core.sync.PairingFlow
 import com.fasosoft.vera.core.sync.SyncFailure
 import com.fasosoft.vera.core.sync.SyncProtocol
 import com.fasosoft.vera.databinding.ActivityPhonesBinding
 import com.fasosoft.vera.databinding.ItemPhoneBinding
+import com.fasosoft.vera.databinding.ItemPhoneChangeBinding
 import com.fasosoft.vera.feature.speed.Typing
 import com.fasosoft.vera.service.VeraSounds
 import com.fasosoft.vera.service.VeraState
@@ -71,6 +73,7 @@ class PhonesActivity : VeraActivity() {
                 launch { VeraState.speed.collect { onSpeed(!Typing.allowed(it.speedKmh)) } }
                 launch { PhonePairing.ask.collect { it?.let(::onAsk) } }
                 launch { PhonePairing.ended.collect(::onEnd) }
+                launch { PhoneChanges.updates.collect { renderReceived() } }
             }
         }
         renderList()
@@ -126,6 +129,26 @@ class PhonesActivity : VeraActivity() {
                 else -> R.string.phones_pair
             },
         )
+    }
+
+    /** v0.71 : « Reçu des téléphones » : les trois derniers changements, appliqués, en attente ou refusés. */
+    private fun renderReceived() {
+        val entries = PhoneChanges.recent(this, RECEIVED_ROWS)
+        binding.receivedNone.visibility = if (entries.isEmpty()) View.VISIBLE else View.GONE
+        binding.received.removeAllViews()
+        entries.forEach { entry ->
+            val row = ItemPhoneChangeBinding.inflate(layoutInflater, binding.received, false)
+            val (icon, color) = when (entry.state) {
+                ChangeStates.APPLIED -> R.drawable.ic_m_check to R.attr.veraPositive
+                ChangeStates.QUEUED -> R.drawable.ic_m_clock to R.attr.veraWarning
+                else -> R.drawable.ic_m_alert to R.attr.veraDanger
+            }
+            row.changeIcon.setImageResource(icon)
+            row.changeIcon.imageTintList = ColorStateList.valueOf(themeColor(color))
+            row.changeText.text = ChangeText.label(this, entry)
+            row.changeState.text = ChangeText.state(this, entry)
+            binding.received.addView(row.root)
+        }
     }
 
     /** Nouveau QR code, valable 2 minutes ; le précédent ne sert plus. */
@@ -233,6 +256,7 @@ class PhonesActivity : VeraActivity() {
         /** v0.69 : « associe mon téléphone » à la voix : QR code affiché dès l'ouverture. */
         const val EXTRA_PAIR = "com.fasosoft.vera.ASSOCIER"
         private const val TICK_MS = 1_000L
+        private const val RECEIVED_ROWS = 3
         private const val MILLIS = 1_000L
 
         private fun refusal(reason: String) = when (reason) {

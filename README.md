@@ -21,7 +21,7 @@ Vera démarre avec la voiture, salue le conducteur selon le moment de la journé
   <img alt="Suivi de la voiture" src="docs/maquettes/captures/ecran_suivi.png" width="48%">
 </p>
 
-**Documentation** : [guide du conducteur (PDF, une page)](docs/guide-conducteur.pdf) · [installer sur un autoradio FYT](docs/installation-fyt.md) · [autoradios compatibles](docs/autoradios-compatibles.md) · [page de présentation](https://kouratoussaint.github.io/vera/) · [captures de tous les écrans](docs/maquettes/README.md)
+**Documentation** : [guide du conducteur (PDF, une page)](docs/guide-conducteur.pdf) · [installer sur un autoradio FYT](docs/installation-fyt.md) · [autoradios compatibles](docs/autoradios-compatibles.md) · [page de présentation](https://fasosoft.com/projets/vera/) · [captures de tous les écrans](docs/maquettes/README.md)
 
 ## Ce que fait Vera
 
