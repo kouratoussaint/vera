@@ -35,6 +35,14 @@ Les autres écrans en Lagon suivent les couleurs du thème (`moteur_lagon`, `san
 | Horizon | ![](captures/lanceur_horizon.png) | ![](captures/lanceur_horizon_jour.png) | ![](captures/lanceur_horizon_alerte.png) |
 | Course | ![](captures/lanceur_course.png) | ![](captures/lanceur_course_jour.png) | ![](captures/lanceur_course_alerte.png) |
 
+## Synapse, accueil libre (v0.57, ADR 0035)
+
+| Nuit | Jour | Disposition changée | Alerte |
+| --- | --- | --- | --- |
+| ![](captures/lanceur_synapse.png) | ![](captures/lanceur_synapse_jour.png) | ![](captures/lanceur_synapse_libre.png) | ![](captures/lanceur_synapse_alerte.png) |
+
+Mode édition : artefact CI `captures-maquettes`, `lanceur_synapse_edition.png` et `lanceur_synapse_edition_jour.png`.
+
 Tests `MaquettesScreenshotTest` et `LanceurScreenshotTest`. Données d'exemple : celles des maquettes (72 km/h sur profil Route, 62 % de carburant, vidange dans 1 240 km, code P0171 sur l'écran Moteur).
 
 Depuis la v0.25, les thèmes de jour suivent P1 « Clair renforcé » (ADR 0018).

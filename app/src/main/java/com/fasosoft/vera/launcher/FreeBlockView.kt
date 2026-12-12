@@ -202,6 +202,8 @@ internal object EditChrome {
     private const val EYE_H = 0.8f
     private const val PUPIL = 0.33f
     private const val BASELINE = 0.33f
+    private const val LABEL_PAD = 14f
+    private const val LABEL_HEIGHT = 1.7f
 
     fun draw(view: FreeBlockView, canvas: Canvas, fill: Paint, line: Paint, text: Paint) {
         val context = view.context
@@ -215,11 +217,8 @@ internal object EditChrome {
         line.pathEffect = DashPathEffect(floatArrayOf(context.dp(DASH), context.dp(DASH / 2)), 0f)
         canvas.drawRoundRect(1f, 1f, w - 1, h - 1, context.dp(RADIUS), context.dp(RADIUS), line)
         line.pathEffect = null
-        text.color = context.themeColor(R.attr.veraText)
-        text.textSize = context.dp(NAME_SP)
-        text.typeface = context.themeFont(R.attr.veraFontBrand)
-        canvas.drawText(view.label, w / 2, h / 2 + text.textSize * BASELINE, text)
         val handle = context.dp(HANDLE)
+        label(view, canvas, fill, text, w - handle)
         // Poignée de redimensionnement : trois traits en biais dans le coin bas-droit
         for (step in 1..GRIP_LINES) {
             val o = handle * step / (GRIP_LINES + 1)
@@ -232,5 +231,23 @@ internal object EditChrome {
         canvas.drawOval(cx - r * EYE_W, cy - r * EYE_H, cx + r * EYE_W, cy + r * EYE_H, line)
         canvas.drawCircle(cx, cy, r * PUPIL, line)
         canvas.drawLine(cx - r * EYE_W, cy + r, cx + r * EYE_W, cy - r, line)
+    }
+
+    /** Nom du bloc au centre, sur une pastille, réduit pour tenir dans un bloc étroit. */
+    private fun label(view: FreeBlockView, canvas: Canvas, fill: Paint, text: Paint, room: Float) {
+        val context = view.context
+        text.typeface = context.themeFont(R.attr.veraFontBrand)
+        text.textSize = context.dp(NAME_SP)
+        val pad = context.dp(LABEL_PAD)
+        val width = text.measureText(view.label)
+        if (width + 2 * pad > room) text.textSize *= room / (width + 2 * pad)
+        val half = text.measureText(view.label) / 2 + pad
+        val cx = view.width / 2f
+        val cy = view.height / 2f
+        val tall = text.textSize * LABEL_HEIGHT
+        fill.color = context.themeColor(R.attr.veraSurface)
+        canvas.drawRoundRect(cx - half, cy - tall / 2, cx + half, cy + tall / 2, tall / 2, tall / 2, fill)
+        text.color = context.themeColor(R.attr.veraText)
+        canvas.drawText(view.label, cx, cy + text.textSize * BASELINE, text)
     }
 }
