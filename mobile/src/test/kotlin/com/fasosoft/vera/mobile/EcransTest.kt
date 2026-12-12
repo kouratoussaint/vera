@@ -2,11 +2,15 @@ package com.fasosoft.vera.mobile
 
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
+import com.fasosoft.vera.core.sync.PhoneCopy
+import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.pairing.PairingPages
 import com.fasosoft.vera.mobile.pairing.Problem
 import com.fasosoft.vera.mobile.sound.SoundPlayer
+import com.fasosoft.vera.mobile.ui.Segments
 import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Toaster
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -36,6 +40,24 @@ class EcransTest {
         val app = RuntimeEnvironment.getApplication()
         AppPrefs(app).motion = false
         Essais.associer(app)
+        CopyStore.use(Essais.copie(), System.currentTimeMillis() - TWO_MINUTES, app)
+    }
+
+    @Test
+    fun `moteur et clim`() {
+        val controller = Robolectric.buildActivity(EngineActivity::class.java).setup()
+        idle()
+        controller.get().window.decorView.capture("mobile_moteur_nuit.png")
+        controller.pause().stop().destroy()
+    }
+
+    @Test
+    fun `premiere copie en attente`() {
+        CopyStore.use(PhoneCopy())
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        idle()
+        controller.get().window.decorView.capture("mobile_attente_nuit.png")
+        controller.pause().stop().destroy()
     }
 
     @Test
@@ -74,7 +96,22 @@ class EcransTest {
         controller.pause().stop().destroy()
     }
 
+    /** Onglets Papiers et Contrôles du suivi, touchés comme par le conducteur. */
+    private fun suivi(activity: MainActivity, variante: String) {
+        val row = activity.findViewById<Segments>(R.id.segments).getChildAt(1) as ViewGroup
+        listOf("papiers", "controles").forEachIndexed { i, name ->
+            row.getChildAt(i + 1).performClick()
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+            activity.window.decorView.capture("mobile_suivi_${name}_$variante.png")
+        }
+        row.getChildAt(0).performClick()
+    }
+
     private fun idle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+
+    private companion object {
+        const val TWO_MINUTES = 120_000L
+    }
 
     private fun onglets(variante: String) {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -87,6 +124,7 @@ class EcransTest {
             activity.go(tab)
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3))
             activity.window.decorView.capture("mobile_${tab.name.lowercase()}_$variante.png")
+            if (tab == Tab.FOLLOWUP) suivi(activity, variante)
         }
         activity.toast("Vera associée")
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))

@@ -7,6 +7,7 @@ import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.LinkStats
+import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.databinding.ActivityLinkTestBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -115,6 +116,7 @@ class LinkTestActivity : ComponentActivity() {
             .setMessage(R.string.forget_text)
             .setPositiveButton(R.string.forget) { _, _ ->
                 PairingStore.forget(this)
+                CopyStore.clear(this)
                 startActivity(
                     Intent(this, PairingActivity::class.java).addFlags(
                         Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK,

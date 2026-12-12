@@ -36,4 +36,7 @@
     <color name="vm_warning_stroke">#598A3A06</color>
     <color name="vm_warning_text">#5A2604</color>
     <color name="vm_on_warning">#FFFFFF</color>
+    <color name="vm_badge_pro">#0E7490</color>
+    <color name="vm_badge_perso">#6D28D9</color>
+    <color name="vm_badge_text">#FFFFFF</color>
 </resources>

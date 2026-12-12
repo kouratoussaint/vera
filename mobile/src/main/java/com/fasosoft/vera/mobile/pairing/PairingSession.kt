@@ -4,9 +4,11 @@ import android.bluetooth.BluetoothSocket
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import com.fasosoft.vera.core.sync.DataSync
 import com.fasosoft.vera.core.sync.Handshake
 import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.core.sync.PairingFlow
+import com.fasosoft.vera.core.sync.PhoneCopy
 import com.fasosoft.vera.core.sync.SecureLink
 import com.fasosoft.vera.core.sync.SyncMessage
 import com.fasosoft.vera.mobile.BuildConfig
@@ -59,14 +61,26 @@ internal class PairingSession(private val context: Context) {
         }
     }
 
-    /** Vera est-elle joignable avec cette association ? Rien si oui, sinon pourquoi. */
-    fun reach(code: PairingCode): Problem? = try {
-        open(code).close()
-        null
+    /**
+     * Liaison puis copie des données (protocole 3) dans [copy] : `pull`, `snapshot`/`delta`
+     * jusqu'à `synced`. Si la copie diffère encore de Vera, une seconde demande la corrige.
+     */
+    fun sync(code: PairingCode, copy: PhoneCopy, places: Boolean): SyncOutcome = try {
+        val open = open(code)
+        try {
+            var result = DataSync.phone(open.link, copy, places)
+            if (!result.identical) result = DataSync.phone(open.link, copy, places)
+            SyncOutcome(null, result.received + result.removed > 0)
+        } finally {
+            open.close()
+        }
     } catch (error: IOException) {
-        Problem.of(error)
+        SyncOutcome(Problem.of(error), changed = false)
     }
 }
+
+/** Bilan d'une synchronisation : [problem] si elle a échoué, [changed] si des données sont arrivées. */
+internal data class SyncOutcome(val problem: Problem?, val changed: Boolean)
 
 /** Nom du téléphone, montré dans la liste des téléphones de Vera. */
 internal fun phoneName(context: Context): String =

@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
+import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.motion.Motion
@@ -19,8 +20,9 @@ class HealthRing @JvmOverloads constructor(context: Context, attrs: AttributeSet
     private val box = RectF()
     private var shown = 0f
 
-    /** Affiche [score] sur 100, en le remplissant si le mouvement est permis. */
-    fun show(score: Int) {
+    /** Affiche [score] sur 100 en [color], en le remplissant si le mouvement est permis. */
+    fun show(score: Int, @ColorRes color: Int = R.color.vm_positive) {
+        arc.color = ContextCompat.getColor(context, color)
         val target = score.coerceIn(0, FULL) / FULL.toFloat()
         if (!Motion.enabled(context)) {
             shown = target
