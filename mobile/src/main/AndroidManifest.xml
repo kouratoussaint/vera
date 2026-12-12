@@ -49,6 +49,15 @@
             </intent-filter>
         </activity>
 
+        <!--
+          Association par QR code (lot M0b). Elle garde la liaison ouverte pendant qu'on compare les
+          codes : une rotation ne doit pas recréer l'écran.
+        -->
+        <activity
+            android:name=".PairingActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false" />
+
         <!-- Essai de la liaison du lot M0 (Réglages › Essai de la liaison) -->
         <activity
             android:name=".LinkTestActivity"

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grand bouton des maquettes (58 dp, coins ronds), cyan ; vert quand c'est réussi (état activé) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/vm_on_accent">
+    <item>
+        <selector>
+            <item android:state_activated="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/vm_positive" />
+                    <corners android:radius="29dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/vm_accent" />
+                    <corners android:radius="29dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

@@ -2,10 +2,12 @@ package com.fasosoft.vera.mobile
 
 import android.os.Looper
 import android.view.View
+import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.ui.Tab
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -14,10 +16,13 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
-/** Mouvement en marche : onglets, synchronisation d'exemple, message qui part vers la droite. */
+/** Mouvement en marche : onglets, message qui part vers la droite, bandeau de liaison, association. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w390dp-h844dp-port-night-xhdpi")
 class MouvementTest {
+    @Before
+    fun associer() = Essais.associer(RuntimeEnvironment.getApplication())
+
     @Test
     fun `le message part vers la droite sans fondu`() {
         AppPrefs(RuntimeEnvironment.getApplication()).motion = true
@@ -38,16 +43,31 @@ class MouvementTest {
     }
 
     @Test
-    fun `synchronisation d'exemple dans Reglages`() {
+    fun `bandeau hors de portee puis Vera reliee`() {
         AppPrefs(RuntimeEnvironment.getApplication()).motion = true
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity = controller.get()
-        activity.go(Tab.SETTINGS)
+        val banner = activity.findViewById<View>(R.id.banner)
+        val content = activity.findViewById<View>(R.id.content)
+        activity.link.publish(LinkState.OUT_OF_RANGE)
+        assertEquals(View.VISIBLE, banner.visibility)
+        assertEquals(0.6f, content.alpha)
+        activity.link.publish(LinkState.STILL_OUT)
         idle(Duration.ofSeconds(1))
-        activity.findViewById<View>(R.id.syncNow).performClick()
-        idle(Duration.ofSeconds(2))
-        assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.toast).visibility)
+        assertEquals(0f, banner.translationX)
+        activity.link.publish(LinkState.REACHED)
+        assertEquals(View.GONE, banner.visibility)
+        assertEquals(1f, content.alpha)
         controller.pause().stop().destroy()
+    }
+
+    @Test
+    fun `sans Vera associee, l'appli ouvre l'association`() {
+        PairingStore.forget(RuntimeEnvironment.getApplication())
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val next = shadowOf(controller.get()).nextStartedActivity
+        assertEquals(PairingActivity::class.java.name, next.component?.className)
+        assertTrue(controller.get().isFinishing)
     }
 
     private fun idle(duration: Duration) = shadowOf(Looper.getMainLooper()).idleFor(duration)

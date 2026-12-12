@@ -1,0 +1,73 @@
+package com.fasosoft.vera.mobile.pairing
+
+import android.bluetooth.BluetoothSocket
+import android.content.Context
+import android.os.Build
+import android.provider.Settings
+import com.fasosoft.vera.core.sync.Handshake
+import com.fasosoft.vera.core.sync.PairingCode
+import com.fasosoft.vera.core.sync.PairingFlow
+import com.fasosoft.vera.core.sync.SecureLink
+import com.fasosoft.vera.core.sync.SyncMessage
+import com.fasosoft.vera.mobile.BuildConfig
+import com.fasosoft.vera.mobile.VeraConnector
+import java.io.IOException
+
+/** Une liaison ouverte avec Vera : la prise Bluetooth, le canal chiffré, et ce que Vera a dit en premier. */
+internal class OpenLink(private val socket: BluetoothSocket, val link: SecureLink, val welcome: SyncMessage.Welcome) {
+    /** Fin polie (« bye »), puis la prise est fermée. */
+    fun close() {
+        link.close()
+        abort()
+    }
+
+    /** Coupe tout de suite : une lecture en attente s'arrête avec une erreur. */
+    fun abort() {
+        runCatching { socket.close() }
+    }
+}
+
+/**
+ * Association et liaison avec Vera, protocole 2 (document commun du protocole, ADR 0042) : trouver
+ * l'autoradio, ouvrir l'unique canal, poignée de main chiffrée. Pendant une association, Vera répond
+ * « welcome » avec `pairing` : le téléphone affiche le code à 6 chiffres, puis [confirm] envoie
+ * « confirm » et attend la réponse du conducteur. Tout est bloquant : à appeler hors du fil principal.
+ */
+internal class PairingSession(private val context: Context) {
+    fun open(code: PairingCode): OpenLink {
+        val connection = VeraConnector(context).connect(code)
+        return try {
+            val (link, welcome) = Handshake.connect(
+                connection.socket.inputStream,
+                connection.socket.outputStream,
+                code.credentials(),
+                SyncMessage.Auth(phoneName(context), BuildConfig.VERSION_NAME),
+            )
+            OpenLink(connection.socket, link, welcome)
+        } catch (error: IOException) {
+            runCatching { connection.socket.close() }
+            throw error
+        }
+    }
+
+    /** Le code est le même sur les deux écrans : Vera demande au conducteur, puis répond. */
+    fun confirm(open: OpenLink) {
+        try {
+            PairingFlow.phone(open.link)
+        } finally {
+            open.close()
+        }
+    }
+
+    /** Vera est-elle joignable avec cette association ? Rien si oui, sinon pourquoi. */
+    fun reach(code: PairingCode): Problem? = try {
+        open(code).close()
+        null
+    } catch (error: IOException) {
+        Problem.of(error)
+    }
+}
+
+/** Nom du téléphone, montré dans la liste des téléphones de Vera. */
+internal fun phoneName(context: Context): String =
+    Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME) ?: Build.MODEL

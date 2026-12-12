@@ -26,4 +26,11 @@
     <color name="vm_toast_bg">#EAF0FF</color>
     <color name="vm_toast_text">#04111A</color>
     <color name="vm_toast_icon">#065F46</color>
+    <color name="vm_danger">#F87171</color>
+    <color name="vm_danger_text">#FCA5A5</color>
+    <color name="vm_on_danger">#1A0505</color>
+    <color name="vm_warning_soft">#1AFBBF24</color>
+    <color name="vm_warning_stroke">#59FBBF24</color>
+    <color name="vm_warning_text">#FDE68A</color>
+    <color name="vm_on_warning">#1A1204</color>
 </resources>

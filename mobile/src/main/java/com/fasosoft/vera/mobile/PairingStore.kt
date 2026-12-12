@@ -49,13 +49,11 @@ internal object PairingStore {
         }
     }
 
+    /** Une Vera a été associée (même si son secret n'est plus lisible). */
+    fun paired(context: Context): Boolean = prefs(context).contains("id")
+
     /** Adresse de l'autoradio trouvée en cherchant son nom : plus besoin de chercher ensuite. */
     fun found(context: Context, address: String) = prefs(context).edit { putString("found", address) }
-
-    /** Canal qui a marché la dernière fois (essayé en premier ensuite). */
-    fun lastChannel(context: Context): String? = prefs(context).getString("channel", null)
-
-    fun channelWorked(context: Context, channel: String) = prefs(context).edit { putString("channel", channel) }
 
     fun forget(context: Context) = prefs(context).edit { clear() }
 

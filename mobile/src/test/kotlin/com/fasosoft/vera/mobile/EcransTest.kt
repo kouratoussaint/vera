@@ -2,7 +2,13 @@ package com.fasosoft.vera.mobile
 
 import android.os.Looper
 import android.view.View
+import android.widget.FrameLayout
+import com.fasosoft.vera.mobile.pairing.LinkState
+import com.fasosoft.vera.mobile.pairing.PairingPages
+import com.fasosoft.vera.mobile.pairing.Problem
+import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.Tab
+import com.fasosoft.vera.mobile.ui.Toaster
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
 import java.time.Duration
@@ -17,7 +23,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Captures de Vera Mobile 0.2 (390 × 844, comme les maquettes), de nuit et de jour, mouvement
+ * Captures de Vera Mobile (390 × 844, comme les maquettes), de nuit et de jour, mouvement
  * coupé pour voir l'état final. Elles vont avec celles de Vera dans l'artefact de la CI
  * `captures-maquettes`, sous le préfixe `mobile_`.
  */
@@ -27,7 +33,9 @@ import org.robolectric.annotation.GraphicsMode
 class EcransTest {
     @Before
     fun calme() {
-        AppPrefs(RuntimeEnvironment.getApplication()).motion = false
+        val app = RuntimeEnvironment.getApplication()
+        AppPrefs(app).motion = false
+        Essais.associer(app)
     }
 
     @Test
@@ -37,15 +45,50 @@ class EcransTest {
     @Config(qualifiers = "w390dp-h844dp-port-notnight-xhdpi")
     fun jour() = onglets("jour")
 
+    @Test
+    fun `association nuit`() = association("nuit")
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-port-notnight-xhdpi")
+    fun `association jour`() = association("jour")
+
+    /** Maquettes Main, code à 6 chiffres, MobileEchec (échec et réussite). */
+    private fun association(variante: String) {
+        PairingStore.forget(RuntimeEnvironment.getApplication())
+        val controller = Robolectric.buildActivity(PairingActivity::class.java).setup()
+        val activity = controller.get()
+        idle()
+        activity.window.decorView.capture("mobile_associer_$variante.png")
+        val host = activity.findViewById<FrameLayout>(R.id.page)
+        val toast = activity.findViewById<View>(R.id.toast)
+        val pages = PairingPages(host, SoundPlayer(activity), Toaster(toast, toast.findViewById(R.id.toastText)))
+        pages.code("482913", same = {}, different = {})
+        idle()
+        activity.window.decorView.capture("mobile_code_$variante.png")
+        pages.failed(Problem.EXPIRED, rescan = {}, later = {})
+        idle()
+        activity.window.decorView.capture("mobile_echec_$variante.png")
+        pages.paired {}
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        activity.window.decorView.capture("mobile_associee_$variante.png")
+        controller.pause().stop().destroy()
+    }
+
+    private fun idle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+
     private fun onglets(variante: String) {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity = controller.get()
+        activity.link.publish(LinkState.OUT_OF_RANGE)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3))
+        activity.window.decorView.capture("mobile_hors_portee_$variante.png")
+        activity.link.publish(LinkState.REACHED)
         listOf(Tab.HOME, Tab.FUEL, Tab.TRIPS, Tab.FOLLOWUP, Tab.SETTINGS).forEach { tab ->
             activity.go(tab)
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3))
             activity.window.decorView.capture("mobile_${tab.name.lowercase()}_$variante.png")
         }
-        activity.toast("Synchronisé avec Vera")
+        activity.toast("Vera associée")
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
         activity.window.decorView.capture("mobile_message_$variante.png")
         controller.pause().stop().destroy()

@@ -1,0 +1,166 @@
+package com.fasosoft.vera.mobile
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.lifecycle.lifecycleScope
+import com.fasosoft.vera.core.sync.PairingCode
+import com.fasosoft.vera.mobile.databinding.ActivityPairingBinding
+import com.fasosoft.vera.mobile.pairing.OpenLink
+import com.fasosoft.vera.mobile.pairing.PairingPages
+import com.fasosoft.vera.mobile.pairing.PairingSession
+import com.fasosoft.vera.mobile.pairing.Problem
+import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.sound.SoundPlayer
+import com.fasosoft.vera.mobile.ui.GlowDrawable
+import com.fasosoft.vera.mobile.ui.Toaster
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
+import java.security.GeneralSecurityException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/**
+ * Associer Vera (lot M0b, protocole 2) : page « Associe ta Vera » (maquette Main), lecture du QR
+ * code, refus d'un code expiré, liaison, code à 6 chiffres à comparer avec l'autoradio, réponse du
+ * conducteur sur Vera, puis « Vera associée » ou « Association impossible » (maquette MobileEchec).
+ * Le secret n'est enregistré qu'une fois l'association acceptée par Vera.
+ */
+class PairingActivity : ComponentActivity() {
+    private lateinit var binding: ActivityPairingBinding
+    private lateinit var pages: PairingPages
+    private lateinit var sounds: SoundPlayer
+    private val access = BluetoothAccess(this) { fail(Problem.BLUETOOTH_OFF) }
+    private val scanner = registerForActivityResult(ScanContract()) { result ->
+        val text = result.contents
+        if (text == null) pages.pair(::scan) else onScanned(text)
+    }
+    private var open: OpenLink? = null
+    private val watchdog = Runnable { open?.abort() }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityPairingBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.root.background = GlowDrawable(this)
+        sounds = SoundPlayer(this)
+        pages = PairingPages(binding.page, sounds, Toaster(binding.toast.root, binding.toast.toastText))
+        pages.pair(::scan)
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() = back()
+            },
+        )
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        binding.root.removeCallbacks(watchdog)
+        open?.abort()
+    }
+
+    private fun back() {
+        val link = open
+        when {
+            link != null -> decline(link)
+            pages.onPairPage -> finish()
+            else -> pages.pair(::scan)
+        }
+    }
+
+    private fun scan() {
+        sounds.play(Sound.TAP)
+        access.then {
+            scanner.launch(
+                ScanOptions()
+                    .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                    .setPrompt(getString(R.string.scan_prompt))
+                    .setBeepEnabled(false)
+                    .setOrientationLocked(false),
+            )
+        }
+    }
+
+    private fun onScanned(text: String) {
+        val code = PairingCode.parse(text)
+        val problem = Problem.beforeLink(code, System.currentTimeMillis() / MILLIS)
+        if (problem != null || code == null) {
+            fail(problem ?: Problem.WRONG_QR)
+            return
+        }
+        pages.connecting()
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { PairingSession(this@PairingActivity).open(code) } }
+            result.onSuccess { linked(code, it) }.onFailure { fail(Problem.of(it)) }
+        }
+    }
+
+    /** Vera répond. Pendant une association, elle attend qu'on compare les codes. */
+    private fun linked(code: PairingCode, link: OpenLink) {
+        if (!link.welcome.pairing) {
+            // Déjà associé (même QR code lu deux fois) : rien à confirmer
+            link.close()
+            paired(code)
+            return
+        }
+        open = link
+        binding.root.postDelayed(watchdog, WATCHDOG_MS)
+        pages.code(
+            link.link.confirmCode,
+            same = { confirm(code, link) },
+            different = { decline(link) },
+        )
+    }
+
+    private fun confirm(code: PairingCode, link: OpenLink) {
+        sounds.play(Sound.TAP)
+        pages.waiting()
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching { PairingSession(this@PairingActivity).confirm(link) }
+            }
+            done()
+            result.onSuccess { paired(code) }.onFailure { fail(Problem.of(it)) }
+        }
+    }
+
+    /** « Non » : fin polie de la liaison, Vera abandonne l'association. */
+    private fun decline(link: OpenLink) {
+        done()
+        lifecycleScope.launch(Dispatchers.IO) { runCatching { link.close() } }
+        fail(Problem.MISMATCH)
+    }
+
+    private fun done() {
+        binding.root.removeCallbacks(watchdog)
+        open = null
+    }
+
+    private fun paired(code: PairingCode) {
+        try {
+            PairingStore.save(this, code)
+        } catch (_: GeneralSecurityException) {
+            fail(Problem.LOST)
+            return
+        }
+        pages.paired {
+            startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_PAIRED, true))
+            finish()
+        }
+    }
+
+    private fun fail(problem: Problem) {
+        done()
+        pages.failed(problem, rescan = ::scan, later = { pages.pair(::scan) })
+    }
+
+    private companion object {
+        const val MILLIS = 1000L
+
+        /** Vera attend le conducteur 2 minutes au plus ; au-delà, une liaison muette est coupée. */
+        const val WATCHDOG_MS = 150_000L
+    }
+}
