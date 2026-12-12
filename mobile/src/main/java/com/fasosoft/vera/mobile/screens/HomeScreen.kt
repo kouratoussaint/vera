@@ -35,6 +35,7 @@ internal object HomeScreen {
         val b = ScreenHomeBinding.inflate(inflater, parent, false)
         b.header.headerTitle.setText(R.string.app_name)
         b.header.headerDot.breathe()
+        PendingViews.banner(b.pending)
         hero(b, copy)
         HomeCards.fill(b, copy, inflater)
         b.car.driveIn()

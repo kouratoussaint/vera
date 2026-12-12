@@ -74,4 +74,18 @@
         <item name="android:background">@drawable/bg_button_secondary</item>
         <item name="android:textColor">@color/vm_accent</item>
     </style>
+
+    <!-- Fenêtres qui montent du bas (ui/Sheet) -->
+    <style name="VeraMobile.SheetAnimation" parent="">
+        <item name="android:windowEnterAnimation">@anim/vm_sheet_up</item>
+        <item name="android:windowExitAnimation">@anim/vm_sheet_down</item>
+    </style>
+
+    <style name="VeraMobile.Sheet" parent="android:Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowAnimationStyle">@style/VeraMobile.SheetAnimation</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
 </resources>

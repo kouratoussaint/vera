@@ -1,5 +1,6 @@
 package com.fasosoft.vera.mobile.screens
 
+import android.content.Intent
 import com.fasosoft.vera.mobile.pairing.LinkWatch
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.ui.Tab
@@ -17,4 +18,10 @@ internal interface ScreenActions {
 
     /** Oublie la Vera associée et retourne à l'association par QR code. */
     fun forgetVera()
+
+    /** Ouvre un écran de saisie ; à son retour, son message s'affiche et l'écran se redessine. */
+    fun open(intent: Intent)
+
+    /** Redessine l'écran ouvert (après un changement mis dans la file). */
+    fun refresh()
 }

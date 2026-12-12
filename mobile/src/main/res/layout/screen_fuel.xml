@@ -10,11 +10,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:paddingStart="18dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="96dp">
 
         <include
             android:id="@+id/header"
             layout="@layout/view_header" />
+
+        <include
+            android:id="@+id/pending"
+            layout="@layout/view_pending" />
 
         <LinearLayout
             android:id="@+id/stats"

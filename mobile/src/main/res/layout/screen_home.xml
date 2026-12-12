@@ -20,6 +20,10 @@
             android:id="@+id/banner"
             layout="@layout/view_link_banner" />
 
+        <include
+            android:id="@+id/pending"
+            layout="@layout/view_pending" />
+
         <LinearLayout
             android:id="@+id/content"
             android:layout_width="match_parent"

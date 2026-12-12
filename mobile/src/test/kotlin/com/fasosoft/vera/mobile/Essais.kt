@@ -7,6 +7,9 @@ import com.fasosoft.vera.core.sync.EngineData
 import com.fasosoft.vera.core.sync.FillData
 import com.fasosoft.vera.core.sync.PaperData
 import com.fasosoft.vera.core.sync.PhoneCopy
+import com.fasosoft.vera.core.sync.ProfileData
+import com.fasosoft.vera.core.sync.SettingsData
+import com.fasosoft.vera.core.sync.SpeedData
 import com.fasosoft.vera.core.sync.SyncHash
 import com.fasosoft.vera.core.sync.SyncMessage
 import com.fasosoft.vera.core.sync.TaskData
@@ -73,8 +76,27 @@ internal object Essais {
                 fuelLevelPercent = 62, ambientC = 34, intakeC = 41, codes = emptyList(),
             ),
             air = AirData(true, on = true, ac = true, fan = 2, temperatureC = 24.0, outlets = listOf("FACE", "FEET")),
+            settings = reglages(),
         )
     }
+
+    /** Réglages de Vera des maquettes : Aurore, Ville · Route · Autoroute à 50 · 90 · 110. */
+    private fun reglages() = SettingsData(
+        "AURORE",
+        SpeedData(
+            true,
+            "ville",
+            listOf(
+                ProfileData("ville", "Ville", 50),
+                ProfileData("route", "Route", 90),
+                ProfileData("autoroute", "Autoroute", 110),
+            ),
+            3,
+            3,
+            30,
+        ),
+        mapOf("appels" to true, "clim" to true, "bilan" to true, "controles" to true, "pause" to false),
+    )
 
     /** La copie du téléphone après une synchronisation complète de [data]. */
     fun copie(data: VeraData = vera(), readAt: Long = System.currentTimeMillis()): PhoneCopy {
