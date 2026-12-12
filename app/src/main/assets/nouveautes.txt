@@ -1,3 +1,7 @@
+## 0.68.0 Alerte par-dessus les autres applis
+- En dépassement, un bandeau « Ralentis » s'affiche en haut de l'écran sur le lecteur, la radio ou la navigation.
+- À autoriser une fois : Réglages › Conduite › Alerte par-dessus les autres applis.
+
 ## 0.67.0 Liaison avec Vera Mobile
 - Nouveau : Vera Mobile, l'appli du téléphone, se relie à Vera en Bluetooth, sans internet. Cette version essaie la liaison.
 - Réglages › Diagnostic › Téléphones associés : « Associer un téléphone » affiche un QR code à scanner avec Vera Mobile.

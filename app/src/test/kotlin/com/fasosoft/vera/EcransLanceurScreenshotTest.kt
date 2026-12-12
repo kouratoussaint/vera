@@ -109,6 +109,28 @@ class EcransLanceurScreenshotTest {
         frame.capture("ecran_conduite.png")
     }
 
+    /** v0.67 : le bandeau « Ralentis » posé en haut d'une autre appli (ici un fond neutre). */
+    @Test
+    fun bandeauRalentis() {
+        useTheme()
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val context = ContextThemeWrapper(activity, theme.style)
+        val binding = com.fasosoft.vera.databinding.LayoutSpeedAlertBannerBinding.inflate(
+            LayoutInflater.from(context),
+            FrameLayout(context),
+            false,
+        )
+        binding.bannerSpeed.text = "98"
+        binding.bannerLimit.text = context.getString(R.string.alert_limit, 90, "Route")
+        val frame = FrameLayout(context).apply { setBackgroundColor(android.graphics.Color.rgb(60, 72, 88)) }
+        frame.addView(
+            binding.root,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT),
+        )
+        activity.setContentView(frame)
+        frame.capture("bandeau_ralentis.png")
+    }
+
     @Test
     fun vitesse() = screen(SpeedSettingsActivity::class.java, "ecran_vitesse.png")
 

@@ -26,7 +26,7 @@ class SpeedAlertScreen(private val binding: LayoutSpeedAlertBinding) {
     private val phrases by lazy { SpeedPhrases.loadFrench() }
 
     /** v0.66 : le triangle et le halo pulsent tant que l'alerte est visible (sauf animations coupées). */
-    private var pulse: AnimatorSet? = null
+    private val pulse = AlertPulse(binding.alertIcon, binding.alertGlow)
 
     init {
         binding.alertChangeProfile.setOnClickListener { VeraState.updateSpeedSettings(SpeedSettings::withNextProfile) }
@@ -36,7 +36,7 @@ class SpeedAlertScreen(private val binding: LayoutSpeedAlertBinding) {
         val speed = live.speedKmh
         val visible = live.alerting && settings.enabled && speed != null
         Motion.alert(binding.root, visible)
-        pulse(visible)
+        pulse.run(visible)
         if (!visible) return
         val profile = settings.activeProfile
         val context = binding.root.context
@@ -44,26 +44,31 @@ class SpeedAlertScreen(private val binding: LayoutSpeedAlertBinding) {
         binding.alertLimit.text = context.getString(R.string.alert_limit, profile.limitKmh, profile.name)
         binding.alertQuote.text = context.getString(R.string.alert_quote, phrases.alert(speed, profile.limitKmh))
     }
+}
 
-    private fun pulse(on: Boolean) {
+/** v0.66 : battement du triangle et halo du cadre, partagés par l'écran et le bandeau (v0.67). */
+class AlertPulse(private val icon: View, private val glow: View) {
+    private var animation: AnimatorSet? = null
+
+    fun run(on: Boolean) {
         if (!on || !Motion.enabled()) {
-            pulse?.cancel()
-            pulse = null
-            binding.alertIcon.scaleX = 1f
-            binding.alertIcon.scaleY = 1f
-            binding.alertGlow.alpha = 0f
+            animation?.cancel()
+            animation = null
+            icon.scaleX = 1f
+            icon.scaleY = 1f
+            glow.alpha = 0f
             return
         }
-        if (pulse != null) return
+        if (animation != null) return
         fun loop(animator: ObjectAnimator) = animator.apply {
             repeatMode = ValueAnimator.REVERSE
             repeatCount = ValueAnimator.INFINITE
         }
-        pulse = AnimatorSet().apply {
+        animation = AnimatorSet().apply {
             playTogether(
-                loop(ObjectAnimator.ofFloat(binding.alertIcon, View.SCALE_X, 1f, ICON_SCALE)),
-                loop(ObjectAnimator.ofFloat(binding.alertIcon, View.SCALE_Y, 1f, ICON_SCALE)),
-                loop(ObjectAnimator.ofFloat(binding.alertGlow, View.ALPHA, 0f, GLOW_ALPHA)),
+                loop(ObjectAnimator.ofFloat(icon, View.SCALE_X, 1f, ICON_SCALE)),
+                loop(ObjectAnimator.ofFloat(icon, View.SCALE_Y, 1f, ICON_SCALE)),
+                loop(ObjectAnimator.ofFloat(glow, View.ALPHA, 0f, GLOW_ALPHA)),
             )
             duration = PULSE_MS
             interpolator = AccelerateDecelerateInterpolator()

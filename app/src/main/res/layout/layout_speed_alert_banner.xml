@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.67 : bandeau « Ralentis » par-dessus les autres applis (lecteur, radio, navigation) ; ne se touche
+     pas, pour ne rien bloquer en dessous. Mêmes couleurs, triangle et halo que l'écran « Ralentis ». -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="132dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:accessibilityLiveRegion="assertive"
+            android:background="@drawable/bg_alert_banner"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="28dp"
+            android:paddingEnd="32dp">
+
+            <ImageView
+                android:id="@+id/bannerIcon"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_m_alert"
+                android:tint="?attr/veraDanger" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/veraFontStrong"
+                    android:letterSpacing="0.15"
+                    android:text="@string/alert_slow_down"
+                    android:textAllCaps="true"
+                    android:textColor="?attr/veraDanger"
+                    android:textSize="34sp" />
+
+                <TextView
+                    android:id="@+id/bannerLimit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/veraFontMedium"
+                    android:textColor="?attr/veraText"
+                    android:textSize="22sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/bannerSpeed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/veraFontStrong"
+                android:includeFontPadding="false"
+                android:textColor="?attr/veraDanger"
+                android:textSize="88sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="?attr/veraFontMedium"
+                android:text="@string/speed_unit"
+                android:textColor="?attr/veraTextSecondary"
+                android:textSize="26sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:id="@+id/bannerGlow"
+        android:layout_width="match_parent"
+        android:layout_height="132dp"
+        android:alpha="0"
+        android:background="@drawable/bg_alert_glow"
+        android:importantForAccessibility="no" />
+</FrameLayout>

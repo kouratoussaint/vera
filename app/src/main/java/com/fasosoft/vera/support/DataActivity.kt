@@ -113,6 +113,8 @@ class DataActivity : VeraActivity() {
         Permission(R.string.data_perm_notifications, R.string.data_perm_notifications_why, notificationsAllowed()),
         Permission(R.string.data_perm_bluetooth, R.string.data_perm_bluetooth_why, bluetoothAllowed()),
         Permission(R.string.data_perm_settings, R.string.data_perm_settings_why, Settings.System.canWrite(this)),
+        // v0.67 : bandeau d'alerte par-dessus les autres applis
+        Permission(R.string.data_perm_overlay, R.string.data_perm_overlay_why, Settings.canDrawOverlays(this)),
         Permission(
             R.string.data_perm_install,
             R.string.data_perm_install_why,
