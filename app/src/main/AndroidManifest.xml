@@ -249,6 +249,13 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.56 : contrôles avant départ -->
+        <activity
+            android:name=".vehicle.ChecksActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- v0.55 : bilan de fin de trajet -->
         <activity
             android:name=".trips.TripReportActivity"

@@ -1,4 +1,5 @@
 {
+  "controles": "C'est le jour des contrôles avant départ : pneus, niveaux et feux. Dis : Vera, les contrôles, pour la liste.",
   "santeParfaite": "Santé de la voiture : 100 sur 100, rien à signaler.",
   "sante": "Santé de la voiture : {score} sur 100. À voir : {liste}.",
   "et": "et",

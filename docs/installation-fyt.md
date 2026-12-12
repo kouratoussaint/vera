@@ -17,7 +17,7 @@ Fiche pour un autoradio Android **FYT** (marques Joying, Ownice, TEYES, Dasaita 
 1. Sur un ordinateur ou un téléphone, télécharge `vera-x.y.z.apk` depuis [les versions publiées](https://github.com/kouratoussaint/vera/releases) : prends la dernière version **sans** la mention « Pre-release » (canal stable).
 2. Copie le fichier sur la clé USB, branche-la sur l'autoradio.
 3. Ouvre le gestionnaire de fichiers de l'autoradio, touche le fichier, et autorise l'installation depuis cette source quand Android le demande.
-4. Ouvre Vera. Le **démarrage guidé** te fait passer cinq étapes : écran d'accueil, position et notification, micro, boîtier OBD, véhicule. Chaque autorisation est expliquée ; aucune n'est obligatoire.
+4. Ouvre Vera. Le **démarrage guidé** te fait passer six étapes : restauration d'une sauvegarde (si tu en as une), écran d'accueil, position et notification, micro, boîtier OBD, véhicule. Chaque autorisation est expliquée ; aucune n'est obligatoire.
 
 ## Régler l'autoradio FYT
 

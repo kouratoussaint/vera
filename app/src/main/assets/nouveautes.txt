@@ -1,3 +1,8 @@
+## 0.56.0 Contrôles avant départ et restauration
+- Nouveau : Voiture › Contrôles avant départ. Pneus, niveaux et feux à cocher, une fois par semaine ; ou dis « Vera, les contrôles ».
+- Quand ils sont dus, Vera le rappelle à la première salutation du jour, une fois par jour au plus.
+- Le démarrage guidé commence par « Déjà utilisé Vera ? » : restaure ta sauvegarde depuis la clé USB ou Google Drive.
+
 ## 0.55.0 Bilan de trajet et pause
 - À l'arrivée d'un trajet d'au moins 3 km, Vera donne une note de conduite sur 10 et affiche le bilan une minute.
 - Le bilan montre la distance, la durée, la vitesse moyenne, le carburant, les alertes de vitesse et les gestes brusques.

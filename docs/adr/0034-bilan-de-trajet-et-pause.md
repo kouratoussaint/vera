@@ -18,3 +18,8 @@ Le plan validé le 11 déc. 2026 prévoit, dans « Au quotidien » (v1.1), un bi
 
 - La note est une indication, pas un jugement : elle dépend du GPS et du boîtier OBD.
 - Rappels et minuteurs à la voix (aussi dans « Au quotidien ») restent écartés (choix du porteur du 10 déc.).
+
+## Suite (v0.56, 12 déc. 2026)
+
+- Contrôles avant départ (`WeeklyChecks`, `vehicle/ChecksActivity`) : pneus, niveaux (moteur froid) et feux, à cocher le temps de l'écran ; « C'est fait » garde seulement la date (`checksDone`). Dus tous les 7 jours, rappelés à la première salutation du jour (`Greeter`, `checksReminded`), une fois par jour au plus. Barre « Contrôles avant départ » sous les tuiles de Voiture ; voix « les contrôles » (`SCREEN controles`).
+- Démarrage guidé : première étape « Déjà utilisé Vera ? » (`WelcomeStep.RESTORE`) vers la sauvegarde sur clé USB ou Google Drive.

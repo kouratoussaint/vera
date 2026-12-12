@@ -149,6 +149,16 @@ class VeraPreferences(context: Context) {
         get() = prefs.getLong(KEY_HEALTH_DAY, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
         set(value) = prefs.edit { putLong(KEY_HEALTH_DAY, value?.toEpochDay() ?: NEVER) }
 
+    /** v0.56 : jour du dernier contrôle avant départ (pneus, niveaux, feux). */
+    var checksDone: LocalDate?
+        get() = prefs.getLong(KEY_CHECKS_DONE, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
+        set(value) = prefs.edit { putLong(KEY_CHECKS_DONE, value?.toEpochDay() ?: NEVER) }
+
+    /** v0.56 : jour où Vera a rappelé les contrôles avant départ, une fois par jour au plus. */
+    var checksReminded: LocalDate?
+        get() = prefs.getLong(KEY_CHECKS_REMINDED, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
+        set(value) = prefs.edit { putLong(KEY_CHECKS_REMINDED, value?.toEpochDay() ?: NEVER) }
+
     var lastGreeting: Instant?
         get() = prefs.getLong(KEY_LAST_GREETING, NEVER).takeIf { it != NEVER }?.let(Instant::ofEpochMilli)
         set(value) = prefs.edit { putLong(KEY_LAST_GREETING, value?.toEpochMilli() ?: NEVER) }
@@ -239,6 +249,8 @@ class VeraPreferences(context: Context) {
         private const val KEY_ANNOUNCE_CALLS = "announce_calls"
         private const val KEY_ANNOUNCE_AIR = "announce_air"
         private const val KEY_TRIP_REPORT_AUTO = "trip_report_auto"
+        private const val KEY_CHECKS_DONE = "checks_done"
+        private const val KEY_CHECKS_REMINDED = "checks_reminded"
         private const val KEY_VOICE_INTERRUPT = "voice_interrupt"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"
         private const val KEY_TEXT_SIZE = "text_size"

@@ -222,6 +222,18 @@ object Trials {
             "Pause après 2 h de route",
             "Long trajet : après 2 h (1 h 30 de nuit), Vera propose une pause et la station la plus proche",
         ),
+        TrialCase(
+            "controles",
+            "v0.56",
+            "Contrôles avant départ",
+            "Voiture › Contrôles avant départ : cocher, « C'est fait » ; Vera n'en reparle pas avant 7 jours",
+        ),
+        TrialCase(
+            "restauration-guide",
+            "v0.56",
+            "Restaurer depuis le démarrage guidé",
+            "Réglages › Avancé › Démarrage guidé, étape 1 : « Depuis la clé USB » ouvre la sauvegarde",
+        ),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */

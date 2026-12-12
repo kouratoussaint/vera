@@ -6,6 +6,8 @@ import kotlinx.serialization.json.Json
 /** Phrases de la v1.2 « Pro », lues depuis `assistant/pro_fr.json`. */
 @Serializable
 data class ProPhrases(
+    /** v0.56 : rappel des contrôles avant départ, une fois par semaine. */
+    val controles: String,
     val santeParfaite: String,
     val sante: String,
     val et: String,
@@ -42,6 +44,9 @@ data class ProPhrases(
 
 /** Ce que Vera dit du score de santé (F22), de l'éco-conduite (F23) et du garage (F19). */
 class ProSpeech(private val phrases: ProPhrases) {
+    /** v0.56 : « C'est le jour des contrôles avant départ : pneus, niveaux et feux… » */
+    fun checksDue(): String = phrases.controles
+
     /** « Santé de la voiture : 70 sur 100. À voir : la vidange à faire et un code défaut. » */
     fun health(report: HealthReport): String {
         if (report.issues.isEmpty()) return phrases.santeParfaite

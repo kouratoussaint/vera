@@ -27,6 +27,7 @@ import com.fasosoft.vera.trials.TrialsActivity
 import com.fasosoft.vera.trips.TripReportActivity
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.vehicle.CanActivity
+import com.fasosoft.vera.vehicle.ChecksActivity
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.VehicleActivity
@@ -74,6 +75,7 @@ object VoiceScreens {
         "drive" to DriveActivity::class.java,
         "can" to CanActivity::class.java,
         "bilan-trajet" to TripReportActivity::class.java,
+        "controles" to ChecksActivity::class.java,
     )
 
     private val current = MutableStateFlow<String?>(null)
