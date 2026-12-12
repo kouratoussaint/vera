@@ -47,7 +47,7 @@ Vera n'envoie un fichier (rapport, carnet de trajets, relevé, sauvegarde) que l
 
 ## Internet (désactivé par défaut)
 
-Le conducteur peut autoriser internet dans Réglages › Avancé › Internet. Vera ne joint alors que :
+Le conducteur peut autoriser internet dans Réglages › Internet et mises à jour › Internet. Vera ne joint alors que :
 
 - **GitHub**, qui héberge les mises à jour de Vera (api.github.com, github.com et ses serveurs de fichiers) : chercher et télécharger une nouvelle version de Vera. Aucune donnée personnelle n'est envoyée ; GitHub voit, comme pour toute page web, l'adresse IP de la connexion.
 - **Google** (oauth2.googleapis.com, www.googleapis.com) : seulement si le conducteur relie sa sauvegarde Google Drive (voir ci-dessous).
@@ -68,7 +68,7 @@ L'utilisation et le transfert vers toute autre application des informations reç
 
 ## Conservation et suppression
 
-- Dans Vera, Réglages › Avancé › **Tes données** montre tout ce qui est gardé ; « Tout effacer » supprime toutes les données de l'appli.
+- Dans Vera, Réglages › À propos › **Tes données** montre tout ce qui est gardé ; « Tout effacer » supprime toutes les données de l'appli.
 - Les trajets sont effacés automatiquement après 13 mois.
 - Désinstaller Vera efface toutes ses données de l'autoradio.
 - Les sauvegardes sur Google Drive se suppriment depuis Google Drive ; l'accès de Vera se retire dans Vera (« Délier Google Drive ») ou sur https://myaccount.google.com/permissions.

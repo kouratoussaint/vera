@@ -6,7 +6,7 @@ Vera est une assistante vocale en français pour autoradio Android, éditée par
 
 ## 1. Licence
 
-Vera est un logiciel libre et gratuit, publié sous la [licence Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Tu peux l'utiliser, le copier, le modifier et le redistribuer dans le respect de cette licence. Les polices et composants tiers gardent leur propre licence (liste dans l'appli : Réglages › Avancé › Licences).
+Vera est un logiciel libre et gratuit, publié sous la [licence Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Tu peux l'utiliser, le copier, le modifier et le redistribuer dans le respect de cette licence. Les polices et composants tiers gardent leur propre licence (liste dans l'appli : Réglages › À propos › Licences).
 
 ## 2. Sécurité au volant
 

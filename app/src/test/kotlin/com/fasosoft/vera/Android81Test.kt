@@ -56,6 +56,19 @@ class Android81Test {
         open(ThemeSettingsActivity::class.java)
     }
 
+    /** v0.58 : les réglages rangés en neuf tuiles et leurs groupes. */
+    @Test
+    fun reglagesRanges() = each {
+        listOf(
+            com.fasosoft.vera.ui.SettingsActivity::class.java,
+            com.fasosoft.vera.ui.DrivingSettingsActivity::class.java,
+            com.fasosoft.vera.ui.AnnouncementsActivity::class.java,
+            com.fasosoft.vera.ui.DiagnosticSettingsActivity::class.java,
+            com.fasosoft.vera.ui.OnlineSettingsActivity::class.java,
+            com.fasosoft.vera.ui.AboutActivity::class.java,
+        ).forEach(::open)
+    }
+
     @Test
     fun entreeEtNouveautes() {
         prefs().apply {

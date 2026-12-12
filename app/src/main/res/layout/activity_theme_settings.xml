@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Écran « Apparence » : choix entre Aurore (par défaut), Carbone et Harmattan (ADR 0008) -->
+<!-- Écran « Accueil et apparence » : thèmes (ADR 0008), raccourcis de l'accueil (v0.58), jour et nuit, texte, fond -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -35,6 +35,17 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/theme_subtitle" />
+
+                <!-- v0.58 : Personnaliser l'accueil s'ouvre d'ici (Accueil et apparence) -->
+                <Button
+                    android:id="@+id/homeShortcuts"
+                    style="@style/Widget.Vera.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_profile_card"
+                    android:text="@string/home_shortcuts_open"
+                    android:textColor="?attr/veraText" />
 
                 <LinearLayout
                     android:id="@+id/choices"

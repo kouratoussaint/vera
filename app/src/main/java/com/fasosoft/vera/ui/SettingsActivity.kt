@@ -3,17 +3,14 @@ package com.fasosoft.vera.ui
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.R
 import com.fasosoft.vera.audio.AudioSettingsActivity
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityTilesBinding
-import com.fasosoft.vera.launcher.LauncherMode
-import com.fasosoft.vera.launcher.LauncherSettingsActivity
 import com.fasosoft.vera.service.VeraState
-import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
-import com.fasosoft.vera.support.DriveActivity
 import com.fasosoft.vera.support.DriveBackup
 import com.fasosoft.vera.support.DriveTokens
 import com.fasosoft.vera.support.PasswordChecks
@@ -25,9 +22,9 @@ import java.time.format.DateTimeFormatter
 private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
 /**
- * Réglages (v0.43) : grandes tuiles (véhicules et conducteurs, vitesse et alertes, son et voix,
- * apparence, écran d'accueil, sauvegarde, Google Drive depuis la v0.54) et « Avancé » pour le reste
- * ([AdvancedSettingsActivity]).
+ * Réglages (v0.43, rangés en v0.58, ADR 0036) : neuf tuiles, chacune un seul sujet, dans l'ordre
+ * Véhicules, Conduite, Voix, Annonces de Vera, Accueil et apparence, Diagnostic, Sauvegarde,
+ * Internet et mises à jour, À propos. Il n'y a plus d'écran « Avancé ».
  */
 class SettingsActivity : VeraActivity() {
     private lateinit var binding: ActivityTilesBinding
@@ -39,10 +36,7 @@ class SettingsActivity : VeraActivity() {
         setContentView(binding.root)
         preferences = VeraPreferences(this)
         binding.title.setText(R.string.settings_hub_title)
-        binding.more.visibility = View.VISIBLE
-        binding.moreTitle.setText(R.string.settings_advanced)
-        binding.moreValue.setText(R.string.settings_advanced_value)
-        binding.more.setOnClickListener { open(AdvancedSettingsActivity::class.java) }
+        binding.more.visibility = View.GONE
         binding.dock.bind(this, DockView.Destination.SETTINGS)
     }
 
@@ -54,50 +48,70 @@ class SettingsActivity : VeraActivity() {
     private fun tiles(): List<Tile> {
         val garage = Garages.garage.value
         val driver = garage.driver.firstName.ifBlank { getString(R.string.settings_hub_no_name) }
-        val profile = VeraState.speedSettings.value.activeProfile
-        val launcher = if (LauncherMode.enabled(
-                this,
-            )
-        ) {
-            R.string.settings_tile_launcher_on
-        } else {
-            R.string.settings_tile_launcher_off
-        }
         return listOf(
             Tile(
                 R.string.settings_tile_garage_title,
                 R.drawable.ic_m_vehicle,
                 getString(R.string.settings_tile_garage, garage.vehicle.name, driver),
-            ) {
-                open(GarageActivity::class.java)
+            ) { open(GarageActivity::class.java) },
+            Tile(R.string.settings_tile_driving, R.drawable.ic_m_gauge, drivingValue()) {
+                open(DrivingSettingsActivity::class.java)
             },
-            Tile(
-                R.string.settings_tile_speed,
-                R.drawable.ic_m_gauge,
-                getString(R.string.speed_profile_chip, profile.name, profile.limitKmh),
-            ) {
-                open(SpeedSettingsActivity::class.java)
-            },
-            Tile(R.string.settings_hub_sound, R.drawable.ic_m_volume, getString(R.string.settings_tile_sound)) {
+            Tile(R.string.settings_tile_voice, R.drawable.ic_m_mic, getString(R.string.settings_value_voice)) {
                 open(AudioSettingsActivity::class.java)
             },
+            Tile(R.string.settings_tile_announce, R.drawable.ic_m_volume, announceValue()) {
+                open(AnnouncementsActivity::class.java)
+            },
             Tile(
-                R.string.settings_hub_theme,
-                R.drawable.ic_m_sun,
-                getString(R.string.settings_tile_theme, getString(preferences.theme.label)),
-            ) {
-                open(ThemeSettingsActivity::class.java)
+                R.string.settings_tile_home,
+                R.drawable.ic_m_home,
+                getString(R.string.settings_value_home, getString(preferences.theme.label)),
+            ) { open(ThemeSettingsActivity::class.java) },
+            Tile(R.string.settings_tile_diagnostic, R.drawable.ic_m_wrench, trialsSummary(this)) {
+                open(DiagnosticSettingsActivity::class.java)
             },
-            Tile(R.string.settings_tile_launcher, R.drawable.ic_m_home, getString(launcher)) {
-                open(LauncherSettingsActivity::class.java)
-            },
+            // v0.58 : une seule tuile pour la sauvegarde sur clé et sur Google Drive
             Tile(R.string.backup_title, R.drawable.ic_m_restore, backupValue()) { open(BackupActivity::class.java) },
-            // v0.54 : Google Drive en tuile, plus seulement au fond de l'écran Sauvegarde
-            Tile(R.string.drive_title, R.drawable.ic_m_cloud, driveValue()) { open(DriveActivity::class.java) },
+            Tile(R.string.settings_tile_online, R.drawable.ic_m_globe, onlineValue()) {
+                open(OnlineSettingsActivity::class.java)
+            },
+            Tile(R.string.settings_tile_about, R.drawable.ic_m_file, getString(R.string.settings_value_about)) {
+                open(AboutActivity::class.java)
+            },
         )
     }
 
-    private fun backupValue(): String {
+    private fun onOff(on: Boolean) = getString(if (on) R.string.settings_short_on else R.string.settings_short_off)
+
+    private fun drivingValue(): String {
+        val profile = VeraState.speedSettings.value.activeProfile
+        return getString(
+            R.string.settings_value_driving,
+            getString(R.string.speed_profile_chip, profile.name, profile.limitKmh),
+            onOff(preferences.drivingMode),
+        )
+    }
+
+    private fun announceValue(): String {
+        val p = preferences
+        val all = listOf(p.announceCalls, p.announceAir, p.tripReportAuto, p.checksReminder, p.breakReminder)
+        return getString(R.string.settings_value_announce, all.count { it }, all.size)
+    }
+
+    private fun onlineValue(): String {
+        val internet = onOff(preferences.internetAllowed)
+        val available = preferences.availableVersion
+        return if (available != null) {
+            getString(R.string.settings_value_online_update, internet, available)
+        } else {
+            getString(R.string.settings_value_online, internet, BuildConfig.VERSION_NAME)
+        }
+    }
+
+    private fun backupValue(): String = getString(R.string.settings_value_backup, usbValue(), driveValue())
+
+    private fun usbValue(): String {
         val last = BackupKeys.last(this)?.first?.atZone(ZoneId.systemDefault())?.toLocalDate()
         return when {
             !BackupKeys.isSet(this) -> getString(R.string.settings_tile_backup_off)
@@ -113,16 +127,16 @@ class SettingsActivity : VeraActivity() {
     private fun driveValue(): String {
         val last = DriveTokens.lastUpload(this)?.atZone(ZoneId.systemDefault())?.toLocalDate()
         return when {
-            !DriveBackup.configured() -> getString(R.string.settings_tile_drive_off)
-            !DriveTokens.connected(this) -> getString(R.string.settings_tile_drive_not_linked)
-            last == null -> getString(R.string.settings_tile_drive_never)
-            else -> getString(R.string.settings_tile_drive_on, last.format(DATE))
+            !DriveBackup.configured() -> getString(R.string.drive_short_off)
+            !DriveTokens.connected(this) -> getString(R.string.drive_short_not_linked)
+            last == null -> getString(R.string.drive_short_never)
+            else -> getString(R.string.drive_short_on, last.format(DATE))
         }
     }
 
     private fun open(target: Class<*>) = startActivity(Intent(this, target))
 
     private companion object {
-        const val COLUMNS = 4
+        const val COLUMNS = 3
     }
 }

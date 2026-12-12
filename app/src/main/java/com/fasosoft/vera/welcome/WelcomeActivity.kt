@@ -29,7 +29,7 @@ import com.fasosoft.vera.vehicle.VehicleActivity
 import java.time.LocalDate
 
 /**
- * Démarrage guidé (v0.45) au premier lancement, et depuis Réglages › Avancé : restauration
+ * Démarrage guidé (v0.45) au premier lancement, et depuis Réglages › Diagnostic : restauration
  * d'une sauvegarde (v0.56), écran d'accueil, autorisations expliquées, micro, boîtier OBD,
  * véhicule. Chaque autorisation est demandée ici,
  * à l'étape où elle sert, avec sa raison ; aucune étape n'est obligatoire.

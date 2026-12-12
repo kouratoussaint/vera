@@ -1,6 +1,6 @@
 # Autoradios compatibles
 
-Autoradios sur lesquels Vera a été essayée. Pour en ajouter un : ouvre un ticket avec le modèle **« Rapport de compatibilité d'autoradio »** sur GitHub, avec le rapport d'essai (Réglages › Avancé › Essais sur l'autoradio).
+Autoradios sur lesquels Vera a été essayée. Pour en ajouter un : ouvre un ticket avec le modèle **« Rapport de compatibilité d'autoradio »** sur GitHub, avec le rapport d'essai (Réglages › Diagnostic › Essais sur l'autoradio).
 
 Légende : ✅ marche · ⚠️ marche avec un réglage · ❌ ne marche pas · — pas essayé
 

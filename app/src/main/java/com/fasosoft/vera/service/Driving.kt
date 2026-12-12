@@ -5,6 +5,7 @@ import android.os.SystemClock
 import com.fasosoft.vera.core.support.SoundPolicy
 import com.fasosoft.vera.core.support.VeraSound
 import com.fasosoft.vera.core.voice.SpeechOutput
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.pro.EcoDriving
 import com.fasosoft.vera.feature.assistant.pro.EcoSummary
 import com.fasosoft.vera.feature.assistant.pro.ProSpeech
@@ -103,7 +104,10 @@ class Driving(
         val ecoSummary = ended?.let { eco.take() }
         val alerts = ended?.let { speedAlerts.takeAlerts() } ?: 0
         when (event) {
-            is TripCompanion.Event.Break -> signals.say(VeraSound.REMINDER, talk.event(event, Garages.firstName))
+            // v0.58 : la pause se coupe dans Annonces de Vera
+            is TripCompanion.Event.Break -> if (VeraPreferences(context).breakReminder) {
+                signals.say(VeraSound.REMINDER, talk.event(event, Garages.firstName))
+            }
             is TripCompanion.Event.Arrived -> arrived(event, entry, ecoSummary ?: EcoSummary(), alerts)
             null -> Unit
         }

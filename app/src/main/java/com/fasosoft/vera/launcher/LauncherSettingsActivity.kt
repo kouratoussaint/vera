@@ -2,6 +2,7 @@ package com.fasosoft.vera.launcher
 
 import android.Manifest
 import android.app.AlertDialog
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,20 +14,19 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
-import com.fasosoft.vera.feature.launcher.BigBlock
 import com.fasosoft.vera.feature.launcher.LauncherConfig
-import com.fasosoft.vera.feature.launcher.MediaBlock
-import com.fasosoft.vera.feature.launcher.SideBlock
 import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
+import com.fasosoft.vera.ui.ThemeSettingsActivity
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.expandTouch
 import com.fasosoft.vera.ui.themeColor
 import com.fasosoft.vera.ui.views.ToggleView
 
 /**
- * Personnaliser l'accueil (maquette LanceurReglages) : blocs A, B et C, raccourcis 1 à 8, thème,
- * mot de réveil, retour automatique, applis peu utilisées, et lanceur d'origine.
+ * Personnaliser l'accueil (maquette LanceurReglages) : raccourcis 1 à 8, mot de réveil, retour
+ * automatique, applis peu utilisées, et lanceur d'origine. Depuis la v0.58, ouvert depuis Accueil
+ * et apparence : le thème se choisit là-bas, et les blocs A, B et C ne se règlent plus.
  */
 class LauncherSettingsActivity : VeraActivity() {
     private lateinit var store: LauncherStore
@@ -52,10 +52,19 @@ class LauncherSettingsActivity : VeraActivity() {
         targets = LauncherTargets(this, InstalledApps(this))
         picker = ShortcutPicker(this, targets, store, LauncherActivity.styleOf(preferences.theme))
         findViewById<View>(R.id.back).apply {
-            setOnClickListener { finish() }
+            setOnClickListener {
+                startActivity(
+                    Intent(this@LauncherSettingsActivity, ThemeSettingsActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+                )
+                finish()
+            }
             expandTouch()
         }
-        themeCards(findViewById(R.id.settingsThemes), preferences.theme)
+        findViewById<TextView>(R.id.settingsThemeLink).apply {
+            text = getString(R.string.launcher_theme_link, getString(preferences.theme.label))
+            setOnClickListener { finish() }
+        }
         toggles()
     }
 
@@ -66,7 +75,7 @@ class LauncherSettingsActivity : VeraActivity() {
         mode()
     }
 
-    /** « Ce que montre l'accueil » : neuf lignes, comme la maquette. */
+    /** « Ce que montre l'accueil » : les raccourcis 1 à 8 (v0.58 : plus de blocs A, B, C). */
     private fun slots() {
         val config = store.config
         val shortcuts = config.shortcuts(LauncherActivity.styleOf(preferences.theme)).map(targets::button)
@@ -75,15 +84,6 @@ class LauncherSettingsActivity : VeraActivity() {
         }
         val container = findViewById<LinearLayout>(R.id.settingsSlots)
         container.removeAllViews()
-        slot(container, "A", getString(R.string.launcher_slot_big), getString(bigLabel(config.big))) {
-            choose(BigBlock.entries, ::bigLabel) { value -> store.update { it.copy(big = value) } }
-        }
-        slot(container, "B", getString(R.string.launcher_slot_media), getString(mediaLabel(config.media))) {
-            choose(MediaBlock.entries, ::mediaLabel) { value -> store.update { it.copy(media = value) } }
-        }
-        slot(container, "C", getString(R.string.launcher_slot_side), getString(sideLabel(config.side))) {
-            choose(SideBlock.entries, ::sideLabel) { value -> store.update { it.copy(side = value) } }
-        }
         for (index in 0 until GROUP_START) {
             slot(container, "${index + 1}", getString(R.string.launcher_slot_shortcut, index + 1), name(index)) {
                 picker.pick(index, ::slots)
@@ -121,16 +121,6 @@ class LauncherSettingsActivity : VeraActivity() {
             expandTouch()
         }
         container.addView(row)
-    }
-
-    private fun <T> choose(values: List<T>, label: (T) -> Int, apply: (T) -> Unit) {
-        AlertDialog.Builder(this)
-            .setItems(values.map { getString(label(it)) }.toTypedArray()) { _, which ->
-                apply(values[which])
-                slots()
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
     }
 
     private fun chooseInGroup(indexes: List<Int>, name: (Int) -> String) {
@@ -200,22 +190,5 @@ class LauncherSettingsActivity : VeraActivity() {
     private companion object {
         const val GROUP_START = 4
         const val ALL_INDEX = 8
-
-        fun bigLabel(value: BigBlock) = when (value) {
-            BigBlock.VERA_FULL -> R.string.launcher_big_full
-            BigBlock.VERA_NO_SPEED -> R.string.launcher_big_no_speed
-        }
-
-        fun mediaLabel(value: MediaBlock) = when (value) {
-            MediaBlock.AUTO -> R.string.launcher_media_auto
-            MediaBlock.HIDDEN -> R.string.launcher_hidden
-        }
-
-        fun sideLabel(value: SideBlock) = when (value) {
-            SideBlock.BOTH -> R.string.launcher_side_both
-            SideBlock.NAVIGATION -> R.string.launcher_side_navigation
-            SideBlock.VEHICLE -> R.string.launcher_side_vehicle
-            SideBlock.HIDDEN -> R.string.launcher_hidden
-        }
     }
 }

@@ -1,5 +1,6 @@
 package com.fasosoft.vera.ui
 
+import android.content.Intent
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -10,10 +11,12 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityThemeSettingsBinding
 import com.fasosoft.vera.databinding.ItemThemeChoiceBinding
+import com.fasosoft.vera.launcher.LauncherSettingsActivity
 import com.fasosoft.vera.service.VeraState
 
 /**
- * Écran « Apparence » : trois cartes, une par thème, chacune avec un aperçu à ses propres couleurs.
+ * Écran « Accueil et apparence » : une carte par thème, chacune avec un aperçu à ses propres
+ * couleurs, et depuis la v0.58 l'accès aux raccourcis de l'accueil (le seul endroit où choisir le thème).
  * Toucher une carte enregistre le thème et redessine l'écran ; les autres écrans suivent à leur retour.
  */
 class ThemeSettingsActivity : VeraActivity() {
@@ -50,6 +53,10 @@ class ThemeSettingsActivity : VeraActivity() {
             repeat(THEMES_PER_ROW - themes.size) {
                 row.addView(View(this), LinearLayout.LayoutParams(0, 0, 1f).apply { marginStart = gap })
             }
+        }
+        // v0.58 : raccourcis et écran d'accueil (l'ancienne tuile Écran d'accueil)
+        binding.homeShortcuts.setOnClickListener {
+            startActivity(Intent(this, LauncherSettingsActivity::class.java))
         }
         showDayNight()
         showTextSize()

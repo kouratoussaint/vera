@@ -64,7 +64,12 @@ object VoiceScreens {
         "compatibilite" to CompatibilityActivity::class.java,
         // v0.43 : Voiture (barre du bas) et réglages avancés
         "voiture" to CarActivity::class.java,
-        "avance" to AdvancedSettingsActivity::class.java,
+        // v0.58 : l'ancien « Avancé » mène au Diagnostic
+        "avance" to DiagnosticSettingsActivity::class.java,
+        "annonces" to AnnouncementsActivity::class.java,
+        "conduite-reglages" to DrivingSettingsActivity::class.java,
+        "en-ligne" to OnlineSettingsActivity::class.java,
+        "a-propos" to AboutActivity::class.java,
         // v0.45
         "donnees" to DataActivity::class.java,
         "nouveautes" to WhatsNewActivity::class.java,

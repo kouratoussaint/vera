@@ -40,7 +40,7 @@ L'APK signé suivant (prochaine fusion, ou onglet Actions › APK signé de test
 
 ## 5. Relier Drive dans Vera
 
-1. Réglages › Avancé › Internet : **Autoriser internet** (l'autoradio doit être connecté, par exemple au partage de connexion du téléphone).
+1. Réglages › Internet et mises à jour › Internet : **Autoriser internet** (l'autoradio doit être connecté, par exemple au partage de connexion du téléphone).
 2. Réglages › Sauvegarde : choisis un mot de passe si ce n'est pas fait. Puis Réglages › **Google Drive** (tuile depuis la v0.54) › **Relier Google Drive**.
 3. Sur ton téléphone, ouvre l'adresse affichée (google.com/device), tape le code, accepte. L'écran de l'autoradio se met à jour seul et envoie une première sauvegarde.
 

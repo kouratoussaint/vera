@@ -55,18 +55,6 @@ class AudioSettingsActivity : VeraActivity() {
         binding.ttsSettings.setOnClickListener { SystemScreens.open(this, Intent(SystemScreens.TTS_SETTINGS)) }
         wake = WakeWordSwitch(this, binding.wakeWord, binding.wakeStatus)
         VoiceTuningPanel(this, binding).observe(this)
-        // v0.39 : annonce des appels entrants
-        binding.announceCalls.isActivated = VeraPreferences(this).announceCalls
-        binding.announceCalls.setOnClickListener { button ->
-            button.isActivated = !button.isActivated
-            VeraPreferences(this).announceCalls = button.isActivated
-        }
-        // v0.54 : changements de la clim annoncés
-        binding.announceAir.isActivated = VeraPreferences(this).announceAir
-        binding.announceAir.setOnClickListener { button ->
-            button.isActivated = !button.isActivated
-            VeraPreferences(this).announceAir = button.isActivated
-        }
         // v0.42 (essai) : « stop » pendant que Vera parle
         binding.voiceInterrupt.isActivated = VeraPreferences(this).voiceInterrupt
         binding.voiceInterrupt.setOnClickListener { button ->

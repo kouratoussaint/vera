@@ -62,7 +62,9 @@ class Greeter(
             null
         }
         // v0.56 : contrôles avant départ, une fois par semaine, rappelés une fois par jour au plus
-        val checks = if (WeeklyChecks.remindToday(preferences.checksDone, preferences.checksReminded, today)) {
+        val due = WeeklyChecks.remindToday(preferences.checksDone, preferences.checksReminded, today)
+        // v0.58 : rappel coupé dans Annonces de Vera
+        val checks = if (due && preferences.checksReminder) {
             preferences.checksReminded = today
             pro.checksDue()
         } else {
