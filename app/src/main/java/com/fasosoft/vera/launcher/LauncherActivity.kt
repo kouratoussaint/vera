@@ -51,6 +51,7 @@ class LauncherActivity :
     LauncherActions {
     override val showsHealth = true
     override val showsDriving = false
+    override val showsSpeedAlert = false
     private val notices = HomeNotices(this)
     private val greetings by lazy { GreetingBuilder(GreetingPhrases.loadFrench()) }
     private lateinit var preferences: VeraPreferences
