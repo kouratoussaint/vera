@@ -9,6 +9,7 @@ import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.AssistantReply
 import com.fasosoft.vera.followup.FollowUpActivity
 import com.fasosoft.vera.fuel.FuelActivity
+import com.fasosoft.vera.launcher.FreeLayoutEditor
 import com.fasosoft.vera.launcher.LauncherActivity
 import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.obd.ObdActivity
@@ -21,6 +22,7 @@ import com.fasosoft.vera.support.DriveActivity
 import com.fasosoft.vera.support.GuideActivity
 import com.fasosoft.vera.support.InternetActivity
 import com.fasosoft.vera.support.LicencesActivity
+import com.fasosoft.vera.support.PhrasesActivity
 import com.fasosoft.vera.support.UpdateActivity
 import com.fasosoft.vera.support.WhatsNewActivity
 import com.fasosoft.vera.trials.TrialsActivity
@@ -43,6 +45,8 @@ import kotlinx.coroutines.flow.asStateFlow
  * lentement »… et l'écran ouvert, pour « qu'est-ce que je peux dire ici ? ».
  */
 object VoiceScreens {
+    private const val EDIT_HOME = "accueil-edition"
+
     private val screens: Map<String, Class<out Activity>> = mapOf(
         "accueil" to LauncherActivity::class.java,
         "suivi" to FollowUpActivity::class.java,
@@ -84,6 +88,9 @@ object VoiceScreens {
         "controles" to ChecksActivity::class.java,
         // v0.59
         "clim-ecran" to AirActivity::class.java,
+        // v0.61
+        EDIT_HOME to LauncherActivity::class.java,
+        "que-dire" to PhrasesActivity::class.java,
     )
 
     private val current = MutableStateFlow<String?>(null)
@@ -124,11 +131,12 @@ object VoiceScreens {
     /** Ouvre l'écran [id] ; faux s'il est inconnu. */
     fun open(context: Context, id: String): Boolean {
         val type = screens[id] ?: return false
-        context.startActivity(
-            Intent(context, type).addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT,
-            ),
+        val intent = Intent(context, type).addFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT,
         )
+        // v0.61 : l'accueil en mode modification (Synapse)
+        if (id == EDIT_HOME) intent.putExtra(FreeLayoutEditor.EXTRA_EDIT, true)
+        context.startActivity(intent)
         return true
     }
 

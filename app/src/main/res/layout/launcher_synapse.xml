@@ -676,6 +676,19 @@
                 android:textColor="?attr/veraText"
                 android:textSize="17sp" />
             <TextView
+                android:id="@+id/synapseUndo"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_synapse_outline"
+                android:fontFamily="?attr/veraFontStrong"
+                android:gravity="center"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:text="@string/free_undo"
+                android:textColor="?attr/veraText"
+                android:textSize="17sp" />
+            <TextView
                 android:id="@+id/synapseReset"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"

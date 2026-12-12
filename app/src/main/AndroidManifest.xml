@@ -327,6 +327,13 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.61 : Que dire à Vera -->
+        <activity
+            android:name=".support.PhrasesActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- v0.59 : Clim, tuile de Voiture (lecture seule) -->
         <activity
             android:name=".vehicle.AirActivity"

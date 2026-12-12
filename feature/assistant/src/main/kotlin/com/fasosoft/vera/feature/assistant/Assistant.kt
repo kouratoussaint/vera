@@ -206,7 +206,9 @@ class Assistant(
         Intent.HELP, Intent.DEADLINE, Intent.TASK, Intent.SCREEN, Intent.SETTING, Intent.REVIEW,
         Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE, Intent.SHARE,
         ->
-            features.reply(command, context) ?: say(phrases.aide)
+            // v0.61 : l'aide générale ouvre aussi la page « Que dire à Vera »
+            features.reply(command, context)
+                ?: AssistantReply(phrases.aide, AssistantReply.Action.OpenScreen("que-dire"))
         Intent.OPEN_APP, Intent.MEDIA, Intent.FOLLOW, Intent.DEVICE, Intent.PHONE, Intent.NAVIGATE ->
             launcherReply(command)
         Intent.TRIPS -> say(tripsText(command, context, phrases))

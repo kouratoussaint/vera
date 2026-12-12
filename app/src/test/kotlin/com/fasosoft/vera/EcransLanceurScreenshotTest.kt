@@ -158,6 +158,10 @@ class EcransLanceurScreenshotTest {
         VeraState.updateObd { before }
     }
 
+    /** v0.61 : la page « Que dire à Vera ». */
+    @Test
+    fun queDire() = screen(com.fasosoft.vera.support.PhrasesActivity::class.java, "ecran_que_dire.png")
+
     /** v0.59 : écran Clim (sans boîtier CAN dans les tests : message d'attente et annonce). */
     @Test
     fun clim() = screen(com.fasosoft.vera.vehicle.AirActivity::class.java, "ecran_clim.png")

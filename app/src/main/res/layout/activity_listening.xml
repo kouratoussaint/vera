@@ -102,6 +102,13 @@
             android:gravity="end"
             android:orientation="horizontal">
 
+            <!-- v0.61 : la page des phrases -->
+            <Button
+                android:id="@+id/phrases"
+                style="@style/Vera.D.Action"
+                android:layout_marginEnd="14dp"
+                android:text="@string/phrases_open" />
+
             <Button
                 android:id="@+id/retry"
                 style="@style/Vera.D.Action"

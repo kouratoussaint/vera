@@ -51,6 +51,9 @@ class ListeningActivity : VeraActivity() {
             finish()
         }
         binding.retry.setOnClickListener { listen() }
+        binding.phrases.setOnClickListener {
+            startActivity(Intent(this, com.fasosoft.vera.support.PhrasesActivity::class.java))
+        }
         suggestions()
         if (savedInstanceState == null) listen()
         lifecycleScope.launch {
@@ -68,10 +71,16 @@ class ListeningActivity : VeraActivity() {
         }
     }
 
-    /** v0.44 : suggestions à toucher ; une suggestion touchée vaut une phrase dite. */
+    /**
+     * v0.44 : suggestions à toucher ; une suggestion touchée vaut une phrase dite. v0.61 : à l'arrêt
+     * (contrôles, autonomie, bilan, aide) ou en roulant (musique, station, appel, heure).
+     */
     private fun suggestions() {
         val gap = resources.getDimensionPixelSize(R.dimen.suggestion_gap)
-        resources.getStringArray(R.array.listening_suggestions).forEachIndexed { index, phrase ->
+        val moving = (VeraState.speed.value.speedKmh ?: 0) >= MOVING_KMH
+        val list = if (moving) R.array.listening_suggestions_moving else R.array.listening_suggestions_stopped
+        binding.suggestions.removeAllViews()
+        resources.getStringArray(list).forEachIndexed { index, phrase ->
             val chip = layoutInflater.inflate(R.layout.item_suggestion, binding.suggestions, false) as TextView
             chip.text = phrase
             chip.contentDescription = getString(R.string.cd_suggestion, phrase)
@@ -146,6 +155,7 @@ class ListeningActivity : VeraActivity() {
 
     companion object {
         private const val CLOSE_DELAY_MS = 1_200L
+        private const val MOVING_KMH = 10
 
         /**
          * Ouvre l'écran d'écoute. Depuis l'accueil, l'orbe [from] grandit jusqu'au centre de

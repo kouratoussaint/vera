@@ -42,5 +42,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0036](0036-reglages-ranges.md) | Réglages rangés en neuf tuiles | Acceptée |
 | [0037](0037-barre-du-bas-et-voiture.md) | Moteur dans la barre du bas, santé et clim dans Voiture | Acceptée |
 | [0038](0038-sauvegarde-et-trajets.md) | Sauvegarde qui se rappelle, note au carnet, problèmes aux contrôles | Acceptée |
+| [0039](0039-que-dire-a-vera.md) | Que dire à Vera, suggestions selon le moment, Synapse à la voix | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

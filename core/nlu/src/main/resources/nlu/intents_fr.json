@@ -993,13 +993,23 @@
     },
     {
       "intention": "SCREEN",
+      "argument": "accueil-edition",
+      "phrases": ["modifie l'accueil", "modifier l'accueil", "range l'accueil", "déplace les blocs", "mode modification de l'accueil"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "que-dire",
+      "phrases": ["liste des phrases", "montre les phrases", "page des phrases", "toutes les phrases"]
+    },
+    {
+      "intention": "SCREEN",
       "argument": "clim-ecran",
       "phrases": ["écran de la clim", "montre la clim", "montre-moi la clim", "ouvre l'écran de la clim"]
     },
     {
       "intention": "SCREEN",
       "argument": "annonces",
-      "phrases": ["annonces de vera", "ouvre les annonces", "réglages des annonces", "ce que vera annonce"]
+      "phrases": ["ouvre les annonces", "réglages des annonces", "les annonces", "tes annonces"]
     },
     {
       "intention": "SCREEN",
@@ -1014,7 +1024,7 @@
     {
       "intention": "SCREEN",
       "argument": "a-propos",
-      "phrases": ["à propos de vera", "ouvre à propos"]
+      "phrases": ["ouvre à propos", "à propos de l'appli", "page à propos"]
     },
     {
       "intention": "SCREEN",
