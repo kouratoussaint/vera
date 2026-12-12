@@ -83,7 +83,11 @@ class AnnouncementsActivity : SettingsGroupActivity() {
             ),
             R.string.group_announce_sounds,
             listOf(
-                SettingsEntry(R.string.sounds_label, getString(R.string.sounds_value, getString(soundLabel(sounds)))) {
+                SettingsEntry(
+                    R.string.sounds_label,
+                    getString(R.string.sounds_value, getString(soundLabel(sounds))),
+                    action = R.string.launcher_change,
+                ) {
                     val next = SoundMode.entries[(sounds.ordinal + 1) % SoundMode.entries.size]
                     VoiceTuningState.update { it.copy(sounds = next) }
                     render()

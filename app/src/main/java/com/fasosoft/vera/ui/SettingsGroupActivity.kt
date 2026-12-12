@@ -6,8 +6,17 @@ import android.widget.LinearLayout
 import com.fasosoft.vera.databinding.ActivitySettingsBinding
 import com.fasosoft.vera.databinding.ItemSettingsEntryBinding
 
-/** Une ligne : un écran à ouvrir, ou un réglage oui / non quand [toggle] n'est pas nul. */
-internal class SettingsEntry(val title: Int, val value: String, val toggle: Boolean? = null, val onClick: () -> Unit)
+/**
+ * Une ligne : un écran à ouvrir, ou un réglage oui / non quand [toggle] n'est pas nul ; [action]
+ * remplace « Ouvrir » (« Changer » pour un choix qui tourne).
+ */
+internal class SettingsEntry(
+    val title: Int,
+    val value: String,
+    val toggle: Boolean? = null,
+    val action: Int? = null,
+    val onClick: () -> Unit,
+)
 
 /** Deux colonnes de lignes, chacune sous son titre ; la seconde peut manquer. */
 internal class SettingsColumns(
@@ -62,6 +71,7 @@ abstract class SettingsGroupActivity : VeraActivity() {
             row.root.setOnClickListener { entry.onClick() }
             // Un réglage oui / non montre un interrupteur ; un écran, « Ouvrir »
             row.open.visibility = if (entry.toggle == null) View.VISIBLE else View.GONE
+            entry.action?.let(row.open::setText)
             row.toggle.visibility = if (entry.toggle == null) View.GONE else View.VISIBLE
             entry.toggle?.let { on ->
                 row.toggle.isChecked = on
