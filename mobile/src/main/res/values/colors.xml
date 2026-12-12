@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs d'Aurore (thème par défaut de Vera), de jour : « Clair renforcé » (ADR 0018) -->
+<resources>
+    <color name="vm_background">#D5DEEB</color>
+    <color name="vm_surface">#FFFFFF</color>
+    <color name="vm_outline">#5B6B88</color>
+    <color name="vm_accent">#075985</color>
+    <color name="vm_on_accent">#FFFFFF</color>
+    <color name="vm_text">#020611</color>
+    <color name="vm_text_secondary">#1E2A40</color>
+</resources>

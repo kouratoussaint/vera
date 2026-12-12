@@ -10,6 +10,8 @@ import com.fasosoft.vera.core.support.TrialResult
 import com.fasosoft.vera.core.support.Trials
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.followup.TripPlaces
+import com.fasosoft.vera.phone.PairedPhones
+import com.fasosoft.vera.phone.PhonesActivity
 import com.fasosoft.vera.service.AlertOverlay
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.VoiceTuningState
@@ -146,6 +148,12 @@ class DiagnosticSettingsActivity : SettingsGroupActivity() {
                 R.string.settings_hub_log,
                 getString(R.string.settings_hub_log_value),
                 DiagnosticActivity::class.java,
+            ),
+            // v0.67 : Vera Mobile, lot M0 (essai de liaison)
+            screen(
+                R.string.phones_title,
+                getString(R.string.settings_hub_phones_value, PairedPhones.list(this).count { !it.pending }),
+                PhonesActivity::class.java,
             ),
         ),
         R.string.group_diag_radio,

@@ -14,6 +14,7 @@ import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityReadingBinding
+import com.fasosoft.vera.phone.PairedPhones
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.Reading
 import com.fasosoft.vera.ui.SystemScreens
@@ -80,6 +81,10 @@ class DataActivity : VeraActivity() {
         // v0.47 : la liaison Google Drive, si elle existe
         val drive = (getString(R.string.drive_title) to getString(R.string.data_kept_drive))
             .takeIf { DriveTokens.connected(this) }
+        // v0.67 : téléphones associés à Vera Mobile
+        val phones = PairedPhones.list(this).count { !it.pending }
+            .takeIf { it > 0 }
+            ?.let { getString(R.string.phones_title) to getString(R.string.data_kept_phones_value, it) }
         return listOfNotNull(
             getString(R.string.data_kept_followup) to
                 getString(R.string.data_kept_followup_value, VeraState.followUp.log.value.size),
@@ -94,6 +99,7 @@ class DataActivity : VeraActivity() {
                 if (BackupKeys.isSet(this)) R.string.data_kept_backup_on else R.string.data_kept_backup_off,
             ),
             drive,
+            phones,
         )
     }
 

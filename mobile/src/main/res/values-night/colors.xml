@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs d'Aurore de nuit, comme sur l'autoradio -->
+<resources>
+    <color name="vm_background">#070B1A</color>
+    <color name="vm_surface">#121A2E</color>
+    <color name="vm_outline">#34406A</color>
+    <color name="vm_accent">#22D3EE</color>
+    <color name="vm_on_accent">#04111A</color>
+    <color name="vm_text">#EAF0FF</color>
+    <color name="vm_text_secondary">#9AA6C8</color>
+</resources>

@@ -1375,4 +1375,32 @@
     <string name="car_engine_ok">Aucun code défaut · %1$s</string>
     <string name="car_engine_codes">%1$s · touche pour lire</string>
     <string name="car_engine_off">Boîtier OBD non relié</string>
+
+    <!-- v0.67 : Vera Mobile, lot M0 « Liaison » (ADR 0041) -->
+    <string name="phones_title">Téléphones associés</string>
+    <string name="phones_pair">Associer un téléphone</string>
+    <string name="phones_scan">Scanne ce QR code avec Vera Mobile</string>
+    <string name="phones_qr_description">QR code d\'association pour Vera Mobile</string>
+    <string name="phones_scan_explain">Ouvre Vera Mobile sur le téléphone, touche « Associer à Vera » et vise ce code. Il contient une clé secrète à usage unique : ne le montre qu\'à ton téléphone. Le téléphone peut rester relié à l\'autoradio pour les appels et la musique.</string>
+    <string name="phones_visible">Rendre l\'autoradio visible</string>
+    <string name="phones_visible_value">2 minutes, si le téléphone ne trouve pas l\'autoradio</string>
+    <string name="phones_link">Liaison</string>
+    <string name="phones_listening">Écoute de Vera Mobile</string>
+    <string name="phones_listening_on">À l\'écoute (Bluetooth)</string>
+    <string name="phones_listening_bluetooth_off">Bluetooth coupé : l\'écoute reprendra seule</string>
+    <string name="phones_listening_waiting">En attente du Bluetooth</string>
+    <string name="phones_listening_off">Aucun téléphone associé</string>
+    <string name="phones_session">Depuis le démarrage</string>
+    <string name="phones_session_value">%1$d liaisons réussies · %2$d refusées</string>
+    <string name="phones_last_report">Dernier essai du téléphone</string>
+    <string name="phones_list">Téléphones</string>
+    <string name="phones_none">Aucun téléphone associé pour l\'instant.</string>
+    <string name="phones_row_value">Dernière liaison le %1$s · %2$d liaisons · toucher pour retirer</string>
+    <string name="phones_about">À savoir</string>
+    <string name="phones_about_text">Vera Mobile servira à voir les données de Vera et à la régler depuis le téléphone. Cette version ne fait qu\'essayer la liaison : elle est directe, en Bluetooth, chiffrée, sans internet, et aucune donnée n\'est encore échangée. En roulant, la liaison ne fera que lire ; les réglages venus du téléphone ne s\'appliqueront qu\'à l\'arrêt.</string>
+    <string name="phones_remove_title">Retirer ce téléphone ?</string>
+    <string name="phones_remove_confirm">« %1$s » ne pourra plus se relier à Vera. Il faudra l\'associer de nouveau avec un QR code.</string>
+    <string name="phones_remove">Retirer</string>
+    <string name="settings_hub_phones_value">Vera Mobile : %1$d associé(s)</string>
+    <string name="data_kept_phones_value">%1$d associé(s) : nom du téléphone et clé de liaison, chiffrée ; jamais dans les sauvegardes</string>
 </resources>
