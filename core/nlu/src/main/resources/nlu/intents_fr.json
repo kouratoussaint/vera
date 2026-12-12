@@ -993,6 +993,11 @@
     },
     {
       "intention": "SCREEN",
+      "argument": "clim-ecran",
+      "phrases": ["écran de la clim", "montre la clim", "montre-moi la clim", "ouvre l'écran de la clim"]
+    },
+    {
+      "intention": "SCREEN",
       "argument": "annonces",
       "phrases": ["annonces de vera", "ouvre les annonces", "réglages des annonces", "ce que vera annonce"]
     },

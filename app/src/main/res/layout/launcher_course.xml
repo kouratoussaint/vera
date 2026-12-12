@@ -165,17 +165,17 @@
                         android:textSize="18sp" />
 
                     <TextView
-                        android:id="@+id/launcherDockApps"
+                        android:id="@+id/launcherDockEngine"
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
                         android:layout_marginTop="10dp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_course_menu"
-                        android:drawableStart="@drawable/ic_m_grid"
+                        android:drawableStart="@drawable/ic_m_activity"
                         android:drawablePadding="10dp"
                         android:fontFamily="?attr/veraFontStrong"
                         android:gravity="center_vertical"
-                        android:text="@string/launcher_apps"
+                        android:text="@string/nav_engine"
                         android:textColor="?attr/veraText"
                         android:textSize="18sp" />
 

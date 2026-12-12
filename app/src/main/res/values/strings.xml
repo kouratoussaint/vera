@@ -20,6 +20,13 @@
     <string name="car_sheet">VIN, constructeur, carburant</string>
     <string name="car_report">Carnet, codes, kilométrage, en PDF ou QR code</string>
     <string name="car_report_title">Rapport garagiste</string>
+    <!-- v0.59 : Voiture, santé en bandeau et tuile Clim -->
+    <string name="car_health_banner">Santé · %1$s</string>
+    <string name="air_title">Clim</string>
+    <string name="air_tile_none">Pas de données du boîtier CAN</string>
+    <string name="air_nothing">Le boîtier CAN n\'envoie pas encore l\'état de la clim. Le contact est-il mis ?</string>
+    <string name="air_announce_section">Annonce</string>
+    <string name="air_read_only">Vera lit la clim sans jamais la commander : elle se règle aux molettes.</string>
     <!-- v0.58 : Réglages rangés en neuf tuiles (ADR 0036) -->
     <string name="settings_tile_driving">Conduite</string>
     <string name="settings_tile_voice">Voix</string>

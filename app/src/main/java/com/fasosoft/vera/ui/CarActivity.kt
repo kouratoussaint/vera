@@ -4,8 +4,15 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import com.fasosoft.vera.R
+import com.fasosoft.vera.core.support.AirRows
+import com.fasosoft.vera.core.support.CanAir
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityTilesBinding
+import com.fasosoft.vera.device.Autoradio
+import com.fasosoft.vera.device.CarCan
+import com.fasosoft.vera.feature.assistant.pro.HealthScore
+import com.fasosoft.vera.feature.assistant.pro.ProSpeech
+import com.fasosoft.vera.feature.followup.FollowUp
 import com.fasosoft.vera.followup.FollowUpActivity
 import com.fasosoft.vera.fuel.FuelActivity
 import com.fasosoft.vera.obd.EngineActivity
@@ -13,15 +20,19 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.ui.home.homeUi
+import com.fasosoft.vera.vehicle.AirActivity
 import com.fasosoft.vera.vehicle.ChecksActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.VehicleActivity
 import com.fasosoft.vera.vehicle.VehicleHealthActivity
+import com.fasosoft.vera.vehicle.healthColor
+import com.fasosoft.vera.vehicle.healthLabel
 import java.time.LocalDate
 
 /**
  * Voiture (v0.43, entrée de la barre du bas) : tout ce qui concerne le véhicule, en huit grandes
- * tuiles : vitesse, suivi, carburant, moteur, trajets, santé, fiche et rapport pour le garagiste.
+ * tuiles : vitesse, suivi, carburant, moteur, trajets, clim (v0.59, à la place de santé, passée en
+ * bandeau au-dessus des tuiles), fiche et rapport pour le garagiste.
  * v0.49 : Suivi, Carburant et Moteur montrent leur valeur du moment (voir CarTiles.kt).
  */
 class CarActivity : VeraActivity() {
@@ -42,6 +53,7 @@ class CarActivity : VeraActivity() {
     override fun onResume() {
         super.onResume()
         fillTiles(binding.tiles, tiles(), COLUMNS)
+        health()
         val last = VeraPreferences(this).checksDone
         binding.moreValue.text = ChecksActivity.statusText(this, last, LocalDate.now())
     }
@@ -70,8 +82,9 @@ class CarActivity : VeraActivity() {
             Tile(R.string.settings_hub_trips, R.drawable.ic_m_route, getString(R.string.car_trips, trips)) {
                 open(TripsActivity::class.java)
             },
-            Tile(R.string.settings_hub_health, R.drawable.ic_m_shield, getString(R.string.car_health)) {
-                open(VehicleHealthActivity::class.java)
+            // v0.59 : la santé passe en bandeau, la clim prend sa place
+            Tile(R.string.air_title, R.drawable.ic_m_wind, airText()) {
+                open(AirActivity::class.java)
             },
             Tile(R.string.vehicle_title, R.drawable.ic_m_file, getString(R.string.car_sheet)) {
                 open(VehicleActivity::class.java)
@@ -80,6 +93,28 @@ class CarActivity : VeraActivity() {
                 open(GarageReportActivity::class.java)
             },
         )
+    }
+
+    /** v0.59 : santé en tête (score sur 100, état, ce qui est à voir) ; un appui ouvre le détail. */
+    private fun health() {
+        val report = HealthScore.compute(
+            VeraState.followUp.snapshot.value?.followUp ?: FollowUp(),
+            VeraState.obd.value.snapshot,
+            LocalDate.now(),
+        )
+        val sentence = ProSpeech.french().health(report)
+        binding.banner.visibility = View.VISIBLE
+        binding.bannerScore.text = report.score.toString()
+        binding.bannerScore.setTextColor(themeColor(healthColor(report.score)))
+        binding.bannerTitle.text = getString(R.string.car_health_banner, getString(healthLabel(report.score)))
+        binding.bannerValue.text = sentence
+        binding.banner.contentDescription = sentence
+        binding.banner.setOnClickListener { open(VehicleHealthActivity::class.java) }
+    }
+
+    private fun airText(): String {
+        if (!Autoradio.current.available) return getString(R.string.air_tile_none)
+        return CanAir.read(CarCan.values.value)?.let(AirRows::summary) ?: getString(R.string.air_tile_none)
     }
 
     private fun open(target: Class<*>) = startActivity(Intent(this, target))

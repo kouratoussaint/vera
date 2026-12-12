@@ -460,17 +460,41 @@
                         android:orientation="vertical"
                         android:padding="22dp">
 
-                        <TextView
-                            android:id="@+id/launcherDockCar"
-                            android:layout_width="wrap_content"
-                            android:layout_height="44dp"
-                            android:drawableStart="@drawable/ic_m_car"
-                            android:drawablePadding="10dp"
-                            android:fontFamily="?attr/veraFontStrong"
+                        <!-- v0.59 : Moteur à côté de Voiture (Horizon n'a pas de barre du bas) -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:gravity="center_vertical"
-                            android:text="@string/nav_car"
-                            android:textColor="?attr/veraText"
-                            android:textSize="21sp" />
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/launcherDockCar"
+                                android:layout_width="0dp"
+                                android:layout_height="44dp"
+                                android:layout_weight="1"
+                                android:drawableStart="@drawable/ic_m_car"
+                                android:drawablePadding="10dp"
+                                android:fontFamily="?attr/veraFontStrong"
+                                android:gravity="center_vertical"
+                                android:text="@string/nav_car"
+                                android:textColor="?attr/veraText"
+                                android:textSize="21sp" />
+
+                            <TextView
+                                android:id="@+id/launcherDockEngine"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp"
+                                android:background="@drawable/bg_lagon_pill"
+                                android:drawableStart="@drawable/ic_m_activity"
+                                android:drawablePadding="8dp"
+                                android:fontFamily="?attr/veraFontMedium"
+                                android:gravity="center_vertical"
+                                android:paddingStart="14dp"
+                                android:paddingEnd="16dp"
+                                android:text="@string/nav_engine"
+                                android:textColor="?attr/veraText"
+                                android:textSize="17sp" />
+                        </LinearLayout>
 
                         <include
                             android:id="@+id/launcherCar1"

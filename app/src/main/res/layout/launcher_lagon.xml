@@ -394,7 +394,7 @@
                 layout="@layout/layout_driving" />
         </FrameLayout>
 
-        <!-- Barre du bas : profils, parler à Vera, trajet en cours, Voiture, Réglages -->
+        <!-- Barre du bas : profils, parler à Vera, trajet en cours, Voiture, Moteur (v0.59), Réglages -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="72dp"
@@ -451,6 +451,20 @@
                 android:fontFamily="?attr/veraFontMedium"
                 android:gravity="center_vertical"
                 android:text="@string/nav_car"
+                android:textColor="?attr/veraText"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/launcherDockEngine"
+                android:layout_width="140dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_lagon_pill"
+                android:drawableStart="@drawable/ic_m_activity"
+                android:drawablePadding="10dp"
+                android:fontFamily="?attr/veraFontMedium"
+                android:gravity="center_vertical"
+                android:text="@string/nav_engine"
                 android:textColor="?attr/veraText"
                 android:textSize="18sp" />
 
