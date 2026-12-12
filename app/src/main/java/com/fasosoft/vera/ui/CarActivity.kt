@@ -54,8 +54,14 @@ class CarActivity : VeraActivity() {
         super.onResume()
         fillTiles(binding.tiles, tiles(), COLUMNS)
         health()
-        val last = VeraPreferences(this).checksDone
-        binding.moreValue.text = ChecksActivity.statusText(this, last, LocalDate.now())
+        val preferences = VeraPreferences(this)
+        val problems = preferences.checksProblems
+        // v0.60 : les points à régler passent avant la date du contrôle
+        binding.moreValue.text = if (problems.isEmpty()) {
+            ChecksActivity.statusText(this, preferences.checksDone, LocalDate.now())
+        } else {
+            getString(R.string.checks_more_problems, problems.joinToString(", "))
+        }
     }
 
     private fun tiles(): List<Tile> {

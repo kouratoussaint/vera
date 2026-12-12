@@ -100,9 +100,13 @@ class Driving(
         VeraState.tripState.value = trip.progress(now)?.let { TripState(it.minutes, it.km, obd.tripLitersSoFar) }
         // v0.19 : carnet de trajets ; v0.55 : gestes et alertes du trajet, pour son bilan
         val ended = trip.takeEnded()
-        val entry = ended?.let { recordTrip(it, before) }
         val ecoSummary = ended?.let { eco.take() }
         val alerts = ended?.let { speedAlerts.takeAlerts() } ?: 0
+        // v0.60 : la note du bilan est gardée au carnet avec le trajet (trajets avec bilan seulement)
+        val score = ecoSummary?.takeIf { event is TripCompanion.Event.Arrived }?.let {
+            TripReport(LocalDateTime.now(), 0.0, 0, speedAlerts = alerts, eco = it).score
+        }
+        val entry = ended?.let { recordTrip(it, before, score) }
         when (event) {
             // v0.58 : la pause se coupe dans Annonces de Vera
             is TripCompanion.Event.Break -> if (VeraPreferences(context).breakReminder) {

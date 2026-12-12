@@ -1,5 +1,6 @@
 package com.fasosoft.vera.support
 
+import android.app.Activity
 import android.app.AlertDialog
 import android.os.Bundle
 import com.fasosoft.vera.R
@@ -68,12 +69,7 @@ class InternetActivity : VeraActivity() {
             set(false)
             return
         }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.internet_confirm_title)
-            .setMessage(R.string.internet_confirm)
-            .setPositiveButton(R.string.internet_turn_on) { _, _ -> set(true) }
-            .setNegativeButton(R.string.follow_up_cancel, null)
-            .show()
+        confirmInternet { set(true) }
     }
 
     private fun set(allowed: Boolean) {
@@ -82,4 +78,14 @@ class InternetActivity : VeraActivity() {
         DiagnosticLog.info(Area.MAJ, "Internet : ${if (allowed) "autorisé" else "coupé"} par le conducteur")
         render()
     }
+}
+
+/** Autoriser internet demande toujours confirmation (v0.46) ; v0.60 : aussi depuis l'écran Drive. */
+internal fun Activity.confirmInternet(allow: () -> Unit) {
+    AlertDialog.Builder(this)
+        .setTitle(R.string.internet_confirm_title)
+        .setMessage(R.string.internet_confirm)
+        .setPositiveButton(R.string.internet_turn_on) { _, _ -> allow() }
+        .setNegativeButton(R.string.follow_up_cancel, null)
+        .show()
 }

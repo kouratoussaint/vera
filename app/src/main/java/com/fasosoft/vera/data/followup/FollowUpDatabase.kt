@@ -103,6 +103,8 @@ data class TripRow(
     val amount: Int?,
     /** v0.29 : « PRO » ou « PERSO », null tant que le conducteur ne l'a pas dit. */
     val purpose: String? = null,
+    /** v0.60 : note de conduite sur 10, null pour un trajet sans bilan. */
+    val score: Int? = null,
 )
 
 /** Carnet de trajets (v0.19). */
@@ -131,16 +133,18 @@ interface TripDao {
 /**
  * Base locale du suivi de la voiture (ADR 0006). Rien ne quitte l'appareil. v2 : pleins de
  * carburant ; v3 : carnet de trajets (nouvelle table seulement, migration automatique) ; v4 : motif
- * des trajets, pro ou perso (nouvelle colonne, migration automatique).
+ * des trajets, pro ou perso (nouvelle colonne, migration automatique) ; v5 : note de conduite des
+ * trajets (v0.60, nouvelle colonne, migration automatique).
  */
 @Database(
     entities = [TaskRow::class, DeadlineRow::class, LogRow::class, FuelRow::class, TripRow::class],
-    version = 4,
+    version = 5,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
         AutoMigration(from = 3, to = 4),
+        AutoMigration(from = 4, to = 5),
     ],
 )
 abstract class FollowUpDatabase : RoomDatabase() {

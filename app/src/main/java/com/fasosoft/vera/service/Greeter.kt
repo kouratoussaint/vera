@@ -1,8 +1,8 @@
 package com.fasosoft.vera.service
 
+import android.content.Context
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.VeraSound
-import com.fasosoft.vera.core.support.WeeklyChecks
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.pro.HealthScore
@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
  * et, à la première salutation du jour, le score de santé du véhicule (F22).
  */
 class Greeter(
+    private val context: Context,
     private val preferences: VeraPreferences,
     private val scope: CoroutineScope,
     private val voice: SpeechOutput,
@@ -61,16 +62,9 @@ class Greeter(
         } else {
             null
         }
-        // v0.56 : contrôles avant départ, une fois par semaine, rappelés une fois par jour au plus
-        val due = WeeklyChecks.remindToday(preferences.checksDone, preferences.checksReminded, today)
-        // v0.58 : rappel coupé dans Annonces de Vera
-        val checks = if (due && preferences.checksReminder) {
-            preferences.checksReminded = today
-            pro.checksDue()
-        } else {
-            null
-        }
-        val text = listOfNotNull(reminders.text, health, checks).joinToString(" ")
+        // v0.56 : contrôles avant départ ; v0.60 : points à régler et sauvegarde Drive en retard
+        val notes = upkeepNotes(context, preferences, pro, today)
+        val text = (listOfNotNull(reminders.text, health) + notes).joinToString(" ")
         // v0.16 : le carillon annonce un rappel d'entretien ou d'échéance
         when {
             reminders.text != null -> signals.say(VeraSound.REMINDER, text)

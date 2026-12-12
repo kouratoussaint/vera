@@ -261,6 +261,7 @@ internal fun TripEntry.toRow() = TripRow(
     liters = liters,
     amount = amount,
     purpose = purpose?.name,
+    score = score,
 )
 
 private fun FuelRow.toFill() = FuelFill(id, LocalDate.ofEpochDay(day), km, liters, amount, full)
@@ -277,4 +278,5 @@ private fun TripRow.toEntry() = TripEntry(
     liters = liters,
     amount = amount,
     purpose = TripPurpose.entries.firstOrNull { it.name == purpose },
+    score = score,
 )

@@ -33,7 +33,8 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
- * Carnet de trajets (v0.19, v0.29) : bilan de la semaine et du mois, kilomètres par jour du mois,
+ * Carnet de trajets (v0.19, v0.29) : bilan de la semaine (v0.60 : avec la note de conduite
+ * moyenne) et du mois, kilomètres par jour du mois,
  * trajets regroupés par jour avec un tri au choix. Tous les trajets sont notés dès 100 m ; un
  * appui marque un trajet pro ou perso, un appui long l'efface. Aucune position.
  */
@@ -78,8 +79,11 @@ class TripsActivity : VeraActivity() {
         val week = TripLog.week(trips, today)
         val month = TripLog.month(trips, today)
         figures(R.id.weekRow1, listOf(week.count.toString() to R.string.trips_count, km(week.km) to R.string.trips_km))
-        findViewById<TextView>(R.id.weekMore).text =
-            getString(R.string.trips_week_more, duration(week.minutes), fuel(week.liters))
+        // v0.60 : note de conduite moyenne de la semaine (trajets avec bilan)
+        findViewById<TextView>(R.id.weekMore).text = listOfNotNull(
+            getString(R.string.trips_week_more, duration(week.minutes), fuel(week.liters)),
+            week.score?.let { getString(R.string.trips_score, FuelSpeech.decimal(it)) },
+        ).joinToString(" · ")
         figures(
             R.id.monthRow,
             listOf(month.count.toString() to R.string.trips_count, km(month.km) to R.string.trips_km),
@@ -137,6 +141,7 @@ class TripsActivity : VeraActivity() {
             duration(trip.minutes),
             trip.liters?.let { getString(R.string.trips_liters, FuelSpeech.decimal(it)) },
             trip.amount?.let { getString(R.string.trips_amount, it) },
+            trip.score?.let { getString(R.string.trips_score_row, it) },
         ).joinToString(" · ")
         view.findViewById<TextView>(R.id.tripKm).text = getString(R.string.trips_km_value, FuelSpeech.decimal(trip.km))
         view.findViewById<TextView>(R.id.tripPurpose).apply {

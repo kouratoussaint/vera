@@ -19,6 +19,8 @@ data class TripEntry(
     val amount: Int? = null,
     /** v0.29 : trajet professionnel ou personnel, null tant que le conducteur ne l'a pas dit. */
     val purpose: TripPurpose? = null,
+    /** v0.60 : note de conduite sur 10 (bilan de fin de trajet), null pour un trajet sans bilan. */
+    val score: Int? = null,
 ) {
     /** Heure d'arrivée, à la minute. */
     val end: LocalTime get() = start.plusMinutes(minutes.toLong())
@@ -42,6 +44,8 @@ data class TripTotals(
     val amount: Int?,
     /** v0.29 : kilomètres des trajets marqués professionnels. */
     val proKm: Double = 0.0,
+    /** v0.60 : note moyenne sur 10 des trajets notés, null s'il n'y en a aucun. */
+    val score: Double? = null,
 ) {
     /** Vitesse moyenne en km/h, null sans temps de route. */
     val averageKmh: Int? get() = if (minutes > 0) (km * MINUTES_PER_HOUR / minutes).roundToInt() else null
@@ -79,6 +83,7 @@ object TripLog {
         liters = trips.mapNotNull { it.liters }.takeIf { it.isNotEmpty() }?.sum(),
         amount = trips.mapNotNull { it.amount }.takeIf { it.isNotEmpty() }?.sum(),
         proKm = trips.filter { it.purpose == TripPurpose.PRO }.sumOf { it.km },
+        score = trips.mapNotNull { it.score }.takeIf { it.isNotEmpty() }?.average(),
     )
 
     /**
@@ -132,6 +137,8 @@ private fun TripEntry.join(next: TripEntry) = copy(
     liters = sumOrNull(liters, next.liters),
     amount = if (amount == null && next.amount == null) null else (amount ?: 0) + (next.amount ?: 0),
     purpose = purpose ?: next.purpose,
+    // v0.60 : la sortie garde la moins bonne note de ses deux trajets
+    score = listOfNotNull(score, next.score).minOrNull(),
 )
 
 private fun sumOrNull(a: Double?, b: Double?) = if (a == null && b == null) null else (a ?: 0.0) + (b ?: 0.0)

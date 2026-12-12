@@ -15,7 +15,7 @@ Vera est une assistante vocale en français pour autoradio Android, éditée par
 
 - Suivi de la voiture : compteur, échéances (assurance, visite technique), entretiens notés.
 - Pleins de carburant : date, litres, montant.
-- Carnet de trajets : jour, heure, durée et distance, **sans aucun lieu** ; effacés après 13 mois.
+- Carnet de trajets : jour, heure, durée, distance et note de conduite sur 10, **sans aucun lieu** ; effacés après 13 mois.
 - Véhicules et conducteurs : nom du véhicule, prénom du conducteur, fiches et réglages de vitesse.
 - Réglages de l'appli : thème, son, voix, écran d'accueil, raccourcis.
 - Journal de diagnostic : lignes de fonctionnement, sans nom ni numéro de téléphone ; compteurs de démarrages, de plantages et de compréhension.

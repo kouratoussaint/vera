@@ -41,5 +41,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0035](0035-theme-synapse-accueil-libre.md) | Thème Synapse et accueil libre | Acceptée |
 | [0036](0036-reglages-ranges.md) | Réglages rangés en neuf tuiles | Acceptée |
 | [0037](0037-barre-du-bas-et-voiture.md) | Moteur dans la barre du bas, santé et clim dans Voiture | Acceptée |
+| [0038](0038-sauvegarde-et-trajets.md) | Sauvegarde qui se rappelle, note au carnet, problèmes aux contrôles | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

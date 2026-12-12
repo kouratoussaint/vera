@@ -90,7 +90,7 @@ class VeraService : Service() {
         sounds = VeraSounds(this)
         val signals = SignalledSpeech(voice, sounds)
         driving = Driving(this, scope, voice, signals).also { it.start() }
-        greeter = Greeter(preferences, scope, voice, signals)
+        greeter = Greeter(this, preferences, scope, voice, signals)
         commands = CommandRouter(this, scope, voice, signals, driving) { voiceSession.endConversation() }
         voiceSession = VoiceSession(
             this,
