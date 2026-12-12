@@ -95,8 +95,14 @@ class PairingCode(
         private fun usable(address: String?) =
             address?.uppercase()?.takeIf { it.matches(ADDRESS) && it != HIDDEN_ADDRESS }
 
-        private fun encode(text: String) = URLEncoder.encode(text, Charsets.UTF_8)
+        /**
+         * v0.71.1 : avec le nom du jeu de caractères en texte. `encode(String, Charset)` n'existe
+         * qu'à partir d'Android 13 : l'autoradio (Android 8.1, API 27) plantait à « Associer ».
+         */
+        private const val UTF_8 = "UTF-8"
 
-        private fun decode(text: String) = runCatching { URLDecoder.decode(text, Charsets.UTF_8) }.getOrNull()
+        private fun encode(text: String) = URLEncoder.encode(text, UTF_8)
+
+        private fun decode(text: String) = runCatching { URLDecoder.decode(text, UTF_8) }.getOrNull()
     }
 }
