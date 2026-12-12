@@ -377,6 +377,13 @@ object Trials {
             "Plein saisi sur le téléphone",
             "Plein saisi sur Vera Mobile en roulant : « attend l'arrêt », puis appliqué à l'arrêt, une seule fois",
         ),
+        // v0.72 : sauvegarde chiffrée copiée sur le téléphone (protocole 5, ADR 0045)
+        TrialCase(
+            "mobile-sauvegarde",
+            "v0.72",
+            "Sauvegarde sur le téléphone",
+            "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
+        ),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */

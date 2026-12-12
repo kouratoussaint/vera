@@ -1,27 +1,40 @@
 package com.fasosoft.vera.core.sync
 
 /**
+ * Ce que Vera sait répondre sur une liaison : compte rendu d'essai, données (protocole 3, [onPull]),
+ * changements (protocole 4, [onChange]), sauvegarde (protocole 5, [onBackup] et [receiver]).
+ */
+class LinkHandlers(
+    val onReport: (String) -> Unit = {},
+    val onPull: ((SyncMessage.Pull) -> List<SyncMessage>)? = null,
+    val onChange: ((SyncMessage.Change) -> SyncMessage.Ack)? = null,
+    val onBackup: ((SyncMessage.BackupPull) -> Sequence<SyncMessage>)? = null,
+    val receiver: BackupReceiver? = null,
+)
+
+/**
  * Côté Vera, une fois la liaison acceptée : répond aux mesures, reçoit le compte rendu, jusqu'à « bye ».
- * Protocole 3 : [onPull] répond à une demande de données (voir [SyncDiff]).
+ * Une demande d'une version que la séance ne parle pas, ou sans réponse prévue, coupe la liaison.
  */
 object LinkResponder {
     /** Messages traités au plus par séance (un téléphone ne peut pas occuper Vera sans fin). */
-    const val MAX_MESSAGES = 500
+    const val MAX_MESSAGES = 1_500
     const val MAX_REPORT = 600
 
     /** Renvoie le nombre de messages traités ; s'arrête sur « bye » ou quand la liaison tombe. */
-    fun serve(link: SecureLink, onReport: (String) -> Unit): Int = serve(link, onReport, null)
+    fun serve(link: SecureLink, onReport: (String) -> Unit): Int = serve(link, LinkHandlers(onReport))
 
     fun serve(link: SecureLink, onReport: (String) -> Unit, onPull: ((SyncMessage.Pull) -> List<SyncMessage>)?): Int =
-        serve(link, onReport, onPull, null)
+        serve(link, LinkHandlers(onReport, onPull))
 
-    /** Protocole 4 : [onChange] reçoit un changement du téléphone et renvoie son état. */
     fun serve(
         link: SecureLink,
         onReport: (String) -> Unit,
         onPull: ((SyncMessage.Pull) -> List<SyncMessage>)?,
         onChange: ((SyncMessage.Change) -> SyncMessage.Ack)?,
-    ): Int {
+    ): Int = serve(link, LinkHandlers(onReport, onPull, onChange))
+
+    fun serve(link: SecureLink, handlers: LinkHandlers): Int {
         var handled = 0
         var open = true
         while (open && handled < MAX_MESSAGES) {
@@ -29,28 +42,30 @@ object LinkResponder {
             if (message != null) handled++
             open = when (message) {
                 is SyncMessage.Ping -> link.send(SyncMessage.Pong(message.seq, message.payload)).let { true }
-                is SyncMessage.Report -> onReport(message.text.take(MAX_REPORT)).let { true }
-                is SyncMessage.Pull -> answer(link, message, onPull).let { true }
-                is SyncMessage.Change -> link.send(changed(link, message, onChange)).let { true }
+                is SyncMessage.Report -> handlers.onReport(message.text.take(MAX_REPORT)).let { true }
                 SyncMessage.Bye, null -> false
-                else -> throw SyncException(SyncFailure.PROTOCOL)
+                else -> answer(link, message, handlers).let { true }
             }
         }
         return handled
     }
 
-    private fun answer(link: SecureLink, pull: SyncMessage.Pull, onPull: ((SyncMessage.Pull) -> List<SyncMessage>)?) {
-        if (onPull == null || link.protocol < DataSync.VERSION_DATA) throw SyncException(SyncFailure.PROTOCOL)
-        onPull(pull).forEach(link::send)
-    }
-
-    private fun changed(
-        link: SecureLink,
-        change: SyncMessage.Change,
-        onChange: ((SyncMessage.Change) -> SyncMessage.Ack)?,
-    ): SyncMessage.Ack {
-        if (onChange == null || link.protocol < ChangeSync.VERSION_CHANGES) throw SyncException(SyncFailure.PROTOCOL)
-        return onChange(change)
+    private fun answer(link: SecureLink, message: SyncMessage, handlers: LinkHandlers) {
+        val replies: Sequence<SyncMessage>? = when (message) {
+            is SyncMessage.Pull -> handlers.onPull.takeIf { link.protocol >= DataSync.VERSION_DATA }
+                ?.invoke(message)?.asSequence()
+            is SyncMessage.Change -> handlers.onChange.takeIf { link.protocol >= ChangeSync.VERSION_CHANGES }
+                ?.invoke(message)?.let { sequenceOf(it) }
+            is SyncMessage.BackupPull -> handlers.onBackup.takeIf { link.protocol >= BackupSync.VERSION_BACKUP }
+                ?.invoke(message)
+            is SyncMessage.BackupPush -> handlers.receiver.takeIf { link.protocol >= BackupSync.VERSION_BACKUP }
+                ?.push(message)?.let { sequenceOf(it) }
+            is SyncMessage.Chunk -> handlers.receiver?.let { receiver ->
+                sequenceOf(receiver.chunk(message)).filterNotNull()
+            }
+            else -> null
+        }
+        (replies ?: throw SyncException(SyncFailure.PROTOCOL)).forEach(link::send)
     }
 
     /** Message suivant, ou rien si le téléphone a fermé la liaison. */

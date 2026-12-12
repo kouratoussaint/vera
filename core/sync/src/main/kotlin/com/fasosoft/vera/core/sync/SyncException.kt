@@ -39,3 +39,9 @@ enum class SyncFailure {
 }
 
 class SyncException(val reason: SyncFailure, cause: Throwable? = null) : IOException(reason.name, cause)
+
+/** Coupe l'échange avec [reason] (v0.72 : une seule façon de le faire, pour les fonctions de la liaison). */
+internal fun fail(reason: SyncFailure = SyncFailure.PROTOCOL): Nothing = throw SyncException(reason)
+
+/** Message suivant, du type attendu ; sinon l'échange est coupé ([SyncFailure.PROTOCOL]). */
+internal inline fun <reified T : SyncMessage> SecureLink.expect(): T = receive() as? T ?: fail()

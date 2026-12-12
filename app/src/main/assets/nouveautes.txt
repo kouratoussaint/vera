@@ -1,3 +1,8 @@
+## 0.72.0 Sauvegarde sur le téléphone
+- Vera Mobile peut garder une copie de la sauvegarde de Vera, toujours chiffrée par ton mot de passe (Réglages › Sauvegarde).
+- Un envoi coupé reprend où il s'était arrêté. Il faut un mot de passe de sauvegarde sur Vera.
+- Le téléphone peut rendre la sauvegarde à Vera : une notification ouvre l'écran Sauvegarde pour la restaurer. Essais : 76 cas.
+
 ## 0.71.1 Correctif : associer un téléphone
 - « Associer un téléphone » ne fait plus planter Vera sur l'autoradio (le QR code utilisait une fonction absente d'Android 8.1).
 
