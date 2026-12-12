@@ -1,3 +1,6 @@
+## 0.71.1 Correctif : associer un téléphone
+- « Associer un téléphone » ne fait plus planter Vera sur l'autoradio (le QR code utilisait une fonction absente d'Android 8.1).
+
 ## 0.71.0 Saisir depuis le téléphone
 - Vera Mobile peut envoyer à Vera un plein, un entretien fait, un intervalle, les contrôles, une échéance ou un réglage autorisé.
 - Vera les applique à l'arrêt seulement, une seule fois chacun ; en roulant, ils attendent.
