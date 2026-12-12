@@ -1,3 +1,7 @@
+## 0.63.0 Essais à jour
+- L'écran Essais passe à 67 cas : thèmes, Synapse, réglages rangés, Moteur, clim, sauvegarde, note, contrôles, lieux.
+- Coche-les sur l'autoradio, puis « Envoyer le rapport d'essai » : c'est ce qui ouvre la v1.0.
+
 ## 0.62.0 Lieux des trajets
 - Vera garde maintenant le départ et l'arrivée de chaque trajet, sur l'autoradio seulement.
 - Au choix dans Réglages › Conduite : départ et arrivée, tracé complet, ou rien.

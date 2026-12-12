@@ -11,8 +11,8 @@ data class TrialCase(val id: String, val version: String, val title: String, val
 
 /**
  * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39, v0.45 : 42,
- * v0.46 : 44, v0.47 : 46, v0.48 : 48) : ce qui doit marcher avant la v1.0, à cocher dans l'appli et joint au rapport
- * d'essai.
+ * v0.46 : 44, v0.47 : 46, v0.48 : 48, v0.56 : 53, v0.63 : 67) : ce qui doit marcher avant la v1.0,
+ * à cocher dans l'appli et joint au rapport d'essai.
  */
 object Trials {
     val all: List<TrialCase> = listOf(
@@ -233,6 +233,91 @@ object Trials {
             "v0.56",
             "Restaurer depuis le démarrage guidé",
             "Réglages › Diagnostic › Démarrage guidé, étape 1 : « Depuis la clé USB » ouvre la sauvegarde",
+        ),
+        // v0.63 : les essais des thèmes et des v0.57 à v0.62
+        TrialCase(
+            "themes",
+            "v0.51",
+            "Les 9 thèmes, de nuit et de jour",
+            "Réglages › Accueil et apparence : chaque thème s'ouvre sans planter, lisible au soleil",
+        ),
+        TrialCase(
+            "synapse-libre",
+            "v0.57",
+            "Accueil libre de Synapse",
+            "À l'arrêt, quatre flèches : glisser, agrandir, masquer un bloc ; Terminer ; redémarrer : gardé",
+        ),
+        TrialCase(
+            "reglages-ranges",
+            "v0.58",
+            "Réglages en neuf tuiles",
+            "Réglages : ouvrir chaque tuile ; Conduite, Annonces, Diagnostic, Internet, À propos",
+        ),
+        TrialCase(
+            "annonces",
+            "v0.58",
+            "Annonces de Vera",
+            "Réglages › Annonces : couper « pause après 2 h », Sons de Vera › Changer ; « ouvre les annonces »",
+        ),
+        TrialCase(
+            "dock-moteur",
+            "v0.59",
+            "Moteur dans la barre du bas",
+            "Accueil de chaque thème : Moteur ouvre l'écran Moteur (Horizon : à côté de Voiture)",
+        ),
+        TrialCase(
+            "voiture-clim",
+            "v0.59",
+            "Santé et Clim dans Voiture",
+            "Voiture : le bandeau Santé ouvre Mon véhicule ; contact mis, la tuile Clim suit les molettes",
+        ),
+        TrialCase(
+            "drive-rappel",
+            "v0.60",
+            "Rappel de la sauvegarde Drive",
+            "Tuile Sauvegarde « Drive : il y a N jours » ; internet coupé : Autoriser internet sur l'écran Drive",
+        ),
+        TrialCase(
+            "note-carnet",
+            "v0.60",
+            "Note de conduite au carnet",
+            "Après un trajet de 3 km ou plus : « note N/10 » sur la ligne et note moyenne de la semaine",
+        ),
+        TrialCase(
+            "controles-probleme",
+            "v0.60",
+            "Problème aux contrôles",
+            "Contrôles : deux appuis sur un point = Problème ; au démarrage suivant, Vera le rappelle",
+        ),
+        TrialCase(
+            "que-dire",
+            "v0.61",
+            "Que dire à Vera",
+            "« Vera, aide » : réponse puis la page ; bouton « Que dire à Vera » de l'écran d'écoute",
+        ),
+        TrialCase(
+            "suggestions",
+            "v0.61",
+            "Suggestions selon le moment",
+            "Écran d'écoute à l'arrêt puis en roulant : les quatre suggestions changent",
+        ),
+        TrialCase(
+            "synapse-voix",
+            "v0.61",
+            "« Modifie l'accueil » et Annuler",
+            "Synapse à l'arrêt : « Vera, modifie l'accueil », déplacer un bloc, puis Annuler",
+        ),
+        TrialCase(
+            "lieux-trajet",
+            "v0.62",
+            "Départ et arrivée d'un trajet",
+            "Après un trajet : Trajets › Lieux ; toucher Départ ouvre l'appli de navigation",
+        ),
+        TrialCase(
+            "lieux-trace",
+            "v0.62",
+            "Tracé complet",
+            "Réglages › Conduite › Positions › Tracé complet, rouler : le tracé suit la route ; l'effacer",
         ),
     )
 
