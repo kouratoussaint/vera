@@ -363,6 +363,13 @@ object Trials {
             "Retirer un téléphone",
             "Retirer › confirmer : « X retiré » glisse vers la droite ; le téléphone ne se relie plus",
         ),
+        // v0.70 : données de Vera copiées sur le téléphone (protocole 3, ADR 0043)
+        TrialCase(
+            "mobile-donnees",
+            "v0.70",
+            "Données sur le téléphone",
+            "Après un trajet, relier Vera Mobile : trajet, compteur et pleins identiques ; journal « synchronisé »",
+        ),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */

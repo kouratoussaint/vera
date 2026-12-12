@@ -226,6 +226,14 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_BREAK_REMINDER, true)
         set(value) = prefs.edit { putBoolean(KEY_BREAK_REMINDER, value) }
 
+    /**
+     * v0.70 : positions des trajets copiées sur les téléphones associés (Vera Mobile), si le téléphone
+     * les accepte aussi ; désactivé par défaut.
+     */
+    var phonePlaces: Boolean
+        get() = prefs.getBoolean(KEY_PHONE_PLACES, false)
+        set(value) = prefs.edit { putBoolean(KEY_PHONE_PLACES, value) }
+
     /** v0.57 : disposition de l'accueil libre (thème Synapse), voir FreeLayout. */
     var freeLayout: String?
         get() = prefs.getString(KEY_FREE_LAYOUT, null)
@@ -283,6 +291,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_TRIP_REPORT_AUTO = "trip_report_auto"
         private const val KEY_CHECKS_DONE = "checks_done"
         private const val KEY_FREE_LAYOUT = "free_layout"
+        private const val KEY_PHONE_PLACES = "phone_places"
         private const val KEY_CHECKS_REMINDER = "checks_reminder"
         private const val KEY_BREAK_REMINDER = "break_reminder"
         private const val KEY_CHECKS_REMINDED = "checks_reminded"

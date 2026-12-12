@@ -10,9 +10,11 @@ import com.fasosoft.vera.core.sync.Handshake
 import com.fasosoft.vera.core.sync.LinkResponder
 import com.fasosoft.vera.core.sync.PairingFlow
 import com.fasosoft.vera.core.sync.PairingGate
+import com.fasosoft.vera.core.sync.SyncDiff
 import com.fasosoft.vera.core.sync.SyncException
 import com.fasosoft.vera.core.sync.SyncFailure
 import com.fasosoft.vera.core.sync.SyncMessage
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.speed.Typing
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
@@ -27,7 +29,8 @@ import kotlin.concurrent.thread
  * mesures du téléphone et compte rendu d'essai au journal. Deux liaisons au plus à la fois ;
  * 20 s pour la poignée de main, 5 min par liaison. Aucune donnée du conducteur ne passe encore.
  * v0.69 (protocole 2) : à la première liaison d'un QR code, code à 6 chiffres confirmé par le
- * conducteur avant d'enregistrer l'association ; 2 min au plus pour cette étape.
+ * conducteur avant d'enregistrer l'association ; 2 min au plus pour cette étape. v0.70 (protocole 3) :
+ * le téléphone demande les données de Vera ([PhoneData], [SyncDiff]).
  */
 internal object PhoneSession {
     private const val MAX_SESSIONS = 2
@@ -60,7 +63,14 @@ internal object PhoneSession {
                 { PairedPhones.secret(context, it) },
                 ::welcome,
                 gate = PairingGate(
-                    check = { PairingRules.check(PairedPhones.list(context), it, nowSeconds(), moving()) },
+                    check = {
+                        PairingRules.check(
+                            PairedPhones.list(context),
+                            it,
+                            System.currentTimeMillis() / MILLIS,
+                            moving(),
+                        )
+                    },
                     pairing = { id -> PairedPhones.list(context).any { it.pairId == id && it.pending } },
                 ),
             )
@@ -82,7 +92,7 @@ internal object PhoneSession {
             } else {
                 PairedPhones.seen(context, accepted.pairId, name)
             }
-            LinkResponder.serve(accepted.link, ::report)
+            LinkResponder.serve(accepted.link, ::report) { pull -> data(context, pull) }
         } catch (error: SyncException) {
             PhoneLinkState.update { it.copy(refused = it.refused + 1) }
             DiagnosticLog.warn(Area.TELEPHONE, "Téléphone : liaison refusée (${reason(error.reason)})")
@@ -127,9 +137,25 @@ internal object PhoneSession {
         PhonePairing.finish(PairingEnd.Refused(ask.phoneName, reason))
     }
 
-    private fun moving() = !Typing.allowed(VeraState.speed.value.speedKmh)
+    /** v0.70 (protocole 3) : données demandées par le téléphone ; une ligne au journal, sans les données. */
+    private fun data(context: Context, pull: SyncMessage.Pull): List<SyncMessage> {
+        val places = pull.places && VeraPreferences(context).phonePlaces
+        val messages = SyncDiff.answer(
+            PhoneData.read(context, places).sections(places),
+            pull,
+            System.currentTimeMillis(),
+        )
+        val sent = messages.sumOf {
+            (it as? SyncMessage.Snapshot)?.items?.size
+                ?: (it as? SyncMessage.Delta)?.upserts?.size
+                ?: 0
+        }
+        DiagnosticLog.info(Area.TELEPHONE, "Téléphone : synchronisé ($sent élément(s) envoyé(s))")
+        PhoneLinkState.update { it.copy(lastSync = System.currentTimeMillis()) }
+        return messages
+    }
 
-    private fun nowSeconds() = System.currentTimeMillis() / MILLIS
+    private fun moving() = !Typing.allowed(VeraState.speed.value.speedKmh)
 
     /** Compte rendu d'essai envoyé par le téléphone : une ligne de journal, sans caractère de contrôle. */
     private fun report(text: String) {

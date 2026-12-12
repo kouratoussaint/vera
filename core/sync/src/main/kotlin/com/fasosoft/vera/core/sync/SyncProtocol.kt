@@ -4,10 +4,20 @@ package com.fasosoft.vera.core.sync
  * Constantes de la liaison entre Vera et Vera Mobile (ADR 0041, 0042) : Bluetooth classique (RFCOMM),
  * sans internet ni serveur. Protocole 2 : un seul canal, sans appairage Android ; la sécurité vient
  * du secret du QR code, du chiffrement et du code à 6 chiffres confirmé par le conducteur.
+ * Protocole 3 (ADR 0043) : données de Vera copiées sur le téléphone ([SyncMessage.Pull]).
  */
 object SyncProtocol {
-    /** Version du protocole : un téléphone d'une autre version est refusé, avec la raison. */
-    const val VERSION = 2
+    /** Version du protocole parlée par cette version de `core:sync`. */
+    const val VERSION = 3
+
+    /**
+     * Plus ancienne version acceptée par Vera : un téléphone au protocole 2 se relie toujours (sans
+     * les données) ; en dessous, il est refusé avec le motif « version ».
+     */
+    const val MIN_VERSION = 2
+
+    /** Version du format du QR code (`v=`), qui ne change pas avec le protocole 3. */
+    const val QR_VERSION = 2
 
     /** Le canal de Vera (protocole 2) : RFCOMM sans appairage Android. */
     const val UUID_OPEN = "5f1c2a6e-7a0b-4d3e-9c41-56657261310a"

@@ -29,6 +29,7 @@
     <!-- v0.62 : positions des trajets, au choix du conducteur -->
     <string name="trip_places_title">Positions des trajets</string>
     <string name="trip_places_value">%1$s. Touche pour changer.</string>
+    <string name="phone_places_title">Positions des trajets vers le téléphone</string>
     <string name="trip_places_off">Coupées</string>
     <string name="trip_places_ends">Départ et arrivée</string>
     <string name="trip_places_track">Tracé complet</string>

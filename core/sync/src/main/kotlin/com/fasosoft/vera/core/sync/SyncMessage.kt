@@ -8,7 +8,8 @@ import kotlinx.serialization.json.Json
 /**
  * Messages de la liaison, en JSON. [Hello], [Challenge] et [Refused] passent en clair (poignée de
  * main) ; tous les autres sont chiffrés. Lot M0 : poignée de main, mesures et compte rendu d'essai ;
- * protocole 2 : confirmation de l'association ([Confirm], [Paired]).
+ * protocole 2 : confirmation de l'association ([Confirm], [Paired]) ; protocole 3 : données
+ * ([Pull], [Snapshot], [Delta], [Synced]).
  */
 @Serializable
 sealed class SyncMessage {
@@ -54,6 +55,44 @@ sealed class SyncMessage {
     @Serializable
     @SerialName("paired")
     data class Paired(val accepted: Boolean, val reason: String? = null) : SyncMessage()
+
+    /**
+     * Protocole 3, téléphone → Vera : demande des données. [known] : pour chaque section, ce que le
+     * téléphone a déjà (identifiant → empreinte) ; une section absente est demandée en entier.
+     * [places] : le téléphone accepte les positions des trajets (il faut aussi l'accord sur Vera).
+     */
+    @Serializable
+    @SerialName("pull")
+    data class Pull(val known: Map<String, Map<String, String>> = emptyMap(), val places: Boolean = false) :
+        SyncMessage()
+
+    /** Protocole 3, Vera → téléphone : une section entière (la partie 1 remplace la copie). */
+    @Serializable
+    @SerialName("snapshot")
+    data class Snapshot(
+        val section: String,
+        val readAt: Long,
+        val items: List<SyncItem>,
+        val part: Int = 1,
+        val parts: Int = 1,
+    ) : SyncMessage()
+
+    /** Protocole 3, Vera → téléphone : éléments ajoutés ou modifiés, identifiants retirés. */
+    @Serializable
+    @SerialName("delta")
+    data class Delta(
+        val section: String,
+        val readAt: Long,
+        val upserts: List<SyncItem> = emptyList(),
+        val removed: List<String> = emptyList(),
+        val part: Int = 1,
+        val parts: Int = 1,
+    ) : SyncMessage()
+
+    /** Protocole 3, Vera → téléphone : fin de l'envoi, empreinte de chaque section pour vérifier la copie. */
+    @Serializable
+    @SerialName("synced")
+    data class Synced(val readAt: Long, val digests: Map<String, String>) : SyncMessage()
 
     /** Mesure de l'aller-retour et du débit : Vera renvoie [payload] tel quel dans un [Pong]. */
     @Serializable
