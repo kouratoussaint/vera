@@ -484,7 +484,7 @@
                     android:background="@drawable/bg_phone_danger"
                     android:minWidth="0dp"
                     android:text="@string/phones_remove"
-                    android:textColor="#FF1A0505" />
+                    android:textColor="?attr/veraOnAccent" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>
@@ -512,7 +512,7 @@
             android:layout_height="20dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_m_check"
-            android:tint="#FF065F46" />
+            android:tint="?attr/veraPositiveStrong" />
 
         <TextView
             android:id="@+id/toastText"
@@ -520,7 +520,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:fontFamily="?attr/veraFontStrong"
-            android:textColor="#FF04111A"
+            android:textColor="?attr/veraBackground"
             android:textSize="17sp" />
     </LinearLayout>
 </FrameLayout>
