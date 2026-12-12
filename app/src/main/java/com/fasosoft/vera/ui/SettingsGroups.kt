@@ -150,7 +150,7 @@ class DiagnosticSettingsActivity : SettingsGroupActivity() {
     private fun trialsValue(): String = trialsSummary(this)
 }
 
-/** Résumé des essais (« 12 faits, 1 problème, sur 53 »), aussi sur la tuile Diagnostic. */
+/** Résumé des essais (« 12 faits, 1 problème, sur 67 »), aussi sur la tuile Diagnostic. */
 internal fun trialsSummary(activity: VeraActivity): String {
     val counts = Trials.counts(TrialStore.results(activity))
     val done = Trials.all.size - (counts[TrialResult.TODO] ?: 0)
