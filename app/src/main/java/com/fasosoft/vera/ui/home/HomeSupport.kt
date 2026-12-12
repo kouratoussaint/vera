@@ -8,16 +8,13 @@ import com.fasosoft.vera.databinding.LayoutClockBinding
 import com.fasosoft.vera.databinding.LayoutDrivingBinding
 import com.fasosoft.vera.databinding.LayoutSpeedAlertBinding
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
-import com.fasosoft.vera.feature.speed.SpeedPhrases
-import com.fasosoft.vera.feature.speed.SpeedSettings
 import com.fasosoft.vera.service.ConversationState
 import com.fasosoft.vera.service.ListeningState
-import com.fasosoft.vera.service.LiveSpeed
 import com.fasosoft.vera.service.LocationPermissions
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.ui.ClockScreen
 import com.fasosoft.vera.ui.DrivingScreen
-import com.fasosoft.vera.ui.Motion
+import com.fasosoft.vera.ui.SpeedAlertScreen
 import com.fasosoft.vera.ui.views.OrbState
 import com.fasosoft.vera.vehicle.Garages
 import com.fasosoft.vera.vehicle.VehicleState
@@ -78,13 +75,8 @@ fun homeChanges(): Flow<Unit> = merge(
 class HomeOverlays(root: View, greetings: GreetingBuilder, onTalk: () -> Unit) {
     private val driving = DrivingScreen(LayoutDrivingBinding.bind(root.findViewById(R.id.driving)), onTalk)
     private val clock = ClockScreen(LayoutClockBinding.bind(root.findViewById(R.id.clock)), greetings)
-    private val alert = LayoutSpeedAlertBinding.bind(root.findViewById(R.id.alert))
-    private val phrases by lazy { SpeedPhrases.loadFrench() }
+    private val alert = SpeedAlertScreen(LayoutSpeedAlertBinding.bind(root.findViewById(R.id.alert)))
     private val context = root.context
-
-    init {
-        alert.alertChangeProfile.setOnClickListener { VeraState.updateSpeedSettings(SpeedSettings::withNextProfile) }
-    }
 
     fun touched() = clock.touched()
 
@@ -93,17 +85,6 @@ class HomeOverlays(root: View, greetings: GreetingBuilder, onTalk: () -> Unit) {
         val settings = VeraState.speedSettings.value
         val shown = driving.render(live, settings, preferences.drivingMode)
         clock.render(preferences.screenSaver, live.speedKmh, shown)
-        showAlert(live, settings)
-    }
-
-    private fun showAlert(live: LiveSpeed, settings: SpeedSettings) {
-        val speed = live.speedKmh
-        val visible = live.alerting && settings.enabled && speed != null
-        Motion.alert(alert.root, visible)
-        if (!visible) return
-        val profile = settings.activeProfile
-        alert.alertSpeed.text = speed.toString()
-        alert.alertLimit.text = context.getString(R.string.alert_limit, profile.limitKmh, profile.name)
-        alert.alertQuote.text = context.getString(R.string.alert_quote, phrases.alert(speed, profile.limitKmh))
+        alert.render(live, settings)
     }
 }

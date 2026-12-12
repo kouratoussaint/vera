@@ -1,3 +1,7 @@
+## 0.65.0 Alerte de vitesse partout
+- L'écran « Ralentis » s'affiche maintenant sur tous les écrans de Vera, et plus seulement sur l'accueil.
+- Il passe devant l'écran de conduite ; « Arrête de parler » reste au-dessus.
+
 ## 0.64.1 Google Drive bien visible
 - Écran Sauvegarde : Google Drive a son grand bouton sous l'état, avec « pas relié · Relier » ou la date du dernier envoi.
 - Avant, le bouton était au bout d'une rangée trop longue et sortait de l'écran.

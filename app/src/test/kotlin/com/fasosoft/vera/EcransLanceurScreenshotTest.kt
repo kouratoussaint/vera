@@ -197,6 +197,27 @@ class EcransLanceurScreenshotTest {
         com.fasosoft.vera.service.VeraState.updateSpeed(com.fasosoft.vera.service.LiveSpeed())
     }
 
+    /** v0.65 : l'écran « Ralentis » par-dessus un écran ordinaire (Carburant), de nuit et de jour. */
+    @Test
+    fun alerteDeVitesse() {
+        val speed = com.fasosoft.vera.service.LiveSpeed(speedKmh = 98, alerting = true)
+        listOf("ecran_alerte_vitesse.png" to false, "ecran_alerte_vitesse_jour.png" to true).forEach { (file, day) ->
+            useTheme()
+            if (day) {
+                com.fasosoft.vera.data.VeraPreferences(RuntimeEnvironment.getApplication()).dayNight =
+                    com.fasosoft.vera.ui.DayNightMode.DAY
+            }
+            com.fasosoft.vera.service.VeraState.updateSpeed(speed)
+            val controller = Robolectric.buildActivity(com.fasosoft.vera.fuel.FuelActivity::class.java).setup()
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2))
+            controller.get().window.decorView.capture(file)
+            controller.pause().stop().destroy()
+        }
+        com.fasosoft.vera.data.VeraPreferences(RuntimeEnvironment.getApplication()).dayNight =
+            com.fasosoft.vera.ui.DayNightMode.AUTO
+        com.fasosoft.vera.service.VeraState.updateSpeed(com.fasosoft.vera.service.LiveSpeed())
+    }
+
     private fun <T : ComponentActivity> screen(type: Class<T>, file: String) {
         useTheme()
         val controller = Robolectric.buildActivity(type).setup()

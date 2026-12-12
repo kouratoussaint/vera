@@ -38,6 +38,9 @@ abstract class VeraActivity : ComponentActivity() {
      */
     protected open val showsDriving: Boolean = true
 
+    /** v0.65 : faux pour l'accueil, qui montre l'alerte de vitesse dans ses propres calques. */
+    protected open val showsSpeedAlert: Boolean = true
+
     /** Faux pour l'écran qui teste la commande au volant : il reçoit la touche voix lui-même. */
     protected open val handlesVoiceKey: Boolean = true
 
@@ -87,6 +90,8 @@ abstract class VeraActivity : ComponentActivity() {
         super.onPostCreate(savedInstanceState)
         Motion.pressableTree(window.decorView)
         if (showsDriving) DrivingOverlay.attach(this)
+        // v0.65 : l'écran « Ralentis » sur tous les écrans (l'accueil a le sien)
+        if (showsSpeedAlert) SpeedAlertOverlay.attach(this)
         HushButton.attach(this)
         if (showsHealth) HealthBanner.attach(this)
         // v0.45 : pas de clavier au-dessus de 10 km/h
