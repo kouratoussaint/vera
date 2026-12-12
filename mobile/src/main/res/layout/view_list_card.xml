@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte titrée qui reçoit des lignes (pleins, trajets d'un jour, papiers…) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/VeraMobile.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    android:orientation="vertical"
+    android:paddingTop="14dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/cardTitle"
+        style="@style/VeraMobile.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp" />
+
+    <LinearLayout
+        android:id="@+id/cardRows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+</LinearLayout>

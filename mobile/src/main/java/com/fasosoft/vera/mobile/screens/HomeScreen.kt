@@ -1,16 +1,18 @@
 package com.fasosoft.vera.mobile.screens
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
+import com.fasosoft.vera.core.sync.PhoneCopy
+import com.fasosoft.vera.core.sync.SyncRead
+import com.fasosoft.vera.mobile.EngineActivity
 import com.fasosoft.vera.mobile.R
-import com.fasosoft.vera.mobile.databinding.ItemDeadlineBinding
+import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.databinding.ScreenHomeBinding
 import com.fasosoft.vera.mobile.motion.breathe
 import com.fasosoft.vera.mobile.motion.countUp
 import com.fasosoft.vera.mobile.motion.driveIn
-import com.fasosoft.vera.mobile.motion.growX
 import com.fasosoft.vera.mobile.motion.rise
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.ui.Formats
@@ -18,41 +20,26 @@ import com.fasosoft.vera.mobile.ui.Tab
 import java.time.LocalTime
 
 /**
- * Accueil (maquettes MobileAccueil et MobileAnime) : compteur qui défile, voiture qui entre puis
- * flotte, cartes en cascade, jauge et anneau qui se remplissent, prochaines échéances. Les chiffres
- * restent d'exemple jusqu'au lot M1 ; l'état de la liaison, lui, est vrai (maquette MobileHorsPortee).
+ * Accueil (maquettes MobileAccueil et MobileAnime) avec la copie des données de Vera : compteur
+ * qui défile, voiture qui entre puis flotte, cartes en cascade (carburant, santé, dernier trajet,
+ * codes défaut), prochaines échéances ; bandeau « hors de portée » (maquette MobileHorsPortee).
+ * Avant la première copie : l'écran d'attente.
  */
 internal object HomeScreen {
+    private const val EVENING_HOUR = 18
+
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
-        val b = ScreenHomeBinding.inflate(inflater, parent, false)
         val context = parent.context
+        val copy = CopyStore.copy(context)
+        if (!CopyStore.hasData(context)) return EmptyScreen.create(inflater, parent, Tab.HOME, actions)
+        val b = ScreenHomeBinding.inflate(inflater, parent, false)
         b.header.headerTitle.setText(R.string.app_name)
         b.header.headerDot.breathe()
-        val greeting = if (LocalTime.now().hour <
-            SampleHome.EVENING_HOUR
-        ) {
-            R.string.greeting_morning
-        } else {
-            R.string.greeting_evening
-        }
-        b.vehicle.text = context.getString(R.string.home_vehicle, context.getString(greeting))
-        b.odometer.countUp(SampleHome.ODOMETER_KM, Formats::thousands)
-        b.miles.countUp(Formats.miles(SampleHome.ODOMETER_KM)) {
-            context.getString(R.string.unit_miles, Formats.thousands(it))
-        }
+        hero(b, copy)
+        HomeCards.fill(b, copy, inflater)
         b.car.driveIn()
         listOf(b.cardFuel, b.cardHealth, b.cardTrip, b.cardCodes, b.cardDeadlines).forEachIndexed { i, card ->
             card.rise(i)
-        }
-        b.fuelGauge.growX()
-        b.healthRing.show(SampleHome.HEALTH)
-        SampleHome.deadlines.forEach { deadline ->
-            val row = ItemDeadlineBinding.inflate(inflater, b.deadlines, true)
-            row.deadlineIcon.setImageResource(deadline.icon)
-            row.deadlineName.setText(deadline.name)
-            row.deadlineValue.setText(deadline.value)
-            val color = if (deadline.soon) R.color.vm_warning else R.color.vm_text_soft
-            row.deadlineValue.setTextColor(ContextCompat.getColor(context, color))
         }
         actions.link.observe { state, fresh ->
             LinkViews.chip(b.header, state)
@@ -63,6 +50,25 @@ internal object HomeScreen {
             actions.play(Sound.TAP)
             actions.go(Tab.FOLLOWUP)
         }
+        b.cardCodes.setOnClickListener {
+            actions.play(Sound.TAP)
+            context.startActivity(Intent(context, EngineActivity::class.java))
+        }
         return b.root
+    }
+
+    private fun hero(b: ScreenHomeBinding, copy: PhoneCopy) {
+        val context = b.root.context
+        val vehicle = SyncRead.vehicle(copy)
+        val greeting = if (LocalTime.now().hour < EVENING_HOUR) R.string.greeting_morning else R.string.greeting_evening
+        b.vehicle.text = context.getString(R.string.home_vehicle, context.getString(greeting), vehicle?.name.orEmpty())
+        val km = vehicle?.odometerKm?.toLong()
+        if (km == null) {
+            b.odometer.text = "—"
+            b.miles.text = ""
+            return
+        }
+        b.odometer.countUp(km, Formats::thousands)
+        b.miles.countUp(Formats.miles(km)) { context.getString(R.string.unit_miles, Formats.thousands(it)) }
     }
 }

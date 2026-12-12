@@ -4,8 +4,11 @@ import androidx.activity.ComponentActivity
 import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.PairingCode
+import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.BluetoothAccess
 import com.fasosoft.vera.mobile.PairingStore
+import com.fasosoft.vera.mobile.data.CopyStore
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,8 +41,8 @@ enum class LinkState {
 }
 
 /**
- * Vérifie que la Vera associée répond (liaison chiffrée, puis « bye ») : à l'ouverture de l'appli,
- * puis à chaque « Réessayer » ou « Vérifier ». Les écrans suivent l'état avec [observe] ; [fresh]
+ * Relie le téléphone à la Vera associée et copie ses données (protocole 3) : à l'ouverture de
+ * l'appli, puis à chaque « Réessayer » ou « Synchroniser ». Les écrans suivent l'état avec [observe] ; [fresh]
  * vaut vrai pour un nouvel état, faux pour l'état déjà connu donné à l'abonnement.
  */
 class LinkWatch(private val activity: ComponentActivity) {
@@ -51,6 +54,9 @@ class LinkWatch(private val activity: ComponentActivity) {
         private set
     private var running = false
     private val listeners = mutableListOf<(LinkState, Boolean) -> Unit>()
+
+    /** Appelé quand une synchronisation a apporté des données nouvelles. */
+    internal var onData: (() -> Unit)? = null
     private val access = BluetoothAccess(activity) { publish(LinkState.OUT_OF_RANGE) }
 
     internal fun observe(listener: (state: LinkState, fresh: Boolean) -> Unit) {
@@ -77,10 +83,25 @@ class LinkWatch(private val activity: ComponentActivity) {
         this.asked = asked
         publish(LinkState.SEARCHING)
         activity.lifecycleScope.launch {
-            val problem = withContext(Dispatchers.IO) { PairingSession(activity).reach(code) }
+            val outcome = withContext(Dispatchers.IO) { sync(code) }
             running = false
-            publish(LinkState.after(problem, asked))
+            publish(LinkState.after(outcome.problem, asked))
+            if (outcome.changed) onData?.invoke()
         }
+    }
+
+    /** Hors du fil principal : copie des données, puis la copie gardée est remplacée. */
+    private fun sync(code: PairingCode): SyncOutcome {
+        val copy = CopyStore.working(activity)
+        val outcome = PairingSession(activity).sync(code, copy, AppPrefs(activity).places)
+        if (outcome.problem == null) {
+            try {
+                CopyStore.replace(activity, copy, System.currentTimeMillis())
+            } catch (_: IOException) {
+                return SyncOutcome(Problem.LOST, changed = false)
+            }
+        }
+        return outcome
     }
 
     @VisibleForTesting

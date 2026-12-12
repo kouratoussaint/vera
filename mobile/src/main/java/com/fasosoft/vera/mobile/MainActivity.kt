@@ -6,16 +6,19 @@ import android.os.SystemClock
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.databinding.ActivityMainBinding
 import com.fasosoft.vera.mobile.motion.Easing
 import com.fasosoft.vera.mobile.motion.enterScreen
 import com.fasosoft.vera.mobile.navigation.BackStack
 import com.fasosoft.vera.mobile.navigation.ExitGuard
 import com.fasosoft.vera.mobile.pairing.LinkWatch
-import com.fasosoft.vera.mobile.screens.EmptyScreen
+import com.fasosoft.vera.mobile.screens.FollowupScreen
+import com.fasosoft.vera.mobile.screens.FuelScreen
 import com.fasosoft.vera.mobile.screens.HomeScreen
 import com.fasosoft.vera.mobile.screens.ScreenActions
 import com.fasosoft.vera.mobile.screens.SettingsScreen
+import com.fasosoft.vera.mobile.screens.TripsScreen
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.GlowDrawable
@@ -61,6 +64,8 @@ class MainActivity :
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_PAIRED, false)) {
             toast(getString(R.string.toast_paired))
         }
+        // Données nouvelles : l'écran ouvert se redessine avec elles (sauf Réglages)
+        link.onData = { if (current != Tab.SETTINGS) show(current, direction = 0) }
         link.check(asked = false)
         onBackPressedDispatcher.addCallback(
             this,
@@ -114,6 +119,7 @@ class MainActivity :
 
     override fun forgetVera() {
         PairingStore.forget(this)
+        CopyStore.clear(this)
         startActivity(Intent(this, PairingActivity::class.java))
         finish()
     }
@@ -123,8 +129,10 @@ class MainActivity :
         binding.screen.removeAllViews()
         val view: View = when (tab) {
             Tab.HOME -> HomeScreen.create(layoutInflater, binding.screen, this)
+            Tab.FOLLOWUP -> FollowupScreen.create(layoutInflater, binding.screen, this)
+            Tab.FUEL -> FuelScreen.create(layoutInflater, binding.screen, this)
+            Tab.TRIPS -> TripsScreen.create(layoutInflater, binding.screen, this)
             Tab.SETTINGS -> SettingsScreen.create(layoutInflater, binding.screen, this)
-            else -> EmptyScreen.create(layoutInflater, binding.screen, tab)
         }
         binding.screen.addView(view)
         if (direction != 0) view.enterScreen(direction)

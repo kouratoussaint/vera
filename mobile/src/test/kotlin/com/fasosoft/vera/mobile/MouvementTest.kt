@@ -3,6 +3,7 @@ package com.fasosoft.vera.mobile
 import android.os.Looper
 import android.view.View
 import android.widget.TextView
+import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.ui.Tab
 import java.time.Duration
@@ -23,7 +24,10 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], qualifiers = "w390dp-h844dp-port-night-xhdpi")
 class MouvementTest {
     @Before
-    fun associer() = Essais.associer(RuntimeEnvironment.getApplication())
+    fun associer() {
+        Essais.associer(RuntimeEnvironment.getApplication())
+        CopyStore.use(Essais.copie())
+    }
 
     @Test
     fun `le message part vers la droite sans fondu`() {

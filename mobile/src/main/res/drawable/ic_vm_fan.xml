@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ventilateur de la clim (maquette MobileMoteur) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12 12c-3-4-1-9 2-9s3 3 0 6 M12 12c4-3 9-1 9 2s-3 3-6 0 M12 12c3 4 1 9-2 9s-3-3 0-6 M12 12c-4 3-9 1-9-2s3-3 6 0"
+        android:strokeWidth="1.9"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
