@@ -11,7 +11,8 @@ data class TrialCase(val id: String, val version: String, val title: String, val
 
 /**
  * Les essais sur l'autoradio (v0.40 : 30, v0.42 : 34, v0.43 : 36, v0.44 : 39, v0.45 : 42,
- * v0.46 : 44, v0.47 : 46, v0.48 : 48, v0.56 : 53, v0.63 : 67) : ce qui doit marcher avant la v1.0,
+ * v0.46 : 44, v0.47 : 46, v0.48 : 48, v0.56 : 53, v0.63 : 67,
+ * v0.67 : 70) : ce qui doit marcher avant la v1.0,
  * à cocher dans l'appli et joint au rapport d'essai.
  */
 object Trials {
@@ -323,6 +324,25 @@ object Trials {
             "v0.62",
             "Tracé complet",
             "Réglages › Conduite › Positions › Tracé complet, rouler : le tracé suit la route ; l'effacer",
+        ),
+        // v0.67 : Vera Mobile, lot M0 « Liaison » (ADR 0041)
+        TrialCase(
+            "mobile-association",
+            "v0.67",
+            "Associer Vera Mobile",
+            "Diagnostic › Téléphones associés › Associer ; scanner le QR code avec Vera Mobile : « Associé »",
+        ),
+        TrialCase(
+            "mobile-vingt",
+            "v0.67",
+            "Vingt liaisons sur vingt",
+            "Vera Mobile › Essai de 20 liaisons : « 20/20 » ; le compte rendu arrive au journal de Vera",
+        ),
+        TrialCase(
+            "mobile-musique",
+            "v0.67",
+            "Musique et appels gardés",
+            "Pendant l'essai, musique du téléphone en Bluetooth : elle ne coupe pas ; un appel passe ensuite",
         ),
     )
 

@@ -60,3 +60,10 @@ jobs:
           name: vera-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 14
+
+      - name: APK de test de Vera Mobile
+        uses: actions/upload-artifact@v7
+        with:
+          name: vera-mobile-debug-apk
+          path: mobile/build/outputs/apk/debug/*.apk
+          retention-days: 14

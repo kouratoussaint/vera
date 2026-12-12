@@ -158,6 +158,17 @@ class EcransLanceurScreenshotTest {
         VeraState.updateObd { before }
     }
 
+    /** v0.67 : Téléphones associés (Vera Mobile, lot M0), avec un téléphone déjà associé. */
+    @Test
+    fun telephones() {
+        val context = RuntimeEnvironment.getApplication()
+        val code = com.fasosoft.vera.core.sync.PairingCode.create("Vera", null, "CAR-KIT")
+        com.fasosoft.vera.phone.PairedPhones.create(context, code)
+        com.fasosoft.vera.phone.PairedPhones.seen(context, code.pairId, "Téléphone de Toussaint")
+        screen(com.fasosoft.vera.phone.PhonesActivity::class.java, "ecran_telephones.png")
+        com.fasosoft.vera.phone.PairedPhones.remove(context, code.pairId)
+    }
+
     /** v0.64.1 : l'écran Sauvegarde, avec Google Drive sur sa propre ligne. */
     @Test
     fun sauvegarde() = screen(com.fasosoft.vera.support.BackupActivity::class.java, "ecran_sauvegarde.png")

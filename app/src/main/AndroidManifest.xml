@@ -20,6 +20,8 @@
         android:name="android.permission.BLUETOOTH_ADMIN"
         android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- v0.67 : Vera Mobile, « Rendre l'autoradio visible » (Android 12 et plus) -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
 
     <!-- v0.33 : Wi-Fi allumé ou coupé à la voix ; luminosité réglée à la voix (autorisation
          « Modifier les paramètres système », que le conducteur accorde lui-même) -->
@@ -293,6 +295,13 @@
         <!-- v0.45 : démarrage guidé, tes données, quoi de neuf, licences -->
         <activity
             android:name=".welcome.WelcomeActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <!-- v0.67 : Vera Mobile, téléphones associés et liaison (ADR 0041) -->
+        <activity
+            android:name=".phone.PhonesActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />

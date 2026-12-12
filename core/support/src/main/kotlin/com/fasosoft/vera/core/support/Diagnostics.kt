@@ -6,8 +6,11 @@ import java.time.format.DateTimeParseException
 /** Gravité d'une ligne du journal. */
 enum class Level { INFO, WARN, ERROR }
 
-/** Partie de Vera concernée, telle qu'elle apparaît dans le journal. */
-enum class Area { APP, VOIX, MICRO, GPS, VITESSE, OBD, SUIVI, MAJ }
+/**
+ * Partie de Vera concernée, telle qu'elle apparaît dans le journal ; TELEPHONE (v0.67) : liaison
+ * avec Vera Mobile.
+ */
+enum class Area { APP, VOIX, MICRO, GPS, VITESSE, OBD, SUIVI, MAJ, TELEPHONE }
 
 /** Une ligne du journal de diagnostic (F32). [message] peut tenir sur plusieurs lignes (pile d'appels). */
 data class DiagnosticEntry(val time: Instant, val level: Level, val area: Area, val message: String)

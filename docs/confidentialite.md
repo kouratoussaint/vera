@@ -20,6 +20,7 @@ Vera est une assistante vocale en français pour autoradio Android, éditée par
 - Véhicules et conducteurs : nom du véhicule, prénom du conducteur, fiches et réglages de vitesse.
 - Réglages de l'appli : thème, son, voix, écran d'accueil, raccourcis.
 - Journal de diagnostic : lignes de fonctionnement, sans nom ni numéro de téléphone ; compteurs de démarrages, de plantages et de compréhension.
+- **Téléphones associés à Vera Mobile** : nom du téléphone, date de la dernière liaison et clé secrète de liaison, chiffrée par le coffre d'Android de l'autoradio. Ils n'entrent jamais dans les sauvegardes ; un téléphone se retire depuis Réglages › Diagnostic › Téléphones associés.
 
 Ces données restent dans la mémoire privée de l'appli, sur l'autoradio.
 
@@ -44,6 +45,8 @@ Chaque autorisation se retire à tout moment dans Android ou depuis l'écran « 
 ## Partage décidé par le conducteur
 
 Vera n'envoie un fichier (rapport, carnet de trajets, relevé, sauvegarde) que lorsque le conducteur le demande : par Bluetooth vers son téléphone ou sur une clé USB. Ces fichiers ne passent par aucun serveur de FasoSoft.
+
+**Vera Mobile**, l'appli du téléphone, se relie à Vera directement en Bluetooth, sans internet ni serveur, après association par un QR code affiché sur l'autoradio. Chaque message est chiffré (AES-256) avec une clé qui ne quitte pas les deux appareils. Dans sa version d'essai, aucune donnée de la voiture n'est échangée : seuls le nom du téléphone et des mesures de la liaison passent.
 
 ## Internet (désactivé par défaut)
 

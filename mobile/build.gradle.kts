@@ -1,0 +1,86 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+// Vera Mobile (ADR 0041) : sa propre version, même calcul du versionCode que Vera
+val mobileVersionName = providers.gradleProperty("vera.mobile.versionName").get()
+val mobileVersionCode = mobileVersionName.split(".").map(String::toInt).let { (major, minor, patch) ->
+    (major * 10_000 + minor * 100 + patch).coerceAtLeast(1)
+}
+
+android {
+    namespace = "com.fasosoft.vera.mobile"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.fasosoft.vera.mobile"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = mobileVersionCode
+        versionName = mobileVersionName
+    }
+
+    // Même clé de publication que Vera, fournie par la CI (apk-signe.yml)
+    val keystorePath = System.getenv("VERA_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("VERA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("VERA_KEY_ALIAS")
+                keyPassword = System.getenv("VERA_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
+        }
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError = true
+        checkDependencies = true
+        warningsAsErrors = false
+        disable += "ChromeOsAbiSupport"
+        // targetSdk 34 voulu, comme Vera : l'appli n'est pas publiée sur le Play Store
+        disable += "OldTargetApi"
+        disable += setOf("GradleDependency", "NewerVersionAvailable")
+        // SecureRandom n'est faible que jusqu'à Android 4.3 ; minSdk 26
+        disable += "TrulyRandom"
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    implementation(project(":core:sync"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.zxing.android.embedded)
+    implementation(libs.zxing.core)
+
+    testImplementation(libs.junit)
+}

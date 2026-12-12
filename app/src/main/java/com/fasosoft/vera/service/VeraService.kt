@@ -22,6 +22,7 @@ import com.fasosoft.vera.device.start
 import com.fasosoft.vera.launcher.LauncherReturn
 import com.fasosoft.vera.listening.ListeningActivity
 import com.fasosoft.vera.listening.VoiceRecognition
+import com.fasosoft.vera.phone.PhoneServer
 import com.fasosoft.vera.support.Backups
 import com.fasosoft.vera.support.BluetoothInbox
 import com.fasosoft.vera.support.DiagnosticLog
@@ -110,6 +111,8 @@ class VeraService : Service() {
         ContextCompat.registerReceiver(this, screenOnReceiver, SCREEN_EVENTS, ContextCompat.RECEIVER_NOT_EXPORTED)
         // v0.33, v0.41 : autoradio FYT (son, radio, source, téléphone)
         Autoradio.current.start(this)
+        // v0.67 : Vera Mobile (lot M0), écoute en Bluetooth seulement si un téléphone est associé
+        PhoneServer.start(this)
         scope.launch { VeraState.audioChannel.collect { tts.channel = it } }
         scope.launch { VoiceTuningState.current.collect(tts::tune) }
         // Lanceur (ADR 0014) : retour à l'accueil après 30 s d'arrêt sur une autre appli, si demandé

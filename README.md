@@ -14,7 +14,7 @@
 
 Vera démarre avec la voiture, salue le conducteur selon le moment de la journée, surveille la vitesse et répond à la voix. Tout fonctionne **sans internet**, en français, sur les autoradios Android d'entrée de gamme (Android 8.0 et plus, 2 Go de RAM). Éditeur : **FasoSoft**.
 
-> **Statut : v0.46.** Toutes les fonctions de la v1.0 sont là ; la v1.0 sera publiée après deux semaines d'usage quotidien sans plantage sur l'autoradio de référence et tous les essais validés.
+> **Statut : v0.67.** Toutes les fonctions de la v1.0 sont là ; la v1.0 sera publiée après deux semaines d'usage quotidien sans plantage sur l'autoradio de référence et tous les essais validés.
 
 <p align="center">
   <img alt="Accueil de Vera, thème Aurore" src="docs/maquettes/captures/lanceur_aurore.png" width="48%">
@@ -111,6 +111,7 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | v0.18 | Finitions : Réglages au style du Labo, fenêtres de choix au thème, variantes de jour lisibles |
 | v0.19 | Carnet de trajets : trajets notés sans position, bilan de la semaine et du mois |
 | v0.20 | Écrans restants dans la direction artistique commune : écoute, conduite, alerte, Vitesse, Suivi, Carburant |
+| v0.67 + Vera Mobile 0.1 | Lot M0 de Vera Mobile : association par QR code et liaison Bluetooth chiffrée, à l'essai ([docs/vera-mobile.md](docs/vera-mobile.md)) |
 
 Détails : [cahier des charges](docs/cahier-des-charges.md).
 
@@ -149,11 +150,13 @@ vera/
 ├── core/nlu/       compréhension des phrases (Kotlin pur, testé)
 ├── core/voice/     voix : synthèse, reconnaissance, mot de réveil
 ├── core/support/   journal de diagnostic et règles de mise à jour (Kotlin pur, testé)
+├── core/sync/      liaison avec Vera Mobile : QR code, chiffrement, protocole (Kotlin pur, testé)
 ├── feature/greeting/ salutation selon l'heure (Kotlin pur, testé)
 ├── feature/speed/  alerte de vitesse : profils, règle de déclenchement (Kotlin pur, testé)
 ├── feature/assistant/ réponses aux commandes vocales (Kotlin pur, testé)
 ├── feature/followup/ suivi : compteur, entretiens, échéances, rappels, carburant (Kotlin pur, testé)
 ├── feature/obd/    boîtier ELM327 : protocole, codes défaut expliqués, surchauffe (Kotlin pur, testé)
+├── mobile/         Vera Mobile, l'appli compagnon du téléphone (docs/vera-mobile.md)
 ├── models/         modèle vocal téléchargé à la compilation (ignoré par Git)
 ├── config/detekt/  règles d'analyse statique
 └── docs/           cahier des charges, décisions (adr/), identité visuelle (brand/)

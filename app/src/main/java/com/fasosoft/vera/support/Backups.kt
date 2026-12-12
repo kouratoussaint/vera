@@ -7,6 +7,7 @@ import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.BackupFiles
 import com.fasosoft.vera.core.support.BackupFormat
 import com.fasosoft.vera.core.support.BackupKey
+import com.fasosoft.vera.phone.PairedPhones
 import com.fasosoft.vera.service.VeraState
 import java.io.File
 import java.io.IOException
@@ -91,6 +92,8 @@ object Backups {
             .filter { it.name != "${DriveTokens.FILE}.xml" }
             // v0.42 : les phrases non comprises restent sur l'autoradio
             .filter { it.name != "${UnderstandingRecord.FILE}.xml" }
+            // v0.67 : les téléphones associés (et leurs secrets) restent propres à cet autoradio
+            .filter { it.name != "${PairedPhones.FILE}.xml" }
             .map { "shared_prefs/${it.name}" to it }
         return databases + prefs
     }
