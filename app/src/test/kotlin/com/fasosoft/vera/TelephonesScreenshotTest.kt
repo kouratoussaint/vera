@@ -41,6 +41,7 @@ class TelephonesScreenshotTest {
     fun clean() {
         codes.forEach { PairedPhones.remove(context, it.pairId) }
         VeraState.updateSpeed(com.fasosoft.vera.service.LiveSpeed())
+        VeraPreferences(context).drivingMode = true
     }
 
     @Test
@@ -78,6 +79,8 @@ class TelephonesScreenshotTest {
     @Test
     fun enRoulant() {
         twoPhones()
+        // Sans le mode conduite (sinon son écran couvre tout) : le bouton se bloque
+        VeraPreferences(context).drivingMode = false
         VeraState.updateSpeed(com.fasosoft.vera.service.LiveSpeed(speedKmh = 52))
         capture(Intent(context, PhonesActivity::class.java), "ecran_telephones_roule.png")
     }
