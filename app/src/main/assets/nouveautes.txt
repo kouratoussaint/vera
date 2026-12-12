@@ -1,3 +1,7 @@
+## 0.66.0 Ralentis, plus visible
+- Écran « Ralentis » : la vitesse est en gras de nuit aussi, comme de jour.
+- Un triangle d'alerte bat au-dessus de « Ralentis », et le cadre rouge pulse tant que tu dépasses.
+
 ## 0.65.0 Alerte de vitesse partout
 - L'écran « Ralentis » s'affiche maintenant sur tous les écrans de Vera, et plus seulement sur l'accueil.
 - Il passe devant l'écran de conduite ; « Arrête de parler » reste au-dessus.
