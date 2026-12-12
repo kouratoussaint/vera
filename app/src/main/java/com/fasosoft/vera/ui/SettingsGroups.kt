@@ -7,6 +7,7 @@ import com.fasosoft.vera.core.support.SoundMode
 import com.fasosoft.vera.core.support.TrialResult
 import com.fasosoft.vera.core.support.Trials
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.feature.followup.TripPlaces
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.service.VoiceTuningState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
@@ -41,6 +42,7 @@ class DrivingSettingsActivity : SettingsGroupActivity() {
         val driving =
             if (preferences.drivingMode) R.string.settings_hub_driving_on else R.string.settings_hub_driving_off
         val clock = if (preferences.screenSaver) R.string.settings_hub_clock_on else R.string.settings_hub_clock_off
+        val places = preferences.tripPlaces
         return SettingsColumns(
             R.string.group_driving_speed,
             listOf(
@@ -49,6 +51,15 @@ class DrivingSettingsActivity : SettingsGroupActivity() {
                     getString(R.string.speed_profile_chip, profile.name, profile.limitKmh),
                     SpeedSettingsActivity::class.java,
                 ),
+                // v0.62 : positions gardées avec les trajets, au choix du conducteur
+                SettingsEntry(
+                    R.string.trip_places_title,
+                    getString(R.string.trip_places_value, getString(placesLabel(places))),
+                    action = R.string.launcher_change,
+                ) {
+                    preferences.tripPlaces = TripPlaces.entries[(places.ordinal + 1) % TripPlaces.entries.size]
+                    render()
+                },
             ),
             R.string.group_driving_screen,
             listOf(
@@ -63,6 +74,13 @@ class DrivingSettingsActivity : SettingsGroupActivity() {
             ),
         )
     }
+}
+
+/** v0.62 : nom du choix des positions des trajets. */
+internal fun placesLabel(places: TripPlaces): Int = when (places) {
+    TripPlaces.OFF -> R.string.trip_places_off
+    TripPlaces.ENDS -> R.string.trip_places_ends
+    TripPlaces.TRACK -> R.string.trip_places_track
 }
 
 /** Annonces de Vera (v0.58) : tout ce que Vera dit d'elle-même, et ses sons. */

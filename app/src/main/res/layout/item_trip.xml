@@ -19,6 +19,25 @@
             style="@style/Vera.D.RowDetail" />
     </LinearLayout>
 
+    <!-- v0.62 : positions du trajet (départ et arrivée, ou tracé) -->
+    <TextView
+        android:id="@+id/tripPlaces"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_l_change"
+        android:drawableStart="@drawable/ic_m_pin"
+        android:drawablePadding="6dp"
+        android:drawableTint="?attr/veraAccent"
+        android:fontFamily="?attr/veraFontStrong"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="16dp"
+        android:text="@string/trip_places_open"
+        android:textColor="?attr/veraAccent"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/tripPurpose"
         android:layout_width="wrap_content"

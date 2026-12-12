@@ -158,6 +158,11 @@ class EcransLanceurScreenshotTest {
         VeraState.updateObd { before }
     }
 
+    /** v0.62 : les réglages de conduite, avec les positions des trajets. */
+    @Test
+    fun conduiteEtPositions() =
+        screen(com.fasosoft.vera.support.DataActivity::class.java, "ecran_donnees_positions.png")
+
     /** v0.61 : la page « Que dire à Vera ». */
     @Test
     fun queDire() = screen(com.fasosoft.vera.support.PhrasesActivity::class.java, "ecran_que_dire.png")

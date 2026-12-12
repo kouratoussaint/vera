@@ -327,6 +327,13 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.62 : lieux d'un trajet -->
+        <activity
+            android:name=".trips.TripPlacesActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- v0.61 : Que dire à Vera -->
         <activity
             android:name=".support.PhrasesActivity"

@@ -17,6 +17,7 @@ import com.fasosoft.vera.feature.followup.FuelSpeech
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripLog
 import com.fasosoft.vera.feature.followup.TripPeriod
+import com.fasosoft.vera.feature.followup.TripPlaces
 import com.fasosoft.vera.feature.followup.TripPurpose
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.ShareKind
@@ -36,12 +37,14 @@ import kotlinx.coroutines.launch
  * Carnet de trajets (v0.19, v0.29) : bilan de la semaine (v0.60 : avec la note de conduite
  * moyenne) et du mois, kilomètres par jour du mois,
  * trajets regroupés par jour avec un tri au choix. Tous les trajets sont notés dès 100 m ; un
- * appui marque un trajet pro ou perso, un appui long l'efface. Aucune position.
+ * appui marque un trajet pro ou perso, un appui long l'efface. v0.62 : « Lieux » ouvre les
+ * positions du trajet quand le conducteur a choisi de les garder.
  */
 class TripsActivity : VeraActivity() {
     private lateinit var list: LinearLayout
     private lateinit var preferences: VeraPreferences
     private var trips: List<TripEntry> = emptyList()
+    private var placed: Set<Long> = emptySet()
     private val undo by lazy { UndoBar(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,8 +69,15 @@ class TripsActivity : VeraActivity() {
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                VeraState.followUp.trips.collect {
-                    trips = it
+                launch {
+                    VeraState.followUp.trips.collect {
+                        trips = it
+                        render()
+                    }
+                }
+                // v0.62 : trajets qui ont des positions
+                VeraState.followUp.placedTrips.collect {
+                    placed = it
                     render()
                 }
             }
@@ -75,6 +85,14 @@ class TripsActivity : VeraActivity() {
     }
 
     private fun render() {
+        // v0.62 : ce qui est gardé des lieux, selon Réglages › Conduite
+        findViewById<TextView>(R.id.tripsPrivacy).setText(
+            when (preferences.tripPlaces) {
+                TripPlaces.OFF -> R.string.trips_private
+                TripPlaces.ENDS -> R.string.trips_private_ends
+                TripPlaces.TRACK -> R.string.trips_private_track
+            },
+        )
         val today = LocalDate.now()
         val week = TripLog.week(trips, today)
         val month = TripLog.month(trips, today)
@@ -148,6 +166,13 @@ class TripsActivity : VeraActivity() {
             visibility = if (trip.purpose == null) View.GONE else View.VISIBLE
             setText(if (trip.purpose == TripPurpose.PRO) R.string.trips_pro else R.string.trips_perso)
             stateColor(if (trip.purpose == TripPurpose.PRO) R.attr.veraAccent else R.attr.veraTextSecondary)
+        }
+        view.findViewById<TextView>(R.id.tripPlaces).apply {
+            visibility = if (trip.id in placed) View.VISIBLE else View.GONE
+            contentDescription = getString(R.string.trip_places_cd, trip.date.format(DAY), hours)
+            setOnClickListener {
+                TripPlacesActivity.open(this@TripsActivity, trip.id, "${trip.date.format(DAY)}, $hours")
+            }
         }
         view.setOnClickListener { VeraState.followUp.setTripPurpose(trip.id, trip.purpose.next()) }
         // v0.44 : effacé tout de suite, « Annuler » le remet pendant cinq secondes

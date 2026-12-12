@@ -62,6 +62,19 @@ class Android81Test {
         open(com.fasosoft.vera.ui.CarActivity::class.java)
         open(com.fasosoft.vera.vehicle.AirActivity::class.java)
         open(com.fasosoft.vera.support.PhrasesActivity::class.java)
+        open(com.fasosoft.vera.trips.TripPlacesActivity::class.java)
+    }
+
+    /** v0.62 : le tracé d'un trajet se dessine sous Android 8.1. */
+    @Test
+    fun traceDUnTrajet() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = com.fasosoft.vera.ui.views.TrackView(ContextThemeWrapper(activity, VeraTheme.AURORE.style))
+        view.points =
+            (0..20).map { com.fasosoft.vera.feature.followup.TrackPoint(12.37 + it * 0.001, -1.52 + it * 0.0005) }
+        view.measure(WIDTH, HEIGHT)
+        view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+        view.draw(android.graphics.Canvas(android.graphics.Bitmap.createBitmap(PX_W, PX_H, BITMAP)))
     }
 
     /** v0.59 : Aurore reste le thème des nouvelles installations. */
