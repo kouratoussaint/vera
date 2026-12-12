@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carburant (maquette MobileCarburant) : moyenne, coût du mois, prix du litre, courbe, pleins -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <include
+            android:id="@+id/header"
+            layout="@layout/view_header" />
+
+        <LinearLayout
+            android:id="@+id/stats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/statAverage"
+                layout="@layout/view_stat" />
+
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="0dp" />
+
+            <include
+                android:id="@+id/statMonth"
+                layout="@layout/view_stat" />
+
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="0dp" />
+
+            <include
+                android:id="@+id/statPrice"
+                layout="@layout/view_stat" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/curveCard"
+            style="@style/VeraMobile.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/curveTitle"
+                style="@style/VeraMobile.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <com.fasosoft.vera.mobile.ui.LineChart
+                android:id="@+id/curve"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/fills"
+            layout="@layout/view_list_card" />
+    </LinearLayout>
+</ScrollView>

@@ -2,6 +2,19 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.4.0 — Lot M1 « Lecture » (protocole 3, avec Vera 0.70 ou plus)
+
+- Vera Mobile passe au protocole 3 : à chaque liaison, elle copie les données de Vera sur le téléphone. Vera fait foi ; seul ce qui a changé repasse (empreintes), et la copie est vérifiée section par section.
+- La copie reste sur le téléphone et se consulte sans liaison, même loin de la voiture. La pastille de l'en-tête dit depuis quand (« Synchronisé · 2 min ») ; hors de portée, le bandeau dit de quand datent les données.
+- Accueil avec les vraies données : véhicule, kilométrage (km et miles), carburant et consommation moyenne, score de santé (mêmes règles que Vera), dernier trajet et sa note, codes défaut, prochaines échéances.
+- Suivi en trois onglets : Entretiens avec leurs jauges d'usure, Papiers avec leurs pastilles d'échéance, Contrôles de la semaine et points à régler.
+- Carburant : consommation moyenne (plein à plein), dépense du mois, prix moyen du litre, courbe des derniers pleins, liste des pleins.
+- Trajets : la semaine (kilomètres, part pro, note moyenne), puis le carnet jour par jour (Aujourd'hui, Hier…), pro ou perso, note de conduite.
+- Moteur et clim (depuis la carte « Codes défaut » ou Réglages) : liquide, batterie, charge, air d'admission, codes défaut et voyant, clim lue par le boîtier CAN. Lecture seule.
+- Réglages › Lieux des trajets : le téléphone accepte les positions des trajets (non par défaut) ; elles ne sont copiées que si Vera l'autorise aussi.
+- « Synchroniser » dans Réglages ; « Oublier cette Vera » efface aussi la copie.
+- Avant la première copie : écran d'attente. Vera 0.69 et moins refuse Vera Mobile 0.4 (« Versions différentes ») : mettre Vera à jour d'abord.
+
 ## 0.3.1 — Bouton retour
 
 - Le bouton retour (ou le geste retour) ramène à l'onglet précédent, dans l'ordre des visites ; d'un onglet ouvert directement, il ramène à l'accueil.

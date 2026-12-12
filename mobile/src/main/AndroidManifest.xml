@@ -58,6 +58,11 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:exported="false" />
 
+        <!-- Moteur et clim (lot M1), ouvert depuis la carte « Codes défaut » de l'accueil -->
+        <activity
+            android:name=".EngineActivity"
+            android:exported="false" />
+
         <!-- Essai de la liaison du lot M0 (Réglages › Essai de la liaison) -->
         <activity
             android:name=".LinkTestActivity"

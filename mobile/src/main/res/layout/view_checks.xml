@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contrôles de la semaine : anneau et état (maquette MobileSuiviOnglets) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/VeraMobile.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:layout_width="64dp"
+        android:layout_height="64dp">
+
+        <com.fasosoft.vera.mobile.ui.HealthRing
+            android:id="@+id/checksRing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/checksIcon"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_600"
+            android:text="@string/checks_title"
+            android:textColor="@color/vm_text"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/checksState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/vm_text_soft"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>
