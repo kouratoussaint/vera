@@ -7,6 +7,7 @@ Vera Mobile est l'appli Android du téléphone, compagnon de Vera. Ce n'est pas 
 | Lot | Contenu | Critère | État |
 | --- | --- | --- | --- |
 | M0 Liaison | Canal de test des deux côtés, association par QR code, échange chiffré, mesures, cohabitation avec la musique et les appels | 20 liaisons sur 20 sur l'autoradio, musique Bluetooth jamais coupée | À l'essai (Vera 0.67, Vera Mobile 0.1) |
+| Association (protocole 2) | Écran « Téléphones associés » de la maquette 11 : tuile des Réglages, 3 téléphones au plus, QR code de 2 min, code à 6 chiffres confirmé, un seul canal ([ADR 0042](adr/0042-vera-mobile-association.md)) | 20 associations sur 20 ; refus en roulant, après expiration, au 4ᵉ téléphone | Fait côté Vera (0.69) ; côté téléphone : discussion Dev Vera Mobile |
 | M1 Lecture | Synchronisation de Vera vers le téléphone ; tableau de bord, Suivi, Carburant, Trajets, Moteur | Données identiques des deux côtés après un trajet | |
 | M2 Saisie et réglages | Pleins, entretiens, échéances, réglages ; file d'attente appliquée à l'arrêt | Un plein saisi au téléphone apparaît dans Vera à l'arrêt, jamais en roulant | |
 | M3 Pratique | Rappels en notification, rapport PDF, copie de la sauvegarde, liste des téléphones associés | Rappel le bon jour, PDF lisible, sauvegarde restaurable | |
@@ -15,10 +16,11 @@ Vera Mobile est l'appli Android du téléphone, compagnon de Vera. Ce n'est pas 
 ## Essai du lot M0
 
 1. Installer l'APK de Vera (`vera-0.67.0-signe-….apk`) sur l'autoradio, par-dessus, et celui de Vera Mobile (`vera-mobile-0.1.0-signe-….apk`) sur le téléphone. Les deux sont dans l'artefact « vera-apk-signe » de l'action « APK signé de test ».
-2. Sur l'autoradio : Réglages › Diagnostic › **Téléphones associés** › « Associer un téléphone ». Un QR code s'affiche.
+2. Sur l'autoradio : Réglages › **Téléphones associés** › « Associer un téléphone » (depuis Vera 0.69 ; avant : Réglages › Diagnostic). Un QR code s'affiche, valable 2 minutes.
 3. Sur le téléphone : Vera Mobile › « Associer à Vera », autoriser « Appareils à proximité » (Bluetooth) et l'appareil photo, viser le QR code. « Associée : la liaison chiffrée marche » doit s'afficher, et le téléphone apparaît dans la liste de Vera.
    - Si le téléphone ne trouve pas l'autoradio : sur Vera, toucher « Rendre l'autoradio visible », puis réessayer « Tester une liaison ».
-   - Si Android demande d'appairer les appareils : accepter des deux côtés (c'est le canal « appairé », en repli).
+   - Si Android demande d'appairer les appareils : accepter des deux côtés (canal « appairé » du lot M0 ; Vera 0.69 n'écoute plus que le canal ouvert).
+   - Depuis Vera 0.69 (protocole 2), un code à 6 chiffres s'affiche des deux côtés : s'il est le même, toucher « Oui, associer » sur l'autoradio. Il faut Vera Mobile au protocole 2.
 4. Mettre de la musique du téléphone sur l'autoradio en Bluetooth, puis Vera Mobile › **« Essai de 20 liaisons »** (environ une minute). Écouter : la musique ne doit pas couper.
 5. Résultat attendu : « Critère du lot M0 atteint : 20 liaisons sur 20 », la ligne « musique Bluetooth en lecture, aucune coupure · appels reliés », et la même ligne « Téléphone : Essai de liaison : 20/20 · … » dans le journal de Vera. « Partager le résultat » envoie le détail (temps de chaque liaison, canal, aller-retour, débit).
 6. Passer ensuite un appel pour vérifier que le mains libres marche toujours, puis cocher les trois essais « v0.67 » dans Réglages › Diagnostic › Essais sur l'autoradio et envoyer le rapport d'essai.

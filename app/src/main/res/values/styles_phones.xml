@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.69 : écran « Téléphones associés » d'après la maquette 11, aux couleurs du thème choisi -->
+<resources>
+    <!-- Un état du panneau de droite (au repos, QR code, expiré, confirmation, en cours, terminé) -->
+    <style name="Vera.Phone.Mode" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">32dp</item>
+        <item name="android:paddingEnd">32dp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="Vera.Phone.Heading" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontDisplay</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">30sp</item>
+    </style>
+
+    <style name="Vera.Phone.Body" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:gravity">center</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textColor">?attr/veraTextSecondary</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- Ligne à puce du panneau « au repos » -->
+    <style name="Vera.Phone.Bullet" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:drawableTint">?attr/veraAccent</item>
+        <item name="android:fontFamily">?attr/veraFontBody</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">?attr/veraText</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- Grand rond d'un état (96 dp), teint par le code -->
+    <style name="Vera.Phone.Round" parent="">
+        <item name="android:layout_width">96dp</item>
+        <item name="android:layout_height">96dp</item>
+        <item name="android:layout_marginBottom">16dp</item>
+        <item name="android:background">@drawable/bg_phone_round</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:padding">24dp</item>
+    </style>
+
+    <!-- Boutons de 60 dp : plein (thème) et cerclé -->
+    <style name="Vera.Phone.Pill" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:background">@drawable/bg_phone_pill</item>
+        <item name="android:fontFamily">?attr/veraFontStrong</item>
+        <item name="android:minWidth">180dp</item>
+        <item name="android:paddingStart">26dp</item>
+        <item name="android:paddingEnd">26dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?attr/veraOnAccent</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Vera.Phone.Outline" parent="Vera.Phone.Pill">
+        <item name="android:background">@drawable/bg_phone_pill_outline</item>
+        <item name="android:textColor">?attr/veraText</item>
+    </style>
+</resources>

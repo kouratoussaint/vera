@@ -330,7 +330,7 @@ object Trials {
             "mobile-association",
             "v0.67",
             "Associer Vera Mobile",
-            "Diagnostic › Téléphones associés › Associer ; scanner le QR code avec Vera Mobile : « Associé »",
+            "Réglages › Téléphones associés › Associer ; scanner le QR code, même code des deux côtés : « Associé »",
         ),
         TrialCase(
             "mobile-vingt",
@@ -343,6 +343,25 @@ object Trials {
             "v0.67",
             "Musique et appels gardés",
             "Pendant l'essai, musique du téléphone en Bluetooth : elle ne coupe pas ; un appel passe ensuite",
+        ),
+        // v0.69 : association d'après la maquette 11 (protocole 2, ADR 0042), avec Vera Mobile à jour
+        TrialCase(
+            "mobile-code-expire",
+            "v0.69",
+            "QR code de 2 minutes",
+            "Associer, ne rien scanner : compte à rebours, ambre à 20 s, puis « Code expiré » ; « Nouveau code »",
+        ),
+        TrialCase(
+            "mobile-arret",
+            "v0.69",
+            "Association à l'arrêt seulement",
+            "En roulant : bouton « À l'arrêt seulement », « associe mon téléphone » refusé, QR code annulé",
+        ),
+        TrialCase(
+            "mobile-retirer",
+            "v0.69",
+            "Retirer un téléphone",
+            "Retirer › confirmer : « X retiré » glisse vers la droite ; le téléphone ne se relie plus",
         ),
     )
 

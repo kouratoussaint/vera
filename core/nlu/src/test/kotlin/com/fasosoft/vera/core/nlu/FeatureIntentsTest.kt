@@ -38,6 +38,11 @@ class FeatureIntentsTest {
         check("ouvre les réglages de l'autoradio", Intent.OPEN_APP, "SETTINGS")
         check("ouvre le diagnostic", Intent.SCREEN, "moteur")
         check("diagnostic", Intent.OBD, "codes")
+        // v0.69 : Vera Mobile
+        check("Vera, associe mon téléphone", Intent.SCREEN, "associer-telephone")
+        check("associer un téléphone", Intent.SCREEN, "associer-telephone")
+        check("ouvre les téléphones associés", Intent.SCREEN, "telephones")
+        check("ouvre le téléphone", Intent.OPEN_APP, "PHONE")
     }
 
     @Test

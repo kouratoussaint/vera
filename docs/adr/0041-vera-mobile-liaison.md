@@ -1,6 +1,6 @@
 # 0041 — Vera Mobile : liaison Bluetooth directe et chiffrée (lot M0)
 
-- **Statut** : Acceptée (lot M0, essai de liaison) ; les lots M1 à M4 la compléteront
+- **Statut** : Acceptée (lot M0, essai de liaison) ; complétée par [0042](0042-vera-mobile-association.md) (protocole 2 : un seul canal, QR code de 2 min, code à 6 chiffres, écran dans les Réglages) ; les lots M1 à M4 la compléteront
 - **Date** : 2026-12-12 (Vera v0.67, Vera Mobile v0.1)
 
 ## Contexte

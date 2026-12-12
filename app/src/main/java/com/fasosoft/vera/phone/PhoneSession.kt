@@ -5,8 +5,11 @@ import android.content.Context
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.InputGuard
+import com.fasosoft.vera.core.sync.Accepted
 import com.fasosoft.vera.core.sync.Handshake
 import com.fasosoft.vera.core.sync.LinkResponder
+import com.fasosoft.vera.core.sync.PairingFlow
+import com.fasosoft.vera.core.sync.PairingGate
 import com.fasosoft.vera.core.sync.SyncException
 import com.fasosoft.vera.core.sync.SyncFailure
 import com.fasosoft.vera.core.sync.SyncMessage
@@ -23,11 +26,15 @@ import kotlin.concurrent.thread
  * Une liaison avec Vera Mobile (v0.67, lot M0) : poignée de main chiffrée, puis réponses aux
  * mesures du téléphone et compte rendu d'essai au journal. Deux liaisons au plus à la fois ;
  * 20 s pour la poignée de main, 5 min par liaison. Aucune donnée du conducteur ne passe encore.
+ * v0.69 (protocole 2) : à la première liaison d'un QR code, code à 6 chiffres confirmé par le
+ * conducteur avant d'enregistrer l'association ; 2 min au plus pour cette étape.
  */
 internal object PhoneSession {
     private const val MAX_SESSIONS = 2
     private const val HANDSHAKE_S = 20L
     private const val SESSION_S = 300L
+    private const val PAIRING_S = 120L
+    private const val MILLIS = 1000L
     private val active = AtomicInteger()
     private val watchdog = Executors.newSingleThreadScheduledExecutor { Thread(it, "vera-liaison-garde") }
 
@@ -44,17 +51,37 @@ internal object PhoneSession {
     private fun serve(context: Context, socket: BluetoothSocket, channel: PhoneChannel) {
         val handshakeGuard = watchdog.schedule({ close(socket) }, HANDSHAKE_S, TimeUnit.SECONDS)
         val sessionGuard = watchdog.schedule({ close(socket) }, SESSION_S, TimeUnit.SECONDS)
+        var pairing: PairingAsk? = null
+        var linked: String? = null
         try {
             val accepted = Handshake.accept(
                 socket.inputStream,
                 socket.outputStream,
                 { PairedPhones.secret(context, it) },
                 ::welcome,
+                gate = PairingGate(
+                    check = { PairingRules.check(PairedPhones.list(context), it, nowSeconds(), moving()) },
+                    pairing = { id -> PairedPhones.list(context).any { it.pairId == id && it.pending } },
+                ),
             )
             handshakeGuard.cancel(false)
-            PairedPhones.seen(context, accepted.pairId, InputGuard.text(accepted.auth.phoneName).orEmpty())
+            PhoneLinks.opened(accepted.pairId, socket)
+            linked = accepted.pairId
+            val name = InputGuard.text(accepted.auth.phoneName).orEmpty().ifBlank { "Téléphone" }
             PhoneLinkState.update { it.copy(accepted = it.accepted + 1) }
             DiagnosticLog.info(Area.TELEPHONE, "Téléphone : liaison chiffrée établie (canal ${channel.label})")
+            if (PairedPhones.list(context).any { it.pairId == accepted.pairId && it.pending }) {
+                val ask = PairingAsk(accepted.pairId, name, accepted.link.confirmCode)
+                pairing = ask
+                val refusal = pair(context, socket, accepted, ask)
+                pairing = null
+                if (refusal != null) {
+                    refused(context, ask, refusal)
+                    return
+                }
+            } else {
+                PairedPhones.seen(context, accepted.pairId, name)
+            }
             LinkResponder.serve(accepted.link, ::report)
         } catch (error: SyncException) {
             PhoneLinkState.update { it.copy(refused = it.refused + 1) }
@@ -62,12 +89,47 @@ internal object PhoneSession {
         } catch (error: IOException) {
             DiagnosticLog.warn(Area.TELEPHONE, "Téléphone : liaison coupée (${error.javaClass.simpleName})")
         } finally {
+            // Association interrompue (liaison coupée, délai) : rien n'est enregistré
+            pairing?.let { refused(context, it, PairingFlow.TIMEOUT) }
+            linked?.let { PhoneLinks.closed(it, socket) }
             handshakeGuard.cancel(false)
             sessionGuard.cancel(false)
             close(socket)
             PhoneLinkState.update { it.copy(active = active.decrementAndGet()) }
         }
     }
+
+    /**
+     * Première liaison d'un QR code : code à 6 chiffres, réponse du conducteur, puis « paired ».
+     * Renvoie le motif du refus, ou rien si l'association est enregistrée.
+     */
+    private fun pair(context: Context, socket: BluetoothSocket, accepted: Accepted, ask: PairingAsk): String? {
+        val guard = watchdog.schedule({ close(socket) }, PAIRING_S, TimeUnit.SECONDS)
+        var refusal: String? = PairingFlow.WRONG_CODE
+        try {
+            PhonePairing.begin(ask)
+            val saved = PairingFlow.vera(accepted.link) { PhonePairing.await(::moving).also { refusal = it } }
+            if (!saved) {
+                DiagnosticLog.info(Area.TELEPHONE, "Téléphone : association non confirmée ($refusal)")
+                return refusal
+            }
+            PairedPhones.seen(context, ask.pairId, ask.phoneName)
+            PhonePairing.finish(PairingEnd.Paired(ask.phoneName))
+            DiagnosticLog.info(Area.TELEPHONE, "Téléphone : association confirmée par le conducteur")
+            return null
+        } finally {
+            guard.cancel(false)
+        }
+    }
+
+    private fun refused(context: Context, ask: PairingAsk, reason: String) {
+        PairedPhones.remove(context, ask.pairId)
+        PhonePairing.finish(PairingEnd.Refused(ask.phoneName, reason))
+    }
+
+    private fun moving() = !Typing.allowed(VeraState.speed.value.speedKmh)
+
+    private fun nowSeconds() = System.currentTimeMillis() / MILLIS
 
     /** Compte rendu d'essai envoyé par le téléphone : une ligne de journal, sans caractère de contrôle. */
     private fun report(text: String) {
@@ -80,7 +142,7 @@ internal object PhoneSession {
         veraName = "Vera",
         veraVersion = BuildConfig.VERSION_NAME,
         // En roulant, la liaison ne fait que lire (réglages appliqués à l'arrêt, à partir du lot M2)
-        moving = !Typing.allowed(VeraState.speed.value.speedKmh),
+        moving = moving(),
     )
 
     private fun reason(failure: SyncFailure) = when (failure) {
@@ -88,6 +150,10 @@ internal object PhoneSession {
         SyncFailure.BAD_KEY -> "mauvaise clé"
         SyncFailure.VERSION -> "versions différentes"
         SyncFailure.CLOSED -> "coupée pendant la poignée de main"
+        SyncFailure.EXPIRED -> "QR code expiré"
+        SyncFailure.MOVING -> "association refusée en roulant"
+        SyncFailure.FULL -> "déjà trois téléphones associés"
+        SyncFailure.DECLINED -> "association non confirmée"
         else -> "message illisible"
     }
 

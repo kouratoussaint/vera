@@ -22,6 +22,11 @@ internal fun VeraActivity.fillTiles(container: LinearLayout, tiles: List<Tile>, 
             item.icon.setImageResource(tile.icon)
             item.title.setText(tile.title)
             item.value.text = tile.value
+            // v0.69 : à cinq par rangée (Réglages), le nom et l'état ont une ligne de plus
+            if (columns >= WIDE_COLUMNS) {
+                item.title.maxLines = WIDE_TITLE_LINES
+                item.value.maxLines = WIDE_VALUE_LINES
+            }
             item.root.contentDescription = "${getString(tile.title)}, ${tile.value}"
             item.root.setOnClickListener { tile.onClick() }
             Motion.pressable(item.root)
@@ -42,3 +47,6 @@ internal fun VeraActivity.fillTiles(container: LinearLayout, tiles: List<Tile>, 
 }
 
 private const val TILE_GAP_DP = 16f
+private const val WIDE_COLUMNS = 5
+private const val WIDE_TITLE_LINES = 2
+private const val WIDE_VALUE_LINES = 3

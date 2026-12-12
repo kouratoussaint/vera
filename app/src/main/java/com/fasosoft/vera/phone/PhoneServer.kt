@@ -12,9 +12,9 @@ import com.fasosoft.vera.support.DiagnosticLog
 import java.io.IOException
 
 /**
- * Écoute de Vera Mobile (v0.67, ADR 0041) : un fil par canal RFCOMM, démarré par le service de
- * Vera dès qu'un téléphone est associé (ou qu'un QR code est affiché). Si le Bluetooth est coupé,
- * l'écoute reprend d'elle-même quand il revient.
+ * Écoute de Vera Mobile (v0.67, ADR 0041 ; un seul canal depuis v0.69) : un fil par canal RFCOMM,
+ * démarré par le service de Vera dès qu'un téléphone est associé (ou qu'un QR code est affiché).
+ * Si le Bluetooth est coupé, l'écoute reprend d'elle-même quand il revient.
  */
 object PhoneServer {
     private val listeners = mutableListOf<Listener>()

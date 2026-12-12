@@ -13,6 +13,7 @@ import com.fasosoft.vera.launcher.FreeLayoutEditor
 import com.fasosoft.vera.launcher.LauncherActivity
 import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.obd.ObdActivity
+import com.fasosoft.vera.phone.PhonesActivity
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VoiceTuningState
 import com.fasosoft.vera.service.tryAlert
@@ -48,6 +49,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 object VoiceScreens {
     private const val EDIT_HOME = "accueil-edition"
+    private const val PAIR_PHONE = "associer-telephone"
 
     private val screens: Map<String, Class<out Activity>> = mapOf(
         "accueil" to LauncherActivity::class.java,
@@ -93,6 +95,9 @@ object VoiceScreens {
         // v0.61
         EDIT_HOME to LauncherActivity::class.java,
         "que-dire" to PhrasesActivity::class.java,
+        // v0.69 : « téléphones associés », et « associe mon téléphone » qui affiche aussitôt le QR code
+        "telephones" to PhonesActivity::class.java,
+        PAIR_PHONE to PhonesActivity::class.java,
     )
 
     private val current = MutableStateFlow<String?>(null)
@@ -138,6 +143,7 @@ object VoiceScreens {
         )
         // v0.61 : l'accueil en mode modification (Synapse)
         if (id == EDIT_HOME) intent.putExtra(FreeLayoutEditor.EXTRA_EDIT, true)
+        if (id == PAIR_PHONE) intent.putExtra(PhonesActivity.EXTRA_PAIR, true)
         context.startActivity(intent)
         return true
     }

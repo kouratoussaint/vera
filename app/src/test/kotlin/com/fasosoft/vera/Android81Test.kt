@@ -83,7 +83,7 @@ class Android81Test {
         org.junit.Assert.assertEquals(VeraTheme.AURORE, VeraTheme.fromName(null))
     }
 
-    /** v0.58 : les réglages rangés en neuf tuiles et leurs groupes. */
+    /** v0.58 : les réglages rangés en tuiles (dix depuis v0.69) et leurs groupes ; v0.69 : Téléphones associés. */
     @Test
     fun reglagesRanges() = each {
         listOf(
@@ -93,6 +93,7 @@ class Android81Test {
             com.fasosoft.vera.ui.DiagnosticSettingsActivity::class.java,
             com.fasosoft.vera.ui.OnlineSettingsActivity::class.java,
             com.fasosoft.vera.ui.AboutActivity::class.java,
+            com.fasosoft.vera.phone.PhonesActivity::class.java,
         ).forEach(::open)
     }
 

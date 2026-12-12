@@ -24,6 +24,18 @@ enum class SyncFailure {
 
     /** Versions du protocole différentes. */
     VERSION,
+
+    /** Protocole 2 : QR code d'association expiré (plus de 2 minutes). */
+    EXPIRED,
+
+    /** Protocole 2 : association refusée, la voiture roule. */
+    MOVING,
+
+    /** Protocole 2 : déjà [SyncProtocol.MAX_PHONES] téléphones associés. */
+    FULL,
+
+    /** Protocole 2 : le conducteur a répondu « Non », ou les codes à 6 chiffres diffèrent. */
+    DECLINED,
 }
 
 class SyncException(val reason: SyncFailure, cause: Throwable? = null) : IOException(reason.name, cause)

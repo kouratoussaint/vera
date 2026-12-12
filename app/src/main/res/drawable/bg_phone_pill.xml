@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.69 : pilule pleine aux couleurs du thème (Associer, Nouveau code, Oui, Terminé) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/veraRippleOnAccent">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/veraAccent" />
+            <corners android:radius="34dp" />
+        </shape>
+    </item>
+</ripple>

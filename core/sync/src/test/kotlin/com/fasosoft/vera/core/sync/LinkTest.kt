@@ -87,7 +87,7 @@ class LinkTest {
 
     @Test
     fun `une autre version du protocole est refusee avec la raison`() {
-        val hello = SyncMessage.encode(SyncMessage.Hello(2, code.pairId, "AAAAAAAAAAAAAAAAAAAAAA=="))
+        val hello = SyncMessage.encode(SyncMessage.Hello(1, code.pairId, "AAAAAAAAAAAAAAAAAAAAAA=="))
         val input = ByteArrayInputStream(ByteArrayOutputStream().also { Frames.write(it, hello) }.toByteArray())
         val output = ByteArrayOutputStream()
         val error = assertThrows(SyncException::class.java) {
@@ -120,7 +120,7 @@ class LinkTest {
             }.reason,
         )
         assertEquals(SyncMessage.Bye, SyncMessage.decode(SyncMessage.encode(SyncMessage.Bye)))
-        val badNonce = SyncMessage.encode(SyncMessage.Hello(1, code.pairId, "court"))
+        val badNonce = SyncMessage.encode(SyncMessage.Hello(SyncProtocol.VERSION, code.pairId, "court"))
         val input = ByteArrayInputStream(ByteArrayOutputStream().also { Frames.write(it, badNonce) }.toByteArray())
         assertThrows(SyncException::class.java) {
             Handshake.accept(input, ByteArrayOutputStream(), { code.secret }, { welcome })

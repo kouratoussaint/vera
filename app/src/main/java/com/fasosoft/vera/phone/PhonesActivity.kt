@@ -1,153 +1,245 @@
 package com.fasosoft.vera.phone
 
-import android.annotation.SuppressLint
-import android.app.AlertDialog
-import android.bluetooth.BluetoothAdapter
-import android.bluetooth.BluetoothManager
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
-import android.provider.Settings
-import android.widget.ImageView
-import android.widget.LinearLayout
+import android.view.View
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.Area
+import com.fasosoft.vera.core.support.VeraSound
 import com.fasosoft.vera.core.sync.PairingCode
-import com.fasosoft.vera.databinding.ActivityReadingBinding
+import com.fasosoft.vera.core.sync.PairingFlow
+import com.fasosoft.vera.core.sync.SyncFailure
+import com.fasosoft.vera.core.sync.SyncProtocol
+import com.fasosoft.vera.databinding.ActivityPhonesBinding
+import com.fasosoft.vera.databinding.ItemPhoneBinding
+import com.fasosoft.vera.feature.speed.Typing
+import com.fasosoft.vera.service.VeraSounds
+import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.ui.DockView
+import com.fasosoft.vera.ui.Motion
 import com.fasosoft.vera.ui.QrCodes
-import com.fasosoft.vera.ui.Reading
-import com.fasosoft.vera.ui.SystemScreens
+import com.fasosoft.vera.ui.TopToast
 import com.fasosoft.vera.ui.VeraActivity
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import com.fasosoft.vera.ui.expandTouch
+import com.fasosoft.vera.ui.themeColor
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private val SEEN = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
-
 /**
- * « Téléphones associés » (v0.67, Vera Mobile M0, ADR 0041) : QR code d'association, état de
- * l'écoute et des liaisons depuis le démarrage, dernier compte rendu d'essai, téléphones associés
- * (un appui pour en retirer un).
+ * « Téléphones associés » (v0.67 lot M0 ; v0.69 d'après la maquette 11, protocole 2, ADR 0042) :
+ * trois téléphones au plus, association à l'arrêt seulement, QR code de 2 minutes avec compte à
+ * rebours, code à 6 chiffres confirmé par le conducteur avant d'enregistrer, « Retirer » confirmé.
+ * « associe mon téléphone » à la voix ouvre l'écran avec le QR code déjà affiché.
  */
 class PhonesActivity : VeraActivity() {
-    private lateinit var reading: Reading
+    private lateinit var binding: ActivityPhonesBinding
+    private lateinit var panel: PhonesPanel
+    private lateinit var toast: TopToast
+    private lateinit var sounds: VeraSounds
     private var code: PairingCode? = null
+    private var countdown: Job? = null
+    private var moving = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding = ActivityReadingBinding.inflate(layoutInflater)
+        binding = ActivityPhonesBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        reading = Reading(this, binding)
-        reading.title(R.string.phones_title)
-        reading.action(R.string.phones_pair) { pair() }
+        panel = PhonesPanel(binding)
+        toast = TopToast(binding.toast, binding.toastText)
+        sounds = VeraSounds(this)
+        binding.back.setOnClickListener { finish() }
+        binding.back.expandTouch()
+        binding.dock.bind(this, DockView.Destination.SETTINGS)
+        binding.add.setOnClickListener { startPairing() }
+        binding.cancel.setOnClickListener { stopPairing(null) }
+        binding.visible.setOnClickListener { PhoneBluetooth.discoverable(this) }
+        binding.newCode.setOnClickListener { startPairing() }
+        binding.no.setOnClickListener { answer(false) }
+        binding.yes.setOnClickListener { answer(true) }
+        binding.finish.setOnClickListener { panel.show(PhonesMode.IDLE) }
+        binding.keep.setOnClickListener { binding.scrim.visibility = View.GONE }
+        Motion.pressableTree(binding.root)
+        moving = !Typing.allowed(VeraState.speed.value.speedKmh)
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { PhoneLinkState.status.collect { render(it) } }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { VeraState.speed.collect { onSpeed(!Typing.allowed(it.speedKmh)) } }
+                launch { PhonePairing.ask.collect { it?.let(::onAsk) } }
+                launch { PhonePairing.ended.collect(::onEnd) }
+            }
         }
+        renderList()
+        if (intent.getBooleanExtra(EXTRA_PAIR, false)) startPairing()
     }
 
-    private fun adapter(): BluetoothAdapter? = getSystemService(BluetoothManager::class.java)?.adapter
-
-    @SuppressLint("MissingPermission")
-    private fun pair() {
-        val adapter = adapter()
-        if (adapter?.isEnabled != true) {
-            SystemScreens.open(this, Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
-            return
-        }
-        val name = runCatching { adapter.name }.getOrNull()
-        code = PairingCode.create(getString(R.string.app_name), address(adapter), name).also {
-            PairedPhones.create(this, it)
-        }
-        PhoneServer.start(this)
-        DiagnosticLog.info(Area.TELEPHONE, "Téléphone : QR code d'association affiché")
-        render(PhoneLinkState.status.value)
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_PAIR, false) && panel.mode != PhonesMode.QR) startPairing()
     }
 
-    /** Adresse Bluetooth de l'autoradio si Android la donne ; sinon le téléphone cherche par le nom. */
-    @SuppressLint("HardwareIds", "MissingPermission")
-    private fun address(adapter: BluetoothAdapter): String? =
-        runCatching { Settings.Secure.getString(contentResolver, "bluetooth_address") }.getOrNull()
-            ?.takeIf { it.isNotBlank() && it != PairingCode.HIDDEN_ADDRESS }
-            ?: runCatching { adapter.address }.getOrNull()
+    override fun onDestroy() {
+        // Le QR code affiché ne sert plus une fois l'écran fermé
+        if (isFinishing && panel.mode == PhonesMode.QR) code?.let { PairedPhones.remove(this, it.pairId) }
+        sounds.release()
+        super.onDestroy()
+    }
 
-    private fun render(status: PhoneLinkStatus) {
+    /** Liste des téléphones associés et bouton d'association (bloqué en roulant ou à trois). */
+    private fun renderList() {
         val phones = PairedPhones.list(this)
-        // Le QR code a servi : il disparaît
-        code = code?.takeIf { shown -> phones.any { it.pairId == shown.pairId && it.pending } }
-        reading.clear()
-        code?.let(::showCode)
-        reading.section(getString(R.string.phones_link))
-        reading.row(
-            getString(R.string.phones_listening),
-            getString(listening(status)),
-            if (status.listening) R.attr.veraPositive else R.attr.veraTextSecondary,
-        )
-        reading.row(
-            getString(R.string.phones_session),
-            getString(R.string.phones_session_value, status.accepted, status.refused),
-        )
-        status.lastReport?.let { reading.row(getString(R.string.phones_last_report), it) }
-        reading.section(getString(R.string.phones_list))
         val paired = phones.filterNot { it.pending }
-        if (paired.isEmpty()) reading.paragraph(getString(R.string.phones_none))
+        binding.count.text = getString(R.string.phones_count, paired.size, SyncProtocol.MAX_PHONES)
+        binding.none.visibility = if (paired.isEmpty()) View.VISIBLE else View.GONE
+        binding.list.removeAllViews()
+        val now = System.currentTimeMillis()
         paired.forEach { phone ->
-            reading.row(phone.name.orEmpty(), detail(phone)).setOnClickListener { confirmRemove(phone) }
+            val row = ItemPhoneBinding.inflate(layoutInflater, binding.list, false)
+            row.phoneName.text = phone.name
+            row.phoneSub.text = PhoneBluetooth.subtitle(this, phone, now)
+            row.phoneRemove.setOnClickListener { askRemove(phone) }
+            Motion.pressable(row.phoneRemove)
+            binding.list.addView(row.root)
         }
-        reading.section(getString(R.string.phones_about))
-        reading.paragraph(getString(R.string.phones_about_text))
-    }
-
-    private fun listening(status: PhoneLinkStatus) = when {
-        status.listening -> R.string.phones_listening_on
-        status.bluetoothOff -> R.string.phones_listening_bluetooth_off
-        PairedPhones.any(this) -> R.string.phones_listening_waiting
-        else -> R.string.phones_listening_off
-    }
-
-    private fun detail(phone: PairedPhone): String {
-        val seen = Instant.ofEpochMilli(phone.lastSeenAt).atZone(ZoneId.systemDefault()).format(SEEN)
-        return getString(R.string.phones_row_value, seen, phone.connections)
-    }
-
-    private fun showCode(shown: PairingCode) {
-        reading.section(getString(R.string.phones_scan))
-        val size = (QR_DP * resources.displayMetrics.density).toInt()
-        reading.binding.content.addView(
-            ImageView(this).apply {
-                setImageBitmap(QrCodes.bitmap(shown.text()))
-                contentDescription = getString(R.string.phones_qr_description)
-                layoutParams = LinearLayout.LayoutParams(size, size)
+        val blocked = PairingRules.blocked(phones, moving)
+        binding.add.setBackgroundResource(
+            if (blocked ==
+                null
+            ) {
+                R.drawable.bg_phone_pill
+            } else {
+                R.drawable.bg_phone_pill_blocked
             },
         )
-        reading.paragraph(getString(R.string.phones_scan_explain))
-        reading.row(getString(R.string.phones_visible), getString(R.string.phones_visible_value))
-            .setOnClickListener {
-                val intent = Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
-                    .putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, VISIBLE_S)
-                SystemScreens.open(this, intent)
-            }
+        val color = themeColor(if (blocked == null) R.attr.veraOnAccent else R.attr.veraTextSecondary)
+        binding.addLabel.setTextColor(color)
+        binding.addIcon.imageTintList = ColorStateList.valueOf(color)
+        binding.addIcon.setImageResource(if (blocked == null) R.drawable.ic_m_plus else R.drawable.ic_m_lock)
+        binding.addLabel.setText(
+            when (blocked) {
+                SyncFailure.MOVING -> R.string.phones_blocked_moving
+                SyncFailure.FULL -> R.string.phones_blocked_full
+                else -> R.string.phones_pair
+            },
+        )
     }
 
-    private fun confirmRemove(phone: PairedPhone) {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.phones_remove_title)
-            .setMessage(getString(R.string.phones_remove_confirm, phone.name.orEmpty()))
-            .setPositiveButton(R.string.phones_remove) { _, _ ->
-                PairedPhones.remove(this, phone.pairId)
-                if (!PairedPhones.any(this)) PhoneServer.stop()
-                DiagnosticLog.info(Area.TELEPHONE, "Téléphone : association retirée par le conducteur")
-                render(PhoneLinkState.status.value)
+    /** Nouveau QR code, valable 2 minutes ; le précédent ne sert plus. */
+    private fun startPairing() {
+        if (PairingRules.blocked(PairedPhones.list(this), moving) != null) {
+            sounds.play(VeraSound.PAIRING_REFUSED, duckMusic = false)
+            return
+        }
+        val shown = PhoneBluetooth.code(this) ?: return
+        PairedPhones.create(this, shown)
+        PhoneServer.start(this)
+        code = shown
+        binding.qr.setImageBitmap(QrCodes.bitmap(shown.text()))
+        binding.visible.visibility = if (shown.address == null) View.VISIBLE else View.GONE
+        DiagnosticLog.info(Area.TELEPHONE, "Téléphone : QR code d'association affiché (2 min)")
+        panel.show(PhonesMode.QR)
+        countdown?.cancel()
+        countdown = lifecycleScope.launch {
+            while (panel.mode == PhonesMode.QR) {
+                val remaining = PairingRules.remaining(shown.expiresAt ?: 0, System.currentTimeMillis() / MILLIS)
+                panel.countdown(remaining)
+                if (remaining == 0L) {
+                    PairedPhones.remove(this@PhonesActivity, shown.pairId)
+                    panel.show(PhonesMode.EXPIRED)
+                    sounds.play(VeraSound.PAIRING_REFUSED, duckMusic = false)
+                } else {
+                    delay(TICK_MS)
+                }
             }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        }
     }
 
-    private companion object {
-        const val QR_DP = 300
-        const val VISIBLE_S = 120
+    /** « Annuler », ou la voiture se met à rouler : le QR code affiché ne sert plus. */
+    private fun stopPairing(message: Int?) {
+        countdown?.cancel()
+        code?.let { PairedPhones.remove(this, it.pairId) }
+        code = null
+        if (!PairedPhones.any(this)) PhoneServer.stop()
+        panel.show(PhonesMode.IDLE)
+        message?.let { toast.show(getString(it)) }
+    }
+
+    private fun onSpeed(now: Boolean) {
+        if (now == moving) return
+        moving = now
+        renderList()
+        if (!now) return
+        when (panel.mode) {
+            PhonesMode.QR -> stopPairing(R.string.phones_toast_moving).also {
+                sounds.play(VeraSound.PAIRING_REFUSED, duckMusic = false)
+            }
+            PhonesMode.CONFIRM, PhonesMode.PAIRING -> PhonePairing.cancel(PairingFlow.MOVING)
+            else -> Unit
+        }
+    }
+
+    /** Un téléphone a scanné le QR code : le même code à 6 chiffres doit s'y afficher. */
+    private fun onAsk(ask: PairingAsk) {
+        countdown?.cancel()
+        panel.confirm(ask)
+        panel.show(PhonesMode.CONFIRM)
+        sounds.play(VeraSound.SHEET, duckMusic = false)
+    }
+
+    private fun answer(yes: Boolean) {
+        PhonePairing.answer(yes)
+        panel.show(if (yes) PhonesMode.PAIRING else PhonesMode.IDLE)
+    }
+
+    private fun onEnd(end: PairingEnd) {
+        code = null
+        renderList()
+        when (end) {
+            is PairingEnd.Paired -> {
+                panel.done(end.phoneName)
+                panel.show(PhonesMode.DONE)
+                sounds.play(VeraSound.PAIRED, duckMusic = false)
+                toast.show(getString(R.string.phones_toast_paired, end.phoneName))
+            }
+            is PairingEnd.Refused -> {
+                panel.show(PhonesMode.IDLE)
+                sounds.play(VeraSound.PAIRING_REFUSED, duckMusic = false)
+                toast.show(getString(refusal(end.reason)))
+            }
+        }
+    }
+
+    /** « Retirer » demande confirmation ; puis le secret est effacé et la liaison coupée. */
+    private fun askRemove(phone: PairedPhone) {
+        binding.removeTitle.text = getString(R.string.phones_remove_title, phone.name)
+        binding.scrim.visibility = View.VISIBLE
+        sounds.play(VeraSound.SHEET, duckMusic = false)
+        binding.removeConfirm.setOnClickListener {
+            binding.scrim.visibility = View.GONE
+            PairedPhones.remove(this, phone.pairId)
+            PhoneLinks.drop(phone.pairId)
+            if (!PairedPhones.any(this)) PhoneServer.stop()
+            DiagnosticLog.info(Area.TELEPHONE, "Téléphone : association retirée par le conducteur")
+            renderList()
+            toast.show(getString(R.string.phones_toast_removed, phone.name))
+        }
+    }
+
+    companion object {
+        /** v0.69 : « associe mon téléphone » à la voix : QR code affiché dès l'ouverture. */
+        const val EXTRA_PAIR = "com.fasosoft.vera.ASSOCIER"
+        private const val TICK_MS = 1_000L
+        private const val MILLIS = 1_000L
+
+        private fun refusal(reason: String) = when (reason) {
+            PairingFlow.MOVING -> R.string.phones_toast_moving
+            PairingFlow.DECLINED -> R.string.phones_toast_declined
+            PairingFlow.WRONG_CODE -> R.string.phones_toast_code
+            else -> R.string.phones_toast_stopped
+        }
     }
 }
