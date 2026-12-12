@@ -92,6 +92,8 @@ class SpeedAlertController(private val signals: SignalledSpeech, private val set
      */
     fun tryAlert() {
         val limit = settings().activeProfile.limitKmh
+        // v0.64 : l'essai apparaît au journal, pour le rapport d'essai
+        DiagnosticLog.info(Area.VITESSE, "Alerte : essai du signal (limite $limit km/h)")
         signals.startLoop(VeraSound.SPEED_ALERT, TRY_LOOP_MS, PHRASE_MS)
         speech.speak(phrases.alert(limit + TRY_EXCESS_KMH, limit), SpeechOutput.Priority.URGENT)
     }

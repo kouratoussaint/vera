@@ -13,7 +13,9 @@ import com.fasosoft.vera.launcher.FreeLayoutEditor
 import com.fasosoft.vera.launcher.LauncherActivity
 import com.fasosoft.vera.obd.EngineActivity
 import com.fasosoft.vera.obd.ObdActivity
+import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VoiceTuningState
+import com.fasosoft.vera.service.tryAlert
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.DataActivity
@@ -169,8 +171,8 @@ object VoiceScreens {
             }
             "texte-plus", "texte-moins" -> textSize(preferences, if (id == "texte-plus") 1 else -1)
             "conduite-on", "conduite-off" -> preferences.drivingMode = id == "conduite-on"
-            "appels-on", "appels-off", "interruption-on", "interruption-off", "clim-on", "clim-off" ->
-                toggle(preferences, id)
+            "appels-on", "appels-off", "interruption-on", "interruption-off", "clim-on", "clim-off", "essai-signal" ->
+                toggle(context, preferences, id)
         }
     }
 
@@ -179,10 +181,14 @@ object VoiceScreens {
         refreshes.value += 1
     }
 
-    /** Interrupteurs : annonce des appels (v0.39), interruption à la voix (v0.42, essai), clim (v0.54). */
-    private fun toggle(preferences: VeraPreferences, id: String) {
+    /**
+     * Interrupteurs : annonce des appels (v0.39), interruption à la voix (v0.42, essai), clim (v0.54) ;
+     * v0.64 : « essaie le signal » fait entendre l'alerte de vitesse.
+     */
+    private fun toggle(context: Context, preferences: VeraPreferences, id: String) {
         val on = id.endsWith("-on")
         when {
+            id == "essai-signal" -> VeraService.tryAlert(context)
             id.startsWith("appels") -> preferences.announceCalls = on
             id.startsWith("clim") -> preferences.announceAir = on
             else -> preferences.voiceInterrupt = on

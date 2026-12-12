@@ -133,7 +133,9 @@ class IntentMatcher(val catalog: IntentCatalog) {
         },
     )
 
-    fun match(heard: String): Command {
+    fun match(said: String): Command {
+        // v0.64 : erreurs d'écoute connues, corrigées avant tout (la suite voit la phrase corrigée)
+        val heard = Mishearings.fix(said)
         val outcome = keywords.outcome(withoutWakeWord(TextNormalizer.normalize(heard)))
         val found = outcome.best?.entry
         return Command(

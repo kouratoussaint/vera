@@ -64,6 +64,8 @@ class DayAndEngineTest {
         assertEquals("Nous sommes dans la semaine 50 de l'année.", say("quelle semaine"))
         assertEquals("12 fois 30 font 360.", say("combien font douze fois trente"))
         assertEquals("100 divisé par 8 font 12,5.", say("combien font cent divisé par huit"))
+        // v0.64 : entendu ainsi dans le rapport d'essai du 11 déc.
+        assertEquals("15 fois 3 font 45.", say("combien font quinze voix droits"))
         assertEquals("On ne peut pas diviser par zéro.", say("calcule dix divisé par zéro"))
     }
 
