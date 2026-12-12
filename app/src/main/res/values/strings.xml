@@ -964,6 +964,11 @@
     <string name="welcome_next">Suivant</string>
     <string name="welcome_done">Terminer</string>
     <string name="welcome_skip">Plus tard</string>
+    <string name="welcome_restore">Déjà utilisé Vera ?</string>
+    <string name="welcome_restore_text">Si tu as une sauvegarde de Vera (sur une clé USB ou sur Google Drive), restaure-la d\'abord : tu retrouves tes carnets, pleins, véhicules et réglages. Sinon, passe à l\'étape suivante.</string>
+    <string name="welcome_restore_state">Il faudra le mot de passe de la sauvegarde. Vera redémarre après la restauration.</string>
+    <string name="welcome_restore_key">Depuis la clé USB</string>
+    <string name="welcome_restore_drive">Depuis Google Drive</string>
     <string name="welcome_launcher">Vera, écran d\'accueil</string>
     <string name="welcome_launcher_text">Vera peut remplacer l\'écran d\'accueil de l\'autoradio : le bouton Accueil ouvre alors Vera. Tu peux revenir à l\'écran d\'origine quand tu veux, dans Réglages › Écran d\'accueil.</string>
     <string name="welcome_launcher_on">Vera est l\'écran d\'accueil de l\'autoradio.</string>
@@ -1208,6 +1213,32 @@
     <string name="car_trip_none">Aucun trajet en cours</string>
     <string name="car_trip_last">Dernier trajet · %1$s · note %2$d/10</string>
     <string name="car_trip_key_last">DERNIER TRAJET · %1$d/10</string>
+    <string name="checks_title">Contrôles avant départ</string>
+    <string name="checks_done">C\'est fait</string>
+    <string name="checks_state">Contrôle de la semaine</string>
+    <string name="checks_never">Jamais fait : à faire avant le prochain départ.</string>
+    <string name="checks_due">À faire : dernier contrôle le %1$s.</string>
+    <string name="checks_next">Fait le %1$s · prochain dans %2$d jour(s).</string>
+    <string name="checks_tires">Pneus</string>
+    <string name="checks_levels">Niveaux, moteur froid</string>
+    <string name="checks_lights">Feux et visibilité</string>
+    <string-array name="checks_tires_items">
+        <item>Pression — à froid, les quatre roues et la roue de secours</item>
+        <item>Usure — témoins d\'usure, coupures, hernies sur les flancs</item>
+    </string-array>
+    <string-array name="checks_levels_items">
+        <item>Huile moteur — entre les repères mini et maxi de la jauge</item>
+        <item>Liquide de refroidissement — bocal entre mini et maxi, jamais ouvert à chaud</item>
+        <item>Liquide de frein — bocal au-dessus du mini</item>
+        <item>Lave-glace — réservoir rempli</item>
+    </string-array>
+    <string-array name="checks_lights_items">
+        <item>Phares — feux de croisement et de route</item>
+        <item>Clignotants et feux de détresse — avant, arrière et côtés</item>
+        <item>Feux stop et de recul — avec l\'aide de quelqu\'un ou d\'un mur</item>
+        <item>Pare-brise et essuie-glaces — pas de fissure, balais qui essuient net</item>
+    </string-array>
+    <string name="checks_note">Touche un point pour le cocher, puis « C\'est fait ». Vera garde seulement la date du contrôle et le rappelle une fois par semaine.</string>
     <string name="trip_report_title">Bilan du trajet</string>
     <string name="trip_report_close">Fermer</string>
     <string name="trip_report_none">Pas encore de trajet terminé depuis le démarrage de Vera. Le bilan s\'affiche à l\'arrivée d\'un trajet d\'au moins 3 km.</string>

@@ -2,6 +2,7 @@ package com.fasosoft.vera.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import com.fasosoft.vera.R
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityTilesBinding
@@ -12,9 +13,11 @@ import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.speed.SpeedSettingsActivity
 import com.fasosoft.vera.trips.TripsActivity
 import com.fasosoft.vera.ui.home.homeUi
+import com.fasosoft.vera.vehicle.ChecksActivity
 import com.fasosoft.vera.vehicle.GarageReportActivity
 import com.fasosoft.vera.vehicle.VehicleActivity
 import com.fasosoft.vera.vehicle.VehicleHealthActivity
+import java.time.LocalDate
 
 /**
  * Voiture (v0.43, entrée de la barre du bas) : tout ce qui concerne le véhicule, en huit grandes
@@ -30,11 +33,17 @@ class CarActivity : VeraActivity() {
         setContentView(binding.root)
         binding.title.setText(R.string.car_title)
         binding.dock.bind(this, DockView.Destination.CAR)
+        // v0.56 : contrôles avant départ, en barre sous les tuiles
+        binding.more.visibility = View.VISIBLE
+        binding.moreTitle.setText(R.string.checks_title)
+        binding.more.setOnClickListener { open(ChecksActivity::class.java) }
     }
 
     override fun onResume() {
         super.onResume()
         fillTiles(binding.tiles, tiles(), COLUMNS)
+        val last = VeraPreferences(this).checksDone
+        binding.moreValue.text = ChecksActivity.statusText(this, last, LocalDate.now())
     }
 
     private fun tiles(): List<Tile> {

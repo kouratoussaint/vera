@@ -1023,6 +1023,11 @@
     },
     {
       "intention": "SCREEN",
+      "argument": "controles",
+      "phrases": ["les contrôles", "contrôles avant départ", "ouvre les contrôles", "liste des contrôles", "vérifications avant départ", "contrôle des pneus"]
+    },
+    {
+      "intention": "SCREEN",
       "argument": "bilan-trajet",
       "phrases": ["bilan du trajet", "montre le bilan du trajet", "note du trajet", "ma note de conduite", "affiche le bilan du trajet"]
     },

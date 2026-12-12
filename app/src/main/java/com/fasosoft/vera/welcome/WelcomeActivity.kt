@@ -20,15 +20,18 @@ import com.fasosoft.vera.service.LocationPermissions
 import com.fasosoft.vera.service.MicrophonePermission
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VeraState
+import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.DiagnosticLog
+import com.fasosoft.vera.support.DriveActivity
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.stateColor
 import com.fasosoft.vera.vehicle.VehicleActivity
 import java.time.LocalDate
 
 /**
- * Démarrage guidé (v0.45) au premier lancement, et depuis Réglages › Avancé : écran d'accueil,
- * autorisations expliquées, micro, boîtier OBD, véhicule. Chaque autorisation est demandée ici,
+ * Démarrage guidé (v0.45) au premier lancement, et depuis Réglages › Avancé : restauration
+ * d'une sauvegarde (v0.56), écran d'accueil, autorisations expliquées, micro, boîtier OBD,
+ * véhicule. Chaque autorisation est demandée ici,
  * à l'étape où elle sert, avec sa raison ; aucune étape n'est obligatoire.
  */
 class WelcomeActivity : VeraActivity() {
@@ -80,6 +83,7 @@ class WelcomeActivity : VeraActivity() {
         binding.welcomeHeading.setText(step.heading)
         binding.welcomeText.setText(step.text)
         val state = when (step) {
+            WelcomeStep.RESTORE -> restoreState()
             WelcomeStep.LAUNCHER -> launcherState()
             WelcomeStep.PERMISSIONS -> permissionsState()
             WelcomeStep.MICROPHONE -> microphoneState()
@@ -99,6 +103,16 @@ class WelcomeActivity : VeraActivity() {
             if (index == WelcomeStep.entries.lastIndex) R.string.welcome_done else R.string.welcome_next,
         )
     }
+
+    /** v0.56 : déjà utilisé Vera ? Reprendre une sauvegarde de la clé USB ou de Google Drive. */
+    private fun restoreState(): StepState = StepState(
+        getString(R.string.welcome_restore_state),
+        R.attr.veraTextSecondary,
+        R.string.welcome_restore_key,
+        { startActivity(Intent(this, BackupActivity::class.java)) },
+        R.string.welcome_restore_drive,
+        { startActivity(Intent(this, DriveActivity::class.java)) },
+    )
 
     private fun launcherState(): StepState = if (LauncherMode.isDefault(this)) {
         StepState(getString(R.string.welcome_launcher_on), R.attr.veraPositive)

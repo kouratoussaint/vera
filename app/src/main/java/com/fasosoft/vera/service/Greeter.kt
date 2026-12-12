@@ -2,6 +2,7 @@ package com.fasosoft.vera.service
 
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.VeraSound
+import com.fasosoft.vera.core.support.WeeklyChecks
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.assistant.pro.HealthScore
@@ -60,7 +61,14 @@ class Greeter(
         } else {
             null
         }
-        val text = listOfNotNull(reminders.text, health).joinToString(" ")
+        // v0.56 : contrôles avant départ, une fois par semaine, rappelés une fois par jour au plus
+        val checks = if (WeeklyChecks.remindToday(preferences.checksDone, preferences.checksReminded, today)) {
+            preferences.checksReminded = today
+            pro.checksDue()
+        } else {
+            null
+        }
+        val text = listOfNotNull(reminders.text, health, checks).joinToString(" ")
         // v0.16 : le carillon annonce un rappel d'entretien ou d'échéance
         when {
             reminders.text != null -> signals.say(VeraSound.REMINDER, text)
