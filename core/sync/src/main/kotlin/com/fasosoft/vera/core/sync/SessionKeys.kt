@@ -18,11 +18,18 @@ class SessionKeys private constructor(private val phoneToVera: ByteArray, privat
     companion object {
         private const val KEY_BYTES = 32
 
-        fun derive(secret: ByteArray, phoneNonce: ByteArray, veraNonce: ByteArray, pairId: String): SessionKeys {
+        /** [protocol] : version annoncée par le téléphone dans « hello » (protocole 2 ou 3). */
+        fun derive(
+            secret: ByteArray,
+            phoneNonce: ByteArray,
+            veraNonce: ByteArray,
+            pairId: String,
+            protocol: Int = SyncProtocol.VERSION,
+        ): SessionKeys {
             val both = Hkdf.derive(
                 secret,
                 phoneNonce + veraNonce,
-                "vera-sync-${SyncProtocol.VERSION} $pairId".toByteArray(Charsets.UTF_8),
+                "vera-sync-$protocol $pairId".toByteArray(Charsets.UTF_8),
                 2 * KEY_BYTES,
             )
             return SessionKeys(both.copyOfRange(0, KEY_BYTES), both.copyOfRange(KEY_BYTES, 2 * KEY_BYTES))

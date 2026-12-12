@@ -1,3 +1,9 @@
+## 0.70.0 Données sur le téléphone
+- Vera Mobile peut copier les données de Vera : véhicule, entretiens, papiers, contrôles, pleins, trajets, moteur, clim et réglages.
+- Seul ce qui a changé repart à chaque liaison, et Vera vérifie que la copie du téléphone est identique.
+- Les positions des trajets ne partent que si tu l'autorises : Réglages › Conduite › Positions des trajets vers le téléphone.
+- Il faut Vera Mobile à jour. L'écran Essais passe à 74 cas.
+
 ## 0.69.0 Téléphones associés
 - Réglages : nouvelle tuile « Téléphones associés » (elle était dans Diagnostic). Trois téléphones au plus, associés à l'arrêt seulement.
 - Le QR code vaut 2 minutes, avec un compte à rebours ; ensuite « Code expiré » et « Nouveau code ».

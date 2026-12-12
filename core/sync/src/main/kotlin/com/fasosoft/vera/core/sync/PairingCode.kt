@@ -21,7 +21,7 @@ class PairingCode(
     val expiresAt: Long? = null,
 ) {
     fun text(): String = buildList {
-        add("v=${SyncProtocol.VERSION}")
+        add("v=${SyncProtocol.QR_VERSION}")
         add("id=$pairId")
         add("s=${Base64.getUrlEncoder().withoutPadding().encodeToString(secret)}")
         expiresAt?.let { add("exp=$it") }
@@ -74,7 +74,7 @@ class PairingCode(
             }.toMap()
             val secret = fields["s"]?.let { runCatching { Base64.getUrlDecoder().decode(it) }.getOrNull() }
             val expiresAt = fields["exp"]?.toLongOrNull()
-            val valid = fields["v"] == SyncProtocol.VERSION.toString() &&
+            val valid = fields["v"] == SyncProtocol.QR_VERSION.toString() &&
                 fields["id"]?.matches(ID) == true &&
                 secret?.size == SyncProtocol.SECRET_BYTES &&
                 expiresAt != null

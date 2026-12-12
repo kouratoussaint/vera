@@ -13,6 +13,8 @@ data class PhoneLinkStatus(
     val refused: Int = 0,
     val active: Int = 0,
     val lastReport: String? = null,
+    /** v0.70 : dernière copie des données vers un téléphone (heure, ms). */
+    val lastSync: Long? = null,
 )
 
 /** v0.67 : ce que l'écran « Téléphones associés » montre de la liaison. */
