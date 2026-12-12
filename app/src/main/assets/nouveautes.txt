@@ -1,3 +1,8 @@
+## 0.64.0 Retours d'essai
+- « Emmène-moi à Ouaga » marche mieux : Vera corrige quand elle entend un prénom du répertoire à la place.
+- Calcul : « combien font quinze fois trois » est compris même mal entendu.
+- Nouveau : « Vera, essaie le signal » fait entendre l'alerte de vitesse.
+
 ## 0.63.0 Essais à jour
 - L'écran Essais passe à 67 cas : thèmes, Synapse, réglages rangés, Moteur, clim, sauvegarde, note, contrôles, lieux.
 - Coche-les sur l'autoradio, puis « Envoyer le rapport d'essai » : c'est ce qui ouvre la v1.0.

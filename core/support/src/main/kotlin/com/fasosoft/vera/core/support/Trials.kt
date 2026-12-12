@@ -56,7 +56,12 @@ object Trials {
         TrialCase("appel-nom", "v0.34", "Appeler un contact", "« appelle » suivi du nom d'un contact"),
         TrialCase("appel-numero", "v0.34", "Composer un numéro", "« compose le » suivi du numéro dit par paires"),
         TrialCase("raccrocher", "v0.34", "Rappeler et raccrocher", "« rappelle », puis « raccroche »"),
-        TrialCase("itineraire", "v0.34", "Itinéraire vers une ville", "« emmène-moi à Bobo-Dioulasso »"),
+        TrialCase(
+            "itineraire",
+            "v0.34",
+            "Itinéraire vers une ville",
+            "« emmène-moi à Ouaga », « direction Bobo-Dioulasso »",
+        ),
         TrialCase("service-proche", "v0.34", "Service proche", "« la station la plus proche »"),
         TrialCase("moteur", "v0.35", "Mesures du moteur", "« régime moteur », « comment va le moteur » (OBD relié)"),
         TrialCase(
@@ -123,7 +128,7 @@ object Trials {
             "interruption",
             "v0.42",
             "Interrompre à la voix (essai)",
-            "Son : activer l'interruption, puis « stop » pendant qu'elle parle",
+            "Réglages › Voix : activer l'interruption, puis « stop » pendant qu'elle parle",
         ),
         TrialCase(
             "barre-cinq",
@@ -147,7 +152,7 @@ object Trials {
             "essai-signal",
             "v0.44",
             "Essayer le signal",
-            "Vitesse : « Essayer le signal » : phrase d'alerte puis bip, assez fort en roulant",
+            "Vitesse et alertes : « Essayer le signal », ou « Vera, essaie le signal » : phrase puis bip, assez fort",
         ),
         TrialCase(
             "annuler-suppression",

@@ -926,6 +926,11 @@
     },
     {
       "intention": "SETTING",
+      "argument": "essai-signal",
+      "phrases": ["essaie le signal", "essaye le signal", "teste le signal", "fais sonner l'alerte", "essaie l'alerte de vitesse"]
+    },
+    {
+      "intention": "SETTING",
       "argument": "clim-on",
       "phrases": ["annonce les changements de la clim", "annonce la clim", "active l'annonce de la clim", "dis-moi quand la clim change"]
     },
