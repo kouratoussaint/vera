@@ -6,18 +6,15 @@ import android.view.View
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.R
 import com.fasosoft.vera.audio.AudioSettingsActivity
-import com.fasosoft.vera.core.support.UpkeepNotes
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityTilesBinding
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
-import com.fasosoft.vera.support.DriveBackup
-import com.fasosoft.vera.support.DriveTokens
 import com.fasosoft.vera.support.PasswordChecks
+import com.fasosoft.vera.support.driveStatus
 import com.fasosoft.vera.vehicle.GarageActivity
 import com.fasosoft.vera.vehicle.Garages
-import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -126,19 +123,7 @@ class SettingsActivity : VeraActivity() {
         }
     }
 
-    private fun driveValue(): String {
-        val last = DriveTokens.lastUpload(this)?.atZone(ZoneId.systemDefault())?.toLocalDate()
-        return when {
-            !DriveBackup.configured() -> getString(R.string.drive_short_off)
-            !DriveTokens.connected(this) -> getString(R.string.drive_short_not_linked)
-            last == null -> getString(R.string.drive_short_never)
-            // v0.60 : depuis combien de jours
-            else -> getString(
-                R.string.drive_short_on,
-                UpkeepNotes.ago(UpkeepNotes.daysSince(last, LocalDate.now()) ?: 0),
-            )
-        }
-    }
+    private fun driveValue(): String = driveStatus(this)
 
     private fun open(target: Class<*>) = startActivity(Intent(this, target))
 

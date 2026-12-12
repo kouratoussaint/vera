@@ -1,3 +1,7 @@
+## 0.64.1 Google Drive bien visible
+- Écran Sauvegarde : Google Drive a son grand bouton sous l'état, avec « pas relié · Relier » ou la date du dernier envoi.
+- Avant, le bouton était au bout d'une rangée trop longue et sortait de l'écran.
+
 ## 0.64.0 Retours d'essai
 - « Emmène-moi à Ouaga » marche mieux : Vera corrige quand elle entend un prénom du répertoire à la place.
 - Calcul : « combien font quinze fois trois » est compris même mal entendu.

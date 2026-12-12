@@ -43,6 +43,20 @@
                     android:textColor="?attr/veraText"
                     android:textSize="20sp" />
 
+                <!-- v0.47 : Google Drive ; v0.64.1 : sur sa propre ligne, avec son état (le bouton sortait de l'écran) -->
+                <Button
+                    android:id="@+id/drive"
+                    style="@style/Widget.Vera.Button.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="64dp"
+                    android:layout_marginTop="16dp"
+                    android:drawableStart="@drawable/ic_m_cloud"
+                    android:drawableTint="?attr/veraOnAccent"
+                    android:drawablePadding="12dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="24dp"
+                    android:text="@string/drive_title" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -70,23 +84,6 @@
                         android:layout_height="64dp"
                         android:layout_marginStart="12dp"
                         android:text="@string/backup_elsewhere" />
-
-                    <Button
-                        android:id="@+id/backupSend"
-                        style="@style/Widget.Vera.Button.Secondary"
-                        android:layout_width="wrap_content"
-                        android:layout_height="64dp"
-                        android:layout_marginStart="12dp"
-                        android:text="@string/backup_send" />
-
-                    <!-- v0.47 : sauvegarde sur Google Drive -->
-                    <Button
-                        android:id="@+id/drive"
-                        style="@style/Widget.Vera.Button.Secondary"
-                        android:layout_width="wrap_content"
-                        android:layout_height="64dp"
-                        android:layout_marginStart="12dp"
-                        android:text="@string/drive_title" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -101,6 +98,15 @@
                         android:layout_width="wrap_content"
                         android:layout_height="64dp"
                         android:text="@string/backup_restore" />
+
+                    <!-- v0.64.1 : passé sur cette ligne, la première débordait -->
+                    <Button
+                        android:id="@+id/backupSend"
+                        style="@style/Widget.Vera.Button.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="64dp"
+                        android:layout_marginStart="12dp"
+                        android:text="@string/backup_send" />
 
                     <!-- v0.45 : vérifier le mot de passe, proposé tous les 30 jours -->
                     <Button

@@ -158,6 +158,10 @@ class EcransLanceurScreenshotTest {
         VeraState.updateObd { before }
     }
 
+    /** v0.64.1 : l'écran Sauvegarde, avec Google Drive sur sa propre ligne. */
+    @Test
+    fun sauvegarde() = screen(com.fasosoft.vera.support.BackupActivity::class.java, "ecran_sauvegarde.png")
+
     /** v0.62 : les réglages de conduite, avec les positions des trajets. */
     @Test
     fun conduiteEtPositions() =
