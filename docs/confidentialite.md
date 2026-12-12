@@ -1,6 +1,6 @@
 # Règles de confidentialité de Vera
 
-Dernière mise à jour : 11 décembre 2026
+Dernière mise à jour : 12 décembre 2026
 
 Vera est une assistante vocale en français pour autoradio Android, éditée par **FasoSoft** (Ouagadougou, Burkina Faso) et publiée comme logiciel libre sous licence Apache 2.0. Ces règles décrivent ce que Vera fait des données de ses utilisateurs.
 
@@ -15,7 +15,8 @@ Vera est une assistante vocale en français pour autoradio Android, éditée par
 
 - Suivi de la voiture : compteur, échéances (assurance, visite technique), entretiens notés.
 - Pleins de carburant : date, litres, montant.
-- Carnet de trajets : jour, heure, durée, distance et note de conduite sur 10, **sans aucun lieu** ; effacés après 13 mois.
+- Carnet de trajets : jour, heure, durée, distance et note de conduite sur 10 ; effacés après 13 mois, sauf ceux qui ont des positions.
+- **Positions des trajets**, au choix du conducteur (Réglages › Conduite › Positions des trajets) : départ et arrivée (choix par défaut), tracé complet, ou rien. Elles restent sur l'autoradio jusqu'à ce que le conducteur les efface (par trajet, ou toutes depuis « Tes données »), et ne sortent que dans la sauvegarde chiffrée. Aucune adresse n'est cherchée sur internet ; elles ne figurent pas dans le carnet envoyé par Bluetooth.
 - Véhicules et conducteurs : nom du véhicule, prénom du conducteur, fiches et réglages de vitesse.
 - Réglages de l'appli : thème, son, voix, écran d'accueil, raccourcis.
 - Journal de diagnostic : lignes de fonctionnement, sans nom ni numéro de téléphone ; compteurs de démarrages, de plantages et de compréhension.
@@ -24,14 +25,13 @@ Ces données restent dans la mémoire privée de l'appli, sur l'autoradio.
 
 ## Ce que Vera ne garde jamais
 
-- **Les positions GPS** : seules la vitesse et la distance parcourue sont calculées.
 - **Les sons du micro** : les phrases sont reconnues sur place, hors ligne, puis oubliées.
 - **Le répertoire du téléphone** (Bluetooth) : gardé en mémoire le temps de la connexion, jamais écrit ; ni nom ni numéro au journal.
 - Les valeurs du boîtier CAN de la voiture (clim) et du boîtier OBD (moteur) : lues en mémoire ; seul le relevé que le conducteur choisit d'envoyer en sort.
 
 ## Autorisations Android
 
-- **Position** : calculer la vitesse et les kilomètres, sans garder de position.
+- **Position** : calculer la vitesse et les kilomètres, et garder les lieux des trajets selon le choix du conducteur.
 - **Micro** : entendre le mot « Vera » et les demandes du conducteur.
 - **Notification** : montrer que Vera veille.
 - **Bluetooth** : boîtier OBD et envoi de fichiers au téléphone.
@@ -69,7 +69,7 @@ L'utilisation et le transfert vers toute autre application des informations reç
 ## Conservation et suppression
 
 - Dans Vera, Réglages › À propos › **Tes données** montre tout ce qui est gardé ; « Tout effacer » supprime toutes les données de l'appli.
-- Les trajets sont effacés automatiquement après 13 mois.
+- Les trajets sont effacés automatiquement après 13 mois ; ceux qui ont des positions restent jusqu'à ce que le conducteur efface ces positions.
 - Désinstaller Vera efface toutes ses données de l'autoradio.
 - Les sauvegardes sur Google Drive se suppriment depuis Google Drive ; l'accès de Vera se retire dans Vera (« Délier Google Drive ») ou sur https://myaccount.google.com/permissions.
 

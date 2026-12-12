@@ -48,6 +48,8 @@ class DataActivity : VeraActivity() {
         reading.clear()
         reading.section(getString(R.string.data_kept))
         kept().forEach { (title, detail) -> reading.row(title, detail) }
+        // v0.62 : positions des trajets, au choix du conducteur, effaçables d'ici
+        positionsRow(reading, ::render)
         reading.section(getString(R.string.data_never))
         resources.getStringArray(R.array.data_never_items).forEach { reading.paragraph("•  $it") }
         // v0.46 : internet, coupé par défaut

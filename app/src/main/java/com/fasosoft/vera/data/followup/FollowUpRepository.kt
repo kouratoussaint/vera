@@ -7,6 +7,7 @@ import com.fasosoft.vera.feature.followup.FollowUpCatalog
 import com.fasosoft.vera.feature.followup.FuelFill
 import com.fasosoft.vera.feature.followup.MaintenanceTask
 import com.fasosoft.vera.feature.followup.Odometer
+import com.fasosoft.vera.feature.followup.TrackPoint
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripLog
 import com.fasosoft.vera.feature.followup.TripPurpose
@@ -41,6 +42,7 @@ internal class VehicleStore(context: Context, val vehicleId: Int) {
     val dao = database.dao()
     val fuelDao = database.fuelDao()
     val tripDao = database.tripDao()
+    val pointDao = database.tripPointDao()
     val odometerStore = OdometerStore(context, vehicleId)
     val odometer = MutableStateFlow(odometerStore.load())
 
@@ -92,6 +94,11 @@ class FollowUpRepository(context: Context, internal val scope: CoroutineScope, v
     val trips: StateFlow<List<TripEntry>> = current.flatMapLatest { it.tripDao.trips() }
         .map { rows -> rows.map { it.toEntry() } }
         .stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+    /** v0.62 : trajets du véhicule actif qui ont des positions. */
+    val placedTrips: StateFlow<Set<Long>> = current.flatMapLatest { it.pointDao.placedTrips() }
+        .map { it.toSet() }
+        .stateIn(scope, SharingStarted.Eagerly, emptySet())
 
     /** Carnet du véhicule actif, du plus récent au plus ancien. */
     val log: StateFlow<List<LogEntry>> = current.flatMapLatest { it.dao.log(LOG_SIZE) }
@@ -155,11 +162,21 @@ class FollowUpRepository(context: Context, internal val scope: CoroutineScope, v
         if (fill.date == LocalDate.now()) setOdometer(fill.km, fill.date)
     }
 
-    /** Note un trajet terminé ; efface au passage ceux de plus de treize mois. */
-    fun addTrip(trip: TripEntry) {
+    /**
+     * Note un trajet terminé, avec ses positions (v0.62, selon le choix du conducteur) ; efface au
+     * passage les trajets sans position de plus de treize mois et les positions des trajets effacés.
+     */
+    fun addTrip(trip: TripEntry, points: List<TrackPoint> = emptyList()) {
         val tripDao = store.tripDao
+        val pointDao = store.pointDao
         scope.launch {
-            tripDao.insert(trip.toRow())
+            val id = tripDao.insert(trip.toRow())
+            if (points.isNotEmpty()) {
+                pointDao.insertPoints(
+                    points.mapIndexed { seq, point -> TripPointRow(0, id, seq, point.latitude, point.longitude) },
+                )
+            }
+            pointDao.deleteOrphanPoints()
             tripDao.deleteBefore(TripLog.oldest(trip.date).toEpochDay())
         }
     }

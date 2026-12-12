@@ -12,6 +12,7 @@ import com.fasosoft.vera.feature.assistant.pro.ProSpeech
 import com.fasosoft.vera.feature.assistant.trip.TalkSpeech
 import com.fasosoft.vera.feature.assistant.trip.TripCompanion
 import com.fasosoft.vera.feature.assistant.trip.TripReport
+import com.fasosoft.vera.feature.followup.TrackRecorder
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.speed.SpeedSettings
@@ -40,7 +41,14 @@ class Driving(
     private val pro by lazy { ProSpeech.french() }
     private val talk by lazy { TalkSpeech.french() }
     private val speedAlerts = SpeedAlertController(signals) { VeraState.speedSettings.value }
-    private val gps = GpsSpeedSource(context, OdometerTracker(VeraState.followUp, trip, eco, speedAlerts))
+
+    /** v0.62 : positions du trajet en cours, selon Réglages › Conduite › Positions des trajets. */
+    private val track = TrackRecorder()
+    private val places = { VeraPreferences(context).tripPlaces }
+    private val gps = GpsSpeedSource(
+        context,
+        OdometerTracker(VeraState.followUp, trip, eco, speedAlerts, TrackFeed(track, places)),
+    )
     private val obdSpeech = ObdSpeech.french()
     private val fuelAlerts = FuelAlerts(signals, obdSpeech)
     val obd = ObdMonitor(context, scope, obdSpeech, voice, signals.output(VeraSound.VEHICLE_PROBLEM)) { readings ->
@@ -73,7 +81,7 @@ class Driving(
 
     /** v0.29 : contact coupé, le trajet en cours va au carnet sans attendre ; v0.55 : sans bilan. */
     fun endTripNow() {
-        endTripNow(trip)
+        endTripNow(trip, track.take(places()))
         eco.take()
         speedAlerts.takeAlerts()
     }
@@ -106,7 +114,7 @@ class Driving(
         val score = ecoSummary?.takeIf { event is TripCompanion.Event.Arrived }?.let {
             TripReport(LocalDateTime.now(), 0.0, 0, speedAlerts = alerts, eco = it).score
         }
-        val entry = ended?.let { recordTrip(it, before, score) }
+        val entry = ended?.let { recordTrip(it, before, score, track.take(places())) }
         when (event) {
             // v0.58 : la pause se coupe dans Annonces de Vera
             is TripCompanion.Event.Break -> if (VeraPreferences(context).breakReminder) {

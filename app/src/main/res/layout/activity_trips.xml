@@ -45,6 +45,7 @@
                     android:tint="?attr/veraPositive" />
 
                 <TextView
+                    android:id="@+id/tripsPrivacy"
                     style="@style/Vera.M.ChipText"
                     android:text="@string/trips_private" />
             </LinearLayout>

@@ -20,6 +20,31 @@
     <string name="car_sheet">VIN, constructeur, carburant</string>
     <string name="car_report">Carnet, codes, kilométrage, en PDF ou QR code</string>
     <string name="car_report_title">Rapport garagiste</string>
+    <!-- v0.62 : positions des trajets, au choix du conducteur -->
+    <string name="trip_places_title">Positions des trajets</string>
+    <string name="trip_places_value">%1$s. Touche pour changer.</string>
+    <string name="trip_places_off">Coupées</string>
+    <string name="trip_places_ends">Départ et arrivée</string>
+    <string name="trip_places_track">Tracé complet</string>
+    <string name="trip_places_open">Lieux</string>
+    <string name="trip_places_cd">Lieux du trajet du %1$s, %2$s</string>
+    <string name="trip_places_screen">Lieux du trajet</string>
+    <string name="trip_places_none">Pas de position gardée pour ce trajet.</string>
+    <string name="trip_places_start">Départ</string>
+    <string name="trip_places_end">Arrivée</string>
+    <string name="trip_places_coordinates">%1$s · touche pour l\'ouvrir dans l\'appli de navigation</string>
+    <string name="trip_places_no_map">Aucune appli de navigation ne sait ouvrir ce lieu.</string>
+    <string name="trip_places_delete">Effacer les positions de ce trajet</string>
+    <string name="trip_places_delete_detail">Le trajet reste au carnet, sans lieu.</string>
+    <string name="trip_places_delete_confirm">Effacer les positions de ce trajet ? Le trajet reste au carnet.</string>
+    <string name="trip_places_track_cd">Tracé du trajet, %1$d positions</string>
+    <string name="trips_private_ends">Départ et arrivée gardés</string>
+    <string name="trips_private_track">Tracé gardé</string>
+    <string name="data_kept_places">Positions des trajets</string>
+    <string name="data_kept_places_loading">%1$s…</string>
+    <string name="data_kept_places_value">%1$s · %2$d positions, sur l\'autoradio et dans la sauvegarde chiffrée, jusqu\'à ce que tu les effaces. Touche pour tout effacer.</string>
+    <string name="data_places_erase">Effacer les positions</string>
+    <string name="data_places_erase_confirm">Effacer toutes les positions des trajets de ce véhicule ? Les trajets restent au carnet.</string>
     <!-- v0.61 : Que dire à Vera, accueil libre -->
     <string name="phrases_title">Que dire à Vera</string>
     <string name="phrases_intro">Dis « Vera » puis une de ces phrases, ou touche le micro. D\'autres formulations proches marchent aussi. Sur chaque écran, « qu\'est-ce que je peux dire ici » donne les exemples de l\'écran.</string>
@@ -973,7 +998,7 @@
         <item>Tout le carnet</item>
     </string-array>
     <string name="settings_hub_trips">Carnet de trajets</string>
-    <string name="settings_hub_trips_value">%1$d trajets notés, sans position</string>
+    <string name="settings_hub_trips_value">%1$d trajets notés</string>
     <string name="settings_hub_car">La voiture et la conduite</string>
     <string name="settings_hub_app">L\'appli</string>
     <string name="launcher_revert">Revenir au lanceur d\'origine</string>
@@ -1044,7 +1069,7 @@
     <string name="welcome_launcher_off">L\'écran d\'origine reste l\'écran d\'accueil.</string>
     <string name="welcome_launcher_go">Choisir Vera</string>
     <string name="welcome_permissions">Position et notification</string>
-    <string name="welcome_permissions_text">La position sert seulement à mesurer ta vitesse pour l\'alerte et à compter les kilomètres. Vera ne garde aucune position et n\'utilise jamais internet. La notification montre que Vera veille.</string>
+    <string name="welcome_permissions_text">La position sert à mesurer ta vitesse pour l\'alerte, à compter les kilomètres et à garder le départ et l\'arrivée de tes trajets, sur l\'autoradio seulement (Réglages › Conduite pour changer). Internet reste coupé. La notification montre que Vera veille.</string>
     <string name="welcome_location_off">Position pas encore autorisée : l\'alerte de vitesse ne peut pas marcher.</string>
     <string name="welcome_location_background">Choisis « Toujours autoriser » pour que l\'alerte marche aussi quand Vera démarre seule.</string>
     <string name="welcome_location_on">Position autorisée : l\'alerte de vitesse est prête.</string>
@@ -1077,7 +1102,7 @@
     <string name="data_kept_fuel">Pleins</string>
     <string name="data_count">Pleins notés : %1$d (date, kilométrage, litres, montant)</string>
     <string name="data_kept_trips">Carnet de trajets</string>
-    <string name="data_kept_trips_value">Trajets notés : %1$d. Jour, heure, durée, distance, note de conduite ; aucun lieu. Effacés après 13 mois.</string>
+    <string name="data_kept_trips_value">Trajets notés : %1$d. Jour, heure, durée, distance, note de conduite. Effacés après 13 mois, sauf ceux qui ont des positions.</string>
     <string name="data_kept_garage">Véhicules et conducteurs</string>
     <string name="data_kept_garage_value">Véhicules : %1$d · conducteurs : %2$d, avec leurs fiches et réglages de vitesse</string>
     <string name="data_kept_settings">Réglages</string>
@@ -1089,7 +1114,6 @@
     <string name="data_kept_backup_off">Arrêtée</string>
     <string name="data_never">Ce que Vera ne garde jamais</string>
     <string-array name="data_never_items">
-        <item>Les positions GPS : seules la vitesse et la distance parcourue sont calculées.</item>
         <item>Les sons du micro : tes phrases sont comprises sur place, puis oubliées.</item>
         <item>Le répertoire du téléphone : gardé en mémoire le temps de la connexion, jamais écrit.</item>
     </string-array>
@@ -1098,7 +1122,7 @@
     <string name="data_refused">Pas accordée</string>
     <string name="data_permissions_change">Touche une autorisation pour la changer dans Android.</string>
     <string name="data_perm_location">Position</string>
-    <string name="data_perm_location_why">vitesse et kilomètres, sans garder de position</string>
+    <string name="data_perm_location_why">vitesse, kilomètres et lieux des trajets selon ton choix</string>
     <string name="data_perm_mic">Micro</string>
     <string name="data_perm_mic_why">entendre « Vera » et tes demandes</string>
     <string name="data_perm_notifications">Notification</string>
@@ -1155,7 +1179,7 @@
     <string name="internet_never">Ce qui ne passe jamais par internet</string>
     <string-array name="internet_never_items">
         <item>Ta voix et ce que tu dis : tout est compris sur l\'autoradio.</item>
-        <item>Les positions, le carnet de trajets, le répertoire du téléphone, le journal.</item>
+        <item>Le répertoire du téléphone et le journal ; les positions et le carnet de trajets ne partent que dans la sauvegarde chiffrée, si tu relies Google Drive.</item>
         <item>Aucune publicité, aucun suivi, aucun compte à créer.</item>
     </string-array>
     <string name="internet_channel">Canal des mises à jour</string>
@@ -1327,7 +1351,7 @@
     <string name="trip_report_driving">Conduite</string>
     <string name="trip_report_driving_smooth">Souple : aucun geste brusque</string>
     <string name="trip_report_driving_value">Accélérations brusques : %1$d · freinages brusques : %2$d · montées en régime : %3$d</string>
-    <string name="trip_report_privacy">Ce bilan reste en mémoire jusqu\'au prochain trajet ; le carnet garde seulement la distance, la durée et le carburant, sans aucun lieu.</string>
+    <string name="trip_report_privacy">Ce bilan reste en mémoire jusqu\'au prochain trajet ; le carnet garde la distance, la durée, le carburant et la note, et les lieux selon ton choix (Réglages › Conduite).</string>
     <string name="trip_report_setting">Réglage</string>
     <string name="trip_report_auto">Afficher le bilan à l\'arrivée</string>
     <string name="trip_report_auto_on">Oui : il s\'ouvre une minute à la fin de chaque trajet. Touche pour ne plus l\'ouvrir tout seul.</string>

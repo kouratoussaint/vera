@@ -5,6 +5,7 @@ import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.Insert
 import androidx.room.PrimaryKey
 import androidx.room.Query
@@ -107,6 +108,46 @@ data class TripRow(
     val score: Int? = null,
 )
 
+/**
+ * v0.62 : une position d'un trajet (départ, arrivée, ou point du tracé, dans l'ordre [seq]),
+ * gardée jusqu'à ce que le conducteur l'efface.
+ */
+@Entity(tableName = "trip_point", indices = [Index("tripId")])
+data class TripPointRow(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val tripId: Long,
+    val seq: Int,
+    val latitude: Double,
+    val longitude: Double,
+)
+
+/** v0.62 : positions des trajets. */
+@Dao
+interface TripPointDao {
+    @Insert
+    suspend fun insertPoints(points: List<TripPointRow>)
+
+    @Query("SELECT * FROM trip_point WHERE tripId = :tripId ORDER BY seq")
+    suspend fun points(tripId: Long): List<TripPointRow>
+
+    /** v0.62 : trajets qui ont des positions, pour l'écran Trajets. */
+    @Query("SELECT DISTINCT tripId FROM trip_point")
+    fun placedTrips(): Flow<List<Long>>
+
+    @Query("SELECT COUNT(*) FROM trip_point")
+    suspend fun pointCount(): Int
+
+    @Query("DELETE FROM trip_point WHERE tripId = :tripId")
+    suspend fun deletePoints(tripId: Long)
+
+    @Query("DELETE FROM trip_point")
+    suspend fun deleteAllPoints()
+
+    /** Positions d'un trajet effacé (après le délai d'« Annuler »). */
+    @Query("DELETE FROM trip_point WHERE tripId NOT IN (SELECT id FROM trip)")
+    suspend fun deleteOrphanPoints()
+}
+
 /** Carnet de trajets (v0.19). */
 @Dao
 interface TripDao {
@@ -114,7 +155,7 @@ interface TripDao {
     fun trips(): Flow<List<TripRow>>
 
     @Insert
-    suspend fun insert(row: TripRow)
+    suspend fun insert(row: TripRow): Long
 
     /** v0.44 : trajet remis après « Annuler » (même identifiant). */
     @Upsert
@@ -126,7 +167,8 @@ interface TripDao {
     @Query("UPDATE trip SET purpose = :purpose WHERE id = :id")
     suspend fun setPurpose(id: Long, purpose: String?)
 
-    @Query("DELETE FROM trip WHERE day < :day")
+    /** v0.62 : un trajet qui a des positions reste jusqu'à ce que le conducteur les efface. */
+    @Query("DELETE FROM trip WHERE day < :day AND id NOT IN (SELECT tripId FROM trip_point)")
     suspend fun deleteBefore(day: Long)
 }
 
@@ -134,17 +176,21 @@ interface TripDao {
  * Base locale du suivi de la voiture (ADR 0006). Rien ne quitte l'appareil. v2 : pleins de
  * carburant ; v3 : carnet de trajets (nouvelle table seulement, migration automatique) ; v4 : motif
  * des trajets, pro ou perso (nouvelle colonne, migration automatique) ; v5 : note de conduite des
- * trajets (v0.60, nouvelle colonne, migration automatique).
+ * trajets (v0.60, nouvelle colonne, migration automatique) ; v6 : positions des trajets (v0.62,
+ * nouvelle table, migration automatique).
  */
 @Database(
-    entities = [TaskRow::class, DeadlineRow::class, LogRow::class, FuelRow::class, TripRow::class],
-    version = 5,
+    entities = [
+        TaskRow::class, DeadlineRow::class, LogRow::class, FuelRow::class, TripRow::class, TripPointRow::class,
+    ],
+    version = 6,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
         AutoMigration(from = 3, to = 4),
         AutoMigration(from = 4, to = 5),
+        AutoMigration(from = 5, to = 6),
     ],
 )
 abstract class FollowUpDatabase : RoomDatabase() {
@@ -153,6 +199,8 @@ abstract class FollowUpDatabase : RoomDatabase() {
     abstract fun fuelDao(): FuelDao
 
     abstract fun tripDao(): TripDao
+
+    abstract fun tripPointDao(): TripPointDao
 
     companion object {
         /** Une base par véhicule (F19) ; le premier garde `vera-suivi.db`. */

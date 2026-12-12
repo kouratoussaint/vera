@@ -1,3 +1,10 @@
+## 0.62.0 Lieux des trajets
+- Vera garde maintenant le départ et l'arrivée de chaque trajet, sur l'autoradio seulement.
+- Au choix dans Réglages › Conduite : départ et arrivée, tracé complet, ou rien.
+- Trajets : le bouton « Lieux » montre le tracé et ouvre le départ ou l'arrivée dans l'appli de navigation.
+- Les positions restent jusqu'à ce que tu les effaces : par trajet, ou toutes depuis « Tes données ».
+- Elles vont dans la sauvegarde chiffrée, Google Drive compris ; jamais dans le carnet envoyé par Bluetooth.
+
 ## 0.61.0 Que dire à Vera
 - Nouvelle page « Que dire à Vera » : les phrases que Vera comprend, par sujet. Bouton sur l'écran d'écoute, ou dis « aide ».
 - Les suggestions de l'écran d'écoute changent selon le moment : contrôles et bilan à l'arrêt, musique et station en roulant.
