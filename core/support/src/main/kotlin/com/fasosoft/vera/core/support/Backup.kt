@@ -90,6 +90,9 @@ object BackupFormat {
         return BackupArchive.unzip(plain) to key
     }
 
+    /** v0.72 : l'en-tête d'une sauvegarde de Vera est-il là (sans mot de passe, rien n'est déchiffré) ? */
+    fun looksLike(data: ByteArray): Boolean = runCatching { readHeader(data) }.isSuccess
+
     private class Header(val iterations: Int, val salt: ByteArray, val iv: ByteArray, val size: Int)
 
     private fun readHeader(data: ByteArray): Header {
