@@ -1,187 +1,78 @@
 package com.fasosoft.vera.mobile
 
-import android.Manifest
-import android.app.AlertDialog
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
-import com.fasosoft.vera.core.sync.LinkStats
-import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.mobile.databinding.ActivityMainBinding
-import com.journeyapps.barcodescanner.ScanContract
-import com.journeyapps.barcodescanner.ScanOptions
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import com.fasosoft.vera.mobile.motion.Easing
+import com.fasosoft.vera.mobile.motion.enterScreen
+import com.fasosoft.vera.mobile.screens.EmptyScreen
+import com.fasosoft.vera.mobile.screens.HomeScreen
+import com.fasosoft.vera.mobile.screens.ScreenActions
+import com.fasosoft.vera.mobile.screens.SettingsScreen
+import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.sound.SoundPlayer
+import com.fasosoft.vera.mobile.ui.GlowDrawable
+import com.fasosoft.vera.mobile.ui.Tab
+import com.fasosoft.vera.mobile.ui.Toaster
 
 /**
- * Vera Mobile, lot M0 « Liaison » (ADR 0041) : associer le téléphone à Vera avec le QR code, puis
- * essayer la liaison une fois ou vingt fois de suite, en surveillant la musique et les appels.
+ * Vera Mobile 0.2 : l'appli d'après les maquettes du Labo, en données d'exemple. Cinq onglets
+ * dans la barre du bas ; chaque changement d'onglet fait glisser l'écran depuis le côté de
+ * l'onglet choisi. L'essai de liaison du lot M0 reste dans Réglages.
  */
-class MainActivity : ComponentActivity() {
+class MainActivity :
+    ComponentActivity(),
+    ScreenActions {
     private lateinit var binding: ActivityMainBinding
-    private var busy = false
-    private var lastText: String? = null
-    private var pendingAction: (() -> Unit)? = null
-
-    private val permissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        val action = pendingAction
-        pendingAction = null
-        if (missing().isEmpty()) action?.invoke() else binding.summary.setText(R.string.permissions_needed)
-    }
-
-    private val scanner = registerForActivityResult(ScanContract()) { result ->
-        result.contents?.let(::onScanned)
-    }
+    private lateinit var sounds: SoundPlayer
+    private lateinit var toaster: Toaster
+    private var current = Tab.HOME
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.version.text = getString(R.string.version, BuildConfig.VERSION_NAME)
-        binding.pair.setOnClickListener { withBluetooth(::scan) }
-        binding.testOnce.setOnClickListener { withBluetooth { testOnce(pairing = false) } }
-        binding.testTwenty.setOnClickListener { withBluetooth(::testTwenty) }
-        binding.share.setOnClickListener { share() }
-        binding.forget.setOnClickListener { forget() }
-        render()
+        binding.root.background = GlowDrawable(this)
+        sounds = SoundPlayer(this)
+        toaster = Toaster(binding.toast, binding.toastText)
+        current = savedInstanceState?.getString(STATE_TAB)?.let { name -> Tab.entries.firstOrNull { it.name == name } }
+            ?: Tab.HOME
+        binding.tabs.onSelect = ::go
+        binding.tabs.select(current, animate = false)
+        show(current, direction = 0)
     }
 
-    private fun render() {
-        val code = PairingStore.load(this)
-        binding.status.text = code?.let { getString(R.string.status_paired, it.veraName) }
-            ?: getString(R.string.status_none)
-        binding.detail.text = when {
-            code == null -> getString(R.string.status_none_detail)
-            code.address != null -> getString(R.string.status_paired_detail, code.address)
-            code.bluetoothName != null -> getString(
-                R.string.status_paired_detail,
-                getString(R.string.status_by_name, code.bluetoothName),
-            )
-            else -> getString(R.string.status_paired_detail, getString(R.string.status_unknown))
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_TAB, current.name)
+    }
+
+    override fun go(tab: Tab) {
+        if (tab == current) return
+        val direction = Easing.direction(current.ordinal, tab.ordinal)
+        current = tab
+        play(Sound.NAV)
+        binding.tabs.select(tab)
+        show(tab, direction)
+    }
+
+    override fun play(sound: Sound) = sounds.play(sound)
+
+    override fun toast(text: CharSequence) = toaster.show(text)
+
+    private fun show(tab: Tab, direction: Int) {
+        binding.screen.removeAllViews()
+        val view: View = when (tab) {
+            Tab.HOME -> HomeScreen.create(layoutInflater, binding.screen, this)
+            Tab.SETTINGS -> SettingsScreen.create(layoutInflater, binding.screen, this)
+            else -> EmptyScreen.create(layoutInflater, binding.screen, tab)
         }
-        listOf(binding.testOnce, binding.testTwenty, binding.forget).forEach {
-            it.visibility = if (code != null) View.VISIBLE else View.GONE
-            it.isEnabled = !busy
-        }
-        binding.pair.isEnabled = !busy
-        binding.share.visibility = if (lastText != null) View.VISIBLE else View.GONE
+        binding.screen.addView(view)
+        if (direction != 0) view.enterScreen(direction)
     }
 
-    /** Bluetooth (« Appareils à proximité ») d'abord, puis l'action. */
-    private fun withBluetooth(action: () -> Unit) {
-        val needed = missing()
-        if (needed.isEmpty()) {
-            action()
-        } else {
-            pendingAction = action
-            permissions.launch(needed.toTypedArray())
-        }
-    }
-
-    private fun missing(): List<String> {
-        val wanted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            listOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
-        } else {
-            listOf(Manifest.permission.ACCESS_FINE_LOCATION)
-        }
-        return wanted.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
-    }
-
-    private fun scan() = scanner.launch(
-        ScanOptions()
-            .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-            .setPrompt(getString(R.string.scan_prompt))
-            .setBeepEnabled(false)
-            .setOrientationLocked(false),
-    )
-
-    private fun onScanned(text: String) {
-        val code = PairingCode.parse(text)
-        if (code == null) {
-            binding.summary.setText(R.string.scan_wrong)
-            return
-        }
-        PairingStore.save(this, code)
-        render()
-        testOnce(pairing = true)
-    }
-
-    /** Une liaison ; à l'association, c'est elle qui fait connaître le téléphone à Vera. */
-    private fun testOnce(pairing: Boolean) {
-        val code = PairingStore.load(this) ?: return
-        busy = true
-        binding.summary.setText(R.string.running_once)
-        binding.attempts.text = ""
-        render()
-        lifecycleScope.launch {
-            val (attempt, welcome) = withContext(Dispatchers.IO) { LinkBench(this@MainActivity, code).attempt() }
-            busy = false
-            lastText = ResultTexts.once(this@MainActivity, attempt, welcome)
-            binding.summary.text = when {
-                pairing && attempt.ok -> getString(R.string.pair_done) + "\n" + lastText
-                pairing -> getString(R.string.pair_failed, attempt.failure)
-                else -> lastText
-            }
-            render()
-        }
-    }
-
-    private fun testTwenty() {
-        val code = PairingStore.load(this) ?: return
-        busy = true
-        render()
-        val audio = AudioWatch(this).also { it.start() }
-        lifecycleScope.launch {
-            val attempts = withContext(Dispatchers.IO) {
-                LinkBench(this@MainActivity, code).run(LinkStats.TARGET, audio) { done ->
-                    runOnUiThread {
-                        binding.summary.text = getString(R.string.running_twenty, done.size, LinkStats.TARGET)
-                        binding.attempts.text = ResultTexts.attempts(this@MainActivity, done)
-                    }
-                }
-            }
-            busy = false
-            val ok = LinkStats.succeeded(attempts)
-            val verdict = if (ok == LinkStats.TARGET) {
-                getString(R.string.twenty_verdict_ok)
-            } else {
-                getString(R.string.twenty_verdict_ko, ok)
-            }
-            val summary = listOf(verdict, LinkStats.summary(attempts), audio.stop()).joinToString("\n")
-            binding.summary.text = summary
-            lastText = summary + "\n\n" + ResultTexts.attempts(this@MainActivity, attempts)
-            render()
-        }
-    }
-
-    private fun share() {
-        val text = lastText ?: return
-        val send = Intent(Intent.ACTION_SEND)
-            .setType("text/plain")
-            .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_subject))
-            .putExtra(Intent.EXTRA_TEXT, text)
-        startActivity(Intent.createChooser(send, getString(R.string.action_share)))
-    }
-
-    private fun forget() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.forget_title)
-            .setMessage(R.string.forget_text)
-            .setPositiveButton(R.string.forget) { _, _ ->
-                PairingStore.forget(this)
-                lastText = null
-                binding.summary.text = ""
-                binding.attempts.text = ""
-                render()
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+    private companion object {
+        const val STATE_TAB = "onglet"
     }
 }

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En-tête commun des écrans (maquettes) : logo, titre en Sora, pastille d'état à droite -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:contentDescription="@string/logo_description"
+        android:src="@drawable/ic_vm_logo" />
+
+    <TextView
+        android:id="@+id/headerTitle"
+        style="@style/VeraMobile.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:accessibilityHeading="true"
+        android:maxLines="1" />
+
+    <LinearLayout
+        android:id="@+id/headerChip"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_chip"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <View
+            android:id="@+id/headerDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/bg_dot" />
+
+        <TextView
+            android:id="@+id/headerState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="@string/sample_chip"
+            android:textColor="@color/vm_text_soft"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

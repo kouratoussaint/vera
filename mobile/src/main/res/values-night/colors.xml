@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Couleurs d'Aurore de nuit, comme sur l'autoradio -->
+<!-- Couleurs d'Aurore de nuit, reprises des maquettes de Vera Mobile (Labo, 12 déc. 2026) -->
 <resources>
     <color name="vm_background">#070B1A</color>
     <color name="vm_surface">#121A2E</color>
+    <color name="vm_card">#0DFFFFFF</color>
+    <color name="vm_card_stroke">#1FFFFFFF</color>
+    <color name="vm_rule">#12FFFFFF</color>
     <color name="vm_outline">#34406A</color>
+    <color name="vm_track">#1AFFFFFF</color>
     <color name="vm_accent">#22D3EE</color>
+    <color name="vm_accent_light">#67E8F9</color>
+    <color name="vm_accent_soft">#2922D3EE</color>
     <color name="vm_on_accent">#04111A</color>
     <color name="vm_text">#EAF0FF</color>
     <color name="vm_text_secondary">#9AA6C8</color>
+    <color name="vm_text_soft">#C7D2EE</color>
+    <color name="vm_positive">#34D399</color>
+    <color name="vm_warning">#FBBF24</color>
+    <color name="vm_violet">#A78BFA</color>
+    <color name="vm_glow_cyan">#2938BDF8</color>
+    <color name="vm_glow_violet">#248B5CF6</color>
+    <color name="vm_nav">#F5090E20</color>
+    <color name="vm_hero_start">#2422D3EE</color>
+    <color name="vm_hero_end">#1A8B5CF6</color>
+    <color name="vm_toast_bg">#EAF0FF</color>
+    <color name="vm_toast_text">#04111A</color>
+    <color name="vm_toast_icon">#065F46</color>
 </resources>

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Vera Mobile (ADR 0041) : appli compagnon de Vera pour le téléphone. Lot M0 « Liaison » :
-  association par QR code et essai de la liaison Bluetooth. Aucun accès à internet.
+  Vera Mobile (ADR 0041) : appli compagnon de Vera pour le téléphone. 0.1 (lot M0) : association
+  par QR code et essai de la liaison Bluetooth ; 0.2 : interface des maquettes en données
+  d'exemple, l'essai de liaison passe dans Réglages. Aucun accès à internet.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -47,6 +48,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Essai de la liaison du lot M0 (Réglages › Essai de la liaison) -->
+        <activity
+            android:name=".LinkTestActivity"
+            android:exported="false" />
 
         <!-- Lecteur de QR code de zxing-android-embedded, en portrait comme le reste de l'appli -->
         <activity

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nuit : base sombre, mêmes rôles de couleur (values-night/colors.xml) -->
+    <style name="Base.VeraMobile" parent="android:Theme.Material.NoActionBar" />
+</resources>
