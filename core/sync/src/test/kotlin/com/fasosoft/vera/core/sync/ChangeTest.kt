@@ -132,7 +132,7 @@ class ChangeTest {
             }
         }
         val (link, _) = Handshake.connect(duplex.phoneIn, duplex.phoneOut, qr.credentials(), AUTH)
-        assertEquals(4, link.protocol)
+        assertEquals(SyncProtocol.VERSION, link.protocol)
         val change = fuel()
         assertEquals(ChangeStates.QUEUED, ChangeSync.phone(link, change).state)
         assertEquals(ChangeStates.QUEUED, ChangeSync.phone(link, change).state)

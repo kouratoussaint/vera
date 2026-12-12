@@ -10,7 +10,8 @@ import kotlinx.serialization.json.JsonElement
  * Messages de la liaison, en JSON. [Hello], [Challenge] et [Refused] passent en clair (poignée de
  * main) ; tous les autres sont chiffrés. Lot M0 : poignée de main, mesures et compte rendu d'essai ;
  * protocole 2 : confirmation de l'association ([Confirm], [Paired]) ; protocole 3 : données
- * ([Pull], [Snapshot], [Delta], [Synced]) ; protocole 4 : changements ([Change], [Ack]).
+ * ([Pull], [Snapshot], [Delta], [Synced]) ; protocole 4 : changements ([Change], [Ack]) ; protocole 5 :
+ * sauvegarde ([BackupPull], [BackupInfo], [Chunk], [BackupPush], [BackupStored]).
  */
 @Serializable
 sealed class SyncMessage {
@@ -109,6 +110,52 @@ sealed class SyncMessage {
         val createdAt: Long,
         val basis: String? = null,
     ) : SyncMessage()
+
+    /**
+     * Protocole 5, téléphone → Vera : demande de la sauvegarde chiffrée. [known] : empreinte SHA-256 de
+     * celle que le téléphone a déjà ; reprise après une coupure : [partial], empreinte de la sauvegarde
+     * en cours, et [from], premier morceau voulu (Vera repart du début si elle en a fait une autre).
+     */
+    @Serializable
+    @SerialName("backupPull")
+    data class BackupPull(val known: String? = null, val from: Int = 0, val partial: String? = null) : SyncMessage()
+
+    /**
+     * Protocole 5, Vera → téléphone : la sauvegarde disponible ([available] faux : [reason], par exemple
+     * `mot-de-passe` tant qu'aucun n'est choisi sur Vera). Les morceaux ([Chunk]) suivent si le téléphone
+     * ne l'a pas déjà ([upToDate]).
+     */
+    @Serializable
+    @SerialName("backupInfo")
+    data class BackupInfo(
+        val available: Boolean,
+        val reason: String? = null,
+        val name: String = "",
+        val size: Long = 0,
+        val sha256: String = "",
+        val createdAt: Long = 0,
+        val chunkSize: Int = 0,
+        val chunks: Int = 0,
+        val upToDate: Boolean = false,
+    ) : SyncMessage()
+
+    /** Protocole 5, dans les deux sens : morceau [index] du fichier [sha256], en Base64. */
+    @Serializable
+    @SerialName("chunk")
+    data class Chunk(val sha256: String, val index: Int, val data: String) : SyncMessage()
+
+    /** Protocole 5, téléphone → Vera : une sauvegarde à rendre à Vera (pour la restaurer) ; les morceaux suivent. */
+    @Serializable
+    @SerialName("backupPush")
+    data class BackupPush(val name: String, val size: Long, val sha256: String) : SyncMessage()
+
+    /**
+     * Protocole 5, Vera → téléphone : réponse à [BackupPush] ([received] = 0 : « envoie ») puis, après
+     * le dernier morceau, sauvegarde gardée ([received] = taille) ; [ok] faux : [reason].
+     */
+    @Serializable
+    @SerialName("backupStored")
+    data class BackupStored(val ok: Boolean, val reason: String? = null, val received: Long = 0) : SyncMessage()
 
     /** Protocole 4, Vera → téléphone : état ([ChangeStates]) des changements [ids], motif et heure. */
     @Serializable

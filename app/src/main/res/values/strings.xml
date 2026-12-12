@@ -981,6 +981,8 @@
     <string name="inbox_update_title">Mise à jour de Vera reçue par Bluetooth</string>
     <string name="inbox_backup_title">Sauvegarde reçue par Bluetooth</string>
     <string name="inbox_backup_text">Touche pour la restaurer : %1$s</string>
+    <string name="phone_backup_title">Sauvegarde reçue du téléphone</string>
+    <string name="phone_backup_text">Touche pour la restaurer (mot de passe demandé) : %1$s</string>
     <string name="trips_week_more">%1$s de route · carburant %2$s</string>
     <string name="trips_chart">Kilomètres par jour ce mois-ci</string>
     <string name="trips_span">%1$s – %2$s</string>

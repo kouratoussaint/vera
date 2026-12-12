@@ -14,7 +14,6 @@ import com.fasosoft.vera.core.sync.SyncDiff
 import com.fasosoft.vera.core.sync.SyncException
 import com.fasosoft.vera.core.sync.SyncFailure
 import com.fasosoft.vera.core.sync.SyncMessage
-import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.feature.speed.Typing
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
@@ -93,9 +92,7 @@ internal object PhoneSession {
             } else {
                 PairedPhones.seen(context, accepted.pairId, name)
             }
-            LinkResponder.serve(accepted.link, ::report, { pull -> data(context, pull) }) { change ->
-                PhoneChanges.receive(context, change)
-            }
+            LinkResponder.serve(accepted.link, PhoneAnswers.handlers(context, ::report))
         } catch (error: SyncException) {
             PhoneLinkState.update { it.copy(refused = it.refused + 1) }
             DiagnosticLog.warn(Area.TELEPHONE, "Téléphone : liaison refusée (${reason(error.reason)})")
@@ -138,24 +135,6 @@ internal object PhoneSession {
     private fun refused(context: Context, ask: PairingAsk, reason: String) {
         PairedPhones.remove(context, ask.pairId)
         PhonePairing.finish(PairingEnd.Refused(ask.phoneName, reason))
-    }
-
-    /** v0.70 (protocole 3) : données demandées par le téléphone ; une ligne au journal, sans les données. */
-    private fun data(context: Context, pull: SyncMessage.Pull): List<SyncMessage> {
-        val places = pull.places && VeraPreferences(context).phonePlaces
-        val messages = SyncDiff.answer(
-            PhoneData.read(context, places).sections(places),
-            pull,
-            System.currentTimeMillis(),
-        )
-        val sent = messages.sumOf {
-            (it as? SyncMessage.Snapshot)?.items?.size
-                ?: (it as? SyncMessage.Delta)?.upserts?.size
-                ?: 0
-        }
-        DiagnosticLog.info(Area.TELEPHONE, "Téléphone : synchronisé ($sent élément(s) envoyé(s))")
-        PhoneLinkState.update { it.copy(lastSync = System.currentTimeMillis()) }
-        return messages
     }
 
     private fun moving() = !Typing.allowed(VeraState.speed.value.speedKmh)
