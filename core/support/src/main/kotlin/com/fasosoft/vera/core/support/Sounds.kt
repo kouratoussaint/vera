@@ -34,6 +34,15 @@ enum class VeraSound(
 
     /** Surchauffe, batterie, code défaut : note grave répétée. */
     VEHICLE_PROBLEM("vera_probleme", 350, essential = false, level = SoundPolicy.SIGNAL),
+
+    /** v0.69 : un téléphone vient d'être associé, quatre notes montantes. */
+    PAIRED("vera_associe", 360, essential = false, level = SoundPolicy.SIGNAL),
+
+    /** v0.69 : code expiré ou association refusée, deux notes graves. */
+    PAIRING_REFUSED("vera_refus", 260, essential = false, level = SoundPolicy.SIGNAL),
+
+    /** v0.69 : une fenêtre de confirmation s'ouvre (« Retirer ? »). */
+    SHEET("vera_feuille", 180, essential = false, level = SoundPolicy.SOFT),
 }
 
 /** Réglages de la voix et des sons : sons, vitesse de parole, douceur de nuit, voix choisie. */

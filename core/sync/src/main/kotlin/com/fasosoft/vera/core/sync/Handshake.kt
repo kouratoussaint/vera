@@ -8,6 +8,17 @@ import java.util.Base64
 /** Ce que le téléphone garde de la Vera associée : l'identifiant de l'association et le secret. */
 class PhoneCredentials(val pairId: String, val secret: ByteArray)
 
+/**
+ * Protocole 2, côté Vera : [check] peut refuser une association (QR code expiré, voiture qui roule,
+ * trois téléphones déjà) ; [pairing] dit si c'est la première liaison d'un QR code (le code à
+ * 6 chiffres suit alors) ; [random] tire le nonce de Vera.
+ */
+class PairingGate(
+    val check: (String) -> SyncFailure? = { null },
+    val pairing: (String) -> Boolean = { false },
+    val random: SecureRandom = SecureRandom(),
+)
+
 /** Une liaison acceptée par Vera : le téléphone s'est fait connaître et a prouvé son secret. */
 class Accepted(val link: SecureLink, val pairId: String, val auth: SyncMessage.Auth)
 
@@ -15,10 +26,15 @@ class Accepted(val link: SecureLink, val pairId: String, val auth: SyncMessage.A
  * Poignée de main (ADR 0041) : le téléphone envoie son nonce, Vera le sien, chacun dérive les clés
  * de séance du secret et des deux nonces ; le premier message chiffré du téléphone (« auth ») prouve
  * qu'il a le secret, la réponse chiffrée de Vera (« welcome ») prouve qu'elle l'a aussi.
+ * Protocole 2 : les clés restent neuves à chaque liaison ; le code à 6 chiffres de la séance
+ * ([SecureLink.confirmCode]) sert à la première, celle de l'association ([PairingFlow]).
  */
 object Handshake {
     const val REFUSED_VERSION = "version"
     const val REFUSED_UNKNOWN = "inconnu"
+    const val REFUSED_EXPIRED = "expire"
+    const val REFUSED_MOVING = "roule"
+    const val REFUSED_FULL = "complet"
 
     /** Côté téléphone. */
     fun connect(
@@ -31,9 +47,11 @@ object Handshake {
         val phoneNonce = nonce(random)
         writePlain(output, SyncMessage.Hello(SyncProtocol.VERSION, credentials.pairId, encode(phoneNonce)))
         val challenge = challenge(input)
-        val keys = SessionKeys.derive(credentials.secret, phoneNonce, decodeNonce(challenge.nonce), credentials.pairId)
+        val veraNonce = decodeNonce(challenge.nonce)
+        val keys = SessionKeys.derive(credentials.secret, phoneNonce, veraNonce, credentials.pairId)
         val (sealer, opener) = keys.phone()
-        val link = SecureLink(input, output, sealer, opener)
+        val code = ConfirmCode.derive(credentials.secret, phoneNonce, veraNonce)
+        val link = SecureLink(input, output, sealer, opener, code)
         link.send(auth)
         val welcome = link.receive() as? SyncMessage.Welcome ?: throw SyncException(SyncFailure.PROTOCOL)
         return link to welcome
@@ -45,36 +63,31 @@ object Handshake {
         output: OutputStream,
         secretFor: (String) -> ByteArray?,
         welcome: () -> SyncMessage.Welcome,
-        random: SecureRandom = SecureRandom(),
+        gate: PairingGate = PairingGate(),
     ): Accepted {
         val hello = readPlain(input) as? SyncMessage.Hello ?: throw SyncException(SyncFailure.PROTOCOL)
         if (hello.protocol != SyncProtocol.VERSION) refuse(output, REFUSED_VERSION, SyncFailure.VERSION)
         val secret = secretFor(hello.pairId) ?: refuse(output, REFUSED_UNKNOWN, SyncFailure.UNKNOWN_PHONE)
+        gate.check(hello.pairId)?.let { refuse(output, Refusals.reasonOf(it), it) }
         val phoneNonce = decodeNonce(hello.nonce)
-        val veraNonce = nonce(random)
+        val veraNonce = nonce(gate.random)
         writePlain(output, SyncMessage.Challenge(SyncProtocol.VERSION, encode(veraNonce)))
         val (sealer, opener) = SessionKeys.derive(secret, phoneNonce, veraNonce, hello.pairId).vera()
-        val link = SecureLink(input, output, sealer, opener)
+        val link = SecureLink(input, output, sealer, opener, ConfirmCode.derive(secret, phoneNonce, veraNonce))
         val auth = link.receive() as? SyncMessage.Auth ?: throw SyncException(SyncFailure.PROTOCOL)
-        link.send(welcome())
+        link.send(welcome().copy(pairing = gate.pairing(hello.pairId)))
         return Accepted(link, hello.pairId, auth)
     }
 
     private fun challenge(input: InputStream): SyncMessage.Challenge = when (val answer = readPlain(input)) {
         is SyncMessage.Challenge -> answer
-        is SyncMessage.Refused -> throw SyncException(refusal(answer.reason))
+        is SyncMessage.Refused -> throw SyncException(Refusals.failureOf(answer.reason))
         else -> throw SyncException(SyncFailure.PROTOCOL)
     }
 
     private fun refuse(output: OutputStream, reason: String, failure: SyncFailure): Nothing {
         runCatching { writePlain(output, SyncMessage.Refused(reason)) }
         throw SyncException(failure)
-    }
-
-    private fun refusal(reason: String) = when (reason) {
-        REFUSED_VERSION -> SyncFailure.VERSION
-        REFUSED_UNKNOWN -> SyncFailure.UNKNOWN_PHONE
-        else -> SyncFailure.PROTOCOL
     }
 
     private fun writePlain(output: OutputStream, message: SyncMessage) =

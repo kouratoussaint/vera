@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  v0.69 : « Téléphones associés » (maquette 11, planche VeraTelephones) : à gauche les téléphones
+  associés (3 au plus), ce qui est reçu d'eux et le bouton d'association ; à droite un panneau
+  qui change d'état (au repos, QR code, expiré, confirmation du code, en cours, terminé).
+  Par-dessus : confirmation « Retirer ? » et message en haut qui part en glissant vers la droite.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            style="@style/Vera.D.Page"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout style="@style/Vera.D.Header">
+
+                <ImageButton
+                    android:id="@+id/back"
+                    style="@style/Vera.M.Back" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="?attr/veraFontBody"
+                        android:text="@string/phones_parent"
+                        android:textColor="?attr/veraTextSecondary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        style="@style/Vera.M.Title"
+                        android:layout_marginStart="0dp"
+                        android:text="@string/phones_title" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="16dp"
+                android:layout_weight="1"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="560dp"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        style="@style/Vera.D.Panel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:id="@+id/count"
+                            style="@style/Vera.D.Section"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:id="@+id/none"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="?attr/veraFontBody"
+                            android:paddingTop="18dp"
+                            android:paddingBottom="22dp"
+                            android:text="@string/phones_none"
+                            android:textColor="?attr/veraTextSecondary"
+                            android:textSize="18sp" />
+
+                        <LinearLayout
+                            android:id="@+id/list"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:animateLayoutChanges="true"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/Vera.D.Panel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp">
+
+                        <TextView
+                            style="@style/Vera.D.Section"
+                            android:text="@string/phones_received" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_m_rule_top"
+                            android:fontFamily="?attr/veraFontBody"
+                            android:paddingTop="12dp"
+                            android:text="@string/phones_received_none"
+                            android:textColor="?attr/veraTextSecondary"
+                            android:textSize="17sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:id="@+id/add"
+                        android:layout_width="match_parent"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_phone_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/addIcon"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="12dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_m_plus" />
+
+                        <TextView
+                            android:id="@+id/addLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="?attr/veraFontStrong"
+                            android:textSize="20sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/panel"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="18dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_m_tile">
+
+                    <!-- Au repos -->
+                    <LinearLayout
+                        android:id="@+id/modeIdle"
+                        style="@style/Vera.Phone.Mode">
+
+                        <ImageView
+                            android:layout_width="300dp"
+                            android:layout_height="173dp"
+                            android:contentDescription="@string/phones_illustration"
+                            android:src="@drawable/ill_vera_mobile" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Heading"
+                            android:layout_marginTop="14dp"
+                            android:text="@string/phones_idle_title"
+                            android:textSize="34sp" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Body"
+                            android:layout_marginTop="14dp"
+                            android:maxWidth="520dp"
+                            android:text="@string/phones_idle_text" />
+
+                        <LinearLayout
+                            android:layout_width="520dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Vera.Phone.Bullet"
+                                android:drawableStart="@drawable/ic_m_lock"
+                                android:text="@string/phones_idle_secure" />
+
+                            <TextView
+                                style="@style/Vera.Phone.Bullet"
+                                android:drawableStart="@drawable/ic_m_gauge"
+                                android:text="@string/phones_idle_stop" />
+
+                            <TextView
+                                style="@style/Vera.Phone.Bullet"
+                                android:drawableStart="@drawable/ic_m_pin"
+                                android:text="@string/phones_idle_places" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- QR code, valable 2 minutes -->
+                    <LinearLayout
+                        android:id="@+id/modeQr"
+                        style="@style/Vera.Phone.Mode"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp">
+
+                        <ImageView
+                            android:id="@+id/qr"
+                            android:layout_width="280dp"
+                            android:layout_height="280dp"
+                            android:background="@drawable/bg_phone_qr"
+                            android:contentDescription="@string/phones_qr_description"
+                            android:padding="14dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/Vera.Phone.Heading"
+                                android:gravity="start"
+                                android:text="@string/phones_scan"
+                                android:textSize="32sp" />
+
+                            <TextView
+                                style="@style/Vera.Phone.Body"
+                                android:layout_marginTop="16dp"
+                                android:gravity="start"
+                                android:text="@string/phones_scan_explain" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="?attr/veraFontBody"
+                                    android:text="@string/phones_expires_in"
+                                    android:textColor="?attr/veraTextSecondary"
+                                    android:textSize="17sp" />
+
+                                <TextView
+                                    android:id="@+id/countdown"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="?attr/veraFontNumbers"
+                                    android:textSize="20sp" />
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/bg_m_track">
+
+                                <View
+                                    android:id="@+id/bar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/bg_phone_bar" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="22dp"
+                                android:orientation="horizontal">
+
+                                <Button
+                                    android:id="@+id/cancel"
+                                    style="@style/Vera.Phone.Outline"
+                                    android:minWidth="0dp"
+                                    android:paddingStart="22dp"
+                                    android:paddingEnd="22dp"
+                                    android:text="@string/phones_cancel"
+                                    android:textSize="17sp" />
+
+                                <Button
+                                    android:id="@+id/visible"
+                                    style="@style/Vera.Phone.Outline"
+                                    android:layout_marginStart="10dp"
+                                    android:maxLines="1"
+                                    android:minWidth="0dp"
+                                    android:paddingStart="22dp"
+                                    android:paddingEnd="22dp"
+                                    android:text="@string/phones_visible"
+                                    android:textSize="17sp"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Code expiré -->
+                    <LinearLayout
+                        android:id="@+id/modeExpired"
+                        style="@style/Vera.Phone.Mode">
+
+                        <ImageView
+                            android:id="@+id/expiredIcon"
+                            style="@style/Vera.Phone.Round"
+                            android:src="@drawable/ic_m_clock" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Heading"
+                            android:text="@string/phones_expired"
+                            android:textSize="32sp" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Body"
+                            android:layout_marginTop="16dp"
+                            android:text="@string/phones_expired_text" />
+
+                        <Button
+                            android:id="@+id/newCode"
+                            style="@style/Vera.Phone.Pill"
+                            android:layout_marginTop="18dp"
+                            android:text="@string/phones_new_code" />
+                    </LinearLayout>
+
+                    <!-- Confirmation du code à 6 chiffres -->
+                    <LinearLayout
+                        android:id="@+id/modeConfirm"
+                        style="@style/Vera.Phone.Mode">
+
+                        <ImageView
+                            android:id="@+id/confirmIcon"
+                            style="@style/Vera.Phone.Round"
+                            android:src="@drawable/ic_m_smartphone" />
+
+                        <TextView
+                            android:id="@+id/wants"
+                            style="@style/Vera.Phone.Body"
+                            android:textSize="19sp" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Heading"
+                            android:layout_marginTop="14dp"
+                            android:text="@string/phones_same_code" />
+
+                        <TextView
+                            android:id="@+id/code"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:fontFamily="?attr/veraFontNumbers"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.13"
+                            android:textColor="?attr/veraText"
+                            android:textSize="60sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="22dp"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/no"
+                                style="@style/Vera.Phone.Outline"
+                                android:text="@string/phones_no" />
+
+                            <Button
+                                android:id="@+id/yes"
+                                style="@style/Vera.Phone.Pill"
+                                android:layout_marginStart="14dp"
+                                android:minWidth="220dp"
+                                android:text="@string/phones_yes" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Association en cours -->
+                    <LinearLayout
+                        android:id="@+id/modePairing"
+                        style="@style/Vera.Phone.Mode">
+
+                        <ProgressBar
+                            android:layout_width="84dp"
+                            android:layout_height="84dp"
+                            android:layout_marginBottom="22dp"
+                            android:indeterminate="true"
+                            android:indeterminateTint="?attr/veraAccent" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Heading"
+                            android:text="@string/phones_pairing" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Body"
+                            android:layout_marginTop="16dp"
+                            android:text="@string/phones_pairing_text" />
+                    </LinearLayout>
+
+                    <!-- Terminé -->
+                    <LinearLayout
+                        android:id="@+id/modeDone"
+                        style="@style/Vera.Phone.Mode">
+
+                        <ImageView
+                            android:id="@+id/doneIcon"
+                            style="@style/Vera.Phone.Round"
+                            android:layout_width="112dp"
+                            android:layout_height="112dp"
+                            android:src="@drawable/ic_m_check" />
+
+                        <TextView
+                            android:id="@+id/done"
+                            style="@style/Vera.Phone.Heading"
+                            android:textSize="32sp" />
+
+                        <TextView
+                            style="@style/Vera.Phone.Body"
+                            android:layout_marginTop="16dp"
+                            android:maxWidth="520dp"
+                            android:text="@string/phones_done_text" />
+
+                        <Button
+                            android:id="@+id/finish"
+                            style="@style/Vera.Phone.Pill"
+                            android:layout_marginTop="18dp"
+                            android:minWidth="200dp"
+                            android:text="@string/phones_finish" />
+                    </LinearLayout>
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.fasosoft.vera.ui.DockView
+            android:id="@+id/dock"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/veraDockHeight"
+            android:layout_marginStart="32dp"
+            android:layout_marginEnd="32dp"
+            android:layout_marginBottom="?attr/veraPagePaddingBottom" />
+    </LinearLayout>
+
+    <!-- Confirmation « Retirer ? » -->
+    <FrameLayout
+        android:id="@+id/scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_phone_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/dialog"
+            android:layout_width="560dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_phone_dialog"
+            android:orientation="vertical"
+            android:padding="28dp">
+
+            <TextView
+                android:id="@+id/removeTitle"
+                style="@style/Vera.Phone.Heading"
+                android:gravity="start" />
+
+            <TextView
+                style="@style/Vera.Phone.Body"
+                android:layout_marginTop="16dp"
+                android:gravity="start"
+                android:text="@string/phones_remove_text" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/keep"
+                    style="@style/Vera.Phone.Outline"
+                    android:minWidth="0dp"
+                    android:text="@string/phones_cancel" />
+
+                <Button
+                    android:id="@+id/removeConfirm"
+                    style="@style/Vera.Phone.Pill"
+                    android:layout_marginStart="14dp"
+                    android:background="@drawable/bg_phone_danger"
+                    android:minWidth="0dp"
+                    android:text="@string/phones_remove"
+                    android:textColor="?attr/veraOnAccent" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Message de confirmation : arrive par le haut, repart en glissant vers la droite -->
+    <LinearLayout
+        android:id="@+id/toast"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/bg_phone_toast"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="12dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/toastIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_m_check"
+            android:tint="?attr/veraPositiveStrong" />
+
+        <TextView
+            android:id="@+id/toastText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="?attr/veraFontStrong"
+            android:textColor="?attr/veraBackground"
+            android:textSize="17sp" />
+    </LinearLayout>
+</FrameLayout>

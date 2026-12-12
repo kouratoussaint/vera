@@ -6,8 +6,11 @@ import android.view.View
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.R
 import com.fasosoft.vera.audio.AudioSettingsActivity
+import com.fasosoft.vera.core.sync.SyncProtocol
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityTilesBinding
+import com.fasosoft.vera.phone.PairedPhones
+import com.fasosoft.vera.phone.PhonesActivity
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.BackupActivity
 import com.fasosoft.vera.support.BackupKeys
@@ -21,9 +24,9 @@ import java.time.format.DateTimeFormatter
 private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
 /**
- * Réglages (v0.43, rangés en v0.58, ADR 0036) : neuf tuiles, chacune un seul sujet, dans l'ordre
- * Véhicules, Conduite, Voix, Annonces de Vera, Accueil et apparence, Diagnostic, Sauvegarde,
- * Internet et mises à jour, À propos. Il n'y a plus d'écran « Avancé ».
+ * Réglages (v0.43, rangés en v0.58, ADR 0036) : dix tuiles sur deux rangées (v0.69), chacune un seul
+ * sujet, dans l'ordre Véhicules, Conduite, Voix, Annonces de Vera, Accueil et apparence, Téléphones
+ * associés, Diagnostic, Sauvegarde, Internet et mises à jour, À propos. Il n'y a plus d'écran « Avancé ».
  */
 class SettingsActivity : VeraActivity() {
     private lateinit var binding: ActivityTilesBinding
@@ -67,6 +70,8 @@ class SettingsActivity : VeraActivity() {
                 R.drawable.ic_m_home,
                 getString(R.string.settings_value_home, getString(preferences.theme.label)),
             ) { open(ThemeSettingsActivity::class.java) },
+            // v0.69 : Vera Mobile a sa tuile (maquette 11), elle était dans Diagnostic
+            Tile(R.string.phones_title, R.drawable.ic_m_smartphone, phonesValue()) { open(PhonesActivity::class.java) },
             Tile(R.string.settings_tile_diagnostic, R.drawable.ic_m_wrench, trialsSummary(this)) {
                 open(DiagnosticSettingsActivity::class.java)
             },
@@ -108,6 +113,12 @@ class SettingsActivity : VeraActivity() {
         }
     }
 
+    private fun phonesValue(): String = getString(
+        R.string.settings_hub_phones_value,
+        PairedPhones.list(this).count { !it.pending },
+        SyncProtocol.MAX_PHONES,
+    )
+
     private fun backupValue(): String = getString(R.string.settings_value_backup, usbValue(), driveValue())
 
     private fun usbValue(): String {
@@ -128,6 +139,6 @@ class SettingsActivity : VeraActivity() {
     private fun open(target: Class<*>) = startActivity(Intent(this, target))
 
     private companion object {
-        const val COLUMNS = 3
+        const val COLUMNS = 5
     }
 }

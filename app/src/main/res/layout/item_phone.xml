@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.69 : un téléphone associé (maquette 11) : icône, nom, date et dernière liaison, « Retirer » -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_m_rule_top"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp">
+
+    <ImageView
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_phone_icon"
+        android:importantForAccessibility="no"
+        android:padding="13dp"
+        android:src="@drawable/ic_m_smartphone"
+        android:tint="?attr/veraAccent" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/phoneName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="?attr/veraFontStrong"
+            android:maxLines="1"
+            android:textColor="?attr/veraText"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/phoneSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="?attr/veraFontBody"
+            android:maxLines="1"
+            android:textColor="?attr/veraTextSecondary"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/phoneRemove"
+        android:layout_width="wrap_content"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_phone_remove"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_m_trash"
+            android:tint="?attr/veraDanger" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="?attr/veraFontStrong"
+            android:text="@string/phones_remove"
+            android:textColor="?attr/veraDanger"
+            android:textSize="16sp" />
+    </LinearLayout>
+</LinearLayout>

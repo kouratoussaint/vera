@@ -66,6 +66,15 @@ SIGNALS = {
         silence(50),
         note(261.6, 150, decay=3.0, bright=0.3),
     ]),
+    # v0.69, écran « Téléphones associés » (maquette 11) : association faite, quatre notes montantes, 360 ms
+    "vera_associe": lambda: overlap(note(523.3, 120), note(659.3, 120), note(784.0, 120), note(1046.5, 180),
+                                    step_ms=60),
+    # Code expiré ou association refusée : deux notes graves descendantes (triangle), 260 ms
+    "vera_refus": lambda: overlap(note(329.6, 150, shape="triangle"), note(261.6, 160, shape="triangle"),
+                                  step_ms=100),
+    # Fenêtre de confirmation (« Retirer ? ») : deux notes douces montantes (triangle), 180 ms
+    "vera_feuille": lambda: overlap(note(392.0, 110, shape="triangle", bright=0.1),
+                                    note(523.3, 120, shape="triangle", bright=0.1), step_ms=60),
 }
 
 

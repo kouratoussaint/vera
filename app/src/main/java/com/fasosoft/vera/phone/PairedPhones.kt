@@ -9,8 +9,9 @@ import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.support.KeystoreWrap
 
 /**
- * Un téléphone associé à Vera (ADR 0041). [name] reste vide tant que le QR code n'a pas encore
- * servi : l'association est alors « en attente ».
+ * Un téléphone associé à Vera (ADR 0041). [name] reste vide tant que le conducteur n'a pas
+ * confirmé le code à 6 chiffres : l'association est alors « en attente », et son QR code ne vaut
+ * que jusqu'à [expiresAt] (secondes depuis 1970, protocole 2).
  */
 data class PairedPhone(
     val pairId: String,
@@ -18,14 +19,15 @@ data class PairedPhone(
     val addedAt: Long,
     val lastSeenAt: Long,
     val connections: Int,
+    val expiresAt: Long = 0,
 ) {
     val pending: Boolean get() = name == null
 }
 
 /**
- * Téléphones associés (v0.67, Vera Mobile M0). Le secret de chaque association est chiffré par une
- * clé du coffre d'Android (comme la clé de sauvegarde) ; ce fichier n'entre jamais dans les
- * sauvegardes : une autre Vera restaurée devra associer le téléphone de nouveau.
+ * Téléphones associés (v0.67, Vera Mobile M0 ; trois au plus depuis v0.69). Le secret de chaque
+ * association est chiffré par une clé du coffre d'Android (comme la clé de sauvegarde) ; ce fichier
+ * n'entre jamais dans les sauvegardes : une autre Vera restaurée devra associer le téléphone de nouveau.
  */
 object PairedPhones {
     const val FILE = "vera_telephones"
@@ -44,6 +46,7 @@ object PairedPhones {
             putString("$id.secret", encode(wrapped?.second ?: code.secret))
             putString("$id.iv", wrapped?.first?.let(::encode))
             putLong("$id.added", System.currentTimeMillis())
+            putLong("$id.exp", code.expiresAt ?: 0)
         }
     }
 
@@ -56,6 +59,7 @@ object PairedPhones {
                 prefs.getLong("$id.added", 0),
                 prefs.getLong("$id.seen", 0),
                 prefs.getInt("$id.count", 0),
+                prefs.getLong("$id.exp", 0),
             )
         }.sortedByDescending { it.addedAt }
     }
@@ -76,7 +80,7 @@ object PairedPhones {
         }
     }
 
-    /** Liaison réussie : nom du téléphone, heure, nombre de liaisons. */
+    /** Liaison réussie (et, à la première, association confirmée) : nom du téléphone, heure, nombre de liaisons. */
     fun seen(context: Context, pairId: String, name: String) {
         val prefs = prefs(context)
         prefs.edit {
@@ -88,7 +92,7 @@ object PairedPhones {
 
     fun remove(context: Context, pairId: String) = prefs(context).edit {
         putStringSet(IDS, ids(context) - pairId)
-        listOf("secret", "iv", "added", "name", "seen", "count").forEach { remove("$pairId.$it") }
+        listOf("secret", "iv", "added", "name", "seen", "count", "exp").forEach { remove("$pairId.$it") }
     }
 
     private fun ids(context: Context): Set<String> = prefs(context).getStringSet(IDS, emptySet()).orEmpty().toSet()

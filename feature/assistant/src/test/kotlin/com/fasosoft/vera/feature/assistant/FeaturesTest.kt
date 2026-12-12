@@ -77,6 +77,12 @@ class FeaturesTest {
         val night = say("passe en mode nuit")
         assertEquals(AssistantReply.Action.ChangeSetting("nuit"), night.action)
         assertEquals(AssistantReply.Action.ChangeSetting("lent"), say("parle plus lentement").action)
+        // v0.69 : association d'un téléphone à l'arrêt seulement
+        val pair = say("associe mon téléphone")
+        assertEquals(AssistantReply.Action.OpenScreen("associer-telephone"), pair.action)
+        val moving = say("associe mon téléphone", context.copy(speedKmh = 60))
+        assertEquals(AssistantReply.Action.None, moving.action)
+        assertEquals(true, moving.text.orEmpty().contains("à l'arrêt"))
     }
 
     @Test

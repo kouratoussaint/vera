@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.69 : autoradio et téléphone reliés en Bluetooth (maquette 11, état « au repos »), couleurs du thème -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="150dp"
+    android:viewportWidth="260"
+    android:viewportHeight="150">
+    <path
+        android:pathData="M20,40 H126 A12,12 0 0 1 138,52 V108 A12,12 0 0 1 126,120 H20 A12,12 0 0 1 8,108 V52 A12,12 0 0 1 20,40 Z"
+        android:fillColor="?attr/veraSurface"
+        android:strokeColor="?attr/veraOutline"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M24,50 H122 A6,6 0 0 1 128,56 V104 A6,6 0 0 1 122,110 H24 A6,6 0 0 1 18,104 V56 A6,6 0 0 1 24,50 Z"
+        android:fillColor="?attr/veraTrack" />
+    <path
+        android:pathData="M34,80 A16,16 0 1 0 66,80 A16,16 0 1 0 34,80 Z"
+        android:strokeColor="?attr/veraAccent"
+        android:strokeWidth="3" />
+    <path
+        android:pathData="M47,74 V86 M51,70 V90 M55,75 V85 M43,80 V80.01"
+        android:strokeColor="?attr/veraText"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M81,62 H115 A3,3 0 0 1 118,65 V65 A3,3 0 0 1 115,68 H81 A3,3 0 0 1 78,65 V65 A3,3 0 0 1 81,62 Z"
+        android:fillColor="?attr/veraOutline" />
+    <path
+        android:pathData="M81,74 H105 A3,3 0 0 1 108,77 V77 A3,3 0 0 1 105,80 H81 A3,3 0 0 1 78,77 V77 A3,3 0 0 1 81,74 Z"
+        android:fillColor="?attr/veraOutline" />
+    <path
+        android:pathData="M81,86 H111 A3,3 0 0 1 114,89 V89 A3,3 0 0 1 111,92 H81 A3,3 0 0 1 78,89 V89 A3,3 0 0 1 81,86 Z"
+        android:fillColor="?attr/veraOutline" />
+    <path
+        android:pathData="M208,24 H240 A12,12 0 0 1 252,36 V116 A12,12 0 0 1 240,128 H208 A12,12 0 0 1 196,116 V36 A12,12 0 0 1 208,24 Z"
+        android:fillColor="?attr/veraSurface"
+        android:strokeColor="?attr/veraOutline"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M209,34 H239 A6,6 0 0 1 245,40 V108 A6,6 0 0 1 239,114 H209 A6,6 0 0 1 203,108 V40 A6,6 0 0 1 209,34 Z"
+        android:fillColor="?attr/veraTrack" />
+    <path
+        android:pathData="M214,60 L228,74 L221,81 V53 L228,60 L214,74"
+        android:strokeColor="?attr/veraAccent"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

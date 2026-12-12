@@ -7,21 +7,15 @@ import com.fasosoft.vera.core.sync.SyncProtocol
 import java.util.UUID
 
 /**
- * Les deux canaux RFCOMM de Vera (ADR 0041) : « ouvert », sans appairage Android, que le
- * téléphone essaie d'abord ; « appairé », en repli. Les messages sont chiffrés dans les deux cas.
+ * Le canal RFCOMM de Vera (ADR 0041, 0042). v0.69, protocole 2 : un seul UUID gardé, le canal
+ * « ouvert » sans appairage Android ; la sécurité vient du secret du QR code, du chiffrement et du
+ * code à 6 chiffres confirmé par le conducteur. Le canal « appairé » du lot M0 n'est plus écouté.
  */
-enum class PhoneChannel(val label: String, private val uuid: String, private val secure: Boolean) {
-    OPEN("ouvert", SyncProtocol.UUID_OPEN, false),
-    PAIRED("appairé", SyncProtocol.UUID_PAIRED, true),
+enum class PhoneChannel(val label: String, private val uuid: String) {
+    OPEN("ouvert", SyncProtocol.UUID_OPEN),
     ;
 
     @SuppressLint("MissingPermission")
-    fun listen(adapter: BluetoothAdapter): BluetoothServerSocket {
-        val id = UUID.fromString(uuid)
-        return if (secure) {
-            adapter.listenUsingRfcommWithServiceRecord(SyncProtocol.SERVICE_NAME, id)
-        } else {
-            adapter.listenUsingInsecureRfcommWithServiceRecord(SyncProtocol.SERVICE_NAME, id)
-        }
-    }
+    fun listen(adapter: BluetoothAdapter): BluetoothServerSocket =
+        adapter.listenUsingInsecureRfcommWithServiceRecord(SyncProtocol.SERVICE_NAME, UUID.fromString(uuid))
 }

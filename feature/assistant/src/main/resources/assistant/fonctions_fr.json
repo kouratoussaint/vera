@@ -13,6 +13,7 @@
   "jour": "1 jour",
   "jours": "{n} jours",
   "ouvre": "J'ouvre {ecran}.",
+  "associerArret": "J'associe un téléphone seulement à l'arrêt. Arrête-toi, puis redemande-le-moi.",
   "ecrans": {
     "suivi": "le suivi",
     "carburant": "le carburant",
@@ -49,6 +50,8 @@
     "controles": "les contrôles avant départ",
     "clim-ecran": "l'écran de la clim",
     "accueil-edition": "l'accueil en mode modification",
+    "telephones": "les téléphones associés",
+    "associer-telephone": "l'association d'un téléphone",
     "que-dire": "la page Que dire à Vera",
     "can": "le boîtier CAN et la clim"
   },

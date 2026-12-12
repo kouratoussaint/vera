@@ -1028,6 +1028,16 @@
     },
     {
       "intention": "SCREEN",
+      "argument": "associer-telephone",
+      "phrases": ["associe mon téléphone", "associe un téléphone", "associer un téléphone", "associer mon téléphone", "relie mon téléphone à vera"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "telephones",
+      "phrases": ["téléphones associés", "ouvre les téléphones associés", "montre les téléphones associés"]
+    },
+    {
+      "intention": "SCREEN",
       "argument": "a-propos",
       "phrases": ["ouvre à propos", "à propos de l'appli", "page à propos"]
     },

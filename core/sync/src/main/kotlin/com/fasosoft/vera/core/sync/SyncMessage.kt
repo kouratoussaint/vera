@@ -7,7 +7,8 @@ import kotlinx.serialization.json.Json
 
 /**
  * Messages de la liaison, en JSON. [Hello], [Challenge] et [Refused] passent en clair (poignée de
- * main) ; tous les autres sont chiffrés. Lot M0 : poignée de main, mesures et compte rendu d'essai.
+ * main) ; tous les autres sont chiffrés. Lot M0 : poignée de main, mesures et compte rendu d'essai ;
+ * protocole 2 : confirmation de l'association ([Confirm], [Paired]).
  */
 @Serializable
 sealed class SyncMessage {
@@ -31,10 +32,28 @@ sealed class SyncMessage {
     @SerialName("auth")
     data class Auth(val phoneName: String, val appVersion: String) : SyncMessage()
 
-    /** Vera → téléphone : réponse chiffrée ; [moving] dit si la voiture roule (lecture seule alors). */
+    /**
+     * Vera → téléphone : réponse chiffrée ; [moving] dit si la voiture roule (lecture seule alors).
+     * Protocole 2 : [pairing] vrai à la première liaison d'un QR code, le code à 6 chiffres suit.
+     */
     @Serializable
     @SerialName("welcome")
-    data class Welcome(val veraName: String, val veraVersion: String, val moving: Boolean) : SyncMessage()
+    data class Welcome(
+        val veraName: String,
+        val veraVersion: String,
+        val moving: Boolean,
+        val pairing: Boolean = false,
+    ) : SyncMessage()
+
+    /** Protocole 2, téléphone → Vera : le conducteur a vu [code] (6 chiffres) sur le téléphone. */
+    @Serializable
+    @SerialName("confirm")
+    data class Confirm(val code: String) : SyncMessage()
+
+    /** Protocole 2, Vera → téléphone : association enregistrée ([accepted]) ou non, avec le motif. */
+    @Serializable
+    @SerialName("paired")
+    data class Paired(val accepted: Boolean, val reason: String? = null) : SyncMessage()
 
     /** Mesure de l'aller-retour et du débit : Vera renvoie [payload] tel quel dans un [Pong]. */
     @Serializable

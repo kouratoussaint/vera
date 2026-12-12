@@ -108,6 +108,9 @@ class VeraSounds(context: Context) {
         VeraSound.SPEED_ALERT -> R.raw.vera_alerte
         VeraSound.REMINDER -> R.raw.vera_rappel
         VeraSound.VEHICLE_PROBLEM -> R.raw.vera_probleme
+        VeraSound.PAIRED -> R.raw.vera_associe
+        VeraSound.PAIRING_REFUSED -> R.raw.vera_refus
+        VeraSound.SHEET -> R.raw.vera_feuille
     }
 
     private companion object {

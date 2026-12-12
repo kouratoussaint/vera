@@ -3,12 +3,16 @@ package com.fasosoft.vera.core.sync
 import java.io.InputStream
 import java.io.OutputStream
 
-/** Liaison chiffrée établie : messages envoyés et reçus, octets comptés dans les deux sens. */
+/**
+ * Liaison chiffrée établie : messages envoyés et reçus, octets comptés dans les deux sens.
+ * [confirmCode] : le code à 6 chiffres de cette séance (protocole 2), le même des deux côtés.
+ */
 class SecureLink internal constructor(
     private val input: InputStream,
     private val output: OutputStream,
     private val sealer: ChannelCipher,
     private val opener: ChannelCipher,
+    val confirmCode: String = "",
 ) {
     var bytesSent = 0L
         private set

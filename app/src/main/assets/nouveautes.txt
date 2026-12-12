@@ -1,3 +1,10 @@
+## 0.69.0 Téléphones associés
+- Réglages : nouvelle tuile « Téléphones associés » (elle était dans Diagnostic). Trois téléphones au plus, associés à l'arrêt seulement.
+- Le QR code vaut 2 minutes, avec un compte à rebours ; ensuite « Code expiré » et « Nouveau code ».
+- Avant d'enregistrer, Vera montre un code à 6 chiffres : s'il est le même sur le téléphone, touche « Oui, associer ».
+- « Retirer » demande confirmation. Tu peux aussi dire « associe mon téléphone » à l'arrêt.
+- Il faut Vera Mobile à jour pour associer un téléphone. L'écran Essais passe à 73 cas.
+
 ## 0.68.0 Alerte par-dessus les autres applis
 - En dépassement, un bandeau « Ralentis » s'affiche en haut de l'écran sur le lecteur, la radio ou la navigation.
 - À autoriser une fois : Réglages › Conduite › Alerte par-dessus les autres applis.

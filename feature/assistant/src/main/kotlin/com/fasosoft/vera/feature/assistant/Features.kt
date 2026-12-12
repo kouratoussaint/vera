@@ -10,6 +10,7 @@ import com.fasosoft.vera.feature.followup.FuelStats
 import com.fasosoft.vera.feature.followup.TaskStatus
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.greeting.GreetingBuilder
+import com.fasosoft.vera.feature.speed.Typing
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.math.absoluteValue
@@ -31,7 +32,7 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
     fun reply(command: Command, context: AssistantContext): AssistantReply? = when (command.intent) {
         Intent.DEADLINE -> AssistantReply(deadlines(command.argument, context))
         Intent.TASK -> AssistantReply(task(command.argument, context))
-        Intent.SCREEN -> screen(command.argument)
+        Intent.SCREEN -> screen(command.argument, context)
         Intent.SETTING -> setting(command.argument)
         Intent.SHARE -> phrases.envois[command.argument]?.let {
             AssistantReply(it, AssistantReply.Action.Share(command.argument.orEmpty()))
@@ -95,9 +96,17 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
         }
     }
 
-    private fun screen(id: String?): AssistantReply {
-        val name = phrases.ecrans[id] ?: return AssistantReply(phrases.aideGenerale)
-        return AssistantReply(phrases.ouvre.replace("{ecran}", name), AssistantReply.Action.OpenScreen(id.orEmpty()))
+    private fun screen(id: String?, context: AssistantContext): AssistantReply {
+        // v0.69 : association d'un téléphone à l'arrêt seulement
+        val name = phrases.ecrans[id]
+        return when {
+            name == null -> AssistantReply(phrases.aideGenerale)
+            id == PAIR_PHONE && !Typing.allowed(context.speedKmh) -> AssistantReply(phrases.associerArret)
+            else -> AssistantReply(
+                phrases.ouvre.replace("{ecran}", name),
+                AssistantReply.Action.OpenScreen(id.orEmpty()),
+            )
+        }
     }
 
     private fun setting(id: String?): AssistantReply {
@@ -108,6 +117,7 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
     private fun dateWords(date: LocalDate) = greetings.dateWords(date)
 
     private companion object {
+        const val PAIR_PHONE = "associer-telephone"
         const val HELP_HERE = "ici"
     }
 }
@@ -296,6 +306,7 @@ data class FeaturePhrases(
     val jour: String,
     val jours: String,
     val ouvre: String,
+    val associerArret: String,
     val ecrans: Map<String, String>,
     val reglages: Map<String, String>,
     val autonomie: String,
