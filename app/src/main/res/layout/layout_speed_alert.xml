@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Alerte de dépassement : plein écran, cadre rouge ; polices et pilules de la DA (ADR 0016, v0.20) -->
+<!-- Alerte de dépassement : plein écran, cadre rouge ; polices et pilules de la DA (ADR 0016, v0.20) ;
+     v0.66 : vitesse en gras de nuit aussi, triangle et halo qui pulsent (SpeedAlertScreen) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -19,6 +20,15 @@
         android:gravity="center"
         android:orientation="vertical"
         android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/alertIcon"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_marginBottom="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_m_alert"
+            android:tint="?attr/veraDanger" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -40,7 +50,7 @@
                 android:id="@+id/alertSpeed"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="?attr/veraFontNumbers"
+                android:fontFamily="?attr/veraFontStrong"
                 android:includeFontPadding="false"
                 android:textColor="?attr/veraDanger"
                 android:textSize="200sp" />
@@ -49,7 +59,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:fontFamily="?attr/veraFontBody"
+                android:fontFamily="?attr/veraFontMedium"
                 android:text="@string/speed_unit"
                 android:textColor="?attr/veraTextSecondary"
                 android:textSize="36sp" />
@@ -74,4 +84,13 @@
             android:layout_marginTop="18dp"
             android:text="@string/alert_change_profile" />
     </LinearLayout>
+
+    <!-- v0.66 : halo qui pulse par-dessus le cadre -->
+    <View
+        android:id="@+id/alertGlow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@drawable/bg_alert_glow"
+        android:importantForAccessibility="no" />
 </FrameLayout>
