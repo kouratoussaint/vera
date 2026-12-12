@@ -201,7 +201,7 @@
         <item>Les contrôles</item>
         <item>Mon autonomie</item>
         <item>Bilan du trajet</item>
-        <item>Qu\'est-ce que tu sais faire</item>
+        <item>Mes trajets</item>
     </string-array>
     <string-array name="listening_suggestions_moving">
         <item>Mets la musique</item>
