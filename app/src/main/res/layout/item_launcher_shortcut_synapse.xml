@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.57 : raccourci de la colonne du lanceur Synapse : icône sur pastille, nom dessous (deux lignes au plus) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="70dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:tag="gap:4">
+
+    <FrameLayout
+        android:id="@+id/shortcutTile"
+        android:layout_width="40dp"
+        android:layout_height="34dp"
+        android:tag="radius:10">
+
+        <ImageView
+            android:id="@+id/shortcutIcon"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/shortcutLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:fontFamily="?attr/veraFontMedium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:tag="short"
+        android:textColor="?attr/veraText"
+        android:textSize="16sp" />
+</LinearLayout>

@@ -38,5 +38,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0032](0032-quatre-themes.md) | Thèmes Néon, Cadran, Horizon et Course | Acceptée |
 | [0033](0033-clim-dite-par-vera.md) | Clim dite par Vera | Acceptée |
 | [0034](0034-bilan-de-trajet-et-pause.md) | Bilan de fin de trajet et pause après 2 h | Acceptée |
+| [0035](0035-theme-synapse-accueil-libre.md) | Thème Synapse et accueil libre | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

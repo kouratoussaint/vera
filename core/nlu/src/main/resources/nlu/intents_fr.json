@@ -163,6 +163,11 @@
     },
     {
       "intention": "THEME",
+      "argument": "synapse",
+      "phrases": ["thème synapse", "mets le thème synapse"]
+    },
+    {
+      "intention": "THEME",
       "argument": "suivant",
       "phrases": ["change de thème", "change d'apparence", "thème suivant", "autre thème"]
     },

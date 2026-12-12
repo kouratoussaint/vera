@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.57 : bouton à liseré du thème Synapse (mode édition, bouton de l'en-tête) -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/veraRipple">
+    <item>
+        <shape android:shape="rectangle">
+            <stroke android:width="?attr/veraStroke" android:color="?attr/veraPanelStroke" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</ripple>
