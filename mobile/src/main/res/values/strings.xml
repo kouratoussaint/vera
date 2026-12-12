@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vera Mobile</string>
+    <string name="version">Version %1$s · essai de liaison (lot M0)</string>
+    <string name="label_vera">Ta Vera</string>
+    <string name="label_results">Résultats</string>
+    <string name="label_about">À savoir</string>
+    <string name="status_none">Pas encore associée</string>
+    <string name="status_none_detail">Sur l\'autoradio : Réglages › Diagnostic › Téléphones associés › « Associer un téléphone », puis touche « Associer à Vera » ici et vise le QR code.</string>
+    <string name="status_paired">Associée à « %1$s »</string>
+    <string name="status_paired_detail">Autoradio : %1$s. Garde le Bluetooth allumé ; le téléphone peut rester relié pour les appels et la musique.</string>
+    <string name="status_by_name">recherché par son nom « %1$s »</string>
+    <string name="status_unknown">adresse inconnue, nom inconnu</string>
+    <string name="action_pair">Associer à Vera</string>
+    <string name="action_test_once">Tester une liaison</string>
+    <string name="action_test_twenty">Essai de 20 liaisons</string>
+    <string name="action_share">Partager le résultat</string>
+    <string name="action_forget">Oublier cette Vera</string>
+    <string name="scan_prompt">Vise le QR code affiché par Vera</string>
+    <string name="scan_wrong">Ce QR code n\'est pas celui de Vera (ou vient d\'une autre version).</string>
+    <string name="pair_done">Associée : la liaison chiffrée marche.</string>
+    <string name="pair_failed">QR code lu, mais la première liaison a échoué : %1$s. Garde l\'écran du QR code ouvert sur l\'autoradio et réessaie.</string>
+    <string name="permissions_needed">Vera Mobile a besoin du Bluetooth (« Appareils à proximité ») pour joindre l\'autoradio.</string>
+    <string name="running_once">Liaison en cours…</string>
+    <string name="running_twenty">Essai en cours : %1$d / %2$d</string>
+    <string name="once_ok">Liaison réussie en %1$s s par le canal %2$s · aller-retour %3$d ms · %4$d ko/s · Vera %5$s%6$s</string>
+    <string name="once_moving">, voiture en marche (lecture seule)</string>
+    <string name="once_failed">Liaison impossible : %1$s</string>
+    <string name="attempt_ok">%1$2d  OK  %2$5d ms  %3$s  %4$d ms  %5$d ko/s</string>
+    <string name="attempt_failed">%1$2d  ÉCHEC  %2$s</string>
+    <string name="twenty_verdict_ok">Critère du lot M0 atteint : 20 liaisons sur 20.</string>
+    <string name="twenty_verdict_ko">Critère du lot M0 pas atteint : %1$d liaisons sur 20.</string>
+    <string name="share_subject">Essai de liaison Vera Mobile</string>
+    <string name="forget_title">Oublier cette Vera ?</string>
+    <string name="forget_text">Le téléphone ne pourra plus se relier à Vera. Retire-le aussi de Vera (Téléphones associés), puis associe-le de nouveau avec un QR code.</string>
+    <string name="forget">Oublier</string>
+    <string name="about_text">Vera Mobile servira à voir les données de Vera et à la régler depuis ce téléphone. Cette première version ne fait qu\'essayer la liaison : directe en Bluetooth, chiffrée, sans internet ni serveur. Aucune donnée de ta voiture n\'est encore échangée.\n\nPour l\'essai : mets de la musique du téléphone sur l\'autoradio en Bluetooth, lance l\'« Essai de 20 liaisons » et écoute : la musique ne doit pas couper. Le résultat arrive aussi dans le journal de Vera.</string>
+</resources>

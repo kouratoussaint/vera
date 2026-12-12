@@ -120,6 +120,8 @@ dependencies {
     implementation(project(":core:nlu"))
     implementation(project(":core:voice"))
     implementation(project(":core:support"))
+    // v0.66 (Vera Mobile, M0) : liaison chiffrée avec le téléphone
+    implementation(project(":core:sync"))
     implementation(project(":feature:greeting"))
     implementation(project(":feature:speed"))
     implementation(project(":feature:assistant"))

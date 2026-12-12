@@ -14,6 +14,7 @@ on:
       - .github/workflows/apk-signe.yml
       - scripts/verifier-signature.sh
       - app/build.gradle.kts
+      - mobile/build.gradle.kts
       - gradle.properties
   workflow_dispatch:
 
@@ -84,23 +85,35 @@ jobs:
         run: |
           ./gradlew assembleRelease --stacktrace
           test -f app/build/outputs/apk/release/app-release.apk || { echo "APK signé introuvable : vérifier VERA_KEY_PASSWORD"; exit 1; }
+          # Vera Mobile (ADR 0041) : même clé de publication
+          test -f mobile/build/outputs/apk/release/mobile-release.apk || { echo "APK signé de Vera Mobile introuvable"; exit 1; }
 
       - name: Vérifier la signature
-        run: scripts/verifier-signature.sh app/build/outputs/apk/release/app-release.apk
+        run: |
+          scripts/verifier-signature.sh app/build/outputs/apk/release/app-release.apk
+          scripts/verifier-signature.sh mobile/build/outputs/apk/release/mobile-release.apk
 
       - name: Nommer l'APK
         run: |
           VERSION=$(grep '^vera.versionName=' gradle.properties | cut -d= -f2)
           echo "APK_NAME=vera-${VERSION}-signe-${GITHUB_SHA::7}.apk" >> "$GITHUB_ENV"
+          MOBILE=$(grep '^vera.mobile.versionName=' gradle.properties | cut -d= -f2)
+          echo "MOBILE_APK_NAME=vera-mobile-${MOBILE}-signe-${GITHUB_SHA::7}.apk" >> "$GITHUB_ENV"
 
       - name: Préparer l'APK
-        run: cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+          cp mobile/build/outputs/apk/release/mobile-release.apk "$MOBILE_APK_NAME"
 
+      # Les deux APK dans le même artefact : Vera pour l'autoradio, Vera Mobile pour le téléphone.
+      # Vera Mobile n'est pas publiée dans Releases (les mises à jour de Vera n'y lisent que l'APK de Vera).
       - name: APK signé de test
         uses: actions/upload-artifact@v7
         with:
           name: vera-apk-signe
-          path: ${{ env.APK_NAME }}
+          path: |
+            ${{ env.APK_NAME }}
+            ${{ env.MOBILE_APK_NAME }}
           retention-days: 30
 
       - name: Publier sur le canal essai (nouvelle version seulement)

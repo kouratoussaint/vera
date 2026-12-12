@@ -44,5 +44,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0038](0038-sauvegarde-et-trajets.md) | Sauvegarde qui se rappelle, note au carnet, problèmes aux contrôles | Acceptée |
 | [0039](0039-que-dire-a-vera.md) | Que dire à Vera, suggestions selon le moment, Synapse à la voix | Acceptée |
 | [0040](0040-positions-des-trajets.md) | Positions des trajets, au choix du conducteur | Acceptée |
+| [0041](0041-vera-mobile-liaison.md) | Vera Mobile : liaison Bluetooth directe et chiffrée (lot M0) | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

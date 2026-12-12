@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lot M0 : écran d'essai sobre ; les écrans définitifs suivront les maquettes (lot M1) -->
+    <style name="Theme.VeraMobile" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorBackground">@color/vm_background</item>
+        <item name="android:windowBackground">@color/vm_background</item>
+        <item name="android:colorPrimary">@color/vm_accent</item>
+        <item name="android:colorAccent">@color/vm_accent</item>
+        <item name="android:textColorPrimary">@color/vm_text</item>
+        <item name="android:textColorSecondary">@color/vm_text_secondary</item>
+        <item name="android:statusBarColor">@color/vm_background</item>
+        <item name="android:navigationBarColor">@color/vm_background</item>
+        <item name="android:windowLightStatusBar">@bool/vm_light_bars</item>
+    </style>
+
+    <style name="VeraMobile.Title" parent="">
+        <item name="android:textColor">@color/vm_text</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="VeraMobile.Label" parent="">
+        <item name="android:textColor">@color/vm_text_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:layout_marginTop">20dp</item>
+    </style>
+
+    <style name="VeraMobile.Body" parent="">
+        <item name="android:textColor">@color/vm_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <style name="VeraMobile.Button" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:textColor">@color/vm_on_accent</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="VeraMobile.Button.Secondary">
+        <item name="android:background">@drawable/bg_button_secondary</item>
+        <item name="android:textColor">@color/vm_accent</item>
+    </style>
+</resources>
