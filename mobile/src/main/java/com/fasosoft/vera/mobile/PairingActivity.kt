@@ -2,12 +2,15 @@ package com.fasosoft.vera.mobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.mobile.databinding.ActivityPairingBinding
+import com.fasosoft.vera.mobile.navigation.ExitGuard
 import com.fasosoft.vera.mobile.pairing.OpenLink
+import com.fasosoft.vera.mobile.pairing.Page
 import com.fasosoft.vera.mobile.pairing.PairingPages
 import com.fasosoft.vera.mobile.pairing.PairingSession
 import com.fasosoft.vera.mobile.pairing.Problem
@@ -32,6 +35,8 @@ class PairingActivity : ComponentActivity() {
     private lateinit var binding: ActivityPairingBinding
     private lateinit var pages: PairingPages
     private lateinit var sounds: SoundPlayer
+    private lateinit var toaster: Toaster
+    private val exit = ExitGuard { SystemClock.elapsedRealtime() }
     private val access = BluetoothAccess(this) { fail(Problem.BLUETOOTH_OFF) }
     private val scanner = registerForActivityResult(ScanContract()) { result ->
         val text = result.contents
@@ -46,7 +51,8 @@ class PairingActivity : ComponentActivity() {
         setContentView(binding.root)
         binding.root.background = GlowDrawable(this)
         sounds = SoundPlayer(this)
-        pages = PairingPages(binding.page, sounds, Toaster(binding.toast.root, binding.toast.toastText))
+        toaster = Toaster(binding.toast.root, binding.toast.toastText)
+        pages = PairingPages(binding.page, sounds, toaster)
         pages.pair(::scan)
         onBackPressedDispatcher.addCallback(
             this,
@@ -62,16 +68,23 @@ class PairingActivity : ComponentActivity() {
         open?.abort()
     }
 
+    /**
+     * Retour : du code à 6 chiffres ou de l'échec, revient à « Associe ta Vera » (la liaison en cours
+     * est fermée poliment) ; sur cette page, un premier appui avertit, le second dans les 2 s quitte.
+     */
     private fun back() {
         val link = open
         when {
-            link != null -> decline(link)
-            pages.onPairPage -> finish()
-            else -> pages.pair(::scan)
+            link != null -> decline(link, problem = null)
+            pages.page == Page.CODE || pages.page == Page.FAIL -> pages.pair(::scan)
+            pages.page == Page.DONE -> Unit
+            exit.press() -> finish()
+            else -> toaster.show(getString(R.string.back_again))
         }
     }
 
     private fun scan() {
+        exit.reset()
         sounds.play(Sound.TAP)
         access.then {
             scanner.launch(
@@ -111,7 +124,7 @@ class PairingActivity : ComponentActivity() {
         pages.code(
             link.link.confirmCode,
             same = { confirm(code, link) },
-            different = { decline(link) },
+            different = { decline(link, Problem.MISMATCH) },
         )
     }
 
@@ -127,11 +140,11 @@ class PairingActivity : ComponentActivity() {
         }
     }
 
-    /** « Non » : fin polie de la liaison, Vera abandonne l'association. */
-    private fun decline(link: OpenLink) {
+    /** « Non » ou retour : fin polie de la liaison, Vera abandonne l'association. */
+    private fun decline(link: OpenLink, problem: Problem?) {
         done()
         lifecycleScope.launch(Dispatchers.IO) { runCatching { link.close() } }
-        fail(Problem.MISMATCH)
+        if (problem != null) fail(problem) else pages.pair(::scan)
     }
 
     private fun done() {

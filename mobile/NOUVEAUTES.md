@@ -2,6 +2,13 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.3.1 — Bouton retour
+
+- Le bouton retour (ou le geste retour) ramène à l'onglet précédent, dans l'ordre des visites ; d'un onglet ouvert directement, il ramène à l'accueil.
+- Depuis l'accueil, un premier appui affiche « Appuie encore sur retour pour quitter » en haut ; un second appui dans les 2 secondes quitte l'appli.
+- Pendant l'association : retour depuis le code à 6 chiffres ferme poliment la liaison et revient à « Associe ta Vera » ; retour depuis « Association impossible » revient aussi à cette page ; sur cette page, double appui pour quitter.
+- L'essai de la liaison revient à Réglages.
+
 ## 0.3.0 — Lot M0b « Association à la maquette » (protocole 2, avec Vera 0.69 ou plus)
 
 - Vera Mobile passe au protocole 2 : elle s'associe de nouveau à Vera 0.69 et plus. Vera Mobile 0.1 et 0.2 ne peuvent plus s'associer.
