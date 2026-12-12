@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastille de l'onglet choisi, qui glisse d'un onglet à l'autre -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/vm_accent_soft" />
+    <corners android:radius="16dp" />
+</shape>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illustration de l'appairage : autoradio et téléphone (planche MobileIcones, « Appairage ») -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="150dp"
+    android:viewportWidth="260"
+    android:viewportHeight="150">
+    <path
+        android:fillColor="#0D1530"
+        android:pathData="M20,40h106a12,12 0,0 1,12 12v56a12,12 0,0 1,-12 12h-106a12,12 0,0 1,-12 -12v-56a12,12 0,0 1,12 -12z"
+        android:strokeWidth="2"
+        android:strokeColor="#3A4A78" />
+    <path
+        android:fillColor="#121A2E"
+        android:pathData="M24,50h98a6,6 0,0 1,6 6v48a6,6 0,0 1,-6 6h-98a6,6 0,0 1,-6 -6v-48a6,6 0,0 1,6 -6z" />
+    <path
+        android:pathData="M34,80a16,16 0,1 0,32 0a16,16 0,1 0,-32 0z"
+        android:strokeWidth="3"
+        android:strokeColor="#22D3EE" />
+    <path
+        android:pathData="M43 80 v0 M47 74 v12 M51 70 v20 M55 75 v10"
+        android:strokeWidth="2.5"
+        android:strokeColor="#EAF0FF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#2B3A66"
+        android:pathData="M81,62h34a3,3 0,0 1,0 6h-34a3,3 0,0 1,0 -6z M81,74h24a3,3 0,0 1,0 6h-24a3,3 0,0 1,0 -6z M81,86h30a3,3 0,0 1,0 6h-30a3,3 0,0 1,0 -6z" />
+    <path
+        android:fillColor="#0D1530"
+        android:pathData="M208,24h32a12,12 0,0 1,12 12v80a12,12 0,0 1,-12 12h-32a12,12 0,0 1,-12 -12v-80a12,12 0,0 1,12 -12z"
+        android:strokeWidth="2"
+        android:strokeColor="#3A4A78" />
+    <path
+        android:fillColor="#121A2E"
+        android:pathData="M209,34h30a6,6 0,0 1,6 6v68a6,6 0,0 1,-6 6h-30a6,6 0,0 1,-6 -6v-68a6,6 0,0 1,6 -6z" />
+    <path
+        android:pathData="M214 60 l14 14 -7 7 V53 l7 7 -14 14"
+        android:strokeWidth="2.5"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

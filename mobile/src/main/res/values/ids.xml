@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Animation en cours d'une icône qui tourne (motion/Animations.kt) -->
+    <item name="vm_tag_spin" type="id" />
+</resources>

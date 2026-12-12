@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Lot M0 : écran d'essai sobre ; les écrans définitifs suivront les maquettes (lot M1) -->
-    <style name="Theme.VeraMobile" parent="android:Theme.Material.Light.NoActionBar">
+    <!-- Base de jour ; la nuit (values-night) part du thème sombre. Le mode suit le téléphone. -->
+    <style name="Base.VeraMobile" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Thème Aurore de Vera Mobile (maquettes du Labo, 12 déc. 2026) -->
+    <style name="Theme.VeraMobile" parent="Base.VeraMobile">
         <item name="android:colorBackground">@color/vm_background</item>
         <item name="android:windowBackground">@color/vm_background</item>
         <item name="android:colorPrimary">@color/vm_accent</item>
@@ -11,26 +14,49 @@
         <item name="android:statusBarColor">@color/vm_background</item>
         <item name="android:navigationBarColor">@color/vm_background</item>
         <item name="android:windowLightStatusBar">@bool/vm_light_bars</item>
+        <item name="android:fontFamily">@font/inter_400</item>
     </style>
 
+    <!-- Textes des maquettes (tailles en sp = px de la maquette de 390 de large) -->
     <style name="VeraMobile.Title" parent="">
         <item name="android:textColor">@color/vm_text</item>
-        <item name="android:textSize">28sp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">@font/sora_600</item>
     </style>
 
     <style name="VeraMobile.Label" parent="">
         <item name="android:textColor">@color/vm_text_secondary</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:letterSpacing">0.08</item>
-        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:fontFamily">@font/inter_500</item>
     </style>
 
     <style name="VeraMobile.Body" parent="">
         <item name="android:textColor">@color/vm_text</item>
-        <item name="android:textSize">16sp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/inter_400</item>
         <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+
+    <style name="VeraMobile.Small" parent="">
+        <item name="android:textColor">@color/vm_text_soft</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/inter_400</item>
+    </style>
+
+    <style name="VeraMobile.Figure" parent="">
+        <item name="android:textColor">@color/vm_text</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">@font/sora_300</item>
+    </style>
+
+    <style name="VeraMobile.Card" parent="">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
     </style>
 
     <style name="VeraMobile.Button" parent="">
@@ -41,7 +67,7 @@
         <item name="android:textColor">@color/vm_on_accent</item>
         <item name="android:textSize">17sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/inter_600</item>
     </style>
 
     <style name="VeraMobile.Button.Secondary">

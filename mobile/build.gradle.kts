@@ -54,6 +54,21 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Captures des écrans (Robolectric, graphismes natifs, Roborazzi), comme pour Vera
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.systemProperty("roborazzi.test.record", "true")
+                it.systemProperty(
+                    "roborazzi.record.filePathStrategy",
+                    "relativePathFromRoborazziContextOutputDirectory",
+                )
+                it.maxHeapSize = "2g"
+            }
+        }
+    }
+
     lint {
         abortOnError = true
         checkDependencies = true
@@ -83,4 +98,6 @@ dependencies {
     implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
 }
