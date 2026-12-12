@@ -2,10 +2,12 @@ package com.fasosoft.vera.mobile
 
 import android.os.Looper
 import android.view.View
+import android.widget.TextView
 import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.ui.Tab
 import java.time.Duration
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -69,6 +71,27 @@ class MouvementTest {
         assertEquals(PairingActivity::class.java.name, next.component?.className)
         assertTrue(controller.get().isFinishing)
     }
+
+    @Test
+    fun `retour a l'onglet precedent puis double appui pour quitter`() {
+        AppPrefs(RuntimeEnvironment.getApplication()).motion = false
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        activity.go(Tab.FUEL)
+        activity.go(Tab.SETTINGS)
+        activity.onBackPressedDispatcher.onBackPressed()
+        assertEquals(activity.getString(R.string.tab_fuel), title(activity))
+        activity.onBackPressedDispatcher.onBackPressed()
+        assertEquals(activity.getString(R.string.app_name), title(activity))
+        activity.onBackPressedDispatcher.onBackPressed()
+        assertFalse(activity.isFinishing)
+        assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.toast).visibility)
+        activity.onBackPressedDispatcher.onBackPressed()
+        assertTrue(activity.isFinishing)
+        controller.pause().stop().destroy()
+    }
+
+    private fun title(activity: MainActivity) = activity.findViewById<TextView>(R.id.headerTitle).text.toString()
 
     private fun idle(duration: Duration) = shadowOf(Looper.getMainLooper()).idleFor(duration)
 }

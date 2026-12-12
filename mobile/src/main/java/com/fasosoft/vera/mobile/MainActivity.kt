@@ -2,11 +2,15 @@ package com.fasosoft.vera.mobile
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import com.fasosoft.vera.mobile.databinding.ActivityMainBinding
 import com.fasosoft.vera.mobile.motion.Easing
 import com.fasosoft.vera.mobile.motion.enterScreen
+import com.fasosoft.vera.mobile.navigation.BackStack
+import com.fasosoft.vera.mobile.navigation.ExitGuard
 import com.fasosoft.vera.mobile.pairing.LinkWatch
 import com.fasosoft.vera.mobile.screens.EmptyScreen
 import com.fasosoft.vera.mobile.screens.HomeScreen
@@ -15,13 +19,15 @@ import com.fasosoft.vera.mobile.screens.SettingsScreen
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.GlowDrawable
+import com.fasosoft.vera.mobile.ui.Haptics
 import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Toaster
 
 /**
  * Vera Mobile : l'appli d'après les maquettes du Labo. Sans Vera associée, elle ouvre d'abord
  * l'association ([PairingActivity]). Cinq onglets dans la barre du bas ; chaque changement d'onglet
- * fait glisser l'écran depuis le côté de l'onglet choisi. La liaison est vérifiée à l'ouverture ;
+ * fait glisser l'écran depuis le côté de l'onglet choisi ; le bouton retour ramène à l'onglet
+ * précédent, et depuis l'accueil quitte l'appli sur double appui. La liaison est vérifiée à l'ouverture ;
  * les données restent d'exemple jusqu'à la synchronisation (lot M1).
  */
 class MainActivity :
@@ -31,6 +37,8 @@ class MainActivity :
     private lateinit var sounds: SoundPlayer
     private lateinit var toaster: Toaster
     private var current = Tab.HOME
+    private var history = BackStack<Tab>()
+    private val exit = ExitGuard { SystemClock.elapsedRealtime() }
     override val link = LinkWatch(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,8 +53,8 @@ class MainActivity :
         binding.root.background = GlowDrawable(this)
         sounds = SoundPlayer(this)
         toaster = Toaster(binding.toast.root, binding.toast.toastText)
-        current = savedInstanceState?.getString(STATE_TAB)?.let { name -> Tab.entries.firstOrNull { it.name == name } }
-            ?: Tab.HOME
+        current = savedInstanceState?.getString(STATE_TAB)?.let(::tab) ?: Tab.HOME
+        history = BackStack(savedInstanceState?.getStringArrayList(STATE_HISTORY).orEmpty().mapNotNull(::tab))
         binding.tabs.onSelect = ::go
         binding.tabs.select(current, animate = false)
         show(current, direction = 0)
@@ -54,15 +62,45 @@ class MainActivity :
             toast(getString(R.string.toast_paired))
         }
         link.check(asked = false)
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() = back()
+            },
+        )
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_TAB, current.name)
+        outState.putStringArrayList(STATE_HISTORY, ArrayList(history.items.map { it.name }))
     }
 
     override fun go(tab: Tab) {
         if (tab == current) return
+        history.move(current, tab)
+        if (tab == Tab.HOME) history.clear()
+        open(tab)
+    }
+
+    /**
+     * Retour : l'onglet précédent, sinon l'accueil ; depuis l'accueil, un premier appui avertit
+     * (message en haut) et un second dans les 2 s quitte l'appli.
+     */
+    private fun back() {
+        val previous = history.back() ?: Tab.HOME.takeIf { current != Tab.HOME }
+        when {
+            previous != null -> open(previous)
+            exit.press() -> finish()
+            else -> {
+                Haptics.tap(binding.root)
+                toast(getString(R.string.back_again))
+            }
+        }
+    }
+
+    private fun open(tab: Tab) {
+        exit.reset()
         val direction = Easing.direction(current.ordinal, tab.ordinal)
         current = tab
         play(Sound.NAV)
@@ -96,5 +134,8 @@ class MainActivity :
         /** Ouverte juste après l'association : message « Vera associée ». */
         const val EXTRA_PAIRED = "associee"
         private const val STATE_TAB = "onglet"
+        private const val STATE_HISTORY = "onglets_precedents"
+
+        private fun tab(name: String) = Tab.entries.firstOrNull { it.name == name }
     }
 }

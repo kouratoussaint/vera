@@ -35,7 +35,9 @@ internal class PairingPages(
     private var pairPage: PagePairBinding? = null
     private var codePage: PageCodeBinding? = null
 
-    val onPairPage: Boolean get() = pairPage != null
+    /** Page affichée. */
+    var page = Page.PAIR
+        private set
 
     fun pair(scan: () -> Unit) {
         val b = PagePairBinding.inflate(inflater, host, false)
@@ -47,7 +49,7 @@ internal class PairingPages(
             step.stepText.setText(text)
         }
         PrimaryButton(b.scan).idle(R.drawable.ic_vm_qr, R.string.pair_scan, scan)
-        show(b.root, direction = BACK)
+        show(b.root, direction = BACK, Page.PAIR)
         b.pairCard.rise(0)
         pairPage = b
     }
@@ -68,7 +70,7 @@ internal class PairingPages(
             sounds.play(Sound.TAP)
             different()
         }
-        show(b.root, direction = FORWARD)
+        show(b.root, direction = FORWARD, Page.CODE)
         b.codeCard.rise(0)
         Feedback.pop(b.code, POP_DELAY_MS)
         sounds.play(Sound.SHEET)
@@ -97,7 +99,7 @@ internal class PairingPages(
             sounds.play(Sound.TAP)
             later()
         }
-        show(b.root, direction = FORWARD)
+        show(b.root, direction = FORWARD, Page.FAIL)
         Feedback.pop(b.failBadge, POP_DELAY_MS)
         Feedback.shake(b.failCard)
         Haptics.tap(b.failCard)
@@ -106,7 +108,7 @@ internal class PairingPages(
 
     fun paired(next: () -> Unit) {
         val b = PageDoneBinding.inflate(inflater, host, false)
-        show(b.root, direction = FORWARD)
+        show(b.root, direction = FORWARD, Page.DONE)
         Feedback.pop(b.doneBadge)
         b.doneTitle.rise(1)
         b.doneText.rise(2)
@@ -121,12 +123,13 @@ internal class PairingPages(
         b.headerChip.visibility = View.GONE
     }
 
-    private fun show(page: View, direction: Int) {
+    private fun show(view: View, direction: Int, shown: Page) {
+        page = shown
         pairPage = null
         codePage = null
         host.removeAllViews()
-        host.addView(page)
-        page.enterScreen(direction)
+        host.addView(view)
+        view.enterScreen(direction)
     }
 
     private companion object {
@@ -136,3 +139,6 @@ internal class PairingPages(
         const val DONE_MS = 1_800L
     }
 }
+
+/** Les pages de l'association, pour le bouton retour. */
+internal enum class Page { PAIR, CODE, FAIL, DONE }

@@ -148,4 +148,7 @@
     <string name="settings_check">Vérifier</string>
     <string name="settings_forget">Oublier cette Vera</string>
     <string name="settings_forget_detail">Il faudra l’associer de nouveau avec un QR code</string>
+
+    <!-- Vera Mobile 0.3.1 : bouton retour -->
+    <string name="back_again">Appuie encore sur retour pour quitter</string>
 </resources>
