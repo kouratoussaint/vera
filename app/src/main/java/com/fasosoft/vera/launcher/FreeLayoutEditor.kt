@@ -27,6 +27,9 @@ class FreeLayoutEditor(private val root: View, private val preferences: VeraPref
     private val toolbar = FreeLayoutToolbar(root, this)
     private var blocks = FreeLayout.decode(preferences.freeLayout)
 
+    /** v0.61 : dispositions d'avant chaque modification de cette séance d'édition, pour « Annuler ». */
+    private val history = ArrayDeque<List<FreeBlock>>()
+
     var editing = false
         private set
 
@@ -50,6 +53,7 @@ class FreeLayoutEditor(private val root: View, private val preferences: VeraPref
             return
         }
         editing = true
+        history.clear()
         views.forEach { it.editing = true }
         backdrop?.grid = toolbar.grid
         toolbar.show(true, blocks)
@@ -84,13 +88,13 @@ class FreeLayoutEditor(private val root: View, private val preferences: VeraPref
             place(view, view.block)
             toolbar.hint(context.getString(R.string.free_refused, view.label))
         } else {
-            update(block)
+            save(blocks.with(block))
             toolbar.hint(context.getString(R.string.free_placed, view.label))
         }
     }
 
     override fun hide(view: FreeBlockView) {
-        update(view.block.copy(hidden = true))
+        save(blocks.with(view.block.copy(hidden = true)))
         toolbar.hint(context.getString(R.string.free_hidden, view.label))
     }
 
@@ -102,23 +106,33 @@ class FreeLayoutEditor(private val root: View, private val preferences: VeraPref
         if (placed == null) {
             toolbar.hint(context.getString(R.string.free_no_room, name))
         } else {
-            update(placed)
+            save(blocks.with(placed))
             toolbar.hint(context.getString(R.string.free_shown, name))
         }
     }
 
     fun reset() {
-        blocks = FreeLayout.START
-        save()
+        save(FreeLayout.START)
         toolbar.hint(context.getString(R.string.free_reset_done))
     }
 
-    private fun update(block: FreeBlock) {
-        blocks = blocks.map { if (it.id == block.id) block else it }
-        save()
+    /** v0.61 : revient à la disposition d'avant la dernière modification (Réinitialiser compris). */
+    fun undo() {
+        val previous = history.removeLastOrNull()
+        if (previous == null) {
+            toolbar.hint(context.getString(R.string.free_undo_nothing))
+            return
+        }
+        save(previous, remember = false)
+        toolbar.hint(context.getString(R.string.free_undo_done))
     }
 
-    private fun save() {
+    private fun save(next: List<FreeBlock>, remember: Boolean = true) {
+        if (remember && next != blocks) {
+            history.addLast(blocks)
+            if (history.size > HISTORY) history.removeFirst()
+        }
+        blocks = next
         preferences.freeLayout = FreeLayout.encode(blocks)
         DiagnosticLog.info(Area.APP, "Accueil libre : disposition enregistrée")
         apply()
@@ -145,6 +159,21 @@ class FreeLayoutEditor(private val root: View, private val preferences: VeraPref
 
     companion object {
         private const val MOVING_KMH = 10
+        private const val HISTORY = 30
+
+        /** v0.61 : « Vera, modifie l'accueil » ouvre l'accueil avec cet extra. */
+        const val EXTRA_EDIT = "com.fasosoft.vera.EDIT_HOME"
+
+        /** Mode édition demandé à la voix : seulement dans Synapse, et à l'arrêt ([start]). */
+        fun fromVoice(activity: android.app.Activity, editor: FreeLayoutEditor?, intent: android.content.Intent?) {
+            if (intent?.getBooleanExtra(EXTRA_EDIT, false) != true) return
+            intent.removeExtra(EXTRA_EDIT)
+            if (editor == null) {
+                Toast.makeText(activity, R.string.free_synapse_only, Toast.LENGTH_LONG).show()
+            } else {
+                editor.start()
+            }
+        }
         val LABELS = mapOf(
             "rail" to R.string.free_block_rail,
             "core" to R.string.free_block_core,
@@ -158,3 +187,6 @@ class FreeLayoutEditor(private val root: View, private val preferences: VeraPref
             (0 until (canvas?.childCount ?: 0)).mapNotNull { canvas?.getChildAt(it) as? FreeBlockView }
     }
 }
+
+/** La disposition avec [block] à la place du bloc de même nom. */
+private fun List<FreeBlock>.with(block: FreeBlock): List<FreeBlock> = map { if (it.id == block.id) block else it }

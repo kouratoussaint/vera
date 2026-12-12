@@ -9,7 +9,8 @@ import com.fasosoft.vera.feature.launcher.FreeBlock
 
 /**
  * Barre du mode édition de l'accueil libre (v0.57) : consigne, blocs masqués à remettre, grille,
- * réinitialiser, terminer. Elle prend la place de l'en-tête pendant l'édition.
+ * annuler la dernière modification (v0.61), réinitialiser, terminer. Elle prend la place de
+ * l'en-tête pendant l'édition.
  */
 internal class FreeLayoutToolbar(private val root: View, private val editor: FreeLayoutEditor) {
     private val bar = root.findViewById<View>(R.id.synapseToolbar)
@@ -27,6 +28,7 @@ internal class FreeLayoutToolbar(private val root: View, private val editor: Fre
             gridButton.setText(if (grid) R.string.free_grid_on else R.string.free_grid_off)
             editor.grid(grid)
         }
+        root.findViewById<View>(R.id.synapseUndo)?.setOnClickListener { editor.undo() }
         root.findViewById<View>(R.id.synapseReset)?.setOnClickListener { editor.reset() }
         root.findViewById<View>(R.id.synapseDone)?.setOnClickListener { editor.stop() }
     }

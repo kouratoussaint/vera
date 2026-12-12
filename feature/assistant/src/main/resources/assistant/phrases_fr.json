@@ -3,7 +3,7 @@
   "date": "Nous sommes {date}.",
   "vitesse": "Tu roules à {vitesse} kilomètres heure. La limite est de {limite}.",
   "vitesseInconnue": "Je n'ai pas encore de signal GPS.",
-  "aide": "Tu peux me demander par exemple : quelle heure est-il, mon autonomie, quand expire mon assurance, monte le son, mets la radio, appelle Moussa, emmène-moi à Bobo-Dioulasso, ou raconte-moi une blague. Pour les exemples de l'écran ouvert, dis : qu'est-ce que je peux dire ici. Pour me faire taire, touche Arrête de parler.",
+  "aide": "Tu peux me demander par exemple : quelle heure est-il, mon autonomie, quand expire mon assurance, monte le son, mets la radio, appelle Moussa, emmène-moi à Bobo-Dioulasso, ou raconte-moi une blague. Pour les exemples de l'écran ouvert, dis : qu'est-ce que je peux dire ici. Pour me faire taire, touche Arrête de parler. Je t'ouvre la page Que dire à Vera.",
   "rienARepeter": "Je n'ai encore rien dit.",
   "salutation": "{titre} !",
   "merci": "Avec plaisir.",

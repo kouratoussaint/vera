@@ -20,6 +20,14 @@
     <string name="car_sheet">VIN, constructeur, carburant</string>
     <string name="car_report">Carnet, codes, kilométrage, en PDF ou QR code</string>
     <string name="car_report_title">Rapport garagiste</string>
+    <!-- v0.61 : Que dire à Vera, accueil libre -->
+    <string name="phrases_title">Que dire à Vera</string>
+    <string name="phrases_intro">Dis « Vera » puis une de ces phrases, ou touche le micro. D\'autres formulations proches marchent aussi. Sur chaque écran, « qu\'est-ce que je peux dire ici » donne les exemples de l\'écran.</string>
+    <string name="phrases_open">Que dire à Vera</string>
+    <string name="free_undo">Annuler</string>
+    <string name="free_undo_done">Dernière modification annulée.</string>
+    <string name="free_undo_nothing">Rien à annuler depuis l\'ouverture du mode édition.</string>
+    <string name="free_synapse_only">Le mode modification de l\'accueil est dans le thème Synapse : Réglages › Accueil et apparence.</string>
     <!-- v0.60 : note de conduite au carnet -->
     <string name="trips_score">note moyenne %1$s/10</string>
     <string name="trips_score_row">note %1$d/10</string>
@@ -188,11 +196,18 @@
     <string name="listening_title">Je t\'écoute…</string>
     <string name="listening_heard">« %1$s »</string>
     <string name="listening_hint">Parle, ou touche une suggestion.</string>
-    <string-array name="listening_suggestions">
-        <item>Quelle heure est-il</item>
+    <!-- v0.61 : suggestions selon le moment ; chacune est comprise (PhraseGuideTest) -->
+    <string-array name="listening_suggestions_stopped">
+        <item>Les contrôles</item>
         <item>Mon autonomie</item>
+        <item>Bilan du trajet</item>
+        <item>Mes trajets</item>
+    </string-array>
+    <string-array name="listening_suggestions_moving">
         <item>Mets la musique</item>
-        <item>Que puis-je dire ?</item>
+        <item>La station la plus proche</item>
+        <item>Rappelle le dernier appel</item>
+        <item>Quelle heure est-il</item>
     </string-array>
     <string name="cd_suggestion">Dire : %1$s</string>
     <string name="speed_try_alert">Essayer le signal</string>

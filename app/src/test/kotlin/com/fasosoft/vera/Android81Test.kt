@@ -61,6 +61,7 @@ class Android81Test {
     fun voitureEtClim() = each {
         open(com.fasosoft.vera.ui.CarActivity::class.java)
         open(com.fasosoft.vera.vehicle.AirActivity::class.java)
+        open(com.fasosoft.vera.support.PhrasesActivity::class.java)
     }
 
     /** v0.59 : Aurore reste le thème des nouvelles installations. */

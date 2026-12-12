@@ -125,7 +125,7 @@ data class Command(
  *
  * « Vera, euh, quelle heure il est ? » → [Intent.TIME] ; « il est quelle heure maintenant » aussi.
  */
-class IntentMatcher(private val catalog: IntentCatalog) {
+class IntentMatcher(val catalog: IntentCatalog) {
     private val wakeWord = TextNormalizer.normalize(catalog.motDeReveil)
     private val keywords = KeywordMatcher(
         catalog.intentions.flatMap { def ->

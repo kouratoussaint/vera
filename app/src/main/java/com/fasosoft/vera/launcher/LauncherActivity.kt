@@ -82,6 +82,7 @@ class LauncherActivity :
         screen = LauncherScreen(root, greetings, this)
         overlays = HomeOverlays(root, greetings, ::talk)
         freeLayout = root.findViewById<View>(R.id.synapseCanvas)?.let { FreeLayoutEditor(root, preferences) }
+        FreeLayoutEditor.fromVoice(this, freeLayout, intent)
         // Écran d'accueil de l'autoradio : Retour ne mène nulle part ; sinon (v0.43, accueil de
         // Vera seulement), Retour rend la main au lanceur d'origine
         onBackPressedDispatcher.addCallback(
@@ -121,6 +122,12 @@ class LauncherActivity :
     override fun onPause() {
         freeLayout?.stop()
         super.onPause()
+    }
+
+    /** v0.61 : « Vera, modifie l'accueil » alors que l'accueil est déjà ouvert. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        FreeLayoutEditor.fromVoice(this, freeLayout, intent)
     }
 
     override fun onUserInteraction() {
