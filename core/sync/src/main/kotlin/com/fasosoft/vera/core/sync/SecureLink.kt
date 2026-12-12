@@ -6,6 +6,7 @@ import java.io.OutputStream
 /**
  * Liaison chiffrée établie : messages envoyés et reçus, octets comptés dans les deux sens.
  * [confirmCode] : le code à 6 chiffres de cette séance (protocole 2), le même des deux côtés.
+ * [protocol] : version commune aux deux côtés pour cette séance (3 pour les données).
  */
 class SecureLink internal constructor(
     private val input: InputStream,
@@ -13,6 +14,7 @@ class SecureLink internal constructor(
     private val sealer: ChannelCipher,
     private val opener: ChannelCipher,
     val confirmCode: String = "",
+    val protocol: Int = SyncProtocol.VERSION,
 ) {
     var bytesSent = 0L
         private set

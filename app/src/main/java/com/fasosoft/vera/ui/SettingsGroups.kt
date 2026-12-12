@@ -73,6 +73,10 @@ class DrivingSettingsActivity : SettingsGroupActivity() {
                     preferences.tripPlaces = TripPlaces.entries[(places.ordinal + 1) % TripPlaces.entries.size]
                     render()
                 },
+                // v0.70 : positions copiées sur les téléphones associés, seulement si le conducteur l'autorise
+                toggle(R.string.phone_places_title, preferences.phonePlaces, {
+                    preferences.phonePlaces = it
+                }, ::render),
             ),
             R.string.group_driving_screen,
             listOf(

@@ -51,7 +51,7 @@ object Handshake {
         val keys = SessionKeys.derive(credentials.secret, phoneNonce, veraNonce, credentials.pairId)
         val (sealer, opener) = keys.phone()
         val code = ConfirmCode.derive(credentials.secret, phoneNonce, veraNonce)
-        val link = SecureLink(input, output, sealer, opener, code)
+        val link = SecureLink(input, output, sealer, opener, code, minOf(SyncProtocol.VERSION, challenge.protocol))
         link.send(auth)
         val welcome = link.receive() as? SyncMessage.Welcome ?: throw SyncException(SyncFailure.PROTOCOL)
         return link to welcome
@@ -66,14 +66,18 @@ object Handshake {
         gate: PairingGate = PairingGate(),
     ): Accepted {
         val hello = readPlain(input) as? SyncMessage.Hello ?: throw SyncException(SyncFailure.PROTOCOL)
-        if (hello.protocol != SyncProtocol.VERSION) refuse(output, REFUSED_VERSION, SyncFailure.VERSION)
+        if (hello.protocol !in SyncProtocol.MIN_VERSION..SyncProtocol.VERSION) {
+            refuse(output, REFUSED_VERSION, SyncFailure.VERSION)
+        }
         val secret = secretFor(hello.pairId) ?: refuse(output, REFUSED_UNKNOWN, SyncFailure.UNKNOWN_PHONE)
         gate.check(hello.pairId)?.let { refuse(output, Refusals.reasonOf(it), it) }
         val phoneNonce = decodeNonce(hello.nonce)
         val veraNonce = nonce(gate.random)
         writePlain(output, SyncMessage.Challenge(SyncProtocol.VERSION, encode(veraNonce)))
-        val (sealer, opener) = SessionKeys.derive(secret, phoneNonce, veraNonce, hello.pairId).vera()
-        val link = SecureLink(input, output, sealer, opener, ConfirmCode.derive(secret, phoneNonce, veraNonce))
+        val keys = SessionKeys.derive(secret, phoneNonce, veraNonce, hello.pairId, hello.protocol)
+        val (sealer, opener) = keys.vera()
+        val code = ConfirmCode.derive(secret, phoneNonce, veraNonce)
+        val link = SecureLink(input, output, sealer, opener, code, hello.protocol)
         val auth = link.receive() as? SyncMessage.Auth ?: throw SyncException(SyncFailure.PROTOCOL)
         link.send(welcome().copy(pairing = gate.pairing(hello.pairId)))
         return Accepted(link, hello.pairId, auth)

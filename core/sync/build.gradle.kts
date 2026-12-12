@@ -17,7 +17,8 @@ kotlin {
 }
 
 dependencies {
-    implementation(libs.kotlinx.serialization.json)
+    // v0.70 : les données copiées sur le téléphone sont des éléments JSON (API publique)
+    api(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }
 
