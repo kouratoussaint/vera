@@ -1,13 +1,11 @@
 package com.fasosoft.vera.audio
 
 import android.app.AlertDialog
-import android.widget.Button
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
-import com.fasosoft.vera.core.support.SoundMode
 import com.fasosoft.vera.core.support.VoiceTuning
 import com.fasosoft.vera.databinding.ActivityAudioSettingsBinding
 import com.fasosoft.vera.service.VeraService
@@ -16,20 +14,11 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
- * Sons et voix de Vera (v0.16) dans « Son et mot de réveil » : sons activés, discrets ou coupés,
- * vitesse de la voix (0,9 à 1,2), voix plus douce la nuit, choix parmi les voix françaises hors ligne.
+ * Voix de Vera (v0.16) dans « Voix » : vitesse de la voix (0,9 à 1,2), voix plus douce la nuit,
+ * choix parmi les voix françaises hors ligne.
  */
 class VoiceTuningPanel(private val activity: AudioSettingsActivity, private val binding: ActivityAudioSettingsBinding) {
-    private val modes: List<Pair<SoundMode, Button>> = listOf(
-        SoundMode.ON to binding.soundsOn,
-        SoundMode.DISCREET to binding.soundsDiscreet,
-        SoundMode.OFF to binding.soundsOff,
-    )
-
     init {
-        modes.forEach { (mode, button) ->
-            button.setOnClickListener { VoiceTuningState.update { it.copy(sounds = mode) } }
-        }
         binding.speechSlower.setOnClickListener { changeRate(VoiceTuning::slower) }
         binding.speechFaster.setOnClickListener { changeRate(VoiceTuning::faster) }
         binding.nightSoft.setOnClickListener { VoiceTuningState.update { it.copy(nightSoft = !it.nightSoft) } }
@@ -43,7 +32,6 @@ class VoiceTuningPanel(private val activity: AudioSettingsActivity, private val 
     }
 
     private fun show(tuning: VoiceTuning) {
-        modes.forEach { (mode, button) -> button.isActivated = mode == tuning.sounds }
         binding.speechRate.text =
             activity.getString(R.string.speech_rate_value, String.format(Locale.FRANCE, "%.2f", tuning.rate))
         binding.speechSlower.isEnabled = tuning.rate > VoiceTuning.MIN_RATE + EPSILON

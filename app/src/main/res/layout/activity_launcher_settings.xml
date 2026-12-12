@@ -85,14 +85,23 @@
 
                 <TextView
                     style="@style/Vera.L.SectionTitle"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="4dp"
                     android:text="@string/launcher_theme" />
 
-                <LinearLayout
-                    android:id="@+id/settingsThemes"
+                <!-- v0.58 : le thème se choisit à un seul endroit, Accueil et apparence -->
+                <TextView
+                    android:id="@+id/settingsThemeLink"
                     android:layout_width="match_parent"
-                    android:layout_height="250dp"
-                    android:orientation="horizontal" />
+                    android:layout_height="wrap_content"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:drawableEnd="@drawable/ic_m_arrow_right"
+                    android:drawablePadding="12dp"
+                    android:drawableTint="?attr/veraAccent"
+                    android:fontFamily="?attr/veraFontMedium"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:textColor="?attr/veraText"
+                    android:textSize="18sp" />
             </LinearLayout>
 
             <LinearLayout

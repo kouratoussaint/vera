@@ -158,10 +158,15 @@ class EcransLanceurScreenshotTest {
         VeraState.updateObd { before }
     }
 
-    /** v0.43 : réglages avancés. */
+    /** v0.58 : les groupes de réglages (l'ancien « Avancé »). */
     @Test
-    fun reglagesAvances() =
-        screen(com.fasosoft.vera.ui.AdvancedSettingsActivity::class.java, "ecran_reglages_avances.png")
+    fun groupesDeReglages() {
+        screen(com.fasosoft.vera.ui.DrivingSettingsActivity::class.java, "ecran_reglages_conduite.png")
+        screen(com.fasosoft.vera.ui.AnnouncementsActivity::class.java, "ecran_reglages_annonces.png")
+        screen(com.fasosoft.vera.ui.DiagnosticSettingsActivity::class.java, "ecran_reglages_diagnostic.png")
+        screen(com.fasosoft.vera.ui.OnlineSettingsActivity::class.java, "ecran_reglages_en_ligne.png")
+        screen(com.fasosoft.vera.ui.AboutActivity::class.java, "ecran_reglages_a_propos.png")
+    }
 
     /** v0.43 : le mode conduite couvre un écran ordinaire au-dessus de 10 km/h. */
     @Test

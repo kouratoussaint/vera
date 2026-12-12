@@ -29,13 +29,13 @@ Fiche pour un autoradio Android **FYT** (marques Joying, Ownice, TEYES, Dasaita 
 
 ## Vérifier que tout marche
 
-Réglages › Avancé › **Essais sur l'autoradio** : passe chaque cas (OK / Problème), puis « Envoyer le rapport d'essai » par Bluetooth ou sur la clé. Le journal ne contient ni nom ni numéro.
+Réglages › Diagnostic › **Essais sur l'autoradio** : passe chaque cas (OK / Problème), puis « Envoyer le rapport d'essai » par Bluetooth ou sur la clé. Le journal ne contient ni nom ni numéro.
 
 Merci d'ajouter ton autoradio à la [liste de compatibilité](autoradios-compatibles.md) avec le modèle « Rapport de compatibilité d'autoradio », et de signaler un problème avec le modèle « Problème sur l'autoradio ».
 
 ## Mises à jour
 
-- **Par internet** (si tu l'as autorisé, Réglages › Avancé › Internet) : Mise à jour › Chercher une mise à jour. Canal « stable » conseillé ; « essai » reçoit chaque version dès sa sortie.
+- **Par internet** (si tu l'as autorisé, Réglages › Internet et mises à jour › Internet) : Mise à jour › Chercher une mise à jour. Canal « stable » conseillé ; « essai » reçoit chaque version dès sa sortie.
 - **Par clé USB** : copie le nouvel APK sur la clé, puis Mise à jour › Choisir l'APK.
 
 Vera n'installe que Vera, signée par la clé de publication (empreinte SHA-256 `0E:48:60:13:29:6D:89:CA:2F:02:40:1C:CF:0C:60:96:18:63:09:C1:F5:4F:83:50:87:3B:FF:DD:98:17:72:F6`), et plus récente que celle installée.

@@ -209,70 +209,7 @@
                             android:text="@string/wake_sensitivity_hint"
                             android:textSize="17sp" />
 
-                        <!-- Sons et voix de Vera (v0.16) -->
-                        <TextView
-                            style="@style/TextAppearance.Vera.Label"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:text="@string/sounds_label" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:orientation="horizontal">
-
-                            <Button
-                                android:id="@+id/soundsOn"
-                                style="@style/Widget.Vera.Button"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:background="@drawable/bg_profile_card"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp"
-                                android:text="@string/sounds_on"
-                                android:textColor="?attr/veraText"
-                                android:textSize="20sp" />
-
-                            <Button
-                                android:id="@+id/soundsDiscreet"
-                                style="@style/Widget.Vera.Button"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/bg_profile_card"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp"
-                                android:text="@string/sounds_discreet"
-                                android:textColor="?attr/veraText"
-                                android:textSize="20sp" />
-
-                            <Button
-                                android:id="@+id/soundsOff"
-                                style="@style/Widget.Vera.Button"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:layout_weight="1"
-                                android:background="@drawable/bg_profile_card"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp"
-                                android:text="@string/sounds_off"
-                                android:textColor="?attr/veraText"
-                                android:textSize="20sp" />
-
-                        </LinearLayout>
-
-                        <TextView
-                            style="@style/TextAppearance.Vera.Secondary"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="@string/sounds_hint"
-                            android:textSize="17sp" />
+                        <!-- v0.58 : les sons et les annonces sont dans « Annonces de Vera » -->
 
                         <TextView
                             style="@style/TextAppearance.Vera.Label"
@@ -323,30 +260,6 @@
                             android:layout_marginTop="12dp"
                             android:background="@drawable/bg_profile_card"
                             android:text="@string/night_soft"
-                            android:textColor="?attr/veraText"
-                            android:textSize="20sp" />
-
-                        <!-- v0.39 : annonce des appels entrants, active par défaut -->
-                        <Button
-                            android:id="@+id/announceCalls"
-                            style="@style/Widget.Vera.Button"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:background="@drawable/bg_profile_card"
-                            android:text="@string/announce_calls"
-                            android:textColor="?attr/veraText"
-                            android:textSize="20sp" />
-
-                        <!-- v0.54 : changements de la clim annoncés, désactivé par défaut -->
-                        <Button
-                            android:id="@+id/announceAir"
-                            style="@style/Widget.Vera.Button"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:background="@drawable/bg_profile_card"
-                            android:text="@string/announce_air"
                             android:textColor="?attr/veraText"
                             android:textSize="20sp" />
 

@@ -199,6 +199,16 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_TRIP_REPORT_AUTO, true)
         set(value) = prefs.edit { putBoolean(KEY_TRIP_REPORT_AUTO, value) }
 
+    /** v0.58 : rappel des contrôles avant départ chaque semaine, actif par défaut. */
+    var checksReminder: Boolean
+        get() = prefs.getBoolean(KEY_CHECKS_REMINDER, true)
+        set(value) = prefs.edit { putBoolean(KEY_CHECKS_REMINDER, value) }
+
+    /** v0.58 : pause proposée après 2 h de route (1 h 30 la nuit), active par défaut. */
+    var breakReminder: Boolean
+        get() = prefs.getBoolean(KEY_BREAK_REMINDER, true)
+        set(value) = prefs.edit { putBoolean(KEY_BREAK_REMINDER, value) }
+
     /** v0.57 : disposition de l'accueil libre (thème Synapse), voir FreeLayout. */
     var freeLayout: String?
         get() = prefs.getString(KEY_FREE_LAYOUT, null)
@@ -256,6 +266,8 @@ class VeraPreferences(context: Context) {
         private const val KEY_TRIP_REPORT_AUTO = "trip_report_auto"
         private const val KEY_CHECKS_DONE = "checks_done"
         private const val KEY_FREE_LAYOUT = "free_layout"
+        private const val KEY_CHECKS_REMINDER = "checks_reminder"
+        private const val KEY_BREAK_REMINDER = "break_reminder"
         private const val KEY_CHECKS_REMINDED = "checks_reminded"
         private const val KEY_VOICE_INTERRUPT = "voice_interrupt"
         private const val KEY_ENGINE_SENSORS = "engine_sensors"

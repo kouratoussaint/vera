@@ -37,8 +37,8 @@ object NewsFile {
 }
 
 /**
- * « Quoi de neuf » (v0.45) : ouvert une fois après une mise à jour, et depuis Réglages ›
- * Avancé et l'écran Mise à jour (les cinq dernières versions).
+ * « Quoi de neuf » (v0.45) : ouvert une fois après une mise à jour, et depuis Réglages › À
+ * propos et l'écran Mise à jour (les cinq dernières versions).
  */
 class WhatsNewActivity : VeraActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

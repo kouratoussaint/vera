@@ -1,3 +1,11 @@
+## 0.58.0 Réglages rangés
+- Neuf tuiles de réglages : Véhicules, Conduite, Voix, Annonces, Accueil et apparence, Diagnostic, Sauvegarde, Internet, À propos.
+- Plus d'écran « Avancé » : chaque réglage est dans la tuile de son sujet.
+- Annonces de Vera réunit ce qu'elle dit d'elle-même : appels, clim, bilan, sons.
+- Deux nouveaux interrupteurs dans Annonces : rappel des contrôles, et pause après 2 h de route.
+- Le thème se choisit à un seul endroit, Accueil et apparence, qui ouvre aussi les raccourcis de l'accueil.
+- La tuile Sauvegarde montre la clé USB et Google Drive sur une seule ligne.
+
 ## 0.57.0 Thème Synapse : l'accueil libre
 - Nouveau thème Synapse, style IA : cœur de Vera animé, vitesse dans un arc, grille de points, coins en équerre ; de jour aussi.
 - L'accueil est fait de six blocs : raccourcis, Vera, vitesse, musique, voiture, trajet. Tu les places où tu veux.

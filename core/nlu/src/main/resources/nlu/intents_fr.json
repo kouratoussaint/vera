@@ -989,7 +989,27 @@
     {
       "intention": "SCREEN",
       "argument": "avance",
-      "phrases": ["réglages avancés", "ouvre les réglages avancés", "paramètres avancés"]
+      "phrases": ["réglages avancés", "ouvre les réglages avancés", "paramètres avancés", "réglages du diagnostic", "diagnostic de vera"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "annonces",
+      "phrases": ["annonces de vera", "ouvre les annonces", "réglages des annonces", "ce que vera annonce"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "conduite-reglages",
+      "phrases": ["réglages de conduite", "ouvre les réglages de conduite"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "en-ligne",
+      "phrases": ["internet et mises à jour", "ouvre internet et mises à jour"]
+    },
+    {
+      "intention": "SCREEN",
+      "argument": "a-propos",
+      "phrases": ["à propos de vera", "ouvre à propos"]
     },
     {
       "intention": "SCREEN",

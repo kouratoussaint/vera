@@ -327,12 +327,37 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
-        <!-- v0.43 : réglages avancés, et Voiture (huit tuiles) dans la barre du bas -->
+        <!-- v0.58 : groupes de réglages (l'ancien « Avancé »), et Voiture (huit tuiles) dans la barre du bas -->
         <activity
-            android:name=".ui.AdvancedSettingsActivity"
+            android:name=".ui.DrivingSettingsActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".ui.AnnouncementsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".ui.DiagnosticSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".ui.OnlineSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
 
         <activity
             android:name=".ui.CarActivity"

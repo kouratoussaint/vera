@@ -159,7 +159,7 @@ object Trials {
             "demarrage-guide",
             "v0.45",
             "Démarrage guidé",
-            "Réglages › Avancé › Démarrage guidé : les cinq étapes, chaque autorisation demandée à son étape",
+            "Réglages › Diagnostic › Démarrage guidé : les six étapes, chaque autorisation demandée à son étape",
         ),
         TrialCase(
             "saisie-arret",
@@ -172,7 +172,7 @@ object Trials {
             "internet-coupe",
             "v0.46",
             "Internet coupé par défaut",
-            "Réglages › Avancé › Internet : « Coupé » ; Mise à jour propose seulement les réglages",
+            "Réglages › Internet et mises à jour › Internet : « Coupé » ; Mise à jour propose seulement les réglages",
         ),
         TrialCase(
             "maj-internet",
@@ -202,7 +202,7 @@ object Trials {
             "releve-can",
             "v0.48",
             "Relevé du boîtier CAN",
-            "Réglages › Avancé › Boîtier CAN : tourner chaque molette de la clim, puis Envoyer le relevé",
+            "Réglages › Diagnostic › Boîtier CAN : tourner chaque molette de la clim, puis Envoyer le relevé",
         ),
         TrialCase(
             "clim-voix",
@@ -232,7 +232,7 @@ object Trials {
             "restauration-guide",
             "v0.56",
             "Restaurer depuis le démarrage guidé",
-            "Réglages › Avancé › Démarrage guidé, étape 1 : « Depuis la clé USB » ouvre la sauvegarde",
+            "Réglages › Diagnostic › Démarrage guidé, étape 1 : « Depuis la clé USB » ouvre la sauvegarde",
         ),
     )
 
