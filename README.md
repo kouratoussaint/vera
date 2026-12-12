@@ -72,7 +72,7 @@ Vera reste ensuite en conversation : après chaque réponse, un signal plus doux
 | Moteur | « codes défaut », « voyant moteur », « température du moteur », « état de la batterie » |
 | Véhicules | « qui conduit », « change de conducteur », « quelle voiture », « change de voiture » |
 | Santé, conduite | « comment va la voiture », « score de santé », « comment je conduis » |
-| Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre du bas › **Réglages** › Apparence) |
+| Apparence | « thème carbone », « thème harmattan », « change de thème » (ou barre du bas › **Réglages** › Accueil et apparence) |
 | Trajets | « mes trajets », « bilan de la semaine », « bilan du mois » |
 | Applis | « ouvre la radio », « mets la navigation », « ouvre le téléphone », « ouvre ZLink » (nom d'une appli), « retour à l'accueil » |
 | Musique | « suivant », « précédent », « pause », « mets la musique », « qu'est-ce qui joue » (accès aux notifications requis) |

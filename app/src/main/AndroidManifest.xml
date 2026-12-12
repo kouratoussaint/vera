@@ -327,6 +327,13 @@
             android:screenOrientation="sensorLandscape"
             tools:ignore="DiscouragedApi" />
 
+        <!-- v0.59 : Clim, tuile de Voiture (lecture seule) -->
+        <activity
+            android:name=".vehicle.AirActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi" />
+
         <!-- v0.58 : groupes de réglages (l'ancien « Avancé »), et Voiture (huit tuiles) dans la barre du bas -->
         <activity
             android:name=".ui.DrivingSettingsActivity"

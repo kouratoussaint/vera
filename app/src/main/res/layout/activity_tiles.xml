@@ -21,6 +21,67 @@
             android:layout_height="60dp"
             android:gravity="center_vertical" />
 
+        <!-- v0.59 : bandeau de santé en tête de Voiture (score sur 100 et ce qui est à voir) -->
+        <LinearLayout
+            android:id="@+id/banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_m_tile"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="88dp"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="10dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/bannerScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="?attr/veraFontStrong"
+                android:textColor="?attr/veraPositive"
+                android:textSize="40sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/bannerTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/veraFontMedium"
+                    android:textColor="?attr/veraText"
+                    android:textSize="21sp" />
+
+                <TextView
+                    android:id="@+id/bannerValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="?attr/veraFontBody"
+                    android:maxLines="2"
+                    android:textColor="?attr/veraTextSecondary"
+                    android:textSize="17sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_m_arrow_right"
+                android:tint="?attr/veraTextSecondary" />
+        </LinearLayout>
+
         <!-- Rangées de tuiles, remplies par l'écran -->
         <LinearLayout
             android:id="@+id/tiles"

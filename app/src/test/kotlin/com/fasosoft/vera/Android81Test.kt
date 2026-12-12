@@ -56,6 +56,19 @@ class Android81Test {
         open(ThemeSettingsActivity::class.java)
     }
 
+    /** v0.59 : Voiture (bandeau de santé, tuile Clim) et l'écran Clim. */
+    @Test
+    fun voitureEtClim() = each {
+        open(com.fasosoft.vera.ui.CarActivity::class.java)
+        open(com.fasosoft.vera.vehicle.AirActivity::class.java)
+    }
+
+    /** v0.59 : Aurore reste le thème des nouvelles installations. */
+    @Test
+    fun auroreParDefaut() {
+        org.junit.Assert.assertEquals(VeraTheme.AURORE, VeraTheme.fromName(null))
+    }
+
     /** v0.58 : les réglages rangés en neuf tuiles et leurs groupes. */
     @Test
     fun reglagesRanges() = each {

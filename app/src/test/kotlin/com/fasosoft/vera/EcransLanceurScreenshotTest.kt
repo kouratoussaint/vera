@@ -158,6 +158,10 @@ class EcransLanceurScreenshotTest {
         VeraState.updateObd { before }
     }
 
+    /** v0.59 : écran Clim (sans boîtier CAN dans les tests : message d'attente et annonce). */
+    @Test
+    fun clim() = screen(com.fasosoft.vera.vehicle.AirActivity::class.java, "ecran_clim.png")
+
     /** v0.58 : les groupes de réglages (l'ancien « Avancé »). */
     @Test
     fun groupesDeReglages() {

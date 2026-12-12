@@ -1,3 +1,9 @@
+## 0.59.0 Barre du bas et Voiture
+- Moteur remplace Applis dans la barre du bas de tous les thèmes. « Toutes les applis » reste le premier raccourci.
+- Lagon et Cadran ont un bouton Moteur dans leur barre ; Horizon l'a à côté de Voiture.
+- Voiture commence par la santé : score sur 100 et ce qui est à voir. Un appui ouvre le détail.
+- Nouvelle tuile Clim : l'état lu sur le boîtier CAN, et l'annonce des changements. Ou dis « montre la clim ».
+
 ## 0.58.0 Réglages rangés
 - Neuf tuiles de réglages : Véhicules, Conduite, Voix, Annonces, Accueil et apparence, Diagnostic, Sauvegarde, Internet, À propos.
 - Plus d'écran « Avancé » : chaque réglage est dans la tuile de son sujet.

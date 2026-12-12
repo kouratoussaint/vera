@@ -473,11 +473,11 @@
                 android:text="@string/nav_car" />
 
             <TextView
-                android:id="@+id/launcherDockApps"
+                android:id="@+id/launcherDockEngine"
                 style="@style/Vera.L.DockCarbone"
                 android:layout_marginStart="10dp"
-                android:drawableStart="@drawable/ic_m_grid"
-                android:text="@string/launcher_apps" />
+                android:drawableStart="@drawable/ic_m_activity"
+                android:text="@string/nav_engine" />
 
             <TextView
                 android:id="@+id/launcherDockSettings"
