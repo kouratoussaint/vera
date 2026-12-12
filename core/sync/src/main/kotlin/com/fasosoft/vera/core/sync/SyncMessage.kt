@@ -4,12 +4,13 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 
 /**
  * Messages de la liaison, en JSON. [Hello], [Challenge] et [Refused] passent en clair (poignée de
  * main) ; tous les autres sont chiffrés. Lot M0 : poignée de main, mesures et compte rendu d'essai ;
  * protocole 2 : confirmation de l'association ([Confirm], [Paired]) ; protocole 3 : données
- * ([Pull], [Snapshot], [Delta], [Synced]).
+ * ([Pull], [Snapshot], [Delta], [Synced]) ; protocole 4 : changements ([Change], [Ack]).
  */
 @Serializable
 sealed class SyncMessage {
@@ -93,6 +94,27 @@ sealed class SyncMessage {
     @Serializable
     @SerialName("synced")
     data class Synced(val readAt: Long, val digests: Map<String, String>) : SyncMessage()
+
+    /**
+     * Protocole 4, téléphone → Vera : un changement ([ChangeKinds]) avec son identifiant (UUID),
+     * envoyé de nouveau tant que son état n'est pas définitif (Vera répond toujours le même état).
+     * [basis] : empreinte de l'élément que le téléphone a vu (voir [ChangeCheck.basisItem]).
+     */
+    @Serializable
+    @SerialName("change")
+    data class Change(
+        val id: String,
+        val kind: String,
+        val payload: JsonElement,
+        val createdAt: Long,
+        val basis: String? = null,
+    ) : SyncMessage()
+
+    /** Protocole 4, Vera → téléphone : état ([ChangeStates]) des changements [ids], motif et heure. */
+    @Serializable
+    @SerialName("ack")
+    data class Ack(val ids: List<String>, val state: String, val reason: String? = null, val at: Long? = null) :
+        SyncMessage()
 
     /** Mesure de l'aller-retour et du débit : Vera renvoie [payload] tel quel dans un [Pong]. */
     @Serializable

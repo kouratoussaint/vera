@@ -85,6 +85,41 @@ class TelephonesScreenshotTest {
         capture(Intent(context, PhonesActivity::class.java), "ecran_telephones_roule.png")
     }
 
+    /** v0.71 : « Reçu des téléphones » : un plein appliqué, un réglage refusé, un plein qui attend l'arrêt. */
+    @Test
+    fun recuDesTelephones() {
+        twoPhones()
+        VeraState.init(context)
+        val today = java.time.LocalDate.now().toString()
+        val fill = com.fasosoft.vera.core.sync.FuelEntryChange(today, 148_400, 38.0, 32_300)
+        fun fuel(value: com.fasosoft.vera.core.sync.FuelEntryChange) = com.fasosoft.vera.core.sync.ChangeSync.change(
+            com.fasosoft.vera.core.sync.ChangeKinds.FUEL_ENTRY,
+            value,
+            com.fasosoft.vera.core.sync.FuelEntryChange.serializer(),
+            System.currentTimeMillis(),
+        )
+        val applied = com.fasosoft.vera.phone.PhoneChanges.receive(context, fuel(fill))
+        assertEquals(com.fasosoft.vera.core.sync.ChangeStates.APPLIED, applied.state)
+        val internet = com.fasosoft.vera.core.sync.ChangeSync.change(
+            com.fasosoft.vera.core.sync.ChangeKinds.SETTING,
+            com.fasosoft.vera.core.sync.SettingChange("internet", kotlinx.serialization.json.JsonPrimitive(true)),
+            com.fasosoft.vera.core.sync.SettingChange.serializer(),
+            System.currentTimeMillis(),
+        )
+        assertEquals(
+            com.fasosoft.vera.core.sync.ChangeStates.FORBIDDEN,
+            com.fasosoft.vera.phone.PhoneChanges.receive(context, internet).reason,
+        )
+        VeraPreferences(context).drivingMode = false
+        VeraState.updateSpeed(com.fasosoft.vera.service.LiveSpeed(speedKmh = 52))
+        val waiting = fuel(fill.copy(km = 148_700, liters = 12.5, amount = null))
+        assertEquals(
+            com.fasosoft.vera.core.sync.ChangeStates.QUEUED,
+            com.fasosoft.vera.phone.PhoneChanges.receive(context, waiting).state,
+        )
+        capture(Intent(context, PhonesActivity::class.java), "ecran_telephones_recu.png")
+    }
+
     @Test
     fun hubDesReglages() {
         twoPhones()

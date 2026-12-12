@@ -47,5 +47,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0041](0041-vera-mobile-liaison.md) | Vera Mobile : liaison Bluetooth directe et chiffrée (lot M0) | Acceptée |
 | [0042](0042-vera-mobile-association.md) | Vera Mobile : association d'après la maquette 11 (protocole 2) | Acceptée |
 | [0043](0043-vera-mobile-donnees.md) | Vera Mobile : données copiées sur le téléphone (protocole 3) | Acceptée |
+| [0044](0044-vera-mobile-changements.md) | Vera Mobile : changements venus du téléphone (protocole 4) | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

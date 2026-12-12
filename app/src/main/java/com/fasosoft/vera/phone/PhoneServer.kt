@@ -24,6 +24,8 @@ object PhoneServer {
         if (listeners.isNotEmpty() || !PairedPhones.any(context) || !allowed(context)) return
         val app = context.applicationContext
         PhoneChannel.entries.mapTo(listeners) { Listener(app, it).also(Thread::start) }
+        // v0.71 : changements des téléphones appliqués à chaque arrêt
+        PhoneChanges.watch(app)
         DiagnosticLog.info(Area.TELEPHONE, "Téléphone : écoute de Vera Mobile démarrée")
     }
 

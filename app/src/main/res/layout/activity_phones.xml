@@ -103,6 +103,7 @@
                             android:text="@string/phones_received" />
 
                         <TextView
+                            android:id="@+id/receivedNone"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_m_rule_top"
@@ -111,6 +112,13 @@
                             android:text="@string/phones_received_none"
                             android:textColor="?attr/veraTextSecondary"
                             android:textSize="17sp" />
+
+                        <!-- v0.71 : les derniers changements reçus, avec leur état -->
+                        <LinearLayout
+                            android:id="@+id/received"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
                     </LinearLayout>
 
                     <View

@@ -11,10 +11,10 @@ La sauvegarde sur Google Drive (v0.47) a besoin d'un **identifiant OAuth Google*
 
 1. Menu › **Google Auth Platform › Branding** (ou « Écran de consentement OAuth ») : nom de l'application **Vera**, adresse e-mail d'assistance (la tienne), coordonnées du développeur (la tienne).
    - Domaine de l'application (facultatif pour `drive.file`, publié par `pages.yml` une fois GitHub Pages activé) :
-     - Page d'accueil : https://kouratoussaint.github.io/vera/
-     - Règles de confidentialité : https://kouratoussaint.github.io/vera/confidentialite.html (source : `docs/confidentialite.md`)
-     - Conditions d'utilisation : https://kouratoussaint.github.io/vera/conditions.html (source : `docs/conditions-utilisation.md`)
-     - Domaines autorisés : `kouratoussaint.github.io`
+     - Page d'accueil : https://fasosoft.com/projets/vera/
+     - Règles de confidentialité : https://fasosoft.com/projets/vera/confidentialite.html (source : `docs/confidentialite.md`)
+     - Conditions d'utilisation : https://fasosoft.com/projets/vera/conditions.html (source : `docs/conditions-utilisation.md`)
+     - Domaines autorisés : `fasosoft.com`
 2. **Audience** : type **Externe**.
 3. **Accès aux données** › Ajouter des champs d'application : coche `.../auth/drive.file` (« Voir, modifier, créer et supprimer uniquement les fichiers Google Drive que vous utilisez avec cette appli »). C'est le seul.
 4. **Audience › État de publication** : clique sur **Publier l'application** (passer « En production »).

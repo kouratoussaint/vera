@@ -370,6 +370,13 @@ object Trials {
             "Données sur le téléphone",
             "Après un trajet, relier Vera Mobile : trajet, compteur et pleins identiques ; journal « synchronisé »",
         ),
+        // v0.71 : changements du téléphone, appliqués à l'arrêt (protocole 4, ADR 0044)
+        TrialCase(
+            "mobile-changement",
+            "v0.71",
+            "Plein saisi sur le téléphone",
+            "Plein saisi sur Vera Mobile en roulant : « attend l'arrêt », puis appliqué à l'arrêt, une seule fois",
+        ),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */

@@ -80,7 +80,7 @@ class DataSyncTest {
             }
         }
         val (link, _) = Handshake.connect(duplex.phoneIn, duplex.phoneOut, qr.credentials(), auth)
-        assertEquals(3, link.protocol)
+        assertEquals(SyncProtocol.VERSION, link.protocol)
         val result = DataSync.phone(link, copy, phonePlaces)
         link.close()
         server.join(TIMEOUT)
@@ -193,7 +193,7 @@ class DataSyncTest {
         assertEquals(SyncFailure.CLOSED, error.reason)
         val challenge = SyncMessage.decode(Frames.read(ByteArrayInputStream(output.toByteArray())))
         assertNotNull(challenge as? SyncMessage.Challenge)
-        assertEquals(3, (challenge as SyncMessage.Challenge).protocol)
+        assertEquals(SyncProtocol.VERSION, (challenge as SyncMessage.Challenge).protocol)
     }
 
     private companion object {
