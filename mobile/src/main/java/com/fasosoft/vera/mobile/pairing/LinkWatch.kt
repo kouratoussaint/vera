@@ -7,6 +7,7 @@ import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.BluetoothAccess
 import com.fasosoft.vera.mobile.PairingStore
+import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.data.CopyStore
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -55,7 +56,11 @@ class LinkWatch(private val activity: ComponentActivity) {
     private var running = false
     private val listeners = mutableListOf<(LinkState, Boolean) -> Unit>()
 
-    /** Appelé quand une synchronisation a apporté des données nouvelles. */
+    /** Changements que Vera vient d'appliquer, à la dernière synchronisation. */
+    var lastApplied = 0
+        private set
+
+    /** Appelé quand une synchronisation a apporté des données nouvelles ou des réponses de Vera. */
     internal var onData: (() -> Unit)? = null
     private val access = BluetoothAccess(activity) { publish(LinkState.OUT_OF_RANGE) }
 
@@ -85,23 +90,25 @@ class LinkWatch(private val activity: ComponentActivity) {
         activity.lifecycleScope.launch {
             val outcome = withContext(Dispatchers.IO) { sync(code) }
             running = false
+            lastApplied = outcome.applied
             publish(LinkState.after(outcome.problem, asked))
-            if (outcome.changed) onData?.invoke()
+            if (outcome.changed || outcome.acks.isNotEmpty()) onData?.invoke()
         }
     }
 
     /** Hors du fil principal : copie des données, puis la copie gardée est remplacée. */
     private fun sync(code: PairingCode): SyncOutcome {
         val copy = CopyStore.working(activity)
-        val outcome = PairingSession(activity).sync(code, copy, AppPrefs(activity).places)
-        if (outcome.problem == null) {
-            try {
-                CopyStore.replace(activity, copy, System.currentTimeMillis())
-            } catch (_: IOException) {
-                return SyncOutcome(Problem.LOST, changed = false)
-            }
+        val outgoing = ChangeQueue.open(activity).map { it.change }
+        val outcome = PairingSession(activity).sync(code, copy, AppPrefs(activity).places, outgoing)
+        if (outcome.problem != null) return outcome
+        return try {
+            val applied = ChangeQueue.settle(activity, outcome.acks)
+            CopyStore.replace(activity, copy, System.currentTimeMillis())
+            outcome.copy(applied = applied)
+        } catch (_: IOException) {
+            SyncOutcome(Problem.LOST, changed = false)
         }
-        return outcome
     }
 
     @VisibleForTesting

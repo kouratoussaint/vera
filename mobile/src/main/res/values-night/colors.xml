@@ -36,4 +36,8 @@
     <color name="vm_badge_pro">#67E8F9</color>
     <color name="vm_badge_perso">#C4B5FD</color>
     <color name="vm_badge_text">#04111A</color>
+    <color name="vm_field">#0FFFFFFF</color>
+    <color name="vm_field_stroke">#29FFFFFF</color>
+    <color name="vm_sheet">#FF0C1330</color>
+    <color name="vm_scrim">#73000000</color>
 </resources>

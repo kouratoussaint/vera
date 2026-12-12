@@ -15,6 +15,16 @@
             android:id="@+id/header"
             layout="@layout/view_header" />
 
+        <include
+            android:id="@+id/pending"
+            layout="@layout/view_pending" />
+
+        <LinearLayout
+            android:id="@+id/rejected"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
         <TextView
             style="@style/VeraMobile.Label"
             android:layout_width="wrap_content"
@@ -76,6 +86,23 @@
                 android:textColor="@color/vm_on_accent"
                 android:textSize="14sp" />
         </LinearLayout>
+
+        <TextView
+            style="@style/VeraMobile.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/settings_vera" />
+
+        <LinearLayout
+            android:id="@+id/cardVera"
+            style="@style/VeraMobile.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp" />
 
         <TextView
             style="@style/VeraMobile.Label"

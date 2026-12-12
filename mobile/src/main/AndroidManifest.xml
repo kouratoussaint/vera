@@ -63,6 +63,15 @@
             android:name=".EngineActivity"
             android:exported="false" />
 
+        <!-- Saisie (lot M2) : un plein, un entretien -->
+        <activity
+            android:name=".FuelEntryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".TaskActivity"
+            android:exported="false" />
+
         <!-- Essai de la liaison du lot M0 (Réglages › Essai de la liaison) -->
         <activity
             android:name=".LinkTestActivity"

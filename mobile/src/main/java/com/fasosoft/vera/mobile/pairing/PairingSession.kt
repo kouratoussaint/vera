@@ -4,6 +4,7 @@ import android.bluetooth.BluetoothSocket
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import com.fasosoft.vera.core.sync.ChangeSync
 import com.fasosoft.vera.core.sync.DataSync
 import com.fasosoft.vera.core.sync.Handshake
 import com.fasosoft.vera.core.sync.PairingCode
@@ -62,25 +63,37 @@ internal class PairingSession(private val context: Context) {
     }
 
     /**
-     * Liaison puis copie des données (protocole 3) dans [copy] : `pull`, `snapshot`/`delta`
-     * jusqu'à `synced`. Si la copie diffère encore de Vera, une seconde demande la corrige.
+     * Liaison, envoi des changements en attente ([outgoing], protocole 4), puis copie des données
+     * (protocole 3) dans [copy] : `pull`, `snapshot`/`delta` jusqu'à `synced`. Si la copie diffère
+     * encore de Vera, une seconde demande la corrige.
      */
-    fun sync(code: PairingCode, copy: PhoneCopy, places: Boolean): SyncOutcome = try {
-        val open = open(code)
+    fun sync(code: PairingCode, copy: PhoneCopy, places: Boolean, outgoing: List<SyncMessage.Change>): SyncOutcome =
         try {
-            var result = DataSync.phone(open.link, copy, places)
-            if (!result.identical) result = DataSync.phone(open.link, copy, places)
-            SyncOutcome(null, result.received + result.removed > 0)
-        } finally {
-            open.close()
+            val open = open(code)
+            try {
+                // Protocole 4 : les changements d'abord (Vera les note ou les applique), puis la copie à jour
+                val acks = outgoing.map { ChangeSync.phone(open.link, it) }
+                var result = DataSync.phone(open.link, copy, places)
+                if (!result.identical) result = DataSync.phone(open.link, copy, places)
+                SyncOutcome(null, result.received + result.removed > 0, acks)
+            } finally {
+                open.close()
+            }
+        } catch (error: IOException) {
+            SyncOutcome(Problem.of(error), changed = false)
         }
-    } catch (error: IOException) {
-        SyncOutcome(Problem.of(error), changed = false)
-    }
 }
 
-/** Bilan d'une synchronisation : [problem] si elle a échoué, [changed] si des données sont arrivées. */
-internal data class SyncOutcome(val problem: Problem?, val changed: Boolean)
+/**
+ * Bilan d'une synchronisation : [problem] si elle a échoué, [changed] si des données sont arrivées,
+ * [acks] : l'état donné par Vera à chaque changement envoyé.
+ */
+internal data class SyncOutcome(
+    val problem: Problem?,
+    val changed: Boolean,
+    val acks: List<SyncMessage.Ack> = emptyList(),
+    val applied: Int = 0,
+)
 
 /** Nom du téléphone, montré dans la liste des téléphones de Vera. */
 internal fun phoneName(context: Context): String =

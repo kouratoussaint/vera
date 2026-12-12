@@ -1,11 +1,18 @@
 package com.fasosoft.vera.mobile
 
+import android.content.Intent
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import com.fasosoft.vera.core.sync.ChangeKinds
+import com.fasosoft.vera.core.sync.FuelEntryChange
 import com.fasosoft.vera.core.sync.PhoneCopy
+import com.fasosoft.vera.core.sync.SettingChange
+import com.fasosoft.vera.mobile.changes.ChangeQueue
+import com.fasosoft.vera.mobile.changes.Changes
 import com.fasosoft.vera.mobile.data.CopyStore
+import com.fasosoft.vera.mobile.data.WeekChecks
 import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.pairing.PairingPages
 import com.fasosoft.vera.mobile.pairing.Problem
@@ -16,6 +23,7 @@ import com.fasosoft.vera.mobile.ui.Toaster
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
 import java.time.Duration
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,6 +57,56 @@ class EcransTest {
         idle()
         controller.get().window.decorView.capture("mobile_moteur_nuit.png")
         controller.pause().stop().destroy()
+    }
+
+    /** Lot M2 : un plein et un seuil en attente, formulaire du plein, entretien, contrôles cochés. */
+    @Test
+    fun saisie() {
+        val app = RuntimeEnvironment.getApplication()
+        ChangeQueue.clear(app)
+        val today = java.time.LocalDate.now()
+        Changes.submit(
+            app,
+            ChangeKinds.FUEL_ENTRY,
+            FuelEntryChange(today.toString(), 148_330, 38.0, 32_300),
+            FuelEntryChange.serializer(),
+            "un plein",
+        )
+        Changes.submit(
+            app,
+            ChangeKinds.SETTING,
+            SettingChange("speed.limit.route", JsonPrimitive(95)),
+            SettingChange.serializer(),
+            "le seuil Route",
+        )
+        AppPrefs(app).checksWeek = WeekChecks.week(today)
+        AppPrefs(app).checksDone = WeekChecks.NAMES.take(2).toSet()
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        activity.link.publish(LinkState.REACHED)
+        listOf(Tab.HOME to "accueil", Tab.FUEL to "carburant", Tab.SETTINGS to "reglages").forEach { (tab, name) ->
+            activity.go(tab)
+            idle()
+            activity.window.decorView.capture("mobile_attente_${name}_nuit.png")
+        }
+        activity.go(Tab.FOLLOWUP)
+        idle()
+        val row = activity.findViewById<Segments>(R.id.segments).getChildAt(1) as ViewGroup
+        row.getChildAt(2).performClick()
+        idle()
+        activity.window.decorView.capture("mobile_controles_cocher_nuit.png")
+        row.getChildAt(0).performClick()
+        controller.pause().stop().destroy()
+        val fill = Robolectric.buildActivity(FuelEntryActivity::class.java).setup()
+        idle()
+        fill.get().window.decorView.capture("mobile_plein_nuit.png")
+        fill.pause().stop().destroy()
+        val task = Intent(app, TaskActivity::class.java).putExtra(TaskActivity.EXTRA_TASK, "oil")
+        val entretien = Robolectric.buildActivity(TaskActivity::class.java, task).setup()
+        idle()
+        entretien.get().window.decorView.capture("mobile_entretien_nuit.png")
+        entretien.pause().stop().destroy()
+        ChangeQueue.clear(app)
     }
 
     @Test

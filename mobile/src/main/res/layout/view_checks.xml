@@ -18,12 +18,14 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <ImageView
-            android:id="@+id/checksIcon"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+        <TextView
+            android:id="@+id/checksCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:contentDescription="@null" />
+            android:fontFamily="@font/sora_300"
+            android:textColor="@color/vm_text"
+            android:textSize="17sp" />
     </FrameLayout>
 
     <LinearLayout

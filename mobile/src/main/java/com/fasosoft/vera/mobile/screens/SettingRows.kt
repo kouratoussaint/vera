@@ -5,10 +5,15 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
+import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.databinding.ItemSettingBinding
 
 /** Icône et titre d'une ligne de réglage. */
 internal class Setting(@DrawableRes val icon: Int, @StringRes val title: Int, @StringRes val detail: Int? = null)
+
+/** Valeur affichée d'un réglage de Vera, et si elle attend d'être appliquée. */
+internal class Shown(val text: String, val pending: Boolean)
 
 /** Lignes d'une carte de réglages : avec un interrupteur, ou une flèche qui ouvre un écran. */
 internal object SettingRows {
@@ -40,6 +45,22 @@ internal object SettingRows {
         }
         row.settingChevron.visibility = View.VISIBLE
         row.root.setOnClickListener { open() }
+        return row
+    }
+
+    /** Ligne avec sa valeur à droite ; [pending] la colore en ambre (changement en attente). */
+    fun value(
+        inflater: LayoutInflater,
+        parent: ViewGroup,
+        setting: Setting,
+        value: Shown,
+        open: () -> Unit,
+    ): ItemSettingBinding {
+        val row = link(inflater, parent, setting, open)
+        row.settingValue.text = value.text
+        row.settingValue.visibility = View.VISIBLE
+        val color = if (value.pending) R.color.vm_warning else R.color.vm_text_soft
+        row.settingValue.setTextColor(ContextCompat.getColor(parent.context, color))
         return row
     }
 

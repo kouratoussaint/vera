@@ -45,10 +45,13 @@ internal object SettingsScreen {
             Haptics.tap(b.syncNow)
             actions.link.check(asked = true)
         }
+        PendingViews.banner(b.pending)
+        PendingViews.rejected(b.rejected, inflater, actions)
+        VeraCard.fill(b.cardVera, inflater, actions)
         toggles(inflater, b, actions)
         links(inflater, b, actions)
         b.version.text = context.getString(R.string.settings_version, BuildConfig.VERSION_NAME, SyncProtocol.VERSION)
-        listOf(b.cardSync, b.cardApp).forEachIndexed { i, card -> card.rise(i) }
+        listOf(b.cardSync, b.cardVera, b.cardApp).forEachIndexed { i, card -> card.rise(i) }
         return b.root
     }
 
