@@ -87,6 +87,8 @@
     <string name="drive_short_not_linked">Drive : pas relié</string>
     <string name="drive_short_never">Drive : rien envoyé</string>
     <string name="drive_short_on">Drive : %1$s</string>
+    <string name="drive_button_link">Relier</string>
+    <string name="drive_button_open">Ouvrir</string>
     <string name="group_driving_speed">Vitesse</string>
     <string name="group_driving_screen">À l\'écran</string>
     <string name="group_announce_spoken">Ce que Vera dit d\'elle-même</string>

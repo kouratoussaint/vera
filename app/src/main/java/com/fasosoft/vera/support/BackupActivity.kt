@@ -89,6 +89,7 @@ class BackupActivity : VeraActivity() {
     override fun onResume() {
         super.onResume()
         render()
+        binding.drive.text = driveButton(this)
     }
 
     private fun render() {
