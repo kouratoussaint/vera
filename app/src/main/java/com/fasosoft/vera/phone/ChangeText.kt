@@ -90,7 +90,8 @@ internal object ChangeText {
             change.key == SettingKeys.DRIVER_NAME -> context.getString(R.string.change_driver)
             change.key == SettingKeys.VEHICLE_NAME -> context.getString(R.string.change_vehicle)
             change.key == SettingKeys.FREE_LAYOUT -> context.getString(R.string.change_layout)
-            else -> context.getString(R.string.change_speed)
+            change.key.startsWith("speed.") -> context.getString(R.string.change_speed)
+            else -> context.getString(R.string.change_setting_other)
         }
     }
 

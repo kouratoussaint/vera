@@ -1407,6 +1407,7 @@
     <string name="change_vehicle">Nom du véhicule</string>
     <string name="change_layout">Disposition de l\'accueil</string>
     <string name="change_other">Changement du téléphone</string>
+    <string name="change_setting_other">Réglage non autorisé</string>
     <string name="change_applied">appliqué %1$s</string>
     <string name="change_waiting">attend l\'arrêt</string>
     <string name="change_refused">refusé</string>
