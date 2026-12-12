@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran vide : pas encore de trajet (planche MobileIcones) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="110dp"
+    android:viewportWidth="140"
+    android:viewportHeight="110">
+    <path
+        android:pathData="M20 90 C40 60 60 80 80 50 S120 30 124 18"
+        android:strokeWidth="3"
+        android:strokeColor="#3A4A78"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M13,90a7,7 0,1 0,14 0a7,7 0,1 0,-14 0z" />
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M124 6 c-7 0 -12 5 -12 11 c0 8 12 19 12 19 s12 -11 12 -19 c0 -6 -5 -11 -12 -11z" />
+    <path
+        android:fillColor="#0D1530"
+        android:pathData="M120,17a4,4 0,1 0,8 0a4,4 0,1 0,-8 0z" />
+</vector>

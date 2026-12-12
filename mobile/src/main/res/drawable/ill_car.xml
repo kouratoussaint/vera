@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illustration de l'accueil : la voiture (planche MobileIcones, « Voiture (accueil) ») -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="300dp"
+    android:height="104dp"
+    android:viewportWidth="320"
+    android:viewportHeight="110">
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="#FF000000"
+        android:pathData="M10,104a150,5 0,1 0,300 0a150,5 0,1 0,-300 0z" />
+    <path
+        android:pathData="M14 78 L16 64 C18 56 26 52 40 50 L92 44 L128 24 C134 21 140 20 150 20 L214 20 C224 20 232 23 240 30 L262 46 L290 50 C302 52 308 58 308 66 L308 76 C308 80 305 82 300 82 L268 82 A26 26 0 0 0 216 82 L104 82 A26 26 0 0 0 52 82 L20 82 C16 82 14 80 14 78 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#5B6FA8">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="0"
+                android:endY="82"
+                android:startX="0"
+                android:startY="20"
+                android:type="linear">
+                <item
+                    android:color="#2B3A66"
+                    android:offset="0" />
+                <item
+                    android:color="#131C38"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M100 46 L130 28 C134 26 138 25 144 25 L176 25 L176 46 Z M184 25 L212 25 C220 25 226 28 232 33 L248 46 L184 46 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="248"
+                android:endY="46"
+                android:startX="100"
+                android:startY="25"
+                android:type="linear">
+                <item
+                    android:color="#8C67E8F9"
+                    android:offset="0" />
+                <item
+                    android:color="#40A78BFA"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M180 48 L180 78 M196 54 L206 54 M150 54 L160 54"
+        android:strokeWidth="1.5"
+        android:strokeColor="#5B6FA8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M40 62 L300 60"
+        android:strokeAlpha="0.35"
+        android:strokeWidth="1"
+        android:strokeColor="#8FA6E8" />
+    <path
+        android:fillColor="#67E8F9"
+        android:pathData="M299,56h4a3,3 0,0 1,3 3v1a3,3 0,0 1,-3 3h-4a3,3 0,0 1,-3 -3v-1a3,3 0,0 1,3 -3z" />
+    <path
+        android:fillColor="#F87171"
+        android:pathData="M17,59h3a2,2 0,0 1,2 2v4a2,2 0,0 1,-2 2h-3a2,2 0,0 1,-2 -2v-4a2,2 0,0 1,2 -2z" />
+    <path
+        android:fillColor="#0A0F20"
+        android:pathData="M59,84a19,19 0,1 0,38 0a19,19 0,1 0,-38 0z M223,84a19,19 0,1 0,38 0a19,19 0,1 0,-38 0z"
+        android:strokeWidth="3"
+        android:strokeColor="#3A4A78" />
+    <path
+        android:fillColor="#9AA6C8"
+        android:pathData="M70,84a8,8 0,1 0,16 0a8,8 0,1 0,-16 0z M234,84a8,8 0,1 0,16 0a8,8 0,1 0,-16 0z" />
+</vector>

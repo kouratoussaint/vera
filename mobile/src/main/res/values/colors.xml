@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Couleurs d'Aurore (thème par défaut de Vera), de jour : « Clair renforcé » (ADR 0018) -->
+<!--
+  Couleurs de Vera Mobile, thème Aurore de jour (« Clair renforcé », ADR 0018 de Vera) ;
+  la nuit, celles des maquettes du Labo, dans values-night.
+-->
 <resources>
     <color name="vm_background">#D5DEEB</color>
     <color name="vm_surface">#FFFFFF</color>
+    <color name="vm_card">#FFFFFF</color>
+    <color name="vm_card_stroke">#C3CEDD</color>
+    <color name="vm_rule">#1F5B6B88</color>
     <color name="vm_outline">#5B6B88</color>
+    <color name="vm_track">#1A020611</color>
     <color name="vm_accent">#075985</color>
+    <color name="vm_accent_light">#0E7490</color>
+    <color name="vm_accent_soft">#24075985</color>
     <color name="vm_on_accent">#FFFFFF</color>
     <color name="vm_text">#020611</color>
     <color name="vm_text_secondary">#1E2A40</color>
+    <color name="vm_text_soft">#1E2A40</color>
+    <color name="vm_positive">#065F46</color>
+    <color name="vm_warning">#8A3A06</color>
+    <color name="vm_violet">#6D28D9</color>
+    <color name="vm_glow_cyan">#290284C7</color>
+    <color name="vm_glow_violet">#1A7C3AED</color>
+    <color name="vm_nav">#F5FFFFFF</color>
+    <color name="vm_hero_start">#240284C7</color>
+    <color name="vm_hero_end">#147C3AED</color>
+    <color name="vm_toast_bg">#020611</color>
+    <color name="vm_toast_text">#FFFFFF</color>
+    <color name="vm_toast_icon">#34D399</color>
 </resources>

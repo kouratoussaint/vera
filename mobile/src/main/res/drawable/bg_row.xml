@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligne d'une carte : filet de 1 dp en haut, comme les maquettes ; effet au toucher -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/vm_accent_soft">
+    <item>
+        <layer-list>
+            <item
+                android:gravity="top"
+                android:height="1dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/vm_rule" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

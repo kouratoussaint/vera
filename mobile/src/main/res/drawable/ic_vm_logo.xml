@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de Vera (volant « Poignées » et onde), comme sur les maquettes de Vera Mobile -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp"
+    android:height="30dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:pathData="M10,50a40,40 0,1 0,80 0a40,40 0,1 0,-80 0z"
+        android:strokeWidth="7"
+        android:strokeColor="@color/vm_accent" />
+    <path
+        android:pathData="M13.75 66.9 A40 40 0 0 1 13.75 33.1 M86.25 33.1 A40 40 0 0 1 86.25 66.9"
+        android:strokeWidth="11"
+        android:strokeColor="@color/vm_accent" />
+    <path
+        android:fillColor="@color/vm_accent"
+        android:pathData="M15.5,47.5h6.5a2.5,2.5 0,0 1,0 5h-6.5a2.5,2.5 0,0 1,0 -5z M78,47.5h6.5a2.5,2.5 0,0 1,0 5h-6.5a2.5,2.5 0,0 1,0 -5z M46.5 72 L53.5 72 L56 87.5 L44 87.5 Z" />
+    <path
+        android:pathData="M26 47.5 V52.5 M34 42.5 V57.5 M42 36.5 V63.5 M50 31.5 V68.5 M58 36.5 V63.5 M66 42.5 V57.5 M74 47.5 V52.5"
+        android:strokeWidth="5"
+        android:strokeColor="@color/vm_text"
+        android:strokeLineCap="round" />
+</vector>

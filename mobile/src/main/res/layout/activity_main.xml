@@ -1,145 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vera Mobile, lot M0 : association par QR code et essai de la liaison Bluetooth -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  Vera Mobile 0.2 : l'écran unique de l'appli. Les écrans des onglets se remplacent dans
+  « screen » ; la barre du bas reste ; les messages de confirmation tombent en haut.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/screen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="76dp" />
+
+    <com.fasosoft.vera.mobile.ui.TabBar
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_gravity="bottom" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/toast"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="16dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/bg_toast"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="12dp"
+        android:visibility="gone">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:contentDescription="@null"
-                android:src="@mipmap/ic_launcher" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/VeraMobile.Title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/app_name" />
-
-                <TextView
-                    android:id="@+id/version"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/vm_text_secondary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="20dp">
-
-            <TextView
-                style="@style/VeraMobile.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="0dp"
-                android:text="@string/label_vera" />
-
-            <TextView
-                android:id="@+id/status"
-                style="@style/VeraMobile.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textSize="20sp" />
-
-            <TextView
-                android:id="@+id/detail"
-                style="@style/VeraMobile.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/vm_text_secondary" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/pair"
-            style="@style/VeraMobile.Button"
-            android:text="@string/action_pair" />
-
-        <Button
-            android:id="@+id/testOnce"
-            style="@style/VeraMobile.Button"
-            android:text="@string/action_test_once" />
-
-        <Button
-            android:id="@+id/testTwenty"
-            style="@style/VeraMobile.Button"
-            android:text="@string/action_test_twenty" />
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_vm_done"
+            android:tint="@color/vm_toast_icon" />
 
         <TextView
-            android:id="@+id/progressLabel"
-            style="@style/VeraMobile.Label"
+            android:id="@+id/toastText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/label_results" />
-
-        <TextView
-            android:id="@+id/summary"
-            style="@style/VeraMobile.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textIsSelectable="true" />
-
-        <TextView
-            android:id="@+id/attempts"
-            style="@style/VeraMobile.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:fontFamily="monospace"
-            android:textColor="@color/vm_text_secondary"
-            android:textIsSelectable="true"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/share"
-            style="@style/VeraMobile.Button.Secondary"
-            android:text="@string/action_share" />
-
-        <TextView
-            style="@style/VeraMobile.Label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/label_about" />
-
-        <TextView
-            style="@style/VeraMobile.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="@string/about_text" />
-
-        <Button
-            android:id="@+id/forget"
-            style="@style/VeraMobile.Button.Secondary"
-            android:layout_marginTop="20dp"
-            android:text="@string/action_forget" />
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/inter_600"
+            android:maxLines="1"
+            android:textColor="@color/vm_toast_text"
+            android:textSize="15sp" />
     </LinearLayout>
-</ScrollView>
+</FrameLayout>

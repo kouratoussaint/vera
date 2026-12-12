@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran vide : pas encore de plein (planche MobileIcones) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="110dp"
+    android:viewportWidth="140"
+    android:viewportHeight="110">
+    <path
+        android:fillAlpha="0.35"
+        android:fillColor="#FF000000"
+        android:pathData="M20,100a50,5 0,1 0,100 0a50,5 0,1 0,-100 0z" />
+    <path
+        android:fillColor="#121A2E"
+        android:pathData="M46,22h30a8,8 0,0 1,8 8v58a8,8 0,0 1,-8 8h-30a8,8 0,0 1,-8 -8v-58a8,8 0,0 1,8 -8z"
+        android:strokeWidth="2"
+        android:strokeColor="#3A4A78" />
+    <path
+        android:fillAlpha="0.25"
+        android:fillColor="#22D3EE"
+        android:pathData="M50,32h22a4,4 0,0 1,4 4v12a4,4 0,0 1,-4 4h-22a4,4 0,0 1,-4 -4v-12a4,4 0,0 1,4 -4z" />
+    <path
+        android:pathData="M84 40 h10 a6 6 0 0 1 6 6 v30 a6 6 0 0 0 12 0 V44 l-10 -10"
+        android:strokeWidth="3"
+        android:strokeColor="#3A4A78"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M52,72a9,9 0,1 0,18 0a9,9 0,1 0,-18 0z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#A78BFA" />
+</vector>
