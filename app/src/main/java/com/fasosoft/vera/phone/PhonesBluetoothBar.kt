@@ -45,5 +45,6 @@ internal class PhonesBluetoothBar(
     private fun render() {
         val off = PhoneBluetooth.adapter(activity)?.isEnabled != true
         binding.bluetoothOff.visibility = if (off) View.VISIBLE else View.GONE
+        binding.add.visibility = if (off) View.GONE else View.VISIBLE
     }
 }
