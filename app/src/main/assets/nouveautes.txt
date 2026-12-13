@@ -1,3 +1,7 @@
+## 0.73.0 Bluetooth pour le téléphone
+- Si un téléphone est associé et que le Bluetooth est coupé, Vera propose de l'allumer : dis « Vera, allume le Bluetooth ».
+- Téléphones associés : bandeau « Bluetooth coupé » avec le bouton « Activer ». Rappel réglable dans Annonces de Vera.
+
 ## 0.72.0 Sauvegarde sur le téléphone
 - Vera Mobile peut garder une copie de la sauvegarde de Vera, toujours chiffrée par ton mot de passe (Réglages › Sauvegarde).
 - Un envoi coupé reprend où il s'était arrêté. Il faut un mot de passe de sauvegarde sur Vera.

@@ -66,6 +66,7 @@ class PhonesActivity : VeraActivity() {
         binding.yes.setOnClickListener { answer(true) }
         binding.finish.setOnClickListener { panel.show(PhonesMode.IDLE) }
         binding.keep.setOnClickListener { binding.scrim.visibility = View.GONE }
+        PhonesBluetoothBar(this, binding)
         Motion.pressableTree(binding.root)
         moving = !Typing.allowed(VeraState.speed.value.speedKmh)
         lifecycleScope.launch {

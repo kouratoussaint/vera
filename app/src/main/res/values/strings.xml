@@ -108,6 +108,7 @@
     <string name="group_about_app">L\'appli</string>
     <string name="announce_checks">Rappeler les contrôles avant départ, chaque semaine</string>
     <string name="announce_break">Proposer une pause après 2 h de route</string>
+    <string name="announce_bluetooth">Proposer d\'allumer le Bluetooth quand un téléphone est associé</string>
     <string name="sounds_value">%1$s. Touche pour changer.</string>
     <string name="home_shortcuts_open">Raccourcis et écran d\'accueil</string>
     <string name="launcher_theme_link">%1$s · touche pour changer de thème</string>
@@ -1384,6 +1385,8 @@
     <!-- v0.69 : « Téléphones associés » d'après la maquette 11 (protocole 2 : QR de 2 min, code à 6 chiffres) -->
     <string name="phones_parent">Réglages</string>
     <string name="phones_count">Associés · %1$d sur %2$d</string>
+    <string name="phones_bluetooth_off">Bluetooth coupé : ton téléphone ne peut pas se relier.</string>
+    <string name="phones_bluetooth_enable">Activer</string>
     <string name="phones_none">Aucun téléphone associé pour l\'instant.</string>
     <string name="phones_row_sub">Associé le %1$s · liaison %2$s</string>
     <string name="phones_seen_now">à l\'instant</string>
@@ -1451,5 +1454,6 @@
     <string name="phones_toast_code">Codes différents : association refusée</string>
     <string name="phones_toast_stopped">Association interrompue</string>
     <string name="settings_hub_phones_value">%1$d sur %2$d · Vera Mobile</string>
+    <string name="settings_hub_phones_bluetooth_off">%1$d sur %2$d · Bluetooth coupé</string>
     <string name="data_kept_phones_value">%1$d associé(s) : nom du téléphone et clé de liaison, chiffrée ; jamais dans les sauvegardes</string>
 </resources>

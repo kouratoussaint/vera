@@ -115,6 +115,7 @@ class AnnouncementsActivity : SettingsGroupActivity() {
                 toggle(R.string.trip_report_auto, p.tripReportAuto, { p.tripReportAuto = it }, ::render),
                 toggle(R.string.announce_checks, p.checksReminder, { p.checksReminder = it }, ::render),
                 toggle(R.string.announce_break, p.breakReminder, { p.breakReminder = it }, ::render),
+                toggle(R.string.announce_bluetooth, p.bluetoothReminder, { p.bluetoothReminder = it }, ::render),
             ),
             R.string.group_announce_sounds,
             listOf(
