@@ -38,6 +38,17 @@ internal class Sheet(context: Context, title: String) {
         b.sheetSecondary.setOnClickListener { action() }
     }
 
+    fun noSecondary() {
+        b.sheetSecondary.visibility = View.GONE
+    }
+
+    /** Vide le contenu, pour passer à l'étape suivante dans la même fenêtre. */
+    fun clear(title: String) {
+        b.sheetTitle.text = title
+        b.sheetContent.removeAllViews()
+        noSecondary()
+    }
+
     fun onDismiss(action: () -> Unit) = dialog.setOnDismissListener { action() }
 
     fun show() = dialog.show()

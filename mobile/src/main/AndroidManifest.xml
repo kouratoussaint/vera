@@ -2,7 +2,9 @@
 <!--
   Vera Mobile (ADR 0041) : appli compagnon de Vera pour le téléphone. 0.1 (lot M0) : association
   par QR code et essai de la liaison Bluetooth ; 0.2 : interface des maquettes en données
-  d'exemple, l'essai de liaison passe dans Réglages. Aucun accès à internet.
+  d'exemple, l'essai de liaison passe dans Réglages. La liaison avec Vera ne passe jamais par
+  internet ; depuis 0.7 (lot M4), internet sert seulement à lire les sauvegardes de Vera sur Google
+  Drive, si le conducteur relie son compte.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -31,6 +33,12 @@
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
+
+    <!--
+      Lot M4 : internet, seulement si le conducteur relie Google Drive (désactivé par défaut), pour
+      lire les sauvegardes de Vera. La liaison avec Vera reste en Bluetooth, sans internet.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Rappels en notification (lot M3) ; réveil quotidien reprogrammé au démarrage du téléphone -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
