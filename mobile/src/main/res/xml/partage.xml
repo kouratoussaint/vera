@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fichiers que Vera Mobile peut partager : rapports PDF (cache) et la copie de la sauvegarde -->
+<!-- Fichiers que Vera Mobile peut partager : rapports PDF (cache), copie de la sauvegarde, enregistrements du boîtier OBD (0.9) -->
 <paths>
     <cache-path
         name="rapports"
@@ -7,4 +7,7 @@
     <files-path
         name="sauvegarde"
         path="sauvegarde/" />
+    <files-path
+        name="enregistrements"
+        path="enregistrements_obd/" />
 </paths>
