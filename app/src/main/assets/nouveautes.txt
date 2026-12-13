@@ -1,3 +1,8 @@
+## 0.76.0 Retours d'essai du 13 décembre
+- « Emmène-moi à… » lance directement le guidage dans Maps, au lieu de montrer le lieu sur la carte.
+- Vera ne relance plus sa voix quand le moteur oublie de signaler la fin d'une phrase : plus de silences après une commande.
+- Mieux compris : « thème Synapse » (entendu « support ») et « le moteur ».
+
 ## 0.75.0 Données lisibles sur le téléphone depuis Google Drive
 - Chaque sauvegarde contient aussi les données pour Vera Mobile (sans les positions) : le téléphone peut les lire depuis Google Drive, loin de la voiture.
 - La restauration de Vera n'est pas changée. Page de confidentialité mise à jour.

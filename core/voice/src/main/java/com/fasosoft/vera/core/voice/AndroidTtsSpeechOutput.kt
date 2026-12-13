@@ -45,11 +45,34 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     /** Phrases restées sans fin signalée, de suite ; au bout de deux, le moteur est relancé (v0.40). */
     private var stalls = 0
 
+    /** v0.76 : phrases dont le moteur a signalé le début. */
+    private val started = mutableSetOf<String>()
+
+    /** v0.76 : le délai de garde a déjà été prolongé une fois pour les phrases en cours. */
+    private var extended = false
+
     /**
      * Chien de garde : une phrase qui ne finit jamais libère la parole ; deux de suite, et le moteur
      * de synthèse, sans doute bloqué, est arrêté et relancé.
+     *
+     * v0.76 (rapport d'essai du 13 déc. : moteur relancé après presque chaque réponse, 5 à 30 s sans
+     * voix) : une phrase **commencée** dont la fin n'est pas signalée n'est pas un moteur bloqué. Le
+     * délai est prolongé une fois, puis la parole est libérée sans relancer le moteur. Seule une phrase
+     * qui n'a jamais commencé compte comme bloquée.
      */
-    private val silenceWatchdog = Runnable {
+    private val silenceWatchdog: Runnable = Runnable {
+        val began = outstanding.any { it in started }
+        if (began && !extended) {
+            extended = true
+            mainHandler.postDelayed(silenceWatchdog, WATCHDOG_BASE_MS)
+            return@Runnable
+        }
+        if (began) {
+            stalls = 0
+            endMissedListener?.invoke()
+            finishAll()
+            return@Runnable
+        }
         stalls++
         stallListener?.invoke(stalls)
         finishAll()
@@ -66,6 +89,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     /** Prévenu quand une phrase ne finit pas (nombre de phrases bloquées de suite), pour le journal. */
     var stallListener: ((Int) -> Unit)? = null
+
+    /** v0.76 : prévenu quand une phrase commencée n'a pas signalé sa fin (moteur pas relancé), pour le journal. */
+    var endMissedListener: (() -> Unit)? = null
 
     var status: VoiceStatus = VoiceStatus.STARTING
         private set
@@ -109,7 +135,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         }
 
     private val progressListener = object : UtteranceProgressListener() {
-        override fun onStart(utteranceId: String?) = Unit
+        override fun onStart(utteranceId: String?) {
+            if (utteranceId != null) mainHandler.post { started += utteranceId }
+        }
 
         override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) {
             mainHandler.post { wordListener?.invoke() }
@@ -158,8 +186,12 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
             putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volumeProvider().coerceIn(0f, 1f))
         }
         val id = "${priority.name}-${System.nanoTime()}"
-        if (queueMode == TextToSpeech.QUEUE_FLUSH) outstanding.clear()
+        if (queueMode == TextToSpeech.QUEUE_FLUSH) {
+            outstanding.clear()
+            started.clear()
+        }
         outstanding += id
+        extended = false
         tts.speak(text, queueMode, params, id)
         mainHandler.removeCallbacks(silenceWatchdog)
         mainHandler.postDelayed(silenceWatchdog, WATCHDOG_BASE_MS + text.length * WATCHDOG_PER_CHAR_MS)
@@ -260,6 +292,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     private fun finishAll() {
         mainHandler.removeCallbacks(silenceWatchdog)
         outstanding.clear()
+        started.clear()
         urgentInProgress = false
         audio.abandonAudioFocusRequest(focusRequest)
         speakingListener?.invoke(false)

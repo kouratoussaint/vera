@@ -61,7 +61,7 @@ object Trials {
             "itineraire",
             "v0.34",
             "Itinéraire vers une ville",
-            "« emmène-moi à Ouaga », « direction Bobo-Dioulasso »",
+            "« emmène-moi à Ouaga », « direction Bobo-Dioulasso » : le guidage démarre dans Maps (v0.76)",
         ),
         TrialCase("service-proche", "v0.34", "Service proche", "« la station la plus proche »"),
         TrialCase("moteur", "v0.35", "Mesures du moteur", "« régime moteur », « comment va le moteur » (OBD relié)"),
@@ -383,6 +383,14 @@ object Trials {
             "v0.72",
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
+        ),
+        // v0.76 : retours du rapport d'essai du 13 déc.
+        TrialCase(
+            "voix-sans-relance",
+            "v0.76",
+            "Vera répond à chaque commande sans se relancer",
+            "« thème néon », « thème Synapse », « mode nuit » de suite : réponse à chaque fois, " +
+                "aucune ligne « moteur relancé » au journal",
         ),
         // v0.75 : copie pour le téléphone dans la sauvegarde
         TrialCase(
