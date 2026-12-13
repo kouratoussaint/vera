@@ -12,7 +12,7 @@ internal object LinkActions {
         else -> R.string.banner_retry
     }
 
-    /** Synchroniser, ou d'abord allumer le Bluetooth s'il est éteint. */
+    /** Synchroniser, ou d'abord activer le Bluetooth s'il est désactivé. */
     fun sync(actions: ScreenActions) {
         val link = actions.link
         if (link.state == LinkState.BLUETOOTH_OFF) link.turnOnBluetooth() else link.check(asked = true)

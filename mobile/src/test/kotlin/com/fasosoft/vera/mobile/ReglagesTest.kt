@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 
-/** Vera Mobile 0.8 : mode nuit de l'appli, synchroniser depuis l'accueil, Bluetooth éteint. */
+/** Vera Mobile 0.8 : mode nuit de l'appli, synchroniser depuis l'accueil, Bluetooth désactivé. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w390dp-h844dp-port-night-xhdpi")
@@ -106,7 +106,7 @@ class ReglagesTest {
     }
 
     @Test
-    fun `Bluetooth eteint - bandeau, Activer ouvre la fenetre d'Android`() {
+    fun `Bluetooth desactive - bandeau, Activer ouvre la fenetre d'Android`() {
         shadowOf(app).grantPermissions(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
         bluetooth(on = false)
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -117,7 +117,7 @@ class ReglagesTest {
         val action = activity.findViewById<TextView>(R.id.bannerAction)
         assertEquals(activity.getString(R.string.bluetooth_turn_on), action.text.toString())
         idle()
-        capture("mobile_bluetooth_eteint_nuit.png")
+        capture("mobile_bluetooth_desactive_nuit.png")
         action.performClick()
         val asked = shadowOf(activity).nextStartedActivityForResult
         assertEquals(BluetoothAdapter.ACTION_REQUEST_ENABLE, asked.intent.action)
@@ -127,7 +127,7 @@ class ReglagesTest {
     }
 
     @Test
-    fun `Bluetooth eteint puis rallume - Vera est cherchee`() {
+    fun `Bluetooth desactive puis reactive - Vera est cherchee`() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity = controller.get()
         activity.link.publish(LinkState.REACHED)

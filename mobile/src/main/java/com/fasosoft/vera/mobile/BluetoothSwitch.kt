@@ -15,7 +15,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 
 /**
- * Bluetooth du téléphone allumé ou éteint (Vera Mobile 0.8) : [watch] suit ses changements tant
+ * Bluetooth du téléphone activé ou désactivé (Vera Mobile 0.8) : [watch] suit ses changements tant
  * que l'écran est visible, [turnOn] ouvre la fenêtre d'Android « Autoriser … à activer le
  * Bluetooth ». Il faut l'autorisation Bluetooth avant [turnOn] (Android 12 et plus).
  * À créer pendant la construction de l'activité.
@@ -30,14 +30,14 @@ internal class BluetoothSwitch(private val activity: ComponentActivity) {
         }
 
     /**
-     * [action] tout de suite si le Bluetooth est allumé, sinon après l'avoir fait allumer ;
-     * [refused] s'il reste éteint.
+     * [action] tout de suite si le Bluetooth est activé, sinon après l'avoir fait activer ;
+     * [refused] s'il reste désactivé.
      */
     fun then(action: () -> Unit, refused: () -> Unit) {
         if (!off(activity)) action() else turnOn { on -> if (on) action() else refused() }
     }
 
-    /** [done] reçoit vrai si le Bluetooth est allumé à la fermeture de la fenêtre d'Android. */
+    /** [done] reçoit vrai si le Bluetooth est activé à la fermeture de la fenêtre d'Android. */
     fun turnOn(done: (Boolean) -> Unit) {
         answer = done
         try {
@@ -87,7 +87,7 @@ internal class BluetoothSwitch(private val activity: ComponentActivity) {
     }
 
     companion object {
-        /** Le téléphone a le Bluetooth, mais il est éteint. */
+        /** Le téléphone a le Bluetooth, mais il est désactivé. */
         fun off(context: Context): Boolean {
             val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
             return adapter != null && !adapter.isEnabled

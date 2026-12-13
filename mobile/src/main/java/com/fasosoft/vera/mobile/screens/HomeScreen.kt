@@ -66,7 +66,7 @@ internal object HomeScreen {
 
     /**
      * Synchroniser d'un geste : la pastille de l'en-tête porte une petite icône à la place du point
-     * et se touche (ou allume le Bluetooth s'il est éteint).
+     * et se touche (ou active le Bluetooth s'il est désactivé).
      */
     private fun syncButton(b: ScreenHomeBinding, actions: ScreenActions) {
         val sync = b.header.headerChip
