@@ -5,6 +5,7 @@ import com.fasosoft.vera.mobile.scanner.Elm
 import com.fasosoft.vera.mobile.scanner.PidCatalog
 import com.fasosoft.vera.mobile.scanner.PidGroup
 import com.fasosoft.vera.mobile.scanner.RecordingCsv
+import com.fasosoft.vera.mobile.scanner.ScannerWords
 import com.fasosoft.vera.mobile.scanner.ValueTap
 import com.fasosoft.vera.mobile.scanner.readExtras
 import java.time.ZoneId
@@ -75,15 +76,94 @@ class ValeursTest {
         assertEquals(mapOf(0x05 to 83.0, 0x0C to 850.0), tap.values)
         val readable = PidCatalog.readable(setOf(0x05, 0x0C, 0x06, 0x0E, 0x11, 0x3C, 0x44, 0xA6))
         // 0x44 à enregistrer : lue à chaque tour ; les 4 autres manquantes, 4 par tour
-        var cursor = readExtras(tap, readable, setOf(0x44), 0)
+        var cursor = readExtras(tap, readable, setOf(0x44), 0, rotate = true)
         assertTrue("0144" in car.sent)
         assertEquals(setOf(0x05, 0x0C, 0x06, 0x0E, 0x11, 0x3C, 0x44), tap.values.keys)
         tap.cycle()
         car.sent.clear()
-        cursor = readExtras(tap, readable, setOf(0x44), cursor)
+        cursor = readExtras(tap, readable, setOf(0x44), cursor, rotate = true)
         assertTrue("0144" in car.sent)
         assertTrue("01A6" in car.sent)
         assertEquals(148_320.0, tap.values[0xA6]!!, 0.1)
+    }
+
+    /** 0.10.1, d'après l'enregistrement du 13 déc. sur la Corolla (6 à 11 % de réponses perdues). */
+    @Test
+    fun `reponse perdue redemandee une fois, seulement si la voiture fournit la valeur`() {
+        val sent = mutableListOf<String>()
+        val flaky = object : Elm {
+            override fun send(command: String): String {
+                sent += command
+                return if (sent.count { it == command } == 1) "NO DATA\r>" else "410C0D48\r>"
+            }
+
+            override fun close() = Unit
+        }
+        val tap = ValueTap(flaky)
+        tap.supported = setOf(0x0C)
+        tap.send("010C")
+        assertEquals(listOf("010C", "010C"), sent)
+        assertEquals(850.0, tap.values[0x0C]!!, 0.001)
+        sent.clear()
+        tap.send("0105")
+        assertEquals(listOf("0105"), sent)
+    }
+
+    @Test
+    fun `une seule reponse attendue si le boitier le comprend`() {
+        val sent = mutableListOf<String>()
+        val elm = object : Elm {
+            override fun send(command: String): String {
+                sent += command
+                return when (command) {
+                    "01001" -> "4100BE3EB811\r>"
+                    "010C1" -> "410C0D48\r>"
+                    else -> "?\r>"
+                }
+            }
+
+            override fun close() = Unit
+        }
+        val tap = ValueTap(elm)
+        tap.probe()
+        tap.send("010C")
+        assertEquals("010C1", sent.last())
+        assertEquals(850.0, tap.values[0x0C]!!, 0.001)
+        // Un boîtier qui ne le comprend pas répond « ? » : les demandes restent normales
+        val plain = ValueTap(Car())
+        plain.probe()
+        plain.send("0105")
+        assertEquals(83.0, plain.values[0x05]!!, 0.001)
+    }
+
+    @Test
+    fun `liste fermee - seulement les valeurs a enregistrer en plus`() {
+        val car = Car()
+        val tap = ValueTap(car)
+        val readable = PidCatalog.readable(setOf(0x06, 0x0E, 0x11, 0x44))
+        val cursor = readExtras(tap, readable, setOf(0x44), 0, rotate = false)
+        assertEquals(listOf("0144"), car.sent)
+        assertEquals(0, cursor)
+    }
+
+    @Test
+    fun `l'ecran garde une valeur perdue une fois`() {
+        val before =
+            EngineReadings(coolantC = 92, rpm = 0, speedKmh = 0, voltage = 12.5, loadPercent = 0, fuelRateLh = 0.09)
+        val lost =
+            EngineReadings(
+                coolantC = 92,
+                rpm = null,
+                speedKmh = 0,
+                voltage = 12.5,
+                loadPercent = null,
+                fuelRateLh = 0.09,
+            )
+        val shown = ScannerWords.hold(before, lost)
+        assertEquals(0, shown.rpm)
+        assertEquals(0, shown.loadPercent)
+        // Perdue deux fois de suite (le relevé d'avant n'avait rien non plus) : elle s'efface
+        assertNull(ScannerWords.hold(lost, lost).rpm)
     }
 
     @Test
