@@ -29,6 +29,8 @@
          « Modifier les paramètres système », que le conducteur accorde lui-même) -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- v0.74 : Wi-Fi tenu éveillé pendant la liaison avec le boîtier OBD -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission
         android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />

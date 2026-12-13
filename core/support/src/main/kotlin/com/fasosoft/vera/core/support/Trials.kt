@@ -384,6 +384,14 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.74 : boîtier OBD en Wi-Fi et Vera Mobile ensemble
+        TrialCase(
+            "obd-wifi-telephone",
+            "v0.74",
+            "Boîtier OBD en Wi-Fi et Vera Mobile en même temps",
+            "Moteur relié, relier Vera Mobile : le Wi-Fi du boîtier tient-il ? " +
+                "Envoyer le journal (lignes « Wi-Fi » et « Téléphone : liaison terminée »)",
+        ),
         // v0.73 : Bluetooth coupé avec un téléphone associé
         TrialCase(
             "bluetooth-telephone",
