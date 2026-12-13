@@ -1,3 +1,7 @@
+## 0.75.0 Données lisibles sur le téléphone depuis Google Drive
+- Chaque sauvegarde contient aussi les données pour Vera Mobile (sans les positions) : le téléphone peut les lire depuis Google Drive, loin de la voiture.
+- La restauration de Vera n'est pas changée. Page de confidentialité mise à jour.
+
 ## 0.74.0 Boîtier OBD en Wi-Fi et Vera Mobile ensemble
 - Boîtier OBD en Wi-Fi : Vera garde le Wi-Fi éveillé et envoie au téléphone par petits paquets, pour que les deux tiennent ensemble.
 - Journal : pertes et retours du Wi-Fi et liaisons Bluetooth notés à la seconde, et durée de chaque liaison avec le téléphone.

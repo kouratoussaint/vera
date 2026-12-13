@@ -58,6 +58,16 @@ class BackupFormatTest {
     }
 
     @Test
+    fun `la copie pour le téléphone fait l'aller-retour dans la sauvegarde`() {
+        val files = mapOf(
+            "databases/vera-suivi-1.db" to byteArrayOf(1, 2),
+            BackupFormat.PHONE_COPY to "{\"readAt\":1}".toByteArray(),
+        )
+        val (read, _) = BackupFormat.decrypt(BackupFormat.encrypt(files, key), "sesame-2026".toCharArray())
+        assertEquals("{\"readAt\":1}", read.getValue(BackupFormat.PHONE_COPY).decodeToString())
+    }
+
+    @Test
     fun `only simple names in databases and shared_prefs`() {
         assertTrue(BackupFormat.isSafeName("databases/vera-suivi-2.db"))
         assertTrue(BackupFormat.isSafeName("shared_prefs/vera_speed_3.xml"))
@@ -65,6 +75,11 @@ class BackupFormatTest {
         assertFalse(BackupFormat.isSafeName("files/diagnostic.log"))
         assertFalse(BackupFormat.isSafeName("shared_prefs/.hidden"))
         assertFalse(BackupFormat.isSafeName("shared_prefs/a/b.xml"))
+        // v0.75 : la copie pour le téléphone seule, et jamais restaurée dans Vera
+        assertTrue(BackupFormat.isSafeName(BackupFormat.PHONE_COPY))
+        assertFalse(BackupFormat.isSafeName("vera-mobile/autre.json"))
+        assertFalse(BackupFormat.restorable(BackupFormat.PHONE_COPY))
+        assertTrue(BackupFormat.restorable("databases/vera-suivi-2.db"))
         try {
             BackupFormat.encrypt(mapOf("../evil" to ByteArray(1)), key)
             fail("nom refusé attendu")

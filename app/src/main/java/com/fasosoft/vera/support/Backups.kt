@@ -7,8 +7,10 @@ import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.BackupFiles
 import com.fasosoft.vera.core.support.BackupFormat
 import com.fasosoft.vera.core.support.BackupKey
+import com.fasosoft.vera.core.sync.PhoneCopy
 import com.fasosoft.vera.phone.PairedPhones
 import com.fasosoft.vera.phone.PhoneChanges
+import com.fasosoft.vera.phone.PhoneData
 import com.fasosoft.vera.service.VeraState
 import java.io.File
 import java.io.IOException
@@ -105,11 +107,25 @@ object Backups {
         // Le journal de la base active est vidé dans son fichier avant la copie
         VeraState.followUp.checkpoint()
         withContext(Dispatchers.IO) {
-            BackupFormat.encrypt(files(context).associate { (name, file) -> name to file.readBytes() }, key)
+            val files = files(context).associate { (name, file) -> name to file.readBytes() }
+            BackupFormat.encrypt(files + phoneCopy(context), key)
         }
     } catch (error: IOException) {
         DiagnosticLog.error(Area.APP, "Sauvegarde impossible", error)
         null
+    }
+
+    /**
+     * v0.75 (demande 1, lot M4) : les données du véhicule actif au format de Vera Mobile, sans
+     * positions, pour les lire sur le téléphone depuis Google Drive. Ignorée par la restauration ;
+     * si elle ne se construit pas, la sauvegarde part sans elle.
+     */
+    private fun phoneCopy(context: Context): Map<String, ByteArray> = runCatching {
+        val text = PhoneCopy.full(PhoneData.read(context, places = false), System.currentTimeMillis())
+        mapOf(BackupFormat.PHONE_COPY to text.toByteArray())
+    }.getOrElse {
+        DiagnosticLog.warn(Area.APP, "Sauvegarde : copie pour le téléphone impossible (${it.javaClass.simpleName})")
+        emptyMap()
     }
 
     /** Écrit puis renomme : une clé retirée en pleine écriture ne laisse pas de fichier à moitié écrit. */
