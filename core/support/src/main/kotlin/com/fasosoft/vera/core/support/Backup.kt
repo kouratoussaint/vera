@@ -33,7 +33,8 @@ class BackupException(val reason: BackupError, cause: Throwable? = null) : IOExc
  *
  * La clé vient du mot de passe du conducteur par PBKDF2-HMAC-SHA256 ; sans lui, rien n'est lisible
  * et toute modification du fichier est détectée. Seuls des fichiers de `databases/` et de
- * `shared_prefs/` aux noms simples sont acceptés à la relecture.
+ * `shared_prefs/` aux noms simples sont acceptés à la relecture, plus, depuis la v0.75, la copie
+ * pour le téléphone [PHONE_COPY], que la restauration de Vera ignore ([restorable]).
  */
 object BackupFormat {
     const val EXTENSION = ".vera"
@@ -49,7 +50,16 @@ object BackupFormat {
 
     fun isValidPassword(password: CharArray) = password.size >= MIN_PASSWORD
 
-    fun isSafeName(name: String) = SAFE_NAME.matches(name) && ".." !in name
+    /**
+     * v0.75 (demande 1 de « Dev Vera Mobile », lot M4) : les données de Vera au format de
+     * `PhoneCopy.save()`, sans positions, pour que Vera Mobile les lise depuis Google Drive.
+     */
+    const val PHONE_COPY = "vera-mobile/copie.json"
+
+    fun isSafeName(name: String) = name == PHONE_COPY || SAFE_NAME.matches(name) && ".." !in name
+
+    /** Vrai si la restauration de Vera reprend ce fichier ; la copie pour le téléphone est laissée de côté. */
+    fun restorable(name: String) = isSafeName(name) && name != PHONE_COPY
 
     fun newKey(password: CharArray, iterations: Int = DEFAULT_ITERATIONS, random: SecureRandom = SecureRandom()) =
         ByteArray(SALT_BYTES).also(random::nextBytes).let { salt ->

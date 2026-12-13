@@ -49,5 +49,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0043](0043-vera-mobile-donnees.md) | Vera Mobile : données copiées sur le téléphone (protocole 3) | Acceptée |
 | [0044](0044-vera-mobile-changements.md) | Vera Mobile : changements venus du téléphone (protocole 4) | Acceptée |
 | [0045](0045-vera-mobile-sauvegarde.md) | Vera Mobile : sauvegarde chiffrée copiée sur le téléphone (protocole 5) | Acceptée |
+| [0046](0046-copie-telephone-dans-la-sauvegarde.md) | Copie pour le téléphone dans chaque sauvegarde (lot M4 de Vera Mobile) | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.

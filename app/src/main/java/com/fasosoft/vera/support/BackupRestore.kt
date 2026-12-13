@@ -35,8 +35,9 @@ object BackupRestore {
     fun stage(context: Context, files: Map<String, ByteArray>) {
         val dir = File(context.filesDir, PENDING)
         dir.deleteRecursively()
-        files.forEach { (name, content) ->
-            check(BackupFormat.isSafeName(name)) { "Nom refusé : $name" }
+        // v0.75 : la copie pour le téléphone (`vera-mobile/copie.json`) n'est jamais restaurée
+        files.filterKeys { it != BackupFormat.PHONE_COPY }.forEach { (name, content) ->
+            check(BackupFormat.restorable(name)) { "Nom refusé : $name" }
             File(dir, name).apply { parentFile?.mkdirs() }.writeBytes(content)
         }
         File(dir, READY).writeText("1")
