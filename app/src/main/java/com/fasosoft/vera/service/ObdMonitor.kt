@@ -12,6 +12,7 @@ import com.fasosoft.vera.feature.obd.ObdSpeech
 import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.obd.BluetoothAccess
 import com.fasosoft.vera.obd.ElmLink
+import com.fasosoft.vera.obd.WifiKeeper
 import com.fasosoft.vera.support.DiagnosticLog
 import com.fasosoft.vera.vehicle.VehicleReader
 import com.fasosoft.vera.vehicle.VehicleRecognizer
@@ -74,7 +75,11 @@ class ObdMonitor(
             wanted == null -> VeraState.updateObd { ObdUiState(ObdStatus.NOT_CONFIGURED) }
             wanted is ObdTarget.Bluetooth && !BluetoothAccess.granted(appContext) ->
                 VeraState.updateObd { ObdUiState(ObdStatus.NO_PERMISSION) }
-            else -> job = scope.launch(Dispatchers.IO) { run(wanted) }
+            else -> {
+                // v0.74 : boîtier en Wi-Fi → Wi-Fi tenu éveillé, Vera Mobile envoie par tranches espacées
+                val keeper = if (wanted is ObdTarget.Wifi) WifiKeeper.hold(appContext) else null
+                job = scope.launch(Dispatchers.IO) { run(wanted) }.apply { invokeOnCompletion { keeper?.close() } }
+            }
         }
     }
 

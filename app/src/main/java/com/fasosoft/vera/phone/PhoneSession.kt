@@ -2,9 +2,11 @@ package com.fasosoft.vera.phone
 
 import android.bluetooth.BluetoothSocket
 import android.content.Context
+import android.os.SystemClock
 import com.fasosoft.vera.BuildConfig
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.support.InputGuard
+import com.fasosoft.vera.core.support.PacedOutput
 import com.fasosoft.vera.core.sync.Accepted
 import com.fasosoft.vera.core.sync.Handshake
 import com.fasosoft.vera.core.sync.LinkResponder
@@ -15,6 +17,7 @@ import com.fasosoft.vera.core.sync.SyncException
 import com.fasosoft.vera.core.sync.SyncFailure
 import com.fasosoft.vera.core.sync.SyncMessage
 import com.fasosoft.vera.feature.speed.Typing
+import com.fasosoft.vera.obd.WifiKeeper
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.DiagnosticLog
 import java.io.IOException
@@ -38,6 +41,7 @@ internal object PhoneSession {
     private const val SESSION_S = 300L
     private const val PAIRING_S = 120L
     private const val MILLIS = 1000L
+    private const val KILO = 1024L
     private val active = AtomicInteger()
     private val watchdog = Executors.newSingleThreadScheduledExecutor { Thread(it, "vera-liaison-garde") }
 
@@ -56,10 +60,13 @@ internal object PhoneSession {
         val sessionGuard = watchdog.schedule({ close(socket) }, SESSION_S, TimeUnit.SECONDS)
         var pairing: PairingAsk? = null
         var linked: String? = null
+        // v0.74 : boîtier OBD en Wi-Fi → envoi par tranches espacées (même puce radio)
+        val output = PacedOutput(socket.outputStream, { WifiKeeper.active })
+        val started = SystemClock.elapsedRealtime()
         try {
             val accepted = Handshake.accept(
                 socket.inputStream,
-                socket.outputStream,
+                output,
                 { PairedPhones.secret(context, it) },
                 ::welcome,
                 gate = PairingGate(
@@ -101,7 +108,7 @@ internal object PhoneSession {
         } finally {
             // Association interrompue (liaison coupée, délai) : rien n'est enregistré
             pairing?.let { refused(context, it, PairingFlow.TIMEOUT) }
-            linked?.let { PhoneLinks.closed(it, socket) }
+            linked?.let { closed(it, socket, started, output) }
             handshakeGuard.cancel(false)
             sessionGuard.cancel(false)
             close(socket)
@@ -138,6 +145,17 @@ internal object PhoneSession {
     }
 
     private fun moving() = !Typing.allowed(VeraState.speed.value.speedKmh)
+
+    /** Fin d'une liaison acceptée ; journal « 12 s, 340 Ko envoyés, espacé » : durée et volume seulement. */
+    private fun closed(pairId: String, socket: BluetoothSocket, started: Long, output: PacedOutput) {
+        PhoneLinks.closed(pairId, socket)
+        val seconds = (SystemClock.elapsedRealtime() - started) / MILLIS
+        val paced = if (output.wasPaced) ", espacé" else ""
+        DiagnosticLog.info(
+            Area.TELEPHONE,
+            "Téléphone : liaison terminée ($seconds s, ${output.written / KILO} Ko envoyés$paced)",
+        )
+    }
 
     /** Compte rendu d'essai envoyé par le téléphone : une ligne de journal, sans caractère de contrôle. */
     private fun report(text: String) {
