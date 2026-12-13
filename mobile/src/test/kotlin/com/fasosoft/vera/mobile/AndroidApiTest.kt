@@ -1,6 +1,7 @@
 package com.fasosoft.vera.mobile
 
 import com.fasosoft.vera.core.sync.SyncProtocol
+import com.fasosoft.vera.feature.obd.DtcCatalog
 import java.io.File
 import java.util.zip.ZipFile
 import javax.xml.parsers.SAXParserFactory
@@ -18,7 +19,7 @@ import org.xml.sax.helpers.DefaultHandler
  * Vera Mobile 0.4.1 : `core:sync` et l'appli sont compilés avec un JDK récent, mais tournent sur des
  * téléphones dès Android 8 (minSdk 26). Un appel Java plus récent passe les essais et plante sur le
  * téléphone : c'est arrivé avec `URLEncoder.encode(String, Charset)` (API 33) dans `PairingCode.parse`.
- * Ce test lit le code compilé (l'appli et `core:sync`) et vérifie chaque appel aux classes `java.*`
+ * Ce test lit le code compilé (l'appli, `core:sync` et `feature:obd`) et vérifie chaque appel aux classes `java.*`
  * et `javax.*` dans la liste des API d'Android (`api-versions.xml` du SDK).
  */
 class AndroidApiTest {
@@ -26,7 +27,7 @@ class AndroidApiTest {
     fun `aucun appel Java plus recent qu'Android 8 dans le code du telephone`() {
         val api = ApiVersions.find()
         assumeTrue("SDK Android introuvable (ANDROID_HOME ou local.properties)", api != null)
-        val roots = listOf(MainActivity::class.java, SyncProtocol::class.java).map {
+        val roots = listOf(MainActivity::class.java, SyncProtocol::class.java, DtcCatalog::class.java).map {
             File(it.protectionDomain.codeSource.location.toURI())
         }
         val found = roots.flatMap(::classes).flatMap { (name, bytes) ->

@@ -286,4 +286,29 @@
     <string name="label_driver">le prénom</string>
     <string name="label_vehicle">le nom du véhicule</string>
     <string name="toast_setting_sent">Réglage envoyé à Vera</string>
+
+    <!-- Vera Mobile 0.6 : pratique (lot M3, protocole 5) -->
+    <string name="settings_practical">Pratique</string>
+    <string name="settings_reminders">Rappels sur ce téléphone</string>
+    <string name="settings_reminders_detail">Papiers, entretiens, contrôles de la semaine</string>
+    <string name="settings_backup_copy">Copie de la sauvegarde</string>
+    <string name="settings_backup_copy_detail">Une fois par jour, toujours chiffrée</string>
+    <string name="settings_backup">Sauvegarde de Vera</string>
+    <string name="settings_report">Rapport pour le garagiste</string>
+    <string name="settings_report_detail">PDF fait sur le téléphone, à partager</string>
+    <string name="backup_none_short">pas encore</string>
+    <string name="backup_title">Sauvegarde de Vera</string>
+    <string name="backup_detail">Copie du %1$s · %2$s.\nElle reste chiffrée par le mot de passe de sauvegarde de Vera.</string>
+    <string name="backup_note">Pour restaurer : « Rendre à Vera », puis touche la notification « Sauvegarde reçue du téléphone » sur l’autoradio. Vera demande le mot de passe.</string>
+    <string name="backup_copy_now">Copier maintenant</string>
+    <string name="backup_restore">Rendre à Vera</string>
+    <string name="backup_sending">Envoi à Vera…</string>
+    <string name="backup_received">Reçue par Vera</string>
+    <string name="backup_share">Partager le fichier</string>
+    <string name="toast_backup_sent">Sauvegarde rendue à Vera</string>
+    <string name="report_making">Rapport en préparation…</string>
+    <string name="share_title">Partager</string>
+    <string name="reminders_channel">Rappels</string>
+    <string name="reminders_channel_detail">Échéances des papiers, entretiens et contrôles de la semaine, d’après la copie de Vera</string>
+    <string name="engine_code_serious">%1$s · à faire vérifier sans attendre</string>
 </resources>

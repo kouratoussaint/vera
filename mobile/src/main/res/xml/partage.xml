@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fichiers que Vera Mobile peut partager : rapports PDF (cache) et la copie de la sauvegarde -->
+<paths>
+    <cache-path
+        name="rapports"
+        path="rapports/" />
+    <files-path
+        name="sauvegarde"
+        path="sauvegarde/" />
+</paths>

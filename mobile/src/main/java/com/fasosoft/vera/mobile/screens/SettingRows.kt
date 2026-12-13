@@ -25,6 +25,7 @@ internal object SettingRows {
         change: (Boolean) -> Unit,
     ): ItemSettingBinding {
         val row = base(inflater, parent, setting)
+        detail(row, setting)
         row.settingToggle.visibility = View.VISIBLE
         row.settingToggle.set(on, animate = false)
         row.root.isClickable = true
@@ -39,10 +40,7 @@ internal object SettingRows {
 
     fun link(inflater: LayoutInflater, parent: ViewGroup, setting: Setting, open: () -> Unit): ItemSettingBinding {
         val row = base(inflater, parent, setting)
-        setting.detail?.let {
-            row.settingDetail.setText(it)
-            row.settingDetail.visibility = View.VISIBLE
-        }
+        detail(row, setting)
         row.settingChevron.visibility = View.VISIBLE
         row.root.setOnClickListener { open() }
         return row
@@ -62,6 +60,13 @@ internal object SettingRows {
         val color = if (value.pending) R.color.vm_warning else R.color.vm_text_soft
         row.settingValue.setTextColor(ContextCompat.getColor(parent.context, color))
         return row
+    }
+
+    private fun detail(row: ItemSettingBinding, setting: Setting) {
+        setting.detail?.let {
+            row.settingDetail.setText(it)
+            row.settingDetail.visibility = View.VISIBLE
+        }
     }
 
     private fun base(inflater: LayoutInflater, parent: ViewGroup, setting: Setting): ItemSettingBinding {

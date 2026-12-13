@@ -4,11 +4,14 @@ import androidx.activity.ComponentActivity
 import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.PairingCode
+import com.fasosoft.vera.core.sync.SyncMessage
 import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.BluetoothAccess
 import com.fasosoft.vera.mobile.PairingStore
+import com.fasosoft.vera.mobile.backup.BackupStore
 import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.data.CopyStore
+import com.fasosoft.vera.mobile.reminders.Reminders
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -88,7 +91,7 @@ class LinkWatch(private val activity: ComponentActivity) {
         this.asked = asked
         publish(LinkState.SEARCHING)
         activity.lifecycleScope.launch {
-            val outcome = withContext(Dispatchers.IO) { sync(code) }
+            val outcome = withContext(Dispatchers.IO) { sync(code, asked) }
             running = false
             lastApplied = outcome.applied
             publish(LinkState.after(outcome.problem, asked))
@@ -96,15 +99,41 @@ class LinkWatch(private val activity: ComponentActivity) {
         }
     }
 
+    /**
+     * Rend la sauvegarde gardée à Vera (protocole 5). [done] reçoit le problème de liaison, ou la
+     * réponse de Vera (`backupStored`).
+     */
+    internal fun restore(done: (Problem?, SyncMessage.BackupStored?) -> Unit) {
+        val code = PairingStore.load(activity)
+        val saved = BackupStore.latest(activity)
+        if (code == null || saved == null) {
+            done(Problem.UNKNOWN, null)
+            return
+        }
+        access.then {
+            activity.lifecycleScope.launch {
+                val (problem, stored) = withContext(Dispatchers.IO) {
+                    PairingSession(activity).restore(code, saved.name, saved.file.readBytes())
+                }
+                done(problem, stored)
+            }
+        }
+    }
+
     /** Hors du fil principal : copie des données, puis la copie gardée est remplacée. */
-    private fun sync(code: PairingCode): SyncOutcome {
+    private fun sync(code: PairingCode, asked: Boolean): SyncOutcome {
         val copy = CopyStore.working(activity)
-        val outgoing = ChangeQueue.open(activity).map { it.change }
-        val outcome = PairingSession(activity).sync(code, copy, AppPrefs(activity).places, outgoing)
+        val prefs = AppPrefs(activity)
+        val now = System.currentTimeMillis()
+        val backup = if (prefs.backup) BackupStore.request(activity, now, asked) else null
+        val ask = SyncAsk(prefs.places, ChangeQueue.open(activity).map { it.change }, backup)
+        val outcome = PairingSession(activity).sync(code, copy, ask)
         if (outcome.problem != null) return outcome
         return try {
             val applied = ChangeQueue.settle(activity, outcome.acks)
-            CopyStore.replace(activity, copy, System.currentTimeMillis())
+            CopyStore.replace(activity, copy, now)
+            outcome.backup?.let { BackupStore.store(activity, it, now) }
+            Reminders.run(activity)
             outcome.copy(applied = applied)
         } catch (_: IOException) {
             SyncOutcome(Problem.LOST, changed = false)
