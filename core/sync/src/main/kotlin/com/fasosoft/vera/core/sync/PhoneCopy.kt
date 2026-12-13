@@ -67,6 +67,18 @@ class PhoneCopy {
     }
 
     companion object {
+        /**
+         * v0.75 (demande 1, lot M4) : copie complète des données de Vera, au format de [save], pour
+         * l'entrée `vera-mobile/copie.json` des sauvegardes. **Jamais les positions** : une sauvegarde
+         * peut vivre longtemps sur Google Drive. Le téléphone la relit avec [load].
+         */
+        fun full(data: VeraData, readAt: Long): String {
+            val copy = PhoneCopy()
+            data.sections(places = false).forEach { (name, items) -> copy.upsert(name, items) }
+            copy.readAt = readAt
+            return copy.save()
+        }
+
         /** Copie gardée par [save] ; une copie illisible repart de zéro. */
         fun load(text: String?): PhoneCopy {
             val copy = PhoneCopy()

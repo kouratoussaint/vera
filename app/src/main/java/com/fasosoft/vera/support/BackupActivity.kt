@@ -209,7 +209,9 @@ class BackupActivity : VeraActivity() {
         val result = withContext(Dispatchers.Default) {
             runCatching { BackupFormat.decrypt(data, password) }.also { password.fill(' ') }
         }
-        result.onSuccess { (files, key) -> confirmRestore(files, key) }.onFailure { error ->
+        result.onSuccess { (files, key) ->
+            confirmRestore(files.filterKeys(BackupFormat::restorable), key)
+        }.onFailure { error ->
             val reason = (error as? BackupException)?.reason
             DiagnosticLog.warn(Area.APP, "Restauration refusée : ${reason ?: error.javaClass.simpleName}")
             toast(

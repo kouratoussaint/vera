@@ -23,7 +23,7 @@ Vera est une assistante vocale en français pour autoradio Android, éditée par
 - **Téléphones associés à Vera Mobile** : nom du téléphone, date de la dernière liaison et clé secrète de liaison, chiffrée par le coffre d'Android de l'autoradio. Ils n'entrent jamais dans les sauvegardes ; un téléphone se retire depuis Réglages › Téléphones associés (« Retirer », avec confirmation).
 - **Copie sur le téléphone (Vera Mobile)** : un téléphone associé peut copier les données de Vera (véhicule, entretiens, papiers, contrôles, pleins, trajets, dernières mesures du moteur et de la clim, réglages). La copie passe en Bluetooth, chiffrée, sans internet. Les positions des trajets ne partent que si tu l'autorises sur Vera (Réglages › Conduite) **et** sur le téléphone. Rien n'est copié de l'audio, du répertoire ni du journal.
 - **Changements venus du téléphone (Vera Mobile)** : un plein, un entretien fait, un intervalle, les contrôles, une échéance ou un réglage autorisé, gardés sur l'autoradio jusqu'à leur application (à l'arrêt), puis les 200 derniers pour l'écran « Reçu des téléphones ». Ils n'entrent jamais dans les sauvegardes ; le journal ne note que leur type.
-- **Sauvegarde sur le téléphone (Vera Mobile)** : un téléphone associé peut garder une copie de la sauvegarde de Vera, **toujours chiffrée par ton mot de passe** (ni le téléphone ni Vera Mobile ne peuvent la lire sans lui), et la rendre à Vera pour la restaurer. Vera garde la copie préparée 20 heures et les trois dernières sauvegardes rendues.
+- **Sauvegarde sur le téléphone (Vera Mobile)** : un téléphone associé peut garder une copie de la sauvegarde de Vera, **toujours chiffrée par ton mot de passe** (personne ne peut la lire sans lui ; Vera Mobile ne l'ouvre que si tu tapes ce mot de passe sur le téléphone), et la rendre à Vera pour la restaurer. Vera garde la copie préparée 20 heures et les trois dernières sauvegardes rendues.
 
 Ces données restent dans la mémoire privée de l'appli, sur l'autoradio.
 
@@ -49,14 +49,14 @@ Chaque autorisation se retire à tout moment dans Android ou depuis l'écran « 
 
 Vera n'envoie un fichier (rapport, carnet de trajets, relevé, sauvegarde) que lorsque le conducteur le demande : par Bluetooth vers son téléphone ou sur une clé USB. Ces fichiers ne passent par aucun serveur de FasoSoft.
 
-**Vera Mobile**, l'appli du téléphone, se relie à Vera directement en Bluetooth, sans internet ni serveur, après association par un QR code affiché sur l'autoradio. Chaque message est chiffré (AES-256) avec une clé qui ne quitte pas les deux appareils. Dans sa version d'essai, aucune donnée de la voiture n'est échangée : seuls le nom du téléphone et des mesures de la liaison passent.
+**Vera Mobile**, l'appli du téléphone, se relie à Vera directement en Bluetooth, sans internet ni serveur, après association par un QR code affiché sur l'autoradio. Chaque message est chiffré (AES-256) avec une clé qui ne quitte pas les deux appareils. Elle copie les données de Vera, envoie des changements que Vera n'applique qu'à l'arrêt, et peut garder une copie chiffrée de la sauvegarde (voir plus haut).
 
 ## Internet (désactivé par défaut)
 
 Le conducteur peut autoriser internet dans Réglages › Internet et mises à jour › Internet. Vera ne joint alors que :
 
 - **GitHub**, qui héberge les mises à jour de Vera (api.github.com, github.com et ses serveurs de fichiers) : chercher et télécharger une nouvelle version de Vera. Aucune donnée personnelle n'est envoyée ; GitHub voit, comme pour toute page web, l'adresse IP de la connexion.
-- **Google** (oauth2.googleapis.com, www.googleapis.com) : seulement si le conducteur relie sa sauvegarde Google Drive (voir ci-dessous).
+- **Google** (oauth2.googleapis.com, www.googleapis.com) : seulement si le conducteur relie sa sauvegarde Google Drive (voir ci-dessous), sur Vera ou sur Vera Mobile.
 
 Toutes les connexions sont chiffrées (HTTPS). Vera refuse toute autre adresse.
 
@@ -66,9 +66,18 @@ Si le conducteur relie son compte Google (code tapé sur son téléphone, sur go
 
 - **Données Google demandées** : uniquement l'autorisation `drive.file`, qui ne permet d'accéder qu'aux fichiers que Vera a elle-même créés sur le Drive du conducteur. Vera ne voit **aucun autre fichier**, ni le nom, ni l'adresse e-mail, ni les contacts du compte Google.
 - **Utilisation** : Vera envoie une sauvegarde par jour (fichiers nommés `vera-sauvegarde-…`), garde les 7 dernières et efface les plus anciennes, liste ces sauvegardes et en télécharge une quand le conducteur demande une restauration.
+- **Copie pour le téléphone** (depuis Vera 0.75) : chaque sauvegarde contient aussi les données qu'affiche Vera Mobile (les mêmes que la copie Bluetooth : véhicule, entretiens, papiers, contrôles, pleins, trajets, dernières mesures, réglages), **jamais les positions des trajets**. Elle est chiffrée avec le reste ; Vera ne la reprend pas lors d'une restauration.
 - **Chiffrement** : chaque sauvegarde est chiffrée sur l'autoradio (AES-256-GCM, clé tirée du mot de passe de sauvegarde par PBKDF2) avant l'envoi. Ce mot de passe n'est gardé nulle part : ni Google ni FasoSoft ne peuvent lire le contenu des sauvegardes.
 - **Jetons** : le jeton de liaison est chiffré sur l'autoradio (Android Keystore) et n'entre pas dans les sauvegardes de Vera ; le jeton d'accès reste en mémoire. « Délier Google Drive » révoque l'accès auprès de Google et efface le jeton.
 - **Partage** : les données reçues des API Google ne sont transmises à personne, ne servent à aucune publicité et ne sont lues par aucune personne.
+
+### Vera Mobile et Google Drive (facultatif, désactivé par défaut)
+
+Si le conducteur relie aussi son compte Google **sur son téléphone**, dans Vera Mobile (même code sur google.com/device) :
+
+- **Données Google demandées** : la même autorisation `drive.file`, qui ne donne accès qu'aux sauvegardes que Vera a créées. Vera Mobile ne voit aucun autre fichier, ni le nom, ni l'adresse e-mail, ni les contacts du compte.
+- **Utilisation** : Vera Mobile liste les sauvegardes de Vera, télécharge la plus récente et l'ouvre **sur le téléphone seulement**, avec le mot de passe de sauvegarde, pour afficher les données de la voiture loin d'elle. C'est le seul usage d'internet de Vera Mobile ; la liaison avec Vera reste en Bluetooth, sans internet.
+- L'accès de Vera Mobile se retire dans Vera Mobile ou sur https://myaccount.google.com/permissions.
 
 L'utilisation et le transfert vers toute autre application des informations reçues des API Google par Vera respectent les [règles relatives aux données des utilisateurs des services d'API Google](https://developers.google.com/terms/api-services-user-data-policy), y compris les exigences d'utilisation limitée (Limited Use).
 

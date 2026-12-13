@@ -384,6 +384,14 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.75 : copie pour le téléphone dans la sauvegarde
+        TrialCase(
+            "sauvegarde-copie-telephone",
+            "v0.75",
+            "Données de Vera lues sur le téléphone depuis Google Drive",
+            "Sauvegarde envoyée sur Drive, puis Vera Mobile relié à Google : " +
+                "il affiche les données, sans positions ; une restauration sur Vera marche toujours",
+        ),
         // v0.74 : boîtier OBD en Wi-Fi et Vera Mobile ensemble
         TrialCase(
             "obd-wifi-telephone",
