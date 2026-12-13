@@ -10,6 +10,7 @@ import com.fasosoft.vera.core.sync.SyncProtocol
 import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityTilesBinding
 import com.fasosoft.vera.phone.PairedPhones
+import com.fasosoft.vera.phone.PhoneBluetooth
 import com.fasosoft.vera.phone.PhonesActivity
 import com.fasosoft.vera.service.VeraState
 import com.fasosoft.vera.support.BackupActivity
@@ -113,11 +114,13 @@ class SettingsActivity : VeraActivity() {
         }
     }
 
-    private fun phonesValue(): String = getString(
-        R.string.settings_hub_phones_value,
-        PairedPhones.list(this).count { !it.pending },
-        SyncProtocol.MAX_PHONES,
-    )
+    /** v0.73 : « Bluetooth coupé » si un téléphone est associé et ne peut pas se relier. */
+    private fun phonesValue(): String {
+        val count = PairedPhones.list(this).count { !it.pending }
+        val off = count > 0 && PhoneBluetooth.adapter(this)?.isEnabled != true
+        val text = if (off) R.string.settings_hub_phones_bluetooth_off else R.string.settings_hub_phones_value
+        return getString(text, count, SyncProtocol.MAX_PHONES)
+    }
 
     private fun backupValue(): String = getString(R.string.settings_value_backup, usbValue(), driveValue())
 

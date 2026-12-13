@@ -226,6 +226,16 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_BREAK_REMINDER, true)
         set(value) = prefs.edit { putBoolean(KEY_BREAK_REMINDER, value) }
 
+    /** v0.73 : rappel quand un téléphone est associé mais le Bluetooth coupé, actif par défaut. */
+    var bluetoothReminder: Boolean
+        get() = prefs.getBoolean(KEY_BLUETOOTH_REMINDER, true)
+        set(value) = prefs.edit { putBoolean(KEY_BLUETOOTH_REMINDER, value) }
+
+    /** v0.73 : dernier jour où Vera a rappelé d'allumer le Bluetooth, une fois par jour au plus. */
+    var bluetoothReminded: LocalDate?
+        get() = prefs.getLong(KEY_BLUETOOTH_REMINDED, NEVER).takeIf { it != NEVER }?.let(LocalDate::ofEpochDay)
+        set(value) = prefs.edit { putLong(KEY_BLUETOOTH_REMINDED, value?.toEpochDay() ?: NEVER) }
+
     /**
      * v0.70 : positions des trajets copiées sur les téléphones associés (Vera Mobile), si le téléphone
      * les accepte aussi ; désactivé par défaut.
@@ -292,6 +302,8 @@ class VeraPreferences(context: Context) {
         private const val KEY_CHECKS_DONE = "checks_done"
         private const val KEY_FREE_LAYOUT = "free_layout"
         private const val KEY_PHONE_PLACES = "phone_places"
+        private const val KEY_BLUETOOTH_REMINDER = "bluetooth_rappel"
+        private const val KEY_BLUETOOTH_REMINDED = "bluetooth_rappele"
         private const val KEY_CHECKS_REMINDER = "checks_reminder"
         private const val KEY_BREAK_REMINDER = "break_reminder"
         private const val KEY_CHECKS_REMINDED = "checks_reminded"

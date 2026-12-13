@@ -384,6 +384,14 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.73 : Bluetooth coupé avec un téléphone associé
+        TrialCase(
+            "bluetooth-telephone",
+            "v0.73",
+            "Bluetooth coupé avec un téléphone associé",
+            "Couper le Bluetooth : bandeau et « Activer » dans Téléphones associés ; " +
+                "après une minute, Vera propose de l'allumer",
+        ),
     )
 
     /** « 12 OK · 2 problèmes · 16 à faire ». */
