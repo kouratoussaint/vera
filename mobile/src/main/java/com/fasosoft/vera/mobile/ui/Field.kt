@@ -39,6 +39,9 @@ internal class Field(private val b: ItemFieldBinding) {
             DECIMAL(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL),
             TEXT(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS),
             PASSWORD(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD),
+
+            /** Adresse du boîtier OBD Wi-Fi, « 192.168.0.10:35000 » (0.9). */
+            ADDRESS(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI),
         }
 
         fun add(parent: ViewGroup, @StringRes label: Int, unit: String, kind: Kind): Field {

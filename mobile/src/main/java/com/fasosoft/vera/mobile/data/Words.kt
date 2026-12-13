@@ -63,6 +63,7 @@ internal object Ages {
     private const val HOUR = 60 * MINUTE
     private const val DAY = 24 * HOUR
     private val CLOCK = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
+    private val SECONDS = java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss")
 
     /** Null pour « à l'instant ». */
     fun since(nowMs: Long, thenMs: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String? {
@@ -80,4 +81,8 @@ internal object Ages {
         val time = java.time.Instant.ofEpochMilli(ms).atZone(zone)
         return "${Words.dayMonth(time.toLocalDate())} à ${CLOCK.format(time)}"
     }
+
+    /** « 16:40:05 » : l'heure d'un relevé en direct (boîtier OBD, 0.9). */
+    fun clock(ms: Long, zone: java.time.ZoneId = java.time.ZoneId.systemDefault()): String =
+        SECONDS.format(java.time.Instant.ofEpochMilli(ms).atZone(zone))
 }

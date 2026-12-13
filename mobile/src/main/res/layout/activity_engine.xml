@@ -124,6 +124,22 @@
                 layout="@layout/item_metric" />
         </LinearLayout>
 
+        <!-- 0.9 : le téléphone lit lui-même le boîtier OBD -->
+        <Button
+            android:id="@+id/scanner"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_outline"
+            android:drawablePadding="8dp"
+            android:fontFamily="@font/inter_600"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/engine_scanner"
+            android:textAllCaps="false"
+            android:textColor="@color/vm_text"
+            android:textSize="16sp" />
+
         <LinearLayout
             android:id="@+id/codesCard"
             style="@style/VeraMobile.Card"

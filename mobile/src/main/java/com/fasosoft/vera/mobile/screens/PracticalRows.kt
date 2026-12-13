@@ -1,11 +1,13 @@
 package com.fasosoft.vera.mobile.screens
 
+import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.R
+import com.fasosoft.vera.mobile.ScannerActivity
 import com.fasosoft.vera.mobile.backup.BackupStore
 import com.fasosoft.vera.mobile.data.Ages
 import com.fasosoft.vera.mobile.remote.DriveAccount
@@ -15,7 +17,7 @@ import com.fasosoft.vera.mobile.sound.Sound
 /**
  * Réglages › Pratique (lot M3, maquette MobileReglages) : rappels sur ce téléphone, copie de la
  * sauvegarde de Vera ([BackupSheet]), lecture à distance par Google Drive ([DriveSheet], lot M4),
- * rapport PDF pour le garagiste.
+ * boîtier OBD lu directement par le téléphone (0.9), rapport PDF pour le garagiste.
  */
 internal object PracticalRows {
     fun fill(card: LinearLayout, inflater: LayoutInflater, actions: ScreenActions) {
@@ -50,6 +52,14 @@ internal object PracticalRows {
         val driveShown = Shown(context.getString(drive), pending = false)
         SettingRows.value(inflater, card, Setting(R.drawable.ic_vm_sync, R.string.settings_drive), driveShown) {
             DriveSheet.show(context, actions)
+        }
+        SettingRows.link(
+            inflater,
+            card,
+            Setting(R.drawable.ic_vm_engine, R.string.scanner_open, R.string.scanner_open_detail),
+        ) {
+            actions.play(Sound.TAP)
+            context.startActivity(Intent(context, ScannerActivity::class.java))
         }
         SettingRows.link(
             inflater,
