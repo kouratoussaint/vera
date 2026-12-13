@@ -2,7 +2,6 @@ package com.fasosoft.vera.mobile
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import com.fasosoft.vera.core.sync.ChangeKinds
 import com.fasosoft.vera.core.sync.MaintenanceDoneChange
 import com.fasosoft.vera.core.sync.ScheduleChange
@@ -32,7 +31,7 @@ import kotlin.math.roundToInt
  * fois et ce qui attend d'être envoyé. « Fait » et « Échéance » ouvrent une fenêtre ([TaskSheets]) ;
  * le changement part dans la file (protocole 4) et Vera l'applique à l'arrêt.
  */
-class TaskActivity : ComponentActivity() {
+class TaskActivity : VeraActivity() {
     private lateinit var binding: ActivityTaskBinding
     internal lateinit var sounds: SoundPlayer
     internal lateinit var task: TaskData

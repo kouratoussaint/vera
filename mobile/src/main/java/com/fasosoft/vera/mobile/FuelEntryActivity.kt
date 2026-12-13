@@ -3,7 +3,6 @@ package com.fasosoft.vera.mobile
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
-import androidx.activity.ComponentActivity
 import com.fasosoft.vera.core.sync.ChangeKinds
 import com.fasosoft.vera.core.sync.FuelEntryChange
 import com.fasosoft.vera.core.sync.SyncRead
@@ -28,7 +27,7 @@ import java.time.LocalDate
  * plein part dans la file des changements : envoyé à Vera à la prochaine liaison, ajouté au carnet
  * quand la voiture est à l'arrêt (protocole 4).
  */
-class FuelEntryActivity : ComponentActivity() {
+class FuelEntryActivity : VeraActivity() {
     private lateinit var binding: ActivityFormBinding
     private lateinit var sounds: SoundPlayer
     private lateinit var liters: Field

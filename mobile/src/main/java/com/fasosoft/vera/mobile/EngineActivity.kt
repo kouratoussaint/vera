@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.activity.ComponentActivity
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.core.sync.AirData
 import com.fasosoft.vera.core.sync.EngineData
@@ -33,7 +32,7 @@ import com.fasosoft.vera.mobile.ui.Tones
  * clim (boîtier CAN), en lecture seule. S'ouvre depuis la carte « Codes défaut » de l'accueil ; le
  * bouton rond ou le retour ramène à l'accueil.
  */
-class EngineActivity : ComponentActivity() {
+class EngineActivity : VeraActivity() {
     private lateinit var binding: ActivityEngineBinding
     private lateinit var sounds: SoundPlayer
 

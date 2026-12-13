@@ -6,7 +6,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
-import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import com.fasosoft.vera.mobile.backup.BackupStore
@@ -41,7 +40,7 @@ import com.fasosoft.vera.mobile.ui.Toaster
  * les données restent d'exemple jusqu'à la synchronisation (lot M1).
  */
 class MainActivity :
-    ComponentActivity(),
+    VeraActivity(),
     ScreenActions {
     private lateinit var binding: ActivityMainBinding
     private lateinit var sounds: SoundPlayer
@@ -146,6 +145,8 @@ class MainActivity :
     override fun refresh() = show(current, direction = 0)
 
     override fun askNotifications() = askNotifications(onlyOnce = false)
+
+    override fun restyle() = recreate()
 
     /** Android 13 et plus : les rappels demandent l'autorisation des notifications. */
     private fun askNotifications(onlyOnce: Boolean) {

@@ -25,6 +25,9 @@ internal interface ScreenActions {
     /** Redessine l'écran ouvert (après un changement mis dans la file). */
     fun refresh()
 
+    /** Redessine toute l'appli après un changement du mode nuit. */
+    fun restyle()
+
     /** Demande l'autorisation des notifications (Android 13 et plus) pour les rappels. */
     fun askNotifications()
 }

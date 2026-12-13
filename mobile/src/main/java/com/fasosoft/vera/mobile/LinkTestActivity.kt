@@ -4,7 +4,6 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.LinkStats
 import com.fasosoft.vera.mobile.data.CopyStore
@@ -18,7 +17,7 @@ import kotlinx.coroutines.withContext
  * vingt fois de suite, en surveillant la musique et les appels. L'association se fait depuis
  * l'accueil de l'appli ([PairingActivity]), plus ici.
  */
-class LinkTestActivity : ComponentActivity() {
+class LinkTestActivity : VeraActivity() {
     private lateinit var binding: ActivityLinkTestBinding
     private var busy = false
     private var lastText: String? = null
