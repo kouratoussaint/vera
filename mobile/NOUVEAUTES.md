@@ -2,6 +2,15 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.7.0 — Lot M4 « À distance » (Google Drive, facultatif)
+
+- Réglages › Pratique › Google Drive (à distance) : loin de la voiture, Vera Mobile peut lire la dernière sauvegarde que Vera a mise sur ton Google Drive. On relie le compte comme sur Vera : un code à taper sur google.com/device (sur ce téléphone ou un autre), puis la fenêtre attend la réponse de Google.
+- Portée `drive.file` : Google ne montre au téléphone que les sauvegardes créées par Vera. Elles sont téléchargées puis déchiffrées sur le téléphone avec le mot de passe de sauvegarde de Vera ; on peut garder ce mot de passe sur le téléphone (chiffré par le coffre d'Android) ou le taper à chaque lecture.
+- La sauvegarde lue devient aussi la copie de la sauvegarde du téléphone (« Rendre à Vera »), si elle est plus récente.
+- Les données de Vera (accueil, suivi, carburant, trajets) se mettent à jour depuis Drive quand la sauvegarde contient la copie pour le téléphone (`vera-mobile/copie.json`). Vera ne l'y met pas encore : c'est la demande 1 du document commun du protocole, adressée à Dev Vera Auto. D'ici là, l'appli garde la sauvegarde et dit « Mets Vera à jour pour lire ses données à distance ».
+- Internet : nouvelle autorisation, utilisée seulement si on relie Google Drive, et seulement vers Google (oauth2.googleapis.com et www.googleapis.com, en HTTPS). « Délier Google Drive » retire l'accès chez Google et efface tout sur le téléphone.
+- Mot de passe faux : l'appli le dit et oublie le mot de passe gardé. Une sauvegarde d'une Vera plus récente que le téléphone ne sait pas lire : l'appli demande de mettre Vera Mobile à jour.
+
 ## 0.6.0 — Lot M3 « Pratique » (protocole 5, avec Vera 0.72 ou plus)
 
 - Copie de la sauvegarde de Vera sur le téléphone, une fois par jour à la synchronisation (Réglages › Pratique › Copie de la sauvegarde). Elle reste chiffrée par le mot de passe de sauvegarde de Vera : le téléphone la garde sans pouvoir la lire. Un envoi coupé reprend à la liaison suivante.

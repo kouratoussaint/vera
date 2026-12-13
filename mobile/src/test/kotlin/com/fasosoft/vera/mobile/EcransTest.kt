@@ -5,6 +5,7 @@ import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import com.fasosoft.vera.core.support.DeviceCode
 import com.fasosoft.vera.core.sync.ChangeKinds
 import com.fasosoft.vera.core.sync.FuelEntryChange
 import com.fasosoft.vera.core.sync.PhoneCopy
@@ -16,11 +17,15 @@ import com.fasosoft.vera.mobile.data.WeekChecks
 import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.pairing.PairingPages
 import com.fasosoft.vera.mobile.pairing.Problem
+import com.fasosoft.vera.mobile.remote.DriveRemote
+import com.fasosoft.vera.mobile.screens.DriveSheet
 import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.Segments
+import com.fasosoft.vera.mobile.ui.Sheet
 import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Toaster
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import java.io.File
 import java.time.Duration
 import kotlinx.serialization.json.JsonPrimitive
@@ -33,6 +38,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 
 /**
  * Captures de Vera Mobile (390 × 844, comme les maquettes), de nuit et de jour, mouvement
@@ -163,6 +169,46 @@ class EcransTest {
             activity.window.decorView.capture("mobile_suivi_${name}_$variante.png")
         }
         row.getChildAt(0).performClick()
+    }
+
+    /** Lot M4 : Google Drive à relier, le code à taper sur google.com/device, puis relié. */
+    @Test
+    fun drive() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        DriveRemote.clientId = "essai"
+        DriveRemote.clientSecret = "essai"
+        try {
+            DriveSheet.show(activity, activity)
+            idle()
+            sheetCapture("mobile_drive_relier_nuit.png")
+            ShadowDialog.getLatestDialog().dismiss()
+            val sheet = Sheet(activity, "")
+            val code = DeviceCode("appareil", "KQXP-WMTR", "https://www.google.com/device", 1_800, 5)
+            DriveSheet.code(sheet, activity, activity, code)
+            sheet.show()
+            idle()
+            sheetCapture("mobile_drive_code_nuit.png")
+            sheet.dismiss()
+            activity.getSharedPreferences("vera_mobile_drive", android.content.Context.MODE_PRIVATE).edit()
+                .putString("renouvellement", "essai").commit()
+            DriveSheet.show(activity, activity)
+            idle()
+            sheetCapture("mobile_drive_relie_nuit.png")
+        } finally {
+            DriveRemote.clientId = ""
+            DriveRemote.clientSecret = ""
+            activity.getSharedPreferences("vera_mobile_drive", android.content.Context.MODE_PRIVATE).edit().clear()
+                .commit()
+        }
+        controller.pause().stop().destroy()
+    }
+
+    /** L'écran entier, fenêtre montante comprise. */
+    private fun sheetCapture(name: String) {
+        val file = File("../app/build/outputs/roborazzi/$name").absoluteFile
+        file.parentFile?.mkdirs()
+        captureScreenRoboImage(file)
     }
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))

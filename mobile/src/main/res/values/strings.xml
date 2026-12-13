@@ -311,4 +311,38 @@
     <string name="reminders_channel">Rappels</string>
     <string name="reminders_channel_detail">Échéances des papiers, entretiens et contrôles de la semaine, d’après la copie de Vera</string>
     <string name="engine_code_serious">%1$s · à faire vérifier sans attendre</string>
+
+    <!-- Vera Mobile 0.7 : lecture à distance par Google Drive (lot M4) -->
+    <string name="settings_drive">Google Drive (à distance)</string>
+    <string name="drive_state_linked">relié</string>
+    <string name="drive_state_off">non relié</string>
+    <string name="drive_title">Google Drive</string>
+    <string name="drive_unconfigured">Google Drive n’est pas configuré dans cette version de Vera Mobile.</string>
+    <string name="drive_close">Fermer</string>
+    <string name="drive_explain">Loin de la voiture, Vera Mobile peut lire la dernière sauvegarde que Vera a mise sur ton Google Drive, et en tirer ses données.</string>
+    <string name="drive_privacy">Seul usage d’internet de Vera Mobile, et seulement si tu relies ton compte. Google ne montre au téléphone que les sauvegardes créées par Vera ; elles sont déchiffrées sur le téléphone avec ton mot de passe de sauvegarde.</string>
+    <string name="drive_link">Relier Google Drive</string>
+    <string name="drive_asking">Demande du code…</string>
+    <string name="drive_code_title">Code Google</string>
+    <string name="drive_code_explain">Ouvre google.com/device (sur ce téléphone ou un autre), tape ce code et choisis le compte où Vera sauvegarde. Cette fenêtre attend la réponse de Google.</string>
+    <string name="drive_open_page">Ouvrir google.com/device</string>
+    <string name="drive_code_copied">Code copié</string>
+    <string name="drive_linked">Google Drive relié</string>
+    <string name="drive_refused">Google n’a pas relié le compte : recommence</string>
+    <string name="drive_offline">Pas de réponse de Google : vérifie internet</string>
+    <string name="drive_last">Dernière lecture : %1$s, le %2$s.</string>
+    <string name="drive_never">Pas encore de lecture depuis Drive.</string>
+    <string name="drive_password">Mot de passe de sauvegarde de Vera</string>
+    <string name="drive_remember">Le garder sur ce téléphone</string>
+    <string name="drive_read_note">Le mot de passe reste sur le téléphone, chiffré par le coffre d’Android. La sauvegarde lue devient aussi la copie de la sauvegarde (« Rendre à Vera »).</string>
+    <string name="drive_read">Lire la dernière sauvegarde</string>
+    <string name="drive_reading">Lecture sur Drive…</string>
+    <string name="drive_unlink">Délier Google Drive</string>
+    <string name="drive_updated">Données de Vera lues depuis Drive</string>
+    <string name="drive_already">Sauvegarde gardée ; tes données sont déjà à jour</string>
+    <string name="drive_no_copy">Sauvegarde gardée. Mets Vera à jour pour lire ses données à distance</string>
+    <string name="drive_no_backup">Aucune sauvegarde de Vera sur ce Google Drive</string>
+    <string name="drive_need_password">Tape le mot de passe de sauvegarde de Vera</string>
+    <string name="drive_update_phone">Cette sauvegarde vient d’une Vera plus récente : mets Vera Mobile à jour</string>
+    <string name="drive_wrong_password">Mot de passe faux, ou sauvegarde abîmée</string>
 </resources>

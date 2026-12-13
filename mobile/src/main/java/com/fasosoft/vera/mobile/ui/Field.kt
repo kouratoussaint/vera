@@ -38,6 +38,7 @@ internal class Field(private val b: ItemFieldBinding) {
             WHOLE(InputType.TYPE_CLASS_NUMBER),
             DECIMAL(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL),
             TEXT(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS),
+            PASSWORD(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD),
         }
 
         fun add(parent: ViewGroup, @StringRes label: Int, unit: String, kind: Kind): Field {
@@ -45,6 +46,7 @@ internal class Field(private val b: ItemFieldBinding) {
             b.fieldLabel.setText(label)
             b.fieldUnit.text = unit
             b.fieldInput.inputType = kind.input
+            if (kind == Kind.PASSWORD) b.fieldInput.typeface = android.graphics.Typeface.DEFAULT
             b.fieldInput.contentDescription = parent.context.getString(label)
             return Field(b)
         }

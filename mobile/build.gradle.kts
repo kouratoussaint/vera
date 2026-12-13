@@ -18,6 +18,13 @@ android {
         targetSdk = 34
         versionCode = mobileVersionCode
         versionName = mobileVersionName
+
+        // Lot M4 : même identifiant OAuth Google que Vera (type « TV et appareils à saisie
+        // limitée », portée drive.file), fourni par la CI ; vide en local : Drive « non configuré ».
+        fun googleValue(name: String): String =
+            (System.getenv(name) ?: providers.gradleProperty(name).orNull ?: "").replace("\"", "")
+        buildConfigField("String", "GOOGLE_CLIENT_ID", "\"${googleValue("VERA_GOOGLE_CLIENT_ID")}\"")
+        buildConfigField("String", "GOOGLE_CLIENT_SECRET", "\"${googleValue("VERA_GOOGLE_CLIENT_SECRET")}\"")
     }
 
     // Même clé de publication que Vera, fournie par la CI (apk-signe.yml)
@@ -90,6 +97,8 @@ kotlin {
 
 dependencies {
     implementation(project(":core:sync"))
+    // Lot M4 : connexion Google (GoogleAuth, GoogleDrive) et format des sauvegardes (BackupFormat)
+    implementation(project(":core:support"))
     // Codes défaut expliqués en français (DtcCatalog), comme sur Vera
     implementation(project(":feature:obd"))
     implementation(libs.androidx.core.ktx)
