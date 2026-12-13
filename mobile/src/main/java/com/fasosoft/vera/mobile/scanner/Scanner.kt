@@ -38,6 +38,16 @@ internal object Scanner {
     /** L'enregistrement en cours, ou null. */
     val recording: RecordingRun? get() = work.run
 
+    /**
+     * La liste « Toutes les valeurs » est à l'écran : les autres valeurs sont lues à tour de rôle.
+     * Sinon, rien de plus que l'essentiel et les valeurs à enregistrer, pour tenir la cadence.
+     */
+    var browsing: Boolean
+        get() = work.browsing
+        set(value) {
+            work.browsing = value
+        }
+
     /** Les valeurs en plus à enregistrer (codes des PID), lues à chaque tour. */
     var recorded: Set<Int>
         get() = work.recorded
@@ -131,6 +141,8 @@ internal object Scanner {
         }
         val supported = client.supportedPids()
         val readable = PidCatalog.readable(supported)
+        tap.supported = supported
+        tap.probe()
         post { it.copy(supported = supported) }
         var cursor = 0
         while (!work.stop) {
@@ -142,7 +154,7 @@ internal object Scanner {
                 post { it.copy(codes = read ?: it.codes, readingCodes = false, codesFailed = read == null) }
             }
             val readings = client.readings(supported)
-            cursor = readExtras(tap, readable, work.recorded, cursor)
+            cursor = readExtras(tap, readable, work.recorded, cursor, work.browsing)
             val now = System.currentTimeMillis()
             val values = tap.values
             val live = readings.rpm != null || readings.coolantC != null || readings.speedKmh != null
@@ -185,6 +197,8 @@ internal object Scanner {
         @Volatile var run: RecordingRun? = null
 
         @Volatile var recorded: Set<Int> = emptySet()
+
+        @Volatile var browsing = false
     }
 
     private const val POLL_MS = 1_000L

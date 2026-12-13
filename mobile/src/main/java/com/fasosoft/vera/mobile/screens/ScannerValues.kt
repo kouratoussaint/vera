@@ -47,20 +47,26 @@ internal class ScannerValues(
     fun show(status: ScannerStatus) {
         if (status.supported.isNotEmpty() && status.supported != prefs.supported) prefs.supported = status.supported
         val pids = PidCatalog.readable(status.supported.ifEmpty { prefs.supported })
-        val count = context.resources.getQuantityString(R.plurals.scanner_all_count, pids.size, pids.size)
-        val extra = pids.count { it.code in recorded }
-        b.allSummary.text = when {
-            pids.isEmpty() -> context.getString(R.string.scanner_all_unknown)
-            !status.connected -> "$count. ${context.getString(R.string.scanner_all_last_car)}"
-            extra > 0 -> "$count · ${context.getString(R.string.scanner_all_recorded, extra)}"
-            else -> count
-        }
+        b.allSummary.text = summary(pids, status.connected)
         b.allToggle.visibility = if (pids.isEmpty()) View.GONE else View.VISIBLE
         b.allToggle.setText(if (expanded) R.string.scanner_all_hide else R.string.scanner_all_show)
         b.allList.visibility = if (expanded && pids.isNotEmpty()) View.VISIBLE else View.GONE
+        Scanner.browsing = expanded && pids.isNotEmpty()
         if (!expanded) return
         if (pids != built) build(pids)
         rows.forEach { (code, row) -> row.valueValue.text = text(PidCatalog.of(code), status.values[code]) }
+    }
+
+    /** « 34 valeurs fournies par la voiture · 2 en plus dans les enregistrements ». */
+    private fun summary(pids: List<Pid>, connected: Boolean): String {
+        val count = context.resources.getQuantityString(R.plurals.scanner_all_count, pids.size, pids.size)
+        val extra = pids.count { it.code in recorded }
+        return when {
+            pids.isEmpty() -> context.getString(R.string.scanner_all_unknown)
+            !connected -> "$count. ${context.getString(R.string.scanner_all_last_car)}"
+            extra > 0 -> "$count · ${context.getString(R.string.scanner_all_recorded, extra)}"
+            else -> count
+        }
     }
 
     private fun build(pids: List<Pid>) {

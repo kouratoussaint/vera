@@ -70,6 +70,24 @@ internal object ScannerWords {
         return Metric(v.toString(), "%", v / PERCENT, state, tone)
     }
 
+    /**
+     * Pour l'écran : une valeur absente d'un relevé reprend celle du relevé d'avant (le boîtier en
+     * perd parfois une) ; absente deux fois de suite, elle s'efface. Le CSV, lui, garde le vide.
+     */
+    fun hold(previous: EngineReadings?, next: EngineReadings): EngineReadings = previous?.let {
+        next.copy(
+            coolantC = next.coolantC ?: it.coolantC,
+            rpm = next.rpm ?: it.rpm,
+            speedKmh = next.speedKmh ?: it.speedKmh,
+            voltage = next.voltage ?: it.voltage,
+            loadPercent = next.loadPercent ?: it.loadPercent,
+            fuelRateLh = next.fuelRateLh ?: it.fuelRateLh,
+            fuelLevelPercent = next.fuelLevelPercent ?: it.fuelLevelPercent,
+            ambientC = next.ambientC ?: it.ambientC,
+            intakeC = next.intakeC ?: it.intakeC,
+        )
+    } ?: next
+
     /** « 1 h 05 », « 12 min », « 40 s ». */
     fun duration(ms: Long): String {
         val seconds = ms / SECOND_MS

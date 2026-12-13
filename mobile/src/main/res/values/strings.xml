@@ -409,8 +409,8 @@
     <string name="scanner_recordings">Enregistrements</string>
     <string name="scanner_record">Enregistrer les relevés</string>
     <string name="scanner_record_stop">Arrêter l’enregistrement</string>
-    <string name="scanner_record_idle">Relie le boîtier pour enregistrer. Un relevé par seconde, gardé sur ce téléphone en fichier CSV, sans aucune position.</string>
-    <string name="scanner_record_ready">Un relevé par seconde : les 8 valeurs principales et celles marquées d’un point rouge dans « Toutes les valeurs ». Fichier CSV gardé sur ce téléphone, sans aucune position.</string>
+    <string name="scanner_record_idle">Relie le boîtier pour enregistrer. Environ un relevé par seconde selon le boîtier, gardé sur ce téléphone en fichier CSV, sans aucune position.</string>
+    <string name="scanner_record_ready">Environ un relevé par seconde selon le boîtier : les 8 valeurs principales et celles marquées d’un point rouge dans « Toutes les valeurs ». Fichier CSV gardé sur ce téléphone, sans aucune position.</string>
     <string name="scanner_record_running">En cours depuis %1$s · %2$s</string>
     <string name="scanner_record_none">Aucun enregistrement.</string>
     <string name="scanner_info_duration">Durée</string>

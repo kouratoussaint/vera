@@ -78,6 +78,8 @@ class ScannerActivity : VeraActivity() {
 
     override fun onStop() {
         unlisten()
+        // Écran caché : plus besoin de faire défiler toute la liste, la cadence d'abord
+        Scanner.browsing = false
         super.onStop()
     }
 
