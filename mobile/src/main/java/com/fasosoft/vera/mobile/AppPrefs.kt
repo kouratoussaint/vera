@@ -29,6 +29,21 @@ internal class AppPrefs(context: Context) {
         get() = prefs.getStringSet(CHECKS_DONE, emptySet()).orEmpty().toSet()
         set(value) = prefs.edit { putStringSet(CHECKS_DONE, value) }
 
+    /** Copie de la sauvegarde de Vera sur le téléphone (maquette MobileReglages : activée). */
+    var backup: Boolean
+        get() = prefs.getBoolean(BACKUP, true)
+        set(value) = prefs.edit { putBoolean(BACKUP, value) }
+
+    /** Rappels en notification sur ce téléphone (échéances, entretiens, contrôles). */
+    var reminders: Boolean
+        get() = prefs.getBoolean(REMINDERS, true)
+        set(value) = prefs.edit { putBoolean(REMINDERS, value) }
+
+    /** Rappels déjà envoyés (clé de chaque rappel), pour ne jamais les répéter. */
+    var reminded: Set<String>
+        get() = prefs.getStringSet(REMINDED, emptySet()).orEmpty().toSet()
+        set(value) = prefs.edit { putStringSet(REMINDED, value) }
+
     private companion object {
         const val FILE = "vera_mobile_reglages"
         const val SOUND = "sons"
@@ -36,5 +51,8 @@ internal class AppPrefs(context: Context) {
         const val PLACES = "lieux_trajets"
         const val CHECKS_WEEK = "controles_semaine"
         const val CHECKS_DONE = "controles_faits"
+        const val BACKUP = "copie_sauvegarde"
+        const val REMINDERS = "rappels"
+        const val REMINDED = "rappels_envoyes"
     }
 }

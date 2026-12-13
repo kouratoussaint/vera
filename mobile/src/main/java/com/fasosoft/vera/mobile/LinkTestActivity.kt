@@ -118,6 +118,7 @@ class LinkTestActivity : ComponentActivity() {
                 PairingStore.forget(this)
                 CopyStore.clear(this)
                 com.fasosoft.vera.mobile.changes.ChangeQueue.clear(this)
+                com.fasosoft.vera.mobile.backup.BackupStore.clear(this)
                 startActivity(
                     Intent(this, PairingActivity::class.java).addFlags(
                         Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK,

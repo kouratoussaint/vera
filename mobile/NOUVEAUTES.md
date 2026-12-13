@@ -2,6 +2,15 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.6.0 — Lot M3 « Pratique » (protocole 5, avec Vera 0.72 ou plus)
+
+- Copie de la sauvegarde de Vera sur le téléphone, une fois par jour à la synchronisation (Réglages › Pratique › Copie de la sauvegarde). Elle reste chiffrée par le mot de passe de sauvegarde de Vera : le téléphone la garde sans pouvoir la lire. Un envoi coupé reprend à la liaison suivante.
+- Réglages › Sauvegarde de Vera : date et taille de la copie ; « Rendre à Vera » l'envoie à l'autoradio, qui la propose en notification (Vera demande le mot de passe et ne restaure jamais seule) ; « Partager le fichier » pour la garder ailleurs. Sans mot de passe choisi sur Vera, l'appli explique quoi faire.
+- Rappels en notification (Réglages › Rappels sur ce téléphone) : papiers 30 jours, 7 jours, la veille et le jour même, puis une fois expirés ; entretiens quand Vera les dit proches, puis à faire ; contrôles de la semaine le week-end s'ils ne sont pas faits. Chaque rappel n'est montré qu'une fois ; vérifiés chaque jour vers 9 h et après chaque synchronisation ; toucher le rappel ouvre le Suivi. Sur Android 13 et plus, l'appli demande l'autorisation des notifications.
+- Réglages › Rapport pour le garagiste : un PDF fait sur le téléphone à partir de la copie (véhicule, compteur, santé, codes défaut expliqués, entretiens, papiers, derniers pleins et consommation), à partager.
+- Moteur et clim : les codes défaut sont expliqués en français, avec le même catalogue que Vera ; un code grave est signalé « à faire vérifier sans attendre ».
+- Les lignes de réglages à interrupteur affichent leur explication.
+
 ## 0.5.0 — Lot M2 « Saisie et réglages » (protocole 4 ; il faut Vera 0.72 ou plus)
 
 - On peut maintenant saisir sur le téléphone ; tout part vers Vera à la prochaine liaison, et Vera ne l'applique qu'à l'arrêt, une seule fois (Vera fait foi).

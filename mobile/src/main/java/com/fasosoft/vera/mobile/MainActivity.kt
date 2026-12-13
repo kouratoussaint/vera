@@ -1,12 +1,15 @@
 package com.fasosoft.vera.mobile
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import com.fasosoft.vera.mobile.backup.BackupStore
 import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.changes.Plurals
 import com.fasosoft.vera.mobile.data.CopyStore
@@ -16,6 +19,7 @@ import com.fasosoft.vera.mobile.motion.enterScreen
 import com.fasosoft.vera.mobile.navigation.BackStack
 import com.fasosoft.vera.mobile.navigation.ExitGuard
 import com.fasosoft.vera.mobile.pairing.LinkWatch
+import com.fasosoft.vera.mobile.reminders.Reminders
 import com.fasosoft.vera.mobile.screens.FollowupScreen
 import com.fasosoft.vera.mobile.screens.FuelScreen
 import com.fasosoft.vera.mobile.screens.HomeScreen
@@ -46,6 +50,9 @@ class MainActivity :
     private var history = BackStack<Tab>()
     private val exit = ExitGuard { SystemClock.elapsedRealtime() }
     override val link = LinkWatch(this)
+    private val notifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        if (it) Reminders.run(this)
+    }
     private val forms = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
             result.data?.getStringExtra(FuelEntryActivity.EXTRA_MESSAGE)?.let(::toast)
@@ -67,7 +74,8 @@ class MainActivity :
         binding.root.background = GlowDrawable(this)
         sounds = SoundPlayer(this)
         toaster = Toaster(binding.toast.root, binding.toast.toastText)
-        current = savedInstanceState?.getString(STATE_TAB)?.let(::tab) ?: Tab.HOME
+        current = savedInstanceState?.getString(STATE_TAB)?.let(::tab)
+            ?: intent.getStringExtra(EXTRA_TAB)?.let(::tab) ?: Tab.HOME
         history = BackStack(savedInstanceState?.getStringArrayList(STATE_HISTORY).orEmpty().mapNotNull(::tab))
         binding.tabs.onSelect = ::go
         binding.tabs.select(current, animate = false)
@@ -81,6 +89,8 @@ class MainActivity :
             if (link.lastApplied > 0) toast(Plurals.applied(link.lastApplied))
         }
         link.check(asked = false)
+        Reminders.schedule(this)
+        if (savedInstanceState == null && AppPrefs(this).reminders) askNotifications(onlyOnce = true)
         onBackPressedDispatcher.addCallback(
             this,
             object : OnBackPressedCallback(true) {
@@ -135,10 +145,22 @@ class MainActivity :
 
     override fun refresh() = show(current, direction = 0)
 
+    override fun askNotifications() = askNotifications(onlyOnce = false)
+
+    /** Android 13 et plus : les rappels demandent l'autorisation des notifications. */
+    private fun askNotifications(onlyOnce: Boolean) {
+        val prefs = getSharedPreferences(ASKED_PREFS, MODE_PRIVATE)
+        if (Reminders.allowed(this) || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (onlyOnce && prefs.getBoolean(ASKED, false)) return
+        prefs.edit().putBoolean(ASKED, true).apply()
+        notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
     override fun forgetVera() {
         PairingStore.forget(this)
         CopyStore.clear(this)
         ChangeQueue.clear(this)
+        BackupStore.clear(this)
         startActivity(Intent(this, PairingActivity::class.java))
         finish()
     }
@@ -160,6 +182,11 @@ class MainActivity :
     companion object {
         /** Ouverte juste après l'association : message « Vera associée ». */
         const val EXTRA_PAIRED = "associee"
+
+        /** Onglet à ouvrir (notification d'un rappel : Suivi). */
+        const val EXTRA_TAB = "onglet_ouvrir"
+        private const val ASKED_PREFS = "vera_mobile_demandes"
+        private const val ASKED = "notifications"
         private const val STATE_TAB = "onglet"
         private const val STATE_HISTORY = "onglets_precedents"
 

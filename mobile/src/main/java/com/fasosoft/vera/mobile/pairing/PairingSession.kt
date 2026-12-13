@@ -4,6 +4,8 @@ import android.bluetooth.BluetoothSocket
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import com.fasosoft.vera.core.sync.BackupDownload
+import com.fasosoft.vera.core.sync.BackupSync
 import com.fasosoft.vera.core.sync.ChangeSync
 import com.fasosoft.vera.core.sync.DataSync
 import com.fasosoft.vera.core.sync.Handshake
@@ -14,6 +16,7 @@ import com.fasosoft.vera.core.sync.SecureLink
 import com.fasosoft.vera.core.sync.SyncMessage
 import com.fasosoft.vera.mobile.BuildConfig
 import com.fasosoft.vera.mobile.VeraConnector
+import com.fasosoft.vera.mobile.backup.BackupRequest
 import java.io.IOException
 
 /** Une liaison ouverte avec Vera : la prise Bluetooth, le canal chiffré, et ce que Vera a dit en premier. */
@@ -67,22 +70,44 @@ internal class PairingSession(private val context: Context) {
      * (protocole 3) dans [copy] : `pull`, `snapshot`/`delta` jusqu'à `synced`. Si la copie diffère
      * encore de Vera, une seconde demande la corrige.
      */
-    fun sync(code: PairingCode, copy: PhoneCopy, places: Boolean, outgoing: List<SyncMessage.Change>): SyncOutcome =
+    fun sync(code: PairingCode, copy: PhoneCopy, ask: SyncAsk): SyncOutcome = try {
+        val open = open(code)
         try {
-            val open = open(code)
-            try {
-                // Protocole 4 : les changements d'abord (Vera les note ou les applique), puis la copie à jour
-                val acks = outgoing.map { ChangeSync.phone(open.link, it) }
-                var result = DataSync.phone(open.link, copy, places)
-                if (!result.identical) result = DataSync.phone(open.link, copy, places)
-                SyncOutcome(null, result.received + result.removed > 0, acks)
-            } finally {
-                open.close()
-            }
-        } catch (error: IOException) {
-            SyncOutcome(Problem.of(error), changed = false)
+            // Protocole 4 : les changements d'abord (Vera les note ou les applique), puis la copie à jour
+            val acks = ask.outgoing.map { ChangeSync.phone(open.link, it) }
+            var result = DataSync.phone(open.link, copy, ask.places)
+            if (!result.identical) result = DataSync.phone(open.link, copy, ask.places)
+            SyncOutcome(null, result.received + result.removed > 0, acks, backup = backup(open, ask.backup))
+        } finally {
+            open.close()
         }
+    } catch (error: IOException) {
+        SyncOutcome(Problem.of(error), changed = false)
+    }
+
+    /** Rend une sauvegarde à Vera (protocole 5) ; Vera répond par `backupStored`. */
+    fun restore(code: PairingCode, name: String, bytes: ByteArray): Pair<Problem?, SyncMessage.BackupStored?> = try {
+        val open = open(code)
+        try {
+            null to BackupSync.upload(open.link, name, bytes)
+        } finally {
+            open.close()
+        }
+    } catch (error: IOException) {
+        Problem.of(error) to null
+    }
+
+    /** Protocole 5, après la copie des données : une coupure ici ne gâche pas la copie déjà reçue. */
+    private fun backup(open: OpenLink, request: BackupRequest?): BackupDownload? = try {
+        request?.takeIf { open.link.protocol >= BackupSync.VERSION_BACKUP }
+            ?.let { BackupSync.download(open.link, it.known, it.partial) }
+    } catch (_: IOException) {
+        null
+    }
 }
+
+/** Ce que le téléphone demande à une liaison : positions, changements à envoyer, sauvegarde. */
+internal class SyncAsk(val places: Boolean, val outgoing: List<SyncMessage.Change>, val backup: BackupRequest?)
 
 /**
  * Bilan d'une synchronisation : [problem] si elle a échoué, [changed] si des données sont arrivées,
@@ -93,6 +118,7 @@ internal data class SyncOutcome(
     val changed: Boolean,
     val acks: List<SyncMessage.Ack> = emptyList(),
     val applied: Int = 0,
+    val backup: BackupDownload? = null,
 )
 
 /** Nom du téléphone, montré dans la liste des téléphones de Vera. */

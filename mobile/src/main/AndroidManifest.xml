@@ -32,6 +32,10 @@
         android:name="android.hardware.camera"
         android:required="false" />
 
+    <!-- Rappels en notification (lot M3) ; réveil quotidien reprogrammé au démarrage du téléphone -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -71,6 +75,25 @@
         <activity
             android:name=".TaskActivity"
             android:exported="false" />
+
+        <receiver
+            android:name=".reminders.ReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Partage du rapport PDF et de la copie de la sauvegarde -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.partage"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/partage" />
+        </provider>
 
         <!-- Essai de la liaison du lot M0 (Réglages › Essai de la liaison) -->
         <activity
