@@ -2,6 +2,18 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.9.0 — Boîtier OBD lu directement par le téléphone
+
+- Nouvel écran **Boîtier OBD** (Moteur et clim › « Lire le boîtier directement », ou Réglages › Pratique › Boîtier OBD) : le téléphone se relie lui-même au boîtier ELM327, **en Wi-Fi ou en Bluetooth au choix**, sans passer par Vera.
+  - Wi-Fi : relier d'abord le téléphone au Wi-Fi du boîtier ; adresse 192.168.0.10:35000 par défaut, modifiable (adresses du réseau local seulement, jamais internet). La liaison passe par ce Wi-Fi même s'il n'a pas internet.
+  - Bluetooth : choisir le boîtier parmi les appareils associés au téléphone (ceux qui ressemblent à un boîtier OBD en tête) ; boîtiers Bluetooth classiques (SPP), pas les boîtiers « basse consommation » seuls.
+- Valeurs en direct, une par seconde : vitesse, régime, liquide de refroidissement, batterie, consommation (L/100 en roulant, L/h à l'arrêt), réservoir, charge moteur, air d'admission. « Contact coupé ? » si le boîtier répond mais pas la voiture ; elle est attendue.
+- « Lire les codes » : codes enregistrés et en attente, expliqués en français, voyant moteur.
+- **Enregistrer les relevés** : un relevé par seconde dans un fichier CSV (point-virgule, virgule décimale), sans aucune position ; durée, distance, consommation moyenne et vitesse maxi pour chacun ; « Partager le fichier » ou « Supprimer ». 30 enregistrements au plus, gardés sur le téléphone seulement (ni Vera ni les sauvegardes).
+- Relié, l'écran reste allumé ; un service au premier plan (notification « Boîtier OBD relié ») garde la lecture et l'enregistrement écran éteint ou dans une autre appli.
+- Le boîtier ne parle qu'à un appareil à la fois : quand Vera l'utilise, le téléphone ne peut pas s'y relier.
+- Nouvelles autorisations : état du réseau (trouver le Wi-Fi du boîtier) et service au premier plan « appareil connecté ».
+
 ## 0.8.1 — « Bluetooth désactivé »
 
 - L'appli dit « Bluetooth désactivé » (pastille, bandeau de l'accueil, échec de l'association, essai de liaison) au lieu de « éteint » ou « coupé », et « Active le Bluetooth » pour le remettre. Rien d'autre ne change.

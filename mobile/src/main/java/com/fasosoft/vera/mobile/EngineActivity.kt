@@ -30,7 +30,7 @@ import com.fasosoft.vera.mobile.ui.Tones
 /**
  * Moteur et clim (maquette MobileMoteur) : les dernières valeurs lues par Vera (boîtier OBD) et la
  * clim (boîtier CAN), en lecture seule. S'ouvre depuis la carte « Codes défaut » de l'accueil ; le
- * bouton rond ou le retour ramène à l'accueil.
+ * bouton rond ou le retour ramène à l'accueil. « Lire le boîtier directement » ouvre [ScannerActivity] (0.9).
  */
 class EngineActivity : VeraActivity() {
     private lateinit var binding: ActivityEngineBinding
@@ -45,6 +45,10 @@ class EngineActivity : VeraActivity() {
         binding.back.setOnClickListener {
             sounds.play(Sound.TAP)
             finish()
+        }
+        binding.scanner.setOnClickListener {
+            sounds.play(Sound.TAP)
+            startActivity(android.content.Intent(this, ScannerActivity::class.java))
         }
         val copy = CopyStore.copy(this)
         val engine = SyncRead.engine(copy)

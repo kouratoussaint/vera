@@ -4,7 +4,8 @@
   par QR code et essai de la liaison Bluetooth ; 0.2 : interface des maquettes en données
   d'exemple, l'essai de liaison passe dans Réglages. La liaison avec Vera ne passe jamais par
   internet ; depuis 0.7 (lot M4), internet sert seulement à lire les sauvegardes de Vera sur Google
-  Drive, si le conducteur relie son compte.
+  Drive, si le conducteur relie son compte. Depuis 0.9, le téléphone peut aussi lire lui-même un
+  boîtier OBD (ELM327), en Bluetooth ou sur le Wi-Fi local du boîtier.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -39,6 +40,15 @@
       lire les sauvegardes de Vera. La liaison avec Vera reste en Bluetooth, sans internet.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      Boîtier OBD (0.9) : la liaison Wi-Fi passe par le réseau du boîtier (adresses locales
+      seulement, jamais internet) ; un service au premier plan garde la lecture écran éteint.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
 
     <!-- Rappels en notification (lot M3) ; réveil quotidien reprogrammé au démarrage du téléphone -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -75,6 +85,17 @@
             android:name=".EngineActivity"
             android:exported="false" />
 
+        <!-- Boîtier OBD lu directement par le téléphone (0.9) et son service au premier plan -->
+        <activity
+            android:name=".ScannerActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+        <service
+            android:name=".scanner.ScannerService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
         <!-- Saisie (lot M2) : un plein, un entretien -->
         <activity
             android:name=".FuelEntryActivity"
@@ -92,7 +113,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Partage du rapport PDF et de la copie de la sauvegarde -->
+        <!-- Partage du rapport PDF, de la copie de la sauvegarde et des enregistrements du boîtier -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.partage"
