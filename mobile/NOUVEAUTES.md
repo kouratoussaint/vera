@@ -8,6 +8,7 @@ Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`ver
 - Le **point rouge** d'une valeur l'ajoute aux enregistrements : une colonne de plus dans le CSV. Ces valeurs sont lues à chaque seconde ; les autres à tour de rôle (toute la liste se renouvelle en quelques secondes) pour garder un relevé par seconde. Un choix fait pendant un enregistrement compte pour le suivant.
 - Correctif : un échec immédiat de connexion au boîtier pouvait empêcher les connexions suivantes jusqu'au redémarrage de l'appli.
 - Les valeurs propres à Toyota (hors norme) ne sont pas encore lues : elles demandent un essai sur la voiture.
+- Lecture à distance (Google Drive, 0.7) : avec Vera 0.75 ou plus, la sauvegarde contient la copie pour le téléphone (demande 1 livrée par Dev Vera Auto) ; « Lire la dernière sauvegarde » met donc à jour l'accueil, le suivi, le carburant et les trajets.
 
 ## 0.9.0 — Boîtier OBD lu directement par le téléphone
 
