@@ -410,7 +410,7 @@
     <string name="scanner_record">Enregistrer les relevés</string>
     <string name="scanner_record_stop">Arrêter l’enregistrement</string>
     <string name="scanner_record_idle">Relie le boîtier pour enregistrer. Un relevé par seconde, gardé sur ce téléphone en fichier CSV, sans aucune position.</string>
-    <string name="scanner_record_ready">Un relevé par seconde, gardé sur ce téléphone en fichier CSV, sans aucune position.</string>
+    <string name="scanner_record_ready">Un relevé par seconde : les 8 valeurs principales et celles marquées d’un point rouge dans « Toutes les valeurs ». Fichier CSV gardé sur ce téléphone, sans aucune position.</string>
     <string name="scanner_record_running">En cours depuis %1$s · %2$s</string>
     <string name="scanner_record_none">Aucun enregistrement.</string>
     <string name="scanner_info_duration">Durée</string>
@@ -429,4 +429,19 @@
     <string name="scanner_open">Boîtier OBD (lecture directe)</string>
     <string name="scanner_open_detail">Le téléphone lit la voiture lui-même, en Wi-Fi ou en Bluetooth</string>
     <string name="engine_scanner">Lire le boîtier directement</string>
+
+    <!-- Vera Mobile 0.10 : toutes les valeurs fournies par la voiture -->
+    <string name="scanner_all">Toutes les valeurs</string>
+    <string name="scanner_all_show">Tout voir</string>
+    <string name="scanner_all_hide">Réduire</string>
+    <string name="scanner_all_unknown">Relie le boîtier : la voiture dira quelles valeurs elle fournit.</string>
+    <plurals name="scanner_all_count">
+        <item quantity="one">%1$d valeur fournie par la voiture</item>
+        <item quantity="other">%1$d valeurs fournies par la voiture</item>
+    </plurals>
+    <string name="scanner_all_recorded">%1$d en plus dans les enregistrements</string>
+    <string name="scanner_all_record">Enregistrer : %1$s</string>
+    <string name="scanner_all_unrecord">Ne plus enregistrer : %1$s</string>
+    <string name="scanner_all_next">Compté au prochain enregistrement</string>
+    <string name="scanner_all_last_car">Dernière voiture lue. Relie le boîtier pour les valeurs en direct.</string>
 </resources>

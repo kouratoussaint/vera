@@ -38,6 +38,13 @@ internal object Scanner {
     /** L'enregistrement en cours, ou null. */
     val recording: RecordingRun? get() = work.run
 
+    /** Les valeurs en plus à enregistrer (codes des PID), lues à chaque tour. */
+    var recorded: Set<Int>
+        get() = work.recorded
+        set(value) {
+            work.recorded = value
+        }
+
     /** Suivre l'état (aussitôt, puis à chaque changement) ; la fonction rendue arrête le suivi. */
     fun listen(listener: (ScannerStatus) -> Unit): () -> Unit {
         listeners += listener
@@ -54,9 +61,13 @@ internal object Scanner {
             return
         }
         work.stop = false
+        work.recorded = ScannerPrefs(app).recorded
         publish(ScannerStatus(state = ScannerState.CONNECTING, wifi = target.wifi))
         ScannerService.start(app)
-        work.thread = Thread({ session(app, target) }, "vera-boitier").apply { start() }
+        // Gardé avant le départ : un échec immédiat ne doit pas laisser une référence périmée
+        val thread = Thread({ session(app, target) }, "vera-boitier")
+        work.thread = thread
+        thread.start()
     }
 
     /** Se détacher du boîtier ; l'enregistrement en cours s'arrête aussi. */
@@ -76,7 +87,11 @@ internal object Scanner {
     /** Commencer ou arrêter l'enregistrement des relevés. */
     fun record(context: Context, on: Boolean) {
         if (on && work.run == null && status.connected) {
-            work.run = RecordingStore.start(context, System.currentTimeMillis())
+            val extras = PidCatalog.all.filter {
+                it.code in work.recorded &&
+                    (status.supported.isEmpty() || it.code in status.supported)
+            }
+            work.run = RecordingStore.start(context, System.currentTimeMillis(), extras)
         } else if (!on) {
             closeRun()
         }
@@ -86,7 +101,10 @@ internal object Scanner {
     private fun session(context: Context, target: ScannerTarget) {
         val failure = try {
             work.elm = opener(context, target)
-            work.elm?.use { loop(ObdClient(it::send)) }
+            work.elm?.use { elm ->
+                val tap = ValueTap(elm)
+                loop(ObdClient(tap::send), tap)
+            }
             null
         } catch (_: NoWifiException) {
             ScannerFailure.NO_WIFI
@@ -97,7 +115,7 @@ internal object Scanner {
         }
         closeRun()
         work.elm = null
-        work.thread = null
+        if (work.thread === Thread.currentThread()) work.thread = null
         val end = ScannerStatus(failure = failure.takeUnless { work.stop }, wifi = target.wifi)
         main.post {
             publish(end)
@@ -106,28 +124,35 @@ internal object Scanner {
     }
 
     /** Préparer le boîtier, attendre la voiture, puis lire jusqu'à l'arrêt demandé. */
-    private fun loop(client: ObdClient) {
+    private fun loop(client: ObdClient, tap: ValueTap) {
         while (!work.stop && !client.initialize()) {
             post { it.copy(state = ScannerState.WAITING_CAR) }
             Thread.sleep(WAIT_CAR_MS)
         }
         val supported = client.supportedPids()
+        val readable = PidCatalog.readable(supported)
+        post { it.copy(supported = supported) }
+        var cursor = 0
         while (!work.stop) {
             val began = SystemClock.elapsedRealtime()
+            tap.cycle()
             if (work.codesWanted) {
                 work.codesWanted = false
                 val read = readCodes(client)
                 post { it.copy(codes = read ?: it.codes, readingCodes = false, codesFailed = read == null) }
             }
             val readings = client.readings(supported)
+            cursor = readExtras(tap, readable, work.recorded, cursor)
             val now = System.currentTimeMillis()
+            val values = tap.values
             val live = readings.rpm != null || readings.coolantC != null || readings.speedKmh != null
-            if (live && work.run?.append(now, readings) == false) closeRun()
+            if (live && work.run?.append(now, readings, values) == false) closeRun()
             post {
                 it.copy(
                     state = if (live) ScannerState.LIVE else ScannerState.WAITING_CAR,
                     readings = readings,
                     readAt = now,
+                    values = values,
                 )
             }
             Thread.sleep((pollMs - (SystemClock.elapsedRealtime() - began)).coerceAtLeast(0L))
@@ -158,6 +183,8 @@ internal object Scanner {
         @Volatile var codesWanted = false
 
         @Volatile var run: RecordingRun? = null
+
+        @Volatile var recorded: Set<Int> = emptySet()
     }
 
     private const val POLL_MS = 1_000L

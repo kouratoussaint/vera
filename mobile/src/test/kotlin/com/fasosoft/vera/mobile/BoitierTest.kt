@@ -58,6 +58,8 @@ class BoitierTest {
             "0110" to "41100190\r\r>",
             "ATRV" to "14.1V\r\r>",
             "0101" to "410182076500\r\r>",
+            "010E" to "410E90\r\r>",
+            "0111" to "411180\r\r>",
             "03" to "430203010420\r\r>",
             "07" to "NO DATA\r\r>",
         )
@@ -95,6 +97,7 @@ class BoitierTest {
         assertEquals(listOf("P0301", "P0420"), codes.stored)
         assertTrue(codes.milOn)
 
+        Scanner.recorded = setOf(0x11, 0x0E)
         Scanner.record(app, true)
         val run = Scanner.recording!!
         until { run.points >= 3 }
@@ -103,7 +106,11 @@ class BoitierTest {
         val saved = RecordingStore.list(app).single()
         assertTrue(saved.summary.points >= 3)
         assertEquals(50, saved.summary.maxSpeedKmh)
-        assertTrue(saved.file.readLines().first() == RecordingCsv.HEADER)
+        val csv = saved.file.readLines()
+        // Colonnes en plus : seulement les valeurs choisies que la voiture fournit (0x11 et 0x0E ici)
+        assertEquals(RecordingCsv.HEADER + ";avance_allumage_deg;papillon_pct", csv.first())
+        assertTrue(csv[1].endsWith(";8,0;50"))
+        Scanner.recorded = emptySet()
 
         Scanner.disconnect()
         until { Scanner.status.state == ScannerState.IDLE }
@@ -138,11 +145,12 @@ class BoitierTest {
     fun `fichier CSV et resume`() {
         val start = 1_765_900_000_000L
         val moving = EngineReadings(coolantC = 88, rpm = 2_000, speedKmh = 72, voltage = 14.1, fuelRateLh = 3.6)
-        val line = RecordingCsv.line(start, moving, zone)
+        val line = RecordingCsv.line(start, moving, zone = zone)
         assertEquals("2025-12-16 15:46:40;72;2000;88;14,1;;3,60;5,0;;;", line)
         // 10 minutes à 72 km/h (12 km) en consommant 3,6 L/h (0,6 L) : 5 L/100
         val lines =
-            sequenceOf(RecordingCsv.HEADER) + (0..600).map { RecordingCsv.line(start + it * 1_000L, moving, zone) }
+            sequenceOf(RecordingCsv.HEADER) +
+                (0..600).map { RecordingCsv.line(start + it * 1_000L, moving, zone = zone) }
         val summary = RecordingCsv.summary(lines, zone)
         assertEquals(601, summary.points)
         assertEquals(12.0, summary.distanceKm, 0.01)

@@ -53,6 +53,30 @@ class DistanceTest {
         assertNull(RemoteCopy.read(mapOf("databases/vera-suivi" to byteArrayOf(1))))
     }
 
+    /** Vera 0.75 et plus : la copie pour le téléphone est dans chaque sauvegarde (demande 1). */
+    @Test
+    fun `sauvegarde de Vera 0_75 - les donnees arrivent par Drive`() {
+        val copy = Essais.copie(readAt = 5_000L)
+        val bytes = BackupFormat.encrypt(
+            mapOf(
+                "databases/vera-suivi" to byteArrayOf(1, 2, 3),
+                BackupFormat.PHONE_COPY to copy.save().toByteArray(),
+            ),
+            BackupFormat.newKey(password, iterations = 1_000),
+        )
+        val name = "vera-sauvegarde-2026-12-13.vera"
+        val at = "2026-12-13T17:00:00Z"
+        assertEquals(RemoteResult.UPDATED, RemoteRead.open(app, name, at, bytes, password))
+        assertTrue(CopyStore.hasData(app))
+        assertEquals(5_000L, CopyStore.copy(app).readAt)
+        assertNotNull(BackupStore.latest(app))
+        // La même sauvegarde relue : déjà à jour
+        assertEquals(
+            RemoteResult.ALREADY,
+            RemoteRead.open(app, "vera-sauvegarde-2026-12-13.vera", "2026-12-13T17:00:00Z", bytes, password),
+        )
+    }
+
     @Test
     fun `sauvegarde sans copie - gardee pour Rendre a Vera, donnees inchangees`() {
         val bytes = backup()

@@ -15,6 +15,7 @@ import com.fasosoft.vera.mobile.screens.LinkTools
 import com.fasosoft.vera.mobile.screens.ScannerLink
 import com.fasosoft.vera.mobile.screens.ScannerLive
 import com.fasosoft.vera.mobile.screens.ScannerRecords
+import com.fasosoft.vera.mobile.screens.ScannerValues
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.GlowDrawable
@@ -23,8 +24,9 @@ import com.fasosoft.vera.mobile.ui.Toaster
 
 /**
  * Boîtier OBD (Vera Mobile 0.9) : le téléphone se relie lui-même au boîtier ELM327, en Wi-Fi ou en
- * Bluetooth au choix, lit les valeurs de la voiture en direct, les codes défaut à la demande, et
- * enregistre les relevés. S'ouvre depuis Moteur et clim, Réglages › Pratique ou la notification.
+ * Bluetooth au choix, lit les valeurs de la voiture en direct (toutes celles qu'elle fournit depuis
+ * 0.10), les codes défaut à la demande, et enregistre les relevés. S'ouvre depuis Moteur et clim,
+ * Réglages › Pratique ou la notification.
  */
 class ScannerActivity : VeraActivity() {
     private lateinit var binding: ActivityScannerBinding
@@ -33,6 +35,7 @@ class ScannerActivity : VeraActivity() {
     private lateinit var link: ScannerLink
     private lateinit var live: ScannerLive
     private lateinit var records: ScannerRecords
+    private lateinit var all: ScannerValues
     private val access = BluetoothAccess(this) {}
     private val bluetooth = BluetoothSwitch(this)
     private var unlisten: () -> Unit = {}
@@ -53,6 +56,7 @@ class ScannerActivity : VeraActivity() {
         link.changed = { render(Scanner.status) }
         live = ScannerLive(binding)
         records = ScannerRecords(this, binding, sounds::play) { toaster.show(it) }
+        all = ScannerValues(this, binding, sounds::play) { toaster.show(it) }
         binding.readCodes.setOnClickListener {
             sounds.play(Sound.TAP)
             Scanner.readCodes()
@@ -100,6 +104,7 @@ class ScannerActivity : VeraActivity() {
         failure(status.failure)
         link.collapse(status.state != ScannerState.IDLE)
         live.show(status)
+        all.show(status)
         records.show(status)
         if (status.state != shown) changed(status)
         shown = status.state

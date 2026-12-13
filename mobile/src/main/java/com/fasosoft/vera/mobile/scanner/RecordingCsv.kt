@@ -35,19 +35,29 @@ internal object RecordingCsv {
     private const val MIN_DISTANCE_KM = 0.5
     private const val HUNDRED = 100.0
 
-    fun line(at: Long, r: EngineReadings, zone: ZoneId = ZoneId.systemDefault()): String = listOf(
-        LocalDateTime.ofInstant(Instant.ofEpochMilli(at), zone).format(format),
-        r.speedKmh,
-        r.rpm,
-        r.coolantC,
-        r.voltage?.let { decimal(it, 1) },
-        r.loadPercent,
-        r.fuelRateLh?.let { decimal(it, 2) },
-        r.instantL100?.let { decimal(it, 1) },
-        r.fuelLevelPercent,
-        r.intakeC,
-        r.ambientC,
-    ).joinToString(SEP.toString()) { it?.toString().orEmpty() }
+    /** L'en-tête, avec les colonnes des valeurs en plus (0.10). */
+    fun header(extras: List<Pid> = emptyList()) = (listOf(HEADER) + extras.map { it.key }).joinToString(SEP.toString())
+
+    fun line(
+        at: Long,
+        r: EngineReadings,
+        extras: List<Pair<Pid, Double?>> = emptyList(),
+        zone: ZoneId = ZoneId.systemDefault(),
+    ): String = (
+        listOf(
+            LocalDateTime.ofInstant(Instant.ofEpochMilli(at), zone).format(format),
+            r.speedKmh,
+            r.rpm,
+            r.coolantC,
+            r.voltage?.let { decimal(it, 1) },
+            r.loadPercent,
+            r.fuelRateLh?.let { decimal(it, 2) },
+            r.instantL100?.let { decimal(it, 1) },
+            r.fuelLevelPercent,
+            r.intakeC,
+            r.ambientC,
+        ) + extras.map { (pid, value) -> value?.let(pid::plain) }
+        ).joinToString(SEP.toString()) { it?.toString().orEmpty() }
 
     /** Résumé d'un fichier : la distance et l'essence sont intégrées relevé après relevé. */
     fun summary(lines: Sequence<String>, zone: ZoneId = ZoneId.systemDefault()): RecordingSummary {

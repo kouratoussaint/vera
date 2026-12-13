@@ -14,14 +14,19 @@ import java.util.Locale
 internal data class Recording(val file: File, val summary: RecordingSummary)
 
 /** L'enregistrement en cours : relevés écrits au fil de l'eau ; [points] et [startAt] pour l'écran. */
-internal class RecordingRun(val file: File, private val writer: Writer, val startAt: Long) {
+internal class RecordingRun(
+    val file: File,
+    private val writer: Writer,
+    val startAt: Long,
+    private val extras: List<Pid> = emptyList(),
+) {
     var points = 0
         private set
 
     @Synchronized
-    fun append(at: Long, readings: EngineReadings): Boolean {
+    fun append(at: Long, readings: EngineReadings, values: Map<Int, Double> = emptyMap()): Boolean {
         if (file.length() > RecordingStore.MAX_BYTES) return false
-        writer.write(RecordingCsv.line(at, readings))
+        writer.write(RecordingCsv.line(at, readings, extras.map { it to values[it.code] }))
         writer.write("\n")
         writer.flush()
         points++
@@ -45,19 +50,20 @@ internal object RecordingStore {
 
     fun dir(context: Context) = File(context.filesDir, DIR).apply { mkdirs() }
 
-    fun start(context: Context, at: Long): RecordingRun {
+    /** Nouveau fichier ; [extras] : les valeurs en plus, une colonne chacune après les colonnes habituelles. */
+    fun start(context: Context, at: Long, extras: List<Pid> = emptyList()): RecordingRun {
         val stamp = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()).format(name)
         val file = File(dir(context), "obd-$stamp.csv")
         val writer = file.bufferedWriter()
         try {
-            writer.write(RecordingCsv.HEADER)
+            writer.write(RecordingCsv.header(extras))
             writer.write("\n")
         } catch (error: IOException) {
             writer.close()
             throw error
         }
         trim(context)
-        return RecordingRun(file, writer, at)
+        return RecordingRun(file, writer, at, extras)
     }
 
     /** Du plus récent au plus ancien ; un enregistrement sans relevé est effacé. */

@@ -6,6 +6,7 @@ import com.fasosoft.vera.feature.obd.WifiAddress
 import com.fasosoft.vera.mobile.scanner.Elm
 import com.fasosoft.vera.mobile.scanner.RecordingStore
 import com.fasosoft.vera.mobile.scanner.Scanner
+import com.fasosoft.vera.mobile.scanner.ScannerPrefs
 import com.fasosoft.vera.mobile.scanner.ScannerState
 import com.fasosoft.vera.mobile.scanner.ScannerTarget
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -42,6 +43,14 @@ class BoitierEcranTest {
                 "0110" to "41100190\r>",
                 "ATRV" to "14.1V\r>",
                 "0101" to "410182076500\r>",
+                "0106" to "410685\r>",
+                "0107" to "41077E\r>",
+                "010B" to "410B21\r>",
+                "010E" to "410E90\r>",
+                "010F" to "410F48\r>",
+                "0111" to "411133\r>",
+                "0114" to "41145AFF\r>",
+                "0115" to "41154080\r>",
                 "03" to "430203010420\r>",
             )[command] ?: "NO DATA\r>"
         }
@@ -54,6 +63,7 @@ class BoitierEcranTest {
         Scanner.disconnect()
         until { Scanner.status.state == ScannerState.IDLE }
         Scanner.opener = opener
+        ScannerPrefs(app).recorded = emptySet()
         AppPrefs(app).motion = true
     }
 
@@ -62,6 +72,7 @@ class BoitierEcranTest {
         AppPrefs(app).motion = false
         Scanner.pollMs = 30L
         RecordingStore.dir(app).listFiles()?.forEach { it.delete() }
+        ScannerPrefs(app).recorded = setOf(0x11)
         val controller = Robolectric.buildActivity(ScannerActivity::class.java).setup()
         val activity = controller.get()
         idle()
@@ -80,6 +91,12 @@ class BoitierEcranTest {
         assertEquals(View.GONE, activity.findViewById<View>(R.id.kind).visibility)
         assertTrue(activity.findViewById<View>(R.id.record).isEnabled)
         capture(activity, "mobile_boitier_direct_nuit.png")
+        activity.findViewById<View>(R.id.allToggle).performClick()
+        until { Scanner.status.values.size >= 12 }
+        activity.findViewById<View>(R.id.codesCard).visibility = View.GONE
+        activity.findViewById<View>(R.id.recordCard).visibility = View.GONE
+        idle()
+        capture(activity, "mobile_boitier_valeurs_nuit.png")
         controller.pause().stop().destroy()
     }
 
