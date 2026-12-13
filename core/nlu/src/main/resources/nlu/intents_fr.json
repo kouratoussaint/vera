@@ -797,7 +797,7 @@
     {
       "intention": "OBD",
       "argument": "bilan",
-      "phrases": ["tout va bien avec le moteur", "comment va le moteur", "bilan moteur", "bilan du moteur", "état du moteur"]
+      "phrases": ["tout va bien avec le moteur", "comment va le moteur", "bilan moteur", "bilan du moteur", "état du moteur", "comment est le moteur", "est le moteur", "le moteur"]
     },
     {
       "intention": "DAY",

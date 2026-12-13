@@ -56,6 +56,9 @@ internal fun AndroidTtsSpeechOutput.connect(onSpeaking: (Boolean) -> Unit) {
             "Voix : phrase sans fin signalée ($stalls de suite)" + if (stalls >= 2) ", moteur relancé" else "",
         )
     }
+    // v0.76 : phrase commencée dont la fin n'est pas signalée : la parole est libérée, sans relance
+    endMissedListener =
+        { DiagnosticLog.info(Area.VOIX, "Voix : fin de phrase non signalée, parole libérée sans relance") }
     volumeProvider = { SoundPolicy.voiceVolume(LocalTime.now().hour, VoiceTuningState.current.value.nightSoft) }
 }
 

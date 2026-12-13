@@ -2,11 +2,13 @@ package com.fasosoft.vera.core.voice
 
 import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import java.time.Duration
 import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -107,6 +109,38 @@ class AndroidTtsSpeechOutputTest {
         assertEquals(listOf(true, false), speaking)
         assertEquals(listOf(1), stalls)
         assertEquals(VoiceStatus.READY, statuses.last())
+    }
+
+    /** Moteur qui signale le début des phrases mais jamais leur fin (rapport d'essai du 13 déc.). */
+    private fun startsOnly() {
+        val real = checkNotNull(shadowOf(engine).utteranceProgressListener)
+        engine.setOnUtteranceProgressListener(
+            object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) = real.onStart(utteranceId)
+
+                override fun onDone(utteranceId: String?) = Unit
+
+                @Deprecated("API 21")
+                override fun onError(utteranceId: String?) = Unit
+            },
+        )
+    }
+
+    @Test
+    fun `une phrase commencée sans fin signalée libère la parole sans relancer le moteur`() {
+        ready()
+        startsOnly()
+        var missed = 0
+        output.endMissedListener = { missed++ }
+        val first = engine
+        repeat(3) {
+            output.speak("Thème Aurore", SpeechOutput.Priority.NORMAL)
+            idle(Duration.ofSeconds(20))
+        }
+        assertEquals(3, missed)
+        assertTrue(stalls.isEmpty())
+        assertSame(first, engine)
+        assertEquals(listOf(true, false, true, false, true, false), speaking)
     }
 
     @Test
