@@ -45,6 +45,10 @@ internal data class ScannerStatus(
     val readingCodes: Boolean = false,
     val codesFailed: Boolean = false,
     val wifi: Boolean = true,
+    /** Toutes les valeurs décodées (code du PID → valeur), la dernière lue pour chacune (0.10). */
+    val values: Map<Int, Double> = emptyMap(),
+    /** Les PID que la voiture dit fournir. */
+    val supported: Set<Int> = emptySet(),
 ) {
     val connected: Boolean get() = state == ScannerState.WAITING_CAR || state == ScannerState.LIVE
 }

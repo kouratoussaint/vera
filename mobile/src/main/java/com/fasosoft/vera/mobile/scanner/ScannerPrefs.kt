@@ -30,6 +30,18 @@ internal class ScannerPrefs(context: Context) {
             putString(NAME, value.name)
         }
 
+    /** Valeurs en plus à enregistrer, choisies dans « Toutes les valeurs » (codes des PID, 0.10). */
+    var recorded: Set<Int>
+        get() = codes(RECORDED)
+        set(value) = prefs.edit { putStringSet(RECORDED, value.map { "%02X".format(it) }.toSet()) }
+
+    /** Les PID que la dernière voiture lue fournit, pour montrer la liste hors liaison. */
+    var supported: Set<Int>
+        get() = codes(SUPPORTED)
+        set(value) = prefs.edit { putStringSet(SUPPORTED, value.map { "%02X".format(it) }.toSet()) }
+
+    private fun codes(key: String) = prefs.getStringSet(key, null).orEmpty().mapNotNull { it.toIntOrNull(HEX) }.toSet()
+
     private companion object {
         const val PREFS = "vera_mobile_boitier"
         const val WIFI = "wifi"
@@ -37,5 +49,8 @@ internal class ScannerPrefs(context: Context) {
         const val PORT = "port"
         const val DEVICE = "appareil"
         const val NAME = "nom"
+        const val RECORDED = "enregistrees"
+        const val SUPPORTED = "fournies"
+        const val HEX = 16
     }
 }

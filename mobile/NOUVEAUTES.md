@@ -2,6 +2,13 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.10.0 — Toutes les valeurs du boîtier OBD
+
+- Écran Boîtier OBD › **Toutes les valeurs** : tout ce que la voiture fournit parmi les 77 valeurs OBD-II normalisées que Vera Mobile sait lire, rangées par famille (moteur, air, carburant, dépollution, compteurs), en français et avec leur unité : avance à l'allumage, papillon, pédale, pressions, corrections d'injection, sondes à oxygène, richesse, catalyseur, huile, couple, compteurs depuis l'effacement des codes, compteur kilométrique… La voiture dit elle-même lesquelles elle fournit ; hors liaison, la liste de la dernière voiture lue reste affichée.
+- Le **point rouge** d'une valeur l'ajoute aux enregistrements : une colonne de plus dans le CSV. Ces valeurs sont lues à chaque seconde ; les autres à tour de rôle (toute la liste se renouvelle en quelques secondes) pour garder un relevé par seconde. Un choix fait pendant un enregistrement compte pour le suivant.
+- Correctif : un échec immédiat de connexion au boîtier pouvait empêcher les connexions suivantes jusqu'au redémarrage de l'appli.
+- Les valeurs propres à Toyota (hors norme) ne sont pas encore lues : elles demandent un essai sur la voiture.
+
 ## 0.9.0 — Boîtier OBD lu directement par le téléphone
 
 - Nouvel écran **Boîtier OBD** (Moteur et clim › « Lire le boîtier directement », ou Réglages › Pratique › Boîtier OBD) : le téléphone se relie lui-même au boîtier ELM327, **en Wi-Fi ou en Bluetooth au choix**, sans passer par Vera.
