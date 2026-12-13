@@ -35,6 +35,9 @@ internal data class TaskLine(val name: String, val text: String, val tone: Tone,
  */
 internal object FollowView {
     private const val SOON_KM = 500
+
+    /** Usée aux trois quarts : en ambre, comme la vidange des maquettes (82 %). */
+    private const val WORN = 0.75
     private const val SOON_DAYS = 15L
     private const val KM_PER_DAY = 40
     private const val YEAR_DAYS = 365L
@@ -60,17 +63,19 @@ internal object FollowView {
 
     fun task(task: TaskData): TaskLine {
         val urgency = Urgency.of(task.urgency)
-        val tone = when (urgency) {
-            Urgency.DUE -> Tone.DANGER
-            Urgency.SOON -> Tone.WARNING
+        val wear = (task.wear ?: 0.0).coerceIn(0.0, 1.0)
+        val tone = when {
+            urgency == Urgency.DUE -> Tone.DANGER
+            urgency == Urgency.SOON || wear >= WORN -> Tone.WARNING
             else -> Tone.ACCENT
         }
-        return TaskLine(task.name, taskText(task), tone, (task.wear ?: 0.0).coerceIn(0.0, 1.0))
+        return TaskLine(task.name, taskText(task), tone, wear)
     }
 
     /** Entretiens : les plus pressants d'abord. */
-    fun tasks(tasks: List<TaskData>): List<TaskLine> =
-        tasks.sortedWith(compareBy<TaskData> { Urgency.of(it.urgency).ordinal }.thenBy { rank(it) }).map(::task)
+    val taskOrder: Comparator<TaskData> = compareBy<TaskData> { Urgency.of(it.urgency).ordinal }.thenBy { rank(it) }
+
+    fun tasks(tasks: List<TaskData>): List<TaskLine> = tasks.sortedWith(taskOrder).map(::task)
 
     fun paper(paper: PaperData, today: LocalDate): PaperLine {
         val (badge, tone) = badge(paper)

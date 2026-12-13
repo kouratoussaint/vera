@@ -2,6 +2,19 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.5.0 — Lot M2 « Saisie et réglages » (protocole 4 ; il faut Vera 0.72 ou plus)
+
+- On peut maintenant saisir sur le téléphone ; tout part vers Vera à la prochaine liaison, et Vera ne l'applique qu'à l'arrêt, une seule fois (Vera fait foi).
+- Carburant › « Ajouter un plein » (maquette MobilePlein) : litres, montant, kilométrage, plein complet. Le plein apparaît « en attente » en tête de la liste.
+- Suivi › Entretiens : touché, un entretien s'ouvre (maquette MobileEntretien) : usure, prochaine échéance, intervalle, dernière fois. « Marquer fait » (date et compteur) et « Échéance » (tous les … km ou … mois) s'ouvrent dans une fenêtre qui monte du bas.
+- Suivi › Papiers : touché, un papier permet de changer son échéance ou de l'effacer.
+- Suivi › Contrôles : les cinq contrôles de la semaine se cochent ; le dernier coché, « contrôles faits » part vers Vera.
+- Réglages › Vera : thème, seuils de vitesse par profil (pas de 5 km/h), annonces, prénom et nom du véhicule. Une valeur qui attend Vera s'affiche en ambre.
+- Bandeau « N changements en attente » (accueil, carburant, réglages) jusqu'à la réponse de Vera ; « Vera a appliqué N changements » quand c'est fait ; les refus de Vera s'affichent avec leur motif dans Réglages, et s'effacent.
+- Chaque changement garde son identifiant jusqu'à un état définitif : renvoyé à chaque liaison, Vera ne l'applique jamais deux fois. Les valeurs impossibles sont refusées sur le téléphone avant l'envoi.
+- Un entretien usé aux trois quarts s'affiche en ambre, comme sur les maquettes.
+- Construite avec `core:sync` au protocole 5 (Vera 0.72) : l'appli l'annonce à la liaison, donc il faut Vera 0.72 ou plus sur l'autoradio (Vera 0.71 répond « Versions différentes »).
+
 ## 0.4.1 — Association corrigée sous Android 12 et moins (avec Vera 0.71.1 ou plus)
 
 - Scanner le QR code de Vera faisait planter l'appli sur les téléphones sous Android 13 : la lecture du QR code (`core:sync`) utilisait un appel Java qui n'existe qu'à partir d'Android 13. Corrigé par Vera 0.71.1 ; Vera Mobile est reconstruite avec ce correctif.

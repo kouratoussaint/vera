@@ -6,6 +6,9 @@ import android.os.SystemClock
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import com.fasosoft.vera.mobile.changes.ChangeQueue
+import com.fasosoft.vera.mobile.changes.Plurals
 import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.databinding.ActivityMainBinding
 import com.fasosoft.vera.mobile.motion.Easing
@@ -43,6 +46,14 @@ class MainActivity :
     private var history = BackStack<Tab>()
     private val exit = ExitGuard { SystemClock.elapsedRealtime() }
     override val link = LinkWatch(this)
+    private val forms = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            result.data?.getStringExtra(FuelEntryActivity.EXTRA_MESSAGE)?.let(::toast)
+            refresh()
+            // Vera à portée : le changement part tout de suite
+            link.check(asked = false)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,7 +76,10 @@ class MainActivity :
             toast(getString(R.string.toast_paired))
         }
         // Données nouvelles : l'écran ouvert se redessine avec elles (sauf Réglages)
-        link.onData = { if (current != Tab.SETTINGS) show(current, direction = 0) }
+        link.onData = {
+            show(current, direction = 0)
+            if (link.lastApplied > 0) toast(Plurals.applied(link.lastApplied))
+        }
         link.check(asked = false)
         onBackPressedDispatcher.addCallback(
             this,
@@ -117,9 +131,14 @@ class MainActivity :
 
     override fun toast(text: CharSequence) = toaster.show(text)
 
+    override fun open(intent: Intent) = forms.launch(intent)
+
+    override fun refresh() = show(current, direction = 0)
+
     override fun forgetVera() {
         PairingStore.forget(this)
         CopyStore.clear(this)
+        ChangeQueue.clear(this)
         startActivity(Intent(this, PairingActivity::class.java))
         finish()
     }

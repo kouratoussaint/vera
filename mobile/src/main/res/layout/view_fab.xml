@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bouton flottant (maquette MobileCarburant : « Ajouter un plein ») -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="56dp"
+    android:background="@drawable/bg_fab"
+    android:drawableStart="@drawable/ic_vm_plus"
+    android:drawablePadding="8dp"
+    android:drawableTint="@color/vm_on_accent"
+    android:elevation="10dp"
+    android:focusable="true"
+    android:fontFamily="@font/inter_600"
+    android:gravity="center_vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="22dp"
+    android:textColor="@color/vm_on_accent"
+    android:textSize="16sp" />

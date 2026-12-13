@@ -2,7 +2,11 @@ package com.fasosoft.vera.mobile
 
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.TextView
+import com.fasosoft.vera.core.sync.ChangeKinds
+import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.ui.Tab
@@ -93,6 +97,30 @@ class MouvementTest {
         activity.onBackPressedDispatcher.onBackPressed()
         assertTrue(activity.isFinishing)
         controller.pause().stop().destroy()
+    }
+
+    @Test
+    fun `un plein saisi part dans la file`() {
+        val app = RuntimeEnvironment.getApplication()
+        ChangeQueue.clear(app)
+        AppPrefs(app).motion = false
+        val controller = Robolectric.buildActivity(FuelEntryActivity::class.java).setup()
+        val activity = controller.get()
+        val inputs = mutableListOf<EditText>()
+        fun collect(view: View) {
+            if (view is EditText) inputs += view
+            if (view is ViewGroup) (0 until view.childCount).forEach { collect(view.getChildAt(it)) }
+        }
+        collect(activity.findViewById(R.id.formFields))
+        inputs[0].setText("38,5")
+        inputs[1].setText("32 300")
+        activity.findViewById<View>(R.id.formSave).performClick()
+        idle(Duration.ofSeconds(1))
+        val change = ChangeQueue.open(app).single().change
+        assertEquals(ChangeKinds.FUEL_ENTRY, change.kind)
+        assertTrue(change.payload.toString().contains("38.5"))
+        assertTrue(activity.isFinishing)
+        ChangeQueue.clear(app)
     }
 
     private fun title(activity: MainActivity) = activity.findViewById<TextView>(R.id.headerTitle).text.toString()

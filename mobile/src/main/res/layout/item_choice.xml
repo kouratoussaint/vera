@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un choix dans une fenêtre (thème de Vera) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:layout_marginTop="8dp"
+    android:background="@drawable/bg_choice"
+    android:clickable="true"
+    android:focusable="true"
+    android:fontFamily="@font/inter_600"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:textColor="@color/vm_text"
+    android:textSize="16sp" />

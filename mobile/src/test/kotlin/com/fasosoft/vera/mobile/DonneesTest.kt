@@ -48,6 +48,22 @@ class DonneesTest {
     }
 
     @Test
+    fun `entretien use aux trois quarts en ambre`() {
+        assertEquals(
+            Tone.WARNING,
+            FollowView.task(TaskData("oil", "Vidange", remainingKm = 1240, urgency = "OK", wear = 0.82)).tone,
+        )
+        assertEquals(
+            Tone.ACCENT,
+            FollowView.task(TaskData("air", "Filtre", remainingKm = 8200, urgency = "OK", wear = 0.45)).tone,
+        )
+        assertEquals(
+            Tone.DANGER,
+            FollowView.task(TaskData("b", "Freins", remainingKm = -10, urgency = "DUE", wear = 1.1)).tone,
+        )
+    }
+
+    @Test
     fun `papiers de l'onglet Papiers`() {
         val soon = FollowView.paper(PaperData("ins", "Assurance", "2027-01-01", 20, "OK"), today)
         assertEquals("20 j", soon.badge)
