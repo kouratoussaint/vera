@@ -18,7 +18,7 @@ import com.fasosoft.vera.mobile.sound.Sound
 /**
  * L'état de la liaison à l'écran (maquette MobileHorsPortee) : pastille de l'en-tête, et sur
  * l'accueil le bandeau ambre avec « Réessayer » (ou « Associer de nouveau », ou « Activer le
- * Bluetooth » quand il est éteint, 0.8).
+ * Bluetooth » quand il est désactivé, 0.8).
  */
 internal object LinkViews {
     private const val DIMMED = 0.6f

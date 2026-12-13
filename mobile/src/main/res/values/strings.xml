@@ -8,7 +8,7 @@
     <string name="status_none">Pas encore associée</string>
     <string name="status_none_detail">Sur l\'autoradio : Réglages › Diagnostic › Téléphones associés › « Associer un téléphone », puis touche « Associer à Vera » ici et vise le QR code.</string>
     <string name="status_paired">Associée à « %1$s »</string>
-    <string name="status_paired_detail">Autoradio : %1$s. Garde le Bluetooth allumé ; le téléphone peut rester relié pour les appels et la musique.</string>
+    <string name="status_paired_detail">Autoradio : %1$s. Garde le Bluetooth activé ; le téléphone peut rester relié pour les appels et la musique.</string>
     <string name="status_by_name">recherché par son nom « %1$s »</string>
     <string name="status_unknown">adresse inconnue, nom inconnu</string>
     <string name="action_pair">Associer à Vera</string>
@@ -108,7 +108,7 @@
     <string name="problem_mismatch">Les codes n’étaient pas les mêmes.</string>
     <string name="problem_unknown">Vera ne reconnaît pas ce code : demande-lui un nouveau code.</string>
     <string name="problem_version">Vera et Vera Mobile n’ont pas la même version de liaison : mets-les à jour.</string>
-    <string name="problem_bluetooth_off">Le Bluetooth du téléphone est coupé.</string>
+    <string name="problem_bluetooth_off">Le Bluetooth du téléphone est désactivé.</string>
     <string name="problem_not_found">Vera est introuvable en Bluetooth.</string>
     <string name="problem_unreachable">Vera ne répond pas en Bluetooth.</string>
     <string name="problem_lost">La liaison avec Vera s’est coupée.</string>
@@ -346,7 +346,7 @@
     <string name="drive_update_phone">Cette sauvegarde vient d’une Vera plus récente : mets Vera Mobile à jour</string>
     <string name="drive_wrong_password">Mot de passe faux, ou sauvegarde abîmée</string>
 
-    <!-- Vera Mobile 0.8 : mode nuit, synchroniser depuis l’accueil, Bluetooth éteint -->
+    <!-- Vera Mobile 0.8 : mode nuit, synchroniser depuis l’accueil, Bluetooth désactivé -->
     <string name="settings_night">Mode nuit</string>
     <string name="night_auto">Automatique, comme le téléphone</string>
     <string name="night_always">Toujours nuit</string>
@@ -356,10 +356,10 @@
     <string name="night_short_day">Jour</string>
     <string name="night_note">Seulement pour Vera Mobile : le thème de Vera sur l’autoradio se règle dans « Thème de Vera ».</string>
     <string name="home_sync">Synchroniser avec Vera</string>
-    <string name="chip_bluetooth_off">Bluetooth éteint</string>
-    <string name="banner_bluetooth_title">Bluetooth éteint</string>
-    <string name="banner_bluetooth_text">Allume le Bluetooth du téléphone pour joindre Vera.</string>
-    <string name="banner_bluetooth_data">Données du %1$s. Allume le Bluetooth pour les mettre à jour.</string>
+    <string name="chip_bluetooth_off">Bluetooth désactivé</string>
+    <string name="banner_bluetooth_title">Bluetooth désactivé</string>
+    <string name="banner_bluetooth_text">Active le Bluetooth du téléphone pour joindre Vera.</string>
+    <string name="banner_bluetooth_data">Données du %1$s. Active le Bluetooth pour les mettre à jour.</string>
     <string name="bluetooth_turn_on">Activer le Bluetooth</string>
     <string name="bluetooth_turn_on_short">Activer</string>
 </resources>

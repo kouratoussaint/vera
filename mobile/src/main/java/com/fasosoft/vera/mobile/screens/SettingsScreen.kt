@@ -23,7 +23,7 @@ import com.fasosoft.vera.mobile.ui.NightMode
 
 /**
  * Réglages (maquettes MobileReglages et MobileAnime) : la Vera associée et sa synchronisation (icône
- * qui tourne, son, message, ou « Activer » si le Bluetooth est éteint), les réglages de Vera, la
+ * qui tourne, son, message, ou « Activer » si le Bluetooth est désactivé), les réglages de Vera, la
  * partie pratique, le mode nuit, les sons et les animations de l'appli, les lieux des trajets,
  * moteur et clim, l'essai de liaison, « Oublier cette Vera » et les licences.
  */

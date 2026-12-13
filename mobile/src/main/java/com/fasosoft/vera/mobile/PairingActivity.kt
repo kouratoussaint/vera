@@ -91,7 +91,7 @@ class PairingActivity : VeraActivity() {
             .setPrompt(getString(R.string.scan_prompt))
             .setBeepEnabled(false)
             .setOrientationLocked(false)
-        // Bluetooth éteint (0.8) : Android propose de l'allumer avant le QR code
+        // Bluetooth désactivé (0.8) : Android propose de l'activer avant le QR code
         access.then { bluetooth.then({ scanner.launch(options) }) { fail(Problem.BLUETOOTH_OFF) } }
     }
 

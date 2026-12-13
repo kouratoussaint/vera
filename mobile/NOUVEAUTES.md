@@ -2,11 +2,15 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.8.1 — « Bluetooth désactivé »
+
+- L'appli dit « Bluetooth désactivé » (pastille, bandeau de l'accueil, échec de l'association, essai de liaison) au lieu de « éteint » ou « coupé », et « Active le Bluetooth » pour le remettre. Rien d'autre ne change.
+
 ## 0.8.0 — Mode nuit, synchroniser depuis l'accueil, Bluetooth éteint
 
 - Réglages › Cette appli › Mode nuit : « Automatique, comme le téléphone » (par défaut), « Toujours nuit » ou « Toujours jour ». Enregistré, l'appli se redessine aussitôt ; tous les écrans le suivent (association, moteur et clim, saisies). Le thème de Vera sur l'autoradio ne change pas.
 - Accueil : la pastille d'état en haut à droite se touche pour synchroniser. Une petite icône y remplace le point, prend la couleur de l'état et tourne pendant la recherche de Vera.
-- Bluetooth éteint détecté : pastille « Bluetooth éteint », bandeau de l'accueil avec « Activer le Bluetooth » (fenêtre d'Android pour l'allumer), bouton « Activer » dans Réglages › Liaison. Rallumé (par l'appli ou ailleurs), Vera est cherchée aussitôt ; éteint pendant que l'appli est ouverte, la pastille le dit tout de suite.
+- Bluetooth désactivé détecté : pastille « Bluetooth éteint » (« Bluetooth désactivé » depuis 0.8.1), bandeau de l'accueil avec « Activer le Bluetooth » (fenêtre d'Android pour l'allumer), bouton « Activer » dans Réglages › Liaison. Rallumé (par l'appli ou ailleurs), Vera est cherchée aussitôt ; éteint pendant que l'appli est ouverte, la pastille le dit tout de suite.
 - Association : si le Bluetooth est éteint, Android propose de l'allumer avant de lire le QR code.
 - Il faut toujours Vera 0.72 ou plus (protocole 5).
 

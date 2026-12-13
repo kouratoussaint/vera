@@ -23,7 +23,7 @@ internal class Connection(val socket: BluetoothSocket, val channel: String, val 
 
 /** Ce qui a empêché de joindre l'autoradio. */
 internal enum class ConnectProblem(val words: String) {
-    BLUETOOTH_OFF("Bluetooth coupé"),
+    BLUETOOTH_OFF("Bluetooth désactivé"),
     NOT_FOUND("autoradio introuvable"),
     REFUSED("liaison Bluetooth refusée"),
 }

@@ -33,7 +33,7 @@ enum class LinkState {
     /** Versions du protocole différentes : mettre à jour Vera ou Vera Mobile. */
     OUTDATED,
 
-    /** Le Bluetooth du téléphone est éteint (0.8) : « Activer le Bluetooth ». */
+    /** Le Bluetooth du téléphone est désactivé (0.8) : « Activer le Bluetooth ». */
     BLUETOOTH_OFF,
     ;
 
@@ -51,7 +51,7 @@ enum class LinkState {
 
 /**
  * Relie le téléphone à la Vera associée et copie ses données (protocole 3) : à l'ouverture de
- * l'appli, puis à chaque « Réessayer » ou « Synchroniser », et quand le Bluetooth se rallume (0.8). Les écrans suivent l'état avec [observe] ; [fresh]
+ * l'appli, puis à chaque « Réessayer » ou « Synchroniser », et quand le Bluetooth est réactivé (0.8). Les écrans suivent l'état avec [observe] ; [fresh]
  * vaut vrai pour un nouvel état, faux pour l'état déjà connu donné à l'abonnement.
  */
 class LinkWatch(private val activity: ComponentActivity) {
@@ -92,7 +92,7 @@ class LinkWatch(private val activity: ComponentActivity) {
         if (running) return
         val code = PairingStore.load(activity)
         when {
-            // D'abord ce qui se règle d'un geste : le Bluetooth éteint
+            // D'abord ce qui se règle d'un geste : le Bluetooth désactivé
             BluetoothSwitch.off(activity) -> publish(LinkState.BLUETOOTH_OFF)
             // Secret illisible (coffre d'Android effacé) : il faut associer de nouveau
             code == null -> publish(LinkState.FORGOTTEN)
@@ -115,7 +115,7 @@ class LinkWatch(private val activity: ComponentActivity) {
         }
     }
 
-    /** « Activer le Bluetooth » : la fenêtre d'Android ; une fois allumé, Vera est cherchée aussitôt. */
+    /** « Activer le Bluetooth » : la fenêtre d'Android ; une fois activé, Vera est cherchée aussitôt. */
     fun turnOnBluetooth() = access.then {
         waking = true
         bluetooth.turnOn { on ->
@@ -123,7 +123,7 @@ class LinkWatch(private val activity: ComponentActivity) {
         }
     }
 
-    /** Bluetooth éteint : on le dit ; rallumé : on cherche Vera (sauf liaison déjà en cours). */
+    /** Bluetooth désactivé : on le dit ; réactivé : on cherche Vera (sauf liaison déjà en cours). */
     private fun bluetoothChanged(on: Boolean) {
         when {
             !on -> if (!running) publish(LinkState.BLUETOOTH_OFF)
