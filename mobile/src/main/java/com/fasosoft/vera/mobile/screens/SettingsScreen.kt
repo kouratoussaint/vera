@@ -19,12 +19,13 @@ import com.fasosoft.vera.mobile.motion.spin
 import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.ui.Haptics
+import com.fasosoft.vera.mobile.ui.NightMode
 
 /**
  * Réglages (maquettes MobileReglages et MobileAnime) : la Vera associée et sa synchronisation (icône
- * qui tourne, son, message), les sons et les animations de l'appli, les lieux des trajets, moteur et
- * clim, l'essai de liaison du lot M0, « Oublier cette Vera » et les licences. Les réglages de Vera
- * viendront au lot M2.
+ * qui tourne, son, message, ou « Activer » si le Bluetooth est éteint), les réglages de Vera, la
+ * partie pratique, le mode nuit, les sons et les animations de l'appli, les lieux des trajets,
+ * moteur et clim, l'essai de liaison, « Oublier cette Vera » et les licences.
  */
 internal object SettingsScreen {
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
@@ -37,13 +38,22 @@ internal object SettingsScreen {
             LinkViews.chip(b.header, state)
             b.syncState.text = context.getString(R.string.settings_link_state, b.header.headerState.text)
             b.syncNow.isEnabled = state != LinkState.SEARCHING
+            b.syncNow.setText(
+                if (state ==
+                    LinkState.BLUETOOTH_OFF
+                ) {
+                    R.string.bluetooth_turn_on_short
+                } else {
+                    R.string.settings_check
+                },
+            )
             b.syncIcon.spin(stop = state != LinkState.SEARCHING)
             if (fresh) LinkViews.react(b.cardSync, state, actions)
         }
         b.syncNow.setOnClickListener {
             actions.play(Sound.TAP)
             Haptics.tap(b.syncNow)
-            actions.link.check(asked = true)
+            LinkActions.sync(actions)
         }
         PendingViews.banner(b.pending)
         PendingViews.rejected(b.rejected, inflater, actions)
@@ -56,10 +66,14 @@ internal object SettingsScreen {
         return b.root
     }
 
-    /** Sons de l'appli, Animations, Lieux des trajets. */
+    /** Mode nuit, Sons de l'appli, Animations, Lieux des trajets. */
     private fun toggles(inflater: LayoutInflater, b: ScreenSettingsBinding, actions: ScreenActions) {
         val context = b.root.context
         val prefs = AppPrefs(context)
+        val night = Shown(context.getString(NightMode.short(prefs.night)), pending = false)
+        SettingRows.value(inflater, b.cardApp, Setting(R.drawable.ic_vm_theme, R.string.settings_night), night) {
+            NightSheet.show(context, actions)
+        }
         SettingRows.toggle(
             inflater,
             b.cardApp,

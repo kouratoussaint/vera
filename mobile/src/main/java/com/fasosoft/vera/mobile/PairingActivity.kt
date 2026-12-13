@@ -3,7 +3,6 @@ package com.fasosoft.vera.mobile
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
-import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.PairingCode
@@ -31,13 +30,14 @@ import kotlinx.coroutines.withContext
  * conducteur sur Vera, puis « Vera associée » ou « Association impossible » (maquette MobileEchec).
  * Le secret n'est enregistré qu'une fois l'association acceptée par Vera.
  */
-class PairingActivity : ComponentActivity() {
+class PairingActivity : VeraActivity() {
     private lateinit var binding: ActivityPairingBinding
     private lateinit var pages: PairingPages
     private lateinit var sounds: SoundPlayer
     private lateinit var toaster: Toaster
     private val exit = ExitGuard { SystemClock.elapsedRealtime() }
     private val access = BluetoothAccess(this) { fail(Problem.BLUETOOTH_OFF) }
+    private val bluetooth = BluetoothSwitch(this)
     private val scanner = registerForActivityResult(ScanContract()) { result ->
         val text = result.contents
         if (text == null) pages.pair(::scan) else onScanned(text)
@@ -86,15 +86,13 @@ class PairingActivity : ComponentActivity() {
     private fun scan() {
         exit.reset()
         sounds.play(Sound.TAP)
-        access.then {
-            scanner.launch(
-                ScanOptions()
-                    .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-                    .setPrompt(getString(R.string.scan_prompt))
-                    .setBeepEnabled(false)
-                    .setOrientationLocked(false),
-            )
-        }
+        val options = ScanOptions()
+            .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+            .setPrompt(getString(R.string.scan_prompt))
+            .setBeepEnabled(false)
+            .setOrientationLocked(false)
+        // Bluetooth éteint (0.8) : Android propose de l'allumer avant le QR code
+        access.then { bluetooth.then({ scanner.launch(options) }) { fail(Problem.BLUETOOTH_OFF) } }
     }
 
     private fun onScanned(text: String) {

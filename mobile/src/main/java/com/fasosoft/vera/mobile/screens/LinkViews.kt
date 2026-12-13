@@ -17,7 +17,8 @@ import com.fasosoft.vera.mobile.sound.Sound
 
 /**
  * L'état de la liaison à l'écran (maquette MobileHorsPortee) : pastille de l'en-tête, et sur
- * l'accueil le bandeau ambre avec « Réessayer » (ou « Associer de nouveau »).
+ * l'accueil le bandeau ambre avec « Réessayer » (ou « Associer de nouveau », ou « Activer le
+ * Bluetooth » quand il est éteint, 0.8).
  */
 internal object LinkViews {
     private const val DIMMED = 0.6f
@@ -25,17 +26,25 @@ internal object LinkViews {
     fun chip(header: ViewHeaderBinding, state: LinkState) {
         if (state == LinkState.REACHED) {
             header.headerState.text = synced(header.root.context)
-            header.headerDot.backgroundTintList = ColorStateList.valueOf(color(header.root, R.color.vm_positive))
+            tint(header, R.color.vm_positive)
             return
         }
         val (text, color) = when (state) {
             LinkState.SEARCHING -> R.string.chip_searching to R.color.vm_accent
             LinkState.FORGOTTEN -> R.string.chip_forgotten to R.color.vm_warning
             LinkState.OUTDATED -> R.string.chip_outdated to R.color.vm_warning
+            LinkState.BLUETOOTH_OFF -> R.string.chip_bluetooth_off to R.color.vm_warning
             else -> R.string.chip_out_of_range to R.color.vm_text_secondary
         }
         header.headerState.setText(text)
-        header.headerDot.backgroundTintList = ColorStateList.valueOf(color(header.root, color))
+        tint(header, color)
+    }
+
+    /** Couleur de l'état : le point de la pastille, ou l'icône de synchronisation sur l'accueil. */
+    private fun tint(header: ViewHeaderBinding, @ColorRes id: Int) {
+        val tint = ColorStateList.valueOf(color(header.root, id))
+        header.headerDot.backgroundTintList = tint
+        header.headerSync.imageTintList = tint
     }
 
     /** Bandeau de l'accueil ; [content] est grisé tant que Vera n'est pas joignable. */
@@ -47,18 +56,26 @@ internal object LinkViews {
         b.bannerIcon.visibility = if (searching) View.GONE else View.VISIBLE
         val (title, text) = texts(state)
         b.bannerTitle.setText(title)
-        val readAt = CopyStore.copy(b.root.context).readAt
-        if (text == R.string.banner_off_text && readAt != null) {
-            b.bannerText.text = b.root.context.getString(R.string.banner_data_text, Ages.moment(readAt))
-        } else {
-            b.bannerText.setText(text)
-        }
-        val again = state == LinkState.FORGOTTEN
+        b.bannerText.text = bannerText(b.root.context, text)
         b.bannerAction.visibility = if (searching || state == LinkState.OUTDATED) View.GONE else View.VISIBLE
-        b.bannerAction.setText(if (again) R.string.banner_pair_again else R.string.banner_retry)
+        b.bannerAction.setText(LinkActions.label(state))
         b.bannerAction.setOnClickListener {
             actions.play(Sound.TAP)
-            if (again) actions.forgetVera() else actions.link.check(asked = true)
+            if (state == LinkState.FORGOTTEN) actions.forgetVera() else LinkActions.sync(actions)
+        }
+    }
+
+    /** Avec une copie des données : de quand elles datent. */
+    private fun bannerText(context: Context, text: Int): String {
+        val readAt = CopyStore.copy(context).readAt
+        return when {
+            readAt == null -> context.getString(text)
+            text == R.string.banner_off_text -> context.getString(R.string.banner_data_text, Ages.moment(readAt))
+            text == R.string.banner_bluetooth_text -> context.getString(
+                R.string.banner_bluetooth_data,
+                Ages.moment(readAt),
+            )
+            else -> context.getString(text)
         }
     }
 
@@ -81,6 +98,7 @@ internal object LinkViews {
         LinkState.STILL_OUT -> R.string.banner_still_title to R.string.banner_still_text
         LinkState.FORGOTTEN -> R.string.banner_forgotten_title to R.string.banner_forgotten_text
         LinkState.OUTDATED -> R.string.banner_outdated_title to R.string.problem_version
+        LinkState.BLUETOOTH_OFF -> R.string.banner_bluetooth_title to R.string.banner_bluetooth_text
         else -> R.string.banner_off_title to R.string.banner_off_text
     }
 

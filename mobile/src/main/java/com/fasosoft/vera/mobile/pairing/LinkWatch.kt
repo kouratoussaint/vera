@@ -7,6 +7,7 @@ import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.core.sync.SyncMessage
 import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.BluetoothAccess
+import com.fasosoft.vera.mobile.BluetoothSwitch
 import com.fasosoft.vera.mobile.PairingStore
 import com.fasosoft.vera.mobile.backup.BackupStore
 import com.fasosoft.vera.mobile.changes.ChangeQueue
@@ -31,6 +32,9 @@ enum class LinkState {
 
     /** Versions du protocole différentes : mettre à jour Vera ou Vera Mobile. */
     OUTDATED,
+
+    /** Le Bluetooth du téléphone est éteint (0.8) : « Activer le Bluetooth ». */
+    BLUETOOTH_OFF,
     ;
 
     companion object {
@@ -39,6 +43,7 @@ enum class LinkState {
             null -> REACHED
             Problem.UNKNOWN -> FORGOTTEN
             Problem.VERSION -> OUTDATED
+            Problem.BLUETOOTH_OFF -> BLUETOOTH_OFF
             else -> if (asked) STILL_OUT else OUT_OF_RANGE
         }
     }
@@ -46,7 +51,7 @@ enum class LinkState {
 
 /**
  * Relie le téléphone à la Vera associée et copie ses données (protocole 3) : à l'ouverture de
- * l'appli, puis à chaque « Réessayer » ou « Synchroniser ». Les écrans suivent l'état avec [observe] ; [fresh]
+ * l'appli, puis à chaque « Réessayer » ou « Synchroniser », et quand le Bluetooth se rallume (0.8). Les écrans suivent l'état avec [observe] ; [fresh]
  * vaut vrai pour un nouvel état, faux pour l'état déjà connu donné à l'abonnement.
  */
 class LinkWatch(private val activity: ComponentActivity) {
@@ -66,6 +71,14 @@ class LinkWatch(private val activity: ComponentActivity) {
     /** Appelé quand une synchronisation a apporté des données nouvelles ou des réponses de Vera. */
     internal var onData: (() -> Unit)? = null
     private val access = BluetoothAccess(activity) { publish(LinkState.OUT_OF_RANGE) }
+    private val bluetooth = BluetoothSwitch(activity)
+
+    /** « Activer le Bluetooth » demandé : la liaison qui suit l'allumage compte comme demandée. */
+    private var waking = false
+
+    init {
+        bluetooth.watch(::bluetoothChanged)
+    }
 
     internal fun observe(listener: (state: LinkState, fresh: Boolean) -> Unit) {
         listeners += listener
@@ -79,6 +92,8 @@ class LinkWatch(private val activity: ComponentActivity) {
         if (running) return
         val code = PairingStore.load(activity)
         when {
+            // D'abord ce qui se règle d'un geste : le Bluetooth éteint
+            BluetoothSwitch.off(activity) -> publish(LinkState.BLUETOOTH_OFF)
             // Secret illisible (coffre d'Android effacé) : il faut associer de nouveau
             code == null -> publish(LinkState.FORGOTTEN)
             !asked && !access.granted() -> publish(LinkState.OUT_OF_RANGE)
@@ -94,8 +109,29 @@ class LinkWatch(private val activity: ComponentActivity) {
             val outcome = withContext(Dispatchers.IO) { sync(code, asked) }
             running = false
             lastApplied = outcome.applied
-            publish(LinkState.after(outcome.problem, asked))
+            val off = outcome.problem != null && BluetoothSwitch.off(activity)
+            publish(if (off) LinkState.BLUETOOTH_OFF else LinkState.after(outcome.problem, asked))
             if (outcome.changed || outcome.acks.isNotEmpty()) onData?.invoke()
+        }
+    }
+
+    /** « Activer le Bluetooth » : la fenêtre d'Android ; une fois allumé, Vera est cherchée aussitôt. */
+    fun turnOnBluetooth() = access.then {
+        waking = true
+        bluetooth.turnOn { on ->
+            if (on) bluetoothChanged(true) else waking = false
+        }
+    }
+
+    /** Bluetooth éteint : on le dit ; rallumé : on cherche Vera (sauf liaison déjà en cours). */
+    private fun bluetoothChanged(on: Boolean) {
+        when {
+            !on -> if (!running) publish(LinkState.BLUETOOTH_OFF)
+            state == LinkState.BLUETOOTH_OFF -> {
+                val asked = waking
+                waking = false
+                check(asked)
+            }
         }
     }
 

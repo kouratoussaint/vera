@@ -345,4 +345,21 @@
     <string name="drive_need_password">Tape le mot de passe de sauvegarde de Vera</string>
     <string name="drive_update_phone">Cette sauvegarde vient d’une Vera plus récente : mets Vera Mobile à jour</string>
     <string name="drive_wrong_password">Mot de passe faux, ou sauvegarde abîmée</string>
+
+    <!-- Vera Mobile 0.8 : mode nuit, synchroniser depuis l’accueil, Bluetooth éteint -->
+    <string name="settings_night">Mode nuit</string>
+    <string name="night_auto">Automatique, comme le téléphone</string>
+    <string name="night_always">Toujours nuit</string>
+    <string name="day_always">Toujours jour</string>
+    <string name="night_short_auto">Automatique</string>
+    <string name="night_short_night">Nuit</string>
+    <string name="night_short_day">Jour</string>
+    <string name="night_note">Seulement pour Vera Mobile : le thème de Vera sur l’autoradio se règle dans « Thème de Vera ».</string>
+    <string name="home_sync">Synchroniser avec Vera</string>
+    <string name="chip_bluetooth_off">Bluetooth éteint</string>
+    <string name="banner_bluetooth_title">Bluetooth éteint</string>
+    <string name="banner_bluetooth_text">Allume le Bluetooth du téléphone pour joindre Vera.</string>
+    <string name="banner_bluetooth_data">Données du %1$s. Allume le Bluetooth pour les mettre à jour.</string>
+    <string name="bluetooth_turn_on">Activer le Bluetooth</string>
+    <string name="bluetooth_turn_on_short">Activer</string>
 </resources>
