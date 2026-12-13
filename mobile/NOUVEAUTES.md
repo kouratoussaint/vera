@@ -2,6 +2,16 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.10.1 — Boîtier OBD : cadence et valeurs perdues (premier essai sur la Corolla)
+
+D'après l'enregistrement du 13 décembre (5 minutes, contact mis, moteur arrêté, boîtier Wi-Fi) : un relevé toutes les 1,7 s au lieu d'une seconde, et 6 à 11 % de valeurs perdues (régime, charge, vitesse, liquide, consommation).
+
+- Une valeur que la voiture fournit mais dont la réponse se perd est redemandée une fois aussitôt.
+- Si le boîtier le comprend, chaque demande annonce « une seule réponse attendue » : il répond sans attendre d'autres calculateurs.
+- Les autres valeurs de « Toutes les valeurs » ne sont lues à tour de rôle que si la liste est ouverte à l'écran ; sinon seules les 8 valeurs principales et celles marquées d'un point rouge sont lues, pour tenir la cadence.
+- À l'écran, une valeur perdue une fois garde la précédente au lieu d'afficher « non lu » ; le CSV, lui, garde la case vide.
+- Les textes disent « environ un relevé par seconde selon le boîtier ».
+
 ## 0.10.0 — Toutes les valeurs du boîtier OBD
 
 - Écran Boîtier OBD › **Toutes les valeurs** : tout ce que la voiture fournit parmi les 77 valeurs OBD-II normalisées que Vera Mobile sait lire, rangées par famille (moteur, air, carburant, dépollution, compteurs), en français et avec leur unité : avance à l'allumage, papillon, pédale, pressions, corrections d'injection, sondes à oxygène, richesse, catalyseur, huile, couple, compteurs depuis l'effacement des codes, compteur kilométrique… La voiture dit elle-même lesquelles elle fournit ; hors liaison, la liste de la dernière voiture lue reste affichée.

@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.feature.obd.DtcCatalog
+import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.data.Ages
 import com.fasosoft.vera.mobile.data.EngineWords
@@ -26,10 +27,13 @@ import com.fasosoft.vera.mobile.ui.Tones
 internal class ScannerLive(private val b: ActivityScannerBinding) {
     private val catalog by lazy { DtcCatalog.loadFrench() }
     private var shownCodes: Any? = Unit
+    private var lastRaw: EngineReadings? = null
+    private var lastAt: Long? = null
+    private var shown: EngineReadings? = null
 
     fun show(status: ScannerStatus) {
         val context = b.root.context
-        val r = status.readings
+        val r = held(status)
         b.readAt.text = when {
             status.state == ScannerState.WAITING_CAR -> context.getString(R.string.scanner_waiting_detail)
             status.readAt != null -> context.getString(R.string.scanner_read_at, Ages.clock(status.readAt))
@@ -48,6 +52,20 @@ internal class ScannerLive(private val b: ActivityScannerBinding) {
         ).forEach { (view, label, metric) -> metric(view, label, metric) }
         b.values.alpha = if (status.connected) 1f else DIMMED
         codes(status)
+    }
+
+    /** Le relevé à montrer : une valeur perdue une fois garde la précédente ([ScannerWords.hold]). */
+    private fun held(status: ScannerStatus): EngineReadings? {
+        val raw = status.readings
+        if (raw == null) {
+            lastRaw = null
+            shown = null
+        } else if (status.readAt != lastAt) {
+            shown = ScannerWords.hold(lastRaw, raw)
+            lastRaw = raw
+        }
+        lastAt = status.readAt
+        return shown
     }
 
     private fun metric(m: ItemMetricBinding, label: Int, metric: Metric) {
