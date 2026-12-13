@@ -57,7 +57,10 @@ object PhoneServer {
         override fun run() {
             while (!stopped) {
                 val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
-                if (adapter?.isEnabled == true) {
+                val on = adapter != null && adapter.isEnabled
+                // v0.73 : Bluetooth coupé une minute avec un téléphone associé → Vera propose de l'allumer
+                BluetoothReminder.observe(context, !on)
+                if (adapter != null && on) {
                     listen(adapter)
                 } else {
                     PhoneLinkState.update { it.copy(listening = false, bluetoothOff = true) }

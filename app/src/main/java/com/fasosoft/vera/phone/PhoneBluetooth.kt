@@ -38,6 +38,18 @@ internal object PhoneBluetooth {
         return PairingCode.create(activity.getString(R.string.app_name), address(activity, adapter), name)
     }
 
+    /**
+     * v0.73 : allume le Bluetooth tout de suite (permis jusqu'à Android 12, comme « allume le
+     * Bluetooth ») ; sinon Android demande lui-même l'accord.
+     */
+    @SuppressLint("MissingPermission")
+    @Suppress("DEPRECATION")
+    fun enable(activity: ComponentActivity) {
+        val adapter = adapter(activity)
+        val done = runCatching { adapter?.isEnabled == true || adapter?.enable() == true }.getOrDefault(false)
+        if (!done) SystemScreens.open(activity, Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
+    }
+
     /** L'autoradio visible 2 minutes, si le téléphone ne le trouve pas par son adresse. */
     fun discoverable(activity: ComponentActivity) {
         val intent = Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
