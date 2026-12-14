@@ -17,6 +17,7 @@ import com.fasosoft.vera.mobile.scanner.ScannerTarget
 import com.fasosoft.vera.mobile.scanner.ScannerWords
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.ui.Field
+import com.fasosoft.vera.mobile.ui.Icons
 
 /** Les deux moyens de joindre le boîtier : Bluetooth (bonnes chances) et Wi-Fi. */
 internal class LinkTools(val access: BluetoothAccess, val bluetooth: BluetoothSwitch, val play: (Sound) -> Unit)
@@ -79,6 +80,7 @@ internal class ScannerLink(
 
     private fun show() {
         collapse(connected = false)
+        Icons.lead(b.linkTitle, if (chosen.wifi) R.drawable.ic_vm_box_wifi else R.drawable.ic_vm_box_bluetooth)
         b.linkNote.setText(if (chosen.wifi) R.string.scanner_wifi_note else R.string.scanner_bluetooth_note)
         b.systemSettings.setText(
             if (chosen.wifi) R.string.scanner_wifi_settings else R.string.scanner_bluetooth_settings,

@@ -14,6 +14,9 @@
     <color name="vm_accent">#075985</color>
     <color name="vm_accent_light">#0E7490</color>
     <color name="vm_accent_soft">#24075985</color>
+    <!-- Dev Vera Mobile 0.12 : carte du fichier (planche MobileEnregistrer) -->
+    <color name="vm_accent_faint">#0F075985</color>
+    <color name="vm_accent_line">#40075985</color>
     <color name="vm_on_accent">#FFFFFF</color>
     <color name="vm_text">#020611</color>
     <color name="vm_text_secondary">#1E2A40</color>

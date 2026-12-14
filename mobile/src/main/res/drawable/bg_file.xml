@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dev Vera Mobile 0.12 : carte du fichier, teintée de cyan (planche MobileEnregistrer) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/vm_accent_faint" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/vm_accent_line" />
+    <corners android:radius="16dp" />
+</shape>

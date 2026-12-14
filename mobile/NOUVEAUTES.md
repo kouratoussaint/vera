@@ -2,6 +2,15 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.12.0 — Enregistrer sur le téléphone, icônes, Ma voiture
+
+Validé sur les planches 17 à 21 du canevas « Vera Mobile — maquettes » (lot 0.12).
+
+- **Enregistrer sur le téléphone** : le rapport pour le garagiste (PDF), la copie de la sauvegarde de Vera et les enregistrements du boîtier (CSV) s'ouvrent dans une fenêtre qui montre le fichier, avec « Enregistrer sur le téléphone » et « Partager ». Enregistrer ouvre la fenêtre d'Android sur Téléchargements, nom du fichier déjà proposé ; aucune autorisation à donner, et le fichier reste même si l'appli est désinstallée. La sauvegarde garde « Rendre à Vera ».
+- **Icônes** : 27 nouvelles icônes au même trait que les autres (valeurs du boîtier, familles de « Toutes les valeurs », fichiers, boîtier Wi-Fi ou Bluetooth, Ma voiture). Elles illustrent les cartes de l'accueil, les échéances (vidange, assurance, visite technique…), les tuiles et les familles de l'écran Boîtier OBD, les enregistrements et les réglages.
+- **La voiture de l'accueil** est dessinée d'après le modèle du véhicule de Vera : l'appli reconnaît le modèle dans le nom (« Toyota Corolla LE 2014 » → berline) grâce à une table de plus de 200 modèles, sans internet, et choisit l'une des 7 silhouettes (berline, citadine, SUV, pick-up, break, monospace, utilitaire). Modèle inconnu : berline. Ce sont des silhouettes génériques, pas le dessin exact d'un constructeur.
+- **Ma voiture** (Réglages › Cette appli, ou toucher la voiture de l'accueil) : dessin automatique ou choisi, 8 couleurs (blanc par défaut), ou une photo de ta voiture, qui reste sur le téléphone et remplace le dessin à l'accueil.
+
 ## 0.11.0 — Boîtier OBD : un relevé par seconde, tuiles et CSV adaptés à la voiture
 
 D'après le trajet du 14 décembre sur la Corolla (22 min, 5,2 km, 8,0 L/100) : un relevé toutes les 2,1 s, car le boîtier Wi-Fi met 0,27 s par question.

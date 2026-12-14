@@ -6,7 +6,9 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.LinearLayout
+import androidx.annotation.DrawableRes
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.databinding.ViewSheetBinding
 
@@ -32,10 +34,23 @@ internal class Sheet(context: Context, title: String) {
         }
     }
 
-    fun secondary(label: String, action: () -> Unit) {
+    fun secondary(label: String, @DrawableRes icon: Int? = null, action: () -> Unit) {
         b.sheetSecondary.text = label
         b.sheetSecondary.visibility = View.VISIBLE
         b.sheetSecondary.setOnClickListener { action() }
+        Icons.lead(b.sheetSecondary, icon, ICON_DP, R.color.vm_text)
+    }
+
+    /** Un bouton au trait de plus, au-dessus du grand bouton (« Rendre à Vera », 0.12). */
+    fun outline(label: String, @DrawableRes icon: Int, action: () -> Unit): Button {
+        val button = LayoutInflater.from(
+            b.root.context,
+        ).inflate(R.layout.view_sheet_outline, b.sheetMore, false) as Button
+        button.text = label
+        button.setOnClickListener { action() }
+        Icons.lead(button, icon, ICON_DP, R.color.vm_text)
+        b.sheetMore.addView(button)
+        return button
     }
 
     fun noSecondary() {
@@ -46,6 +61,7 @@ internal class Sheet(context: Context, title: String) {
     fun clear(title: String) {
         b.sheetTitle.text = title
         b.sheetContent.removeAllViews()
+        b.sheetMore.removeAllViews()
         noSecondary()
     }
 
@@ -54,4 +70,8 @@ internal class Sheet(context: Context, title: String) {
     fun show() = dialog.show()
 
     fun dismiss() = dialog.dismiss()
+
+    private companion object {
+        const val ICON_DP = 20
+    }
 }

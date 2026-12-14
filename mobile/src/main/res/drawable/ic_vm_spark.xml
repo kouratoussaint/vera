@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré par le script des icônes de Vera Mobile (planche MobileIconesPlus, 0.12) : ne pas modifier à la main -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12 2v2.5 M10 4.5h4v4h-4z M8.5 8.5h7v4h-7z M12 12.5v3.5 M9 21l1.5-2.5L12 21l1.5-2.5L15 21"
+        android:strokeWidth="1.9"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

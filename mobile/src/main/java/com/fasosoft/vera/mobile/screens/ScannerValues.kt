@@ -16,6 +16,7 @@ import com.fasosoft.vera.mobile.scanner.ScannerPrefs
 import com.fasosoft.vera.mobile.scanner.ScannerStatus
 import com.fasosoft.vera.mobile.scanner.ScannerWords
 import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tones
 
 /**
@@ -77,6 +78,7 @@ internal class ScannerValues(
         pids.groupBy { it.group }.toSortedMap().forEach { (group, list) ->
             val title = inflater.inflate(R.layout.item_group_title, b.allList, false) as TextView
             title.text = group.title
+            Icons.lead(title, IconChoice.group(group), ICON_DP, R.color.vm_accent)
             b.allList.addView(title)
             list.forEach { pid ->
                 val row = ItemValueBinding.inflate(inflater, b.allList, true)
@@ -119,5 +121,6 @@ internal class ScannerValues(
     private companion object {
         const val OFF_ALPHA = 0.35f
         const val MS = 1_000
+        const val ICON_DP = 18
     }
 }
