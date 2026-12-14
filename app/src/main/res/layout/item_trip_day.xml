@@ -1,12 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un jour du carnet (v0.29) : date et bilan de la journée -->
+<!-- Un jour du carnet (v0.29) : date et bilan de la journée. v0.77 : appui = replier ou déplier -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="14dp"
+    android:layout_marginTop="4dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
     android:gravity="center_vertical"
+    android:minHeight="54dp"
     android:orientation="horizontal"
-    android:paddingBottom="4dp">
+    android:paddingStart="8dp"
+    android:paddingEnd="4dp">
+
+    <ImageView
+        android:id="@+id/dayChevron"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginEnd="12dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_m_chevron_down"
+        android:tint="?attr/veraAccent" />
 
     <TextView
         android:id="@+id/dayTitle"

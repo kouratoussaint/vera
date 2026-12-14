@@ -122,9 +122,6 @@ data class AssistantReply(
         /** Noter un plein dicté (v0.28), au kilométrage estimé [km]. */
         data class AddFuel(val liters: Double, val amount: Int?, val km: Int) : Action
 
-        /** Marquer le dernier trajet du carnet (v0.29) : [purpose] « PRO » ou « PERSO ». */
-        data class SetTripPurpose(val purpose: String) : Action
-
         /** Envoyer par Bluetooth (v0.30) : [what] « rapport », « carnet » ou « sauvegarde ». */
         data class Share(val what: String) : Action
 
@@ -204,7 +201,7 @@ class Assistant(
         Intent.REPEAT, Intent.STOP, Intent.END, Intent.YES, Intent.NO, Intent.CHOICE, Intent.UNDO ->
             control(command, context, phrases, dialogue)
         Intent.HELP, Intent.DEADLINE, Intent.TASK, Intent.SCREEN, Intent.SETTING, Intent.REVIEW,
-        Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE, Intent.SHARE,
+        Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.SHARE,
         ->
             // v0.61 : l'aide générale ouvre aussi la page « Que dire à Vera »
             features.reply(command, context)

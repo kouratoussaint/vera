@@ -23,16 +23,14 @@ class TripsTextTest {
                 start = LocalTime.of(8, 12),
                 minutes = 28,
                 km = 12.4,
-                purpose = TripPurpose.PRO,
             ),
         )
         val lines = TripsText.markdown(trips, "Corolla", "Décembre 2026").lines()
         assertEquals("# Carnet de trajets — Corolla", lines[0])
         assertTrue(lines.contains("2 trajet(s), 64,4 km, 1 h 43"))
-        assertTrue(lines.contains("Dont 12,4 km professionnels"))
         assertTrue(lines.contains("Montant : 12 500 F"))
         val first = lines.indexOf("## Mardi 8 décembre 2026")
-        assertEquals("08:12 → 08:40  ·  28 min  ·  12,4 km  ·  pro", lines[first + 1])
+        assertEquals("08:12 → 08:40  ·  28 min  ·  12,4 km", lines[first + 1])
         assertEquals(
             "17:05 → 18:20  ·  1 h 15  ·  52,0 km  ·  12 500 F",
             lines[

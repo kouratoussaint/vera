@@ -9,27 +9,18 @@ import org.junit.Test
 @Suppress("LongParameterList") // Fabrique de trajets d'exemple
 class TripLogDaysTest {
     private val today = LocalDate.of(2026, 12, 10)
-    private fun trip(
-        day: LocalDate,
-        h: Int,
-        m: Int,
-        minutes: Int,
-        km: Double,
-        amount: Int? = null,
-        purpose: TripPurpose? = null,
-    ) = TripEntry(
+    private fun trip(day: LocalDate, h: Int, m: Int, minutes: Int, km: Double, amount: Int? = null) = TripEntry(
         date = day,
         start = LocalTime.of(h, m),
         minutes = minutes,
         km = km,
         amount = amount,
-        purpose = purpose,
     )
 
     private val trips = listOf(
-        trip(today, 7, 50, 20, 11.6, 700, TripPurpose.PRO),
+        trip(today, 7, 50, 20, 11.6, 700),
         trip(today, 8, 15, 3, 0.4, 25),
-        trip(today, 18, 0, 30, 15.0, 900, TripPurpose.PRO),
+        trip(today, 18, 0, 30, 15.0, 900),
         trip(today.minusDays(1), 12, 0, 90, 102.5, 5000),
         trip(today.minusDays(3), 9, 0, 10, 2.0),
     )
@@ -45,7 +36,6 @@ class TripLogDaysTest {
             },
         )
         assertEquals(3, recent[0].totals.count)
-        assertEquals(26.6, recent[0].totals.proKm, 0.001)
         assertEquals(
             listOf(today.minusDays(3), today.minusDays(1), today),
             TripLog.days(trips, TripSort.OLDEST, false).map {

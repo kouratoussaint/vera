@@ -4,14 +4,12 @@ import android.content.Context
 import android.media.AudioManager
 import android.provider.Settings
 import com.fasosoft.vera.data.VeraPreferences
-import com.fasosoft.vera.data.followup.setTripPurpose
 import com.fasosoft.vera.device.Autoradio
 import com.fasosoft.vera.device.DeviceControl
 import com.fasosoft.vera.device.PhoneControl
 import com.fasosoft.vera.device.Syu
 import com.fasosoft.vera.feature.assistant.AssistantReply.Action
 import com.fasosoft.vera.feature.assistant.PhoneCommands
-import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.ui.DayNight
 import com.fasosoft.vera.ui.VoiceScreens
 import java.time.LocalDate
@@ -41,7 +39,7 @@ object Undo {
         is Action.ChangeSetting -> settings(context)
         is Action.Device -> device(context, action.command)
         is Action.Phone -> phone(context, action.command)
-        is Action.SetDeadline, is Action.RecordMaintenance, is Action.SetTripPurpose -> followUp(action)
+        is Action.SetDeadline, is Action.RecordMaintenance -> followUp(action)
         is Action.SetOdometer, is Action.AddFuel -> odometer(action)
         else -> null
     }
@@ -138,7 +136,7 @@ object Undo {
             null
         }
 
-    /** Suivi : on remet la valeur d'avant (échéance, entretien, usage du dernier trajet). */
+    /** Suivi : on remet la valeur d'avant (échéance, entretien). */
     private fun followUp(action: Action): Step? {
         val repository = VeraState.followUp
         val before = repository.snapshot.value?.followUp
@@ -149,10 +147,7 @@ object Undo {
             is Action.RecordMaintenance -> before?.tasks?.firstOrNull { it.id == action.taskId }?.let { previous ->
                 Step { null.also { repository.updateTask(previous) } }
             }
-            else ->
-                repository.trips.value
-                    .maxWithOrNull(compareBy<TripEntry> { it.date }.thenBy { it.start })
-                    ?.let { last -> Step { null.also { repository.setTripPurpose(last.id, last.purpose) } } }
+            else -> null
         }
     }
 

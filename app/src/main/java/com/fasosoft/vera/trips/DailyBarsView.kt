@@ -14,6 +14,7 @@ import com.fasosoft.vera.ui.themeFont
 /**
  * Graphique du carnet (v0.29) : une barre par jour du mois, hauteur = kilomètres du jour. Le jour
  * en cours est de la couleur d'action, les autres plus discrets ; le maximum est écrit en haut.
+ * v0.77 : plus compact (texte de 13 sp) et le jour du trajet choisi ([highlight]) à l'accent.
  */
 class DailyBarsView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
     private var values: List<Double> = emptyList()
@@ -28,6 +29,13 @@ class DailyBarsView @JvmOverloads constructor(context: Context, attrs: Attribute
     private val soft = context.themeColor(R.attr.veraAccentSoft)
     private val rect = RectF()
 
+    /** v0.77 : jour du mois à mettre en avant (1 = le premier), null : aujourd'hui. */
+    var highlight: Int? = null
+        set(value) {
+            field = value
+            invalidate()
+        }
+
     /** Kilomètres de chaque jour du mois, du premier à aujourd'hui. */
     fun setValues(days: List<Double>) {
         values = days
@@ -41,13 +49,14 @@ class DailyBarsView @JvmOverloads constructor(context: Context, attrs: Attribute
         val slot = width / DAYS_SHOWN.toFloat()
         val gap = slot * GAP
         val max = values.maxOrNull()?.takeIf { it > 0 } ?: 1.0
-        canvas.drawText("${max.toInt()} km", 0f, label.textSize, label)
+        canvas.drawText(context.getString(R.string.trips_chart_max, max.toInt()), 0f, label.textSize, label)
+        val hot = highlight?.minus(1) ?: values.lastIndex
         for (day in 0 until DAYS_SHOWN) {
             val x = day * slot + gap / 2
             rect.set(x, top, x + slot - gap, bottom)
             canvas.drawRoundRect(rect, RADIUS, RADIUS, track)
             val km = values.getOrNull(day)?.takeIf { it > 0 } ?: continue
-            bar.color = if (day == values.lastIndex) accent else soft.withMinAlpha()
+            bar.color = if (day == hot) accent else soft.withMinAlpha()
             rect.set(x, bottom - ((bottom - top) * (km / max)).toFloat(), x + slot - gap, bottom)
             canvas.drawRoundRect(rect, RADIUS, RADIUS, bar)
         }
@@ -72,9 +81,9 @@ class DailyBarsView @JvmOverloads constructor(context: Context, attrs: Attribute
         const val DAYS_SHOWN = 31
         const val GAP = 0.25f
         const val RADIUS = 4f
-        const val LABEL_SP = 16f
+        const val LABEL_SP = 13f
         const val MIN_ALPHA = 140
-        const val LINE = 1.6f
+        const val LINE = 1.45f
         val MARKS = listOf(1, 10, 20, 30)
     }
 }

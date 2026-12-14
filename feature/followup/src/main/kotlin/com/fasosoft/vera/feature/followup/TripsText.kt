@@ -17,7 +17,6 @@ object TripsText {
         val totals = TripLog.totals(trips)
         appendLine("## Bilan")
         appendLine("${totals.count} trajet(s), ${km(totals.km)}, ${duration(totals.minutes)}")
-        if (totals.proKm > 0) appendLine("Dont ${km(totals.proKm)} professionnels")
         totals.liters?.let { appendLine("Carburant : ${decimal(it)} L") }
         totals.amount?.let { appendLine("Montant : ${grouped(it)} F") }
         trips.sortedWith(compareBy<TripEntry> { it.date }.thenBy { it.start })
@@ -34,11 +33,6 @@ object TripsText {
         km(trip.km),
         trip.liters?.let { "${decimal(it)} L" },
         trip.amount?.let { "${grouped(it)} F" },
-        when (trip.purpose) {
-            TripPurpose.PRO -> "pro"
-            TripPurpose.PERSO -> "perso"
-            null -> null
-        },
     ).joinToString("  ·  ")
 
     private fun km(value: Double) = "${decimal(value)} km"

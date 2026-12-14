@@ -152,6 +152,23 @@ class EcransLanceurScreenshotTest {
         screen(TripsActivity::class.java, "ecran_trajets.png")
     }
 
+    /** v0.77 : un trajet touché, son détail à gauche ; « Tout replier ». */
+    @Test
+    fun trajetsDetail() {
+        sampleData()
+        useTheme()
+        val controller = Robolectric.buildActivity(TripsActivity::class.java).setup()
+        idle()
+        val activity = controller.get()
+        activity.findViewById<android.view.View>(com.fasosoft.vera.R.id.tripCard).performClick()
+        idle()
+        activity.window.decorView.capture("ecran_trajets_detail.png")
+        activity.findViewById<android.view.View>(com.fasosoft.vera.R.id.tripsFoldAll).performClick()
+        idle()
+        activity.window.decorView.capture("ecran_trajets_replie.png")
+        controller.pause().stop().destroy()
+    }
+
     @Test
     fun reglages() = screen(SettingsActivity::class.java, "ecran_reglages.png")
 

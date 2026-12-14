@@ -174,7 +174,7 @@ class CommandRouter(
             // v0.27, v0.28 : écrans, réglages, échéances et pleins à la voix, puis la confirmation
             is AssistantReply.Action.OpenScreen, is AssistantReply.Action.ChangeSetting,
             is AssistantReply.Action.SetDeadline, is AssistantReply.Action.AddFuel,
-            is AssistantReply.Action.SetTripPurpose, is AssistantReply.Action.Share, AssistantReply.Action.None,
+            is AssistantReply.Action.Share, AssistantReply.Action.None,
             AssistantReply.Action.Undo,
             -> {
                 applyVoiceAction(context, action, scope) { voice.speak(it) }

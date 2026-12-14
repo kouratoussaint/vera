@@ -164,9 +164,6 @@ interface TripDao {
     @Query("DELETE FROM trip WHERE id = :id")
     suspend fun delete(id: Long)
 
-    @Query("UPDATE trip SET purpose = :purpose WHERE id = :id")
-    suspend fun setPurpose(id: Long, purpose: String?)
-
     /** v0.62 : un trajet qui a des positions reste jusqu'à ce que le conducteur les efface. */
     @Query("DELETE FROM trip WHERE day < :day AND id NOT IN (SELECT tripId FROM trip_point)")
     suspend fun deleteBefore(day: Long)

@@ -1,11 +1,8 @@
 package com.fasosoft.vera.service
 
 import android.content.Context
-import com.fasosoft.vera.data.followup.setTripPurpose
 import com.fasosoft.vera.feature.assistant.AssistantReply
 import com.fasosoft.vera.feature.followup.FuelFill
-import com.fasosoft.vera.feature.followup.TripEntry
-import com.fasosoft.vera.feature.followup.TripPurpose
 import com.fasosoft.vera.support.ShareKind
 import com.fasosoft.vera.support.ShareOutcome
 import com.fasosoft.vera.support.Sharing
@@ -34,10 +31,6 @@ internal fun applyVoiceAction(
         is AssistantReply.Action.AddFuel -> VeraState.followUp.addFuel(
             FuelFill(date = LocalDate.now(), km = action.km, liters = action.liters, amount = action.amount),
         )
-        is AssistantReply.Action.SetTripPurpose ->
-            VeraState.followUp.trips.value
-                .maxWithOrNull(compareBy<TripEntry> { it.date }.thenBy { it.start })
-                ?.let { VeraState.followUp.setTripPurpose(it.id, TripPurpose.valueOf(action.purpose)) }
         // v0.30 : par Bluetooth, sinon sur la clé ; Vera dit ce qui s'est passé si le Bluetooth manque
         is AssistantReply.Action.Share -> scope.launch {
             val kind = when (action.what) {
