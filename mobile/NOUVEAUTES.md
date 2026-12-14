@@ -2,6 +2,13 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.13.0 — Icônes dans Suivi, Carburant et Trajets
+
+- **Suivi** : chaque entretien a son icône d'après son nom (vidange, freins, courroie, filtre à air, pneus, batterie, bougies, clim…), comme chaque papier (assurance, visite technique, permis, carte grise) et chaque contrôle de la semaine (pneus, huile, refroidissement, lave-glace, feux). Les échéances de l'accueil prennent les mêmes icônes.
+- **Carburant** : icônes sur les trois chiffres (moyenne, ce mois, le litre), sur les titres et devant chaque plein (sablier pour un plein en attente).
+- **Trajets** : icônes sur les titres et devant chaque trajet. La semaine dit le nombre de trajets et le temps au volant à la place de la part pro (plus de pro ni perso depuis Vera 0.77).
+- 10 icônes dessinées en plus, au même trait : pneu, frein, courroie, permis, assurance, visite technique, lave-glace, feux, pièces, horloge.
+
 ## 0.12.0 — Enregistrer sur le téléphone, icônes, Ma voiture
 
 Validé sur les planches 17 à 21 du canevas « Vera Mobile — maquettes » (lot 0.12).

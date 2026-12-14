@@ -7,17 +7,33 @@ import com.fasosoft.vera.mobile.scanner.PidGroup
 
 /**
  * Dev Vera Mobile, Vera Mobile 0.12 (planches MobileVoitureAccueil et MobileIconesPlus) : quelle
- * icône pour une échéance, une valeur du boîtier ou une famille de « Toutes les valeurs ».
+ * icône pour une échéance, une valeur du boîtier ou une famille de « Toutes les valeurs » ; 0.13 :
+ * entretiens, papiers et contrôles du Suivi.
  */
 internal object IconChoice {
-    /** Mots du nom d'une échéance → icône ; sinon papier ou entretien. */
-    private val DEADLINES = listOf(
+    /** Mots du nom d'un entretien ou d'un contrôle → icône, dans l'ordre (« liquide de frein » : frein). */
+    private val THINGS = listOf(
         R.drawable.ic_vm_oil to "vidange huile",
+        R.drawable.ic_vm_brake to "frein freins plaquettes disques",
+        R.drawable.ic_vm_belt to "courroie courroies distribution",
+        R.drawable.ic_vm_tyre to "pneu pneus permutation parallelisme geometrie roues",
         R.drawable.ic_vm_car_battery to "batterie",
-        R.drawable.ic_vm_coolant to "refroidissement liquide",
-        R.drawable.ic_vm_air to "air clim climatisation",
-        R.drawable.ic_vm_counters to "visite technique controle",
-        R.drawable.ic_vm_file_pdf to "assurance carte grise vignette",
+        R.drawable.ic_vm_coolant to "refroidissement radiateur",
+        R.drawable.ic_vm_spark to "bougie bougies allumage",
+        R.drawable.ic_vm_fan to "clim climatisation habitacle pollen",
+        R.drawable.ic_vm_tank to "carburant gazole essence gasoil",
+        R.drawable.ic_vm_wiper to "laveglace essuieglace lave essuie balais",
+        R.drawable.ic_vm_light to "feux phares clignotants ampoules eclairage",
+        R.drawable.ic_vm_air to "air",
+        R.drawable.ic_vm_coolant to "liquide",
+    )
+
+    /** Mots du nom d'un papier → icône (0.13). */
+    private val PAPERS = listOf(
+        R.drawable.ic_vm_shield to "assurance",
+        R.drawable.ic_vm_inspection to "visite controle technique",
+        R.drawable.ic_vm_license to "permis",
+        R.drawable.ic_vm_coins to "vignette taxe patente",
     )
 
     /** PID (hexadécimal) → icône, pour les tuiles et les lignes du boîtier. */
@@ -38,11 +54,21 @@ internal object IconChoice {
         R.drawable.ic_vm_car_battery to "42",
     ).flatMap { (icon, codes) -> codes.split(' ').map { it.toInt(HEX) to icon } }.toMap()
 
+    /** Échéance de l'accueil : papier ou entretien. */
     @DrawableRes
-    fun deadline(name: String, paper: Boolean): Int {
+    fun deadline(name: String, paper: Boolean): Int = if (paper) paper(name) else task(name)
+
+    /** Entretien ou contrôle de la semaine ; sinon la clé. */
+    @DrawableRes
+    fun task(name: String): Int = find(THINGS, name) ?: R.drawable.ic_vm_maintenance
+
+    /** Papier ; sinon la feuille. */
+    @DrawableRes
+    fun paper(name: String): Int = find(PAPERS, name) ?: R.drawable.ic_vm_papers
+
+    private fun find(table: List<Pair<Int, String>>, name: String): Int? {
         val words = CarModels.normalize(name).split(' ').toSet()
-        return DEADLINES.firstOrNull { (_, keys) -> keys.split(' ').any { it in words } }?.first
-            ?: if (paper) R.drawable.ic_vm_papers else R.drawable.ic_vm_maintenance
+        return table.firstOrNull { (_, keys) -> keys.split(' ').any { it in words } }?.first
     }
 
     @DrawableRes

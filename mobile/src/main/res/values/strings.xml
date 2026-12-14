@@ -174,7 +174,11 @@
     <string name="fuel_fills">Pleins</string>
     <string name="trips_week">Cette semaine</string>
     <string name="trips_score">note moyenne</string>
-    <string name="trips_pro">dont %1$s km pro</string>
+    <!-- Dev Vera Mobile 0.13 : plus de part pro depuis Vera 0.77 ; nombre de trajets et temps au volant -->
+    <plurals name="trips_week_count">
+        <item quantity="one">%1$d trajet · %2$s</item>
+        <item quantity="other">%1$d trajets · %2$s</item>
+    </plurals>
     <string name="trips_pro_tag">Pro</string>
     <string name="trips_perso_tag">Perso</string>
     <string name="trips_places_off">Lieux des trajets non copiés sur ce téléphone (Réglages)</string>
@@ -446,7 +450,7 @@
     <!-- Dev Vera Mobile, Vera Mobile 0.12 : enregistrer sur le téléphone (planche MobileEnregistrer) -->
     <string name="save_on_phone">Enregistrer sur le téléphone</string>
     <string name="save_done">Enregistré sur le téléphone</string>
-    <string name="save_failed">Le fichier n\'a pas pu être enregistré</string>
+    <string name="save_failed">Le fichier n’a pas pu être enregistré</string>
     <string name="report_file_detail">PDF · %1$s</string>
     <string name="report_info_vehicle">Véhicule</string>
     <string name="report_info_odometer">Kilométrage</string>
@@ -465,9 +469,9 @@
     <string name="car_photo_add">Mettre une photo de ma voiture</string>
     <string name="car_photo_change">Changer la photo</string>
     <string name="car_photo_remove">Enlever la photo</string>
-    <string name="car_photo_failed">La photo n\'a pas pu être lue</string>
-    <string name="car_note">La photo reste sur ce téléphone et remplace le dessin à l\'accueil. Le dessin suit le modèle de Vera ; tu peux le changer ici.</string>
-    <string name="car_reason_auto">%1$s, d\'après « %2$s »</string>
+    <string name="car_photo_failed">La photo n’a pas pu être lue</string>
+    <string name="car_note">La photo reste sur ce téléphone et remplace le dessin à l’accueil. Le dessin suit le modèle de Vera ; tu peux le changer ici.</string>
+    <string name="car_reason_auto">%1$s, d’après « %2$s »</string>
     <string name="car_reason_unknown">%1$s par défaut : modèle non reconnu</string>
     <string name="car_reason_chosen">%1$s, choisi ici</string>
     <string name="car_reason_photo">Ta photo, à la place du dessin</string>

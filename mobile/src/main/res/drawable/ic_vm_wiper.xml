@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dev Vera Mobile 0.13 : icône dessinée dans le style de la planche MobileIconesPlus (Suivi, Carburant, Trajets) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M3 18a13 13 0 0 1 18 0 M12 18l-5-7 M7.5 5.5l.6 1.6 M11 3.8l.6 1.6 M14.5 5.5l.6 1.6"
+        android:strokeWidth="1.9"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
