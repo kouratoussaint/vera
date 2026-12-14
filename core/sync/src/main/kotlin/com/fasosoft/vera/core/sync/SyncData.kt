@@ -16,6 +16,14 @@ data class VehicleData(
     val odometerDate: String? = null,
     val vehicles: List<String> = emptyList(),
     val drivers: List<String> = emptyList(),
+    // v0.78 (demande 2) : du véhicule actif, facultatifs ; un ancien téléphone les ignore
+    val make: String? = null,
+    val model: String? = null,
+    val year: Int? = null,
+    /** Une valeur de [VehicleLook.BODIES], ou null (deviner d'après le modèle). */
+    val body: String? = null,
+    /** Une valeur de [VehicleLook.COLORS], ou null. */
+    val color: String? = null,
 )
 
 /** Un entretien, avec ce que Vera en calcule (reste, urgence `UNKNOWN`/`OK`/`SOON`/`DUE`, usure). */

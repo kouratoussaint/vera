@@ -384,6 +384,14 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.78 : marque, modèle, année, carrosserie et couleur du véhicule (demande 2 de Vera Mobile)
+        TrialCase(
+            "modele-vehicule",
+            "v0.78",
+            "Modèle et couleur du véhicule",
+            "Véhicules et conducteurs › Modèle : Toyota, Corolla LE, 2014, Berline, Blanc ; " +
+                "Vera Mobile dessine la voiture d'après eux",
+        ),
         // v0.77 : carnet de trajets (détail à gauche, jours repliables, Voir sur Maps)
         TrialCase(
             "carnet-detail",
