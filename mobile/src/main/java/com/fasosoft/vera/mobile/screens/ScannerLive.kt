@@ -23,12 +23,14 @@ import com.fasosoft.vera.mobile.scanner.ScannerPrefs
 import com.fasosoft.vera.mobile.scanner.ScannerState
 import com.fasosoft.vera.mobile.scanner.ScannerStatus
 import com.fasosoft.vera.mobile.scanner.ScannerWords
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tones
 
 /**
  * Valeurs en direct et codes défaut de l'écran du boîtier (Vera Mobile 0.9). Les jauges suivent
  * sans animation (une valeur par seconde) ; les codes ne sont redessinés que s'ils changent. Une
  * tuile que la voiture ne remplit jamais cède sa place à une autre valeur qu'elle fournit (0.11).
+ * Chaque tuile porte une petite icône devant son titre (0.12).
  */
 internal class ScannerLive(private val b: ActivityScannerBinding) {
     private val catalog by lazy { DtcCatalog.loadFrench() }
@@ -55,8 +57,11 @@ internal class ScannerLive(private val b: ActivityScannerBinding) {
             val spare = spares[i]
             if (spare == null) {
                 metric(views[i], context.getString(SLOTS[i].label), SLOTS[i].metric(r, engine))
+                Icons.label(views[i].metricLabel, SLOTS[i].icon)
             } else {
                 metric(views[i], spare.tile, spareMetric(spare, status.values[spare.code]))
+                IconChoice.pid(spare.code)?.let { Icons.label(views[i].metricLabel, it) }
+                    ?: Icons.lead(views[i].metricLabel, null)
             }
         }
         b.values.alpha = if (status.connected) 1f else DIMMED
@@ -153,19 +158,19 @@ internal class ScannerLive(private val b: ActivityScannerBinding) {
 }
 
 /** Une tuile du direct : son libellé, les PID qui la remplissent (vide : toujours, comme la batterie). */
-private class Slot(val label: Int, pids: String, val metric: (EngineReadings?, EngineData?) -> Metric) {
+private class Slot(val label: Int, pids: String, val icon: Int, val metric: (EngineReadings?, EngineData?) -> Metric) {
     val pids: Set<Int> = pids.split(' ').mapNotNull { it.toIntOrNull(HEX) }.toSet()
 }
 
 private val SLOTS = listOf(
-    Slot(R.string.scanner_speed, "0D") { r, _ -> ScannerWords.speed(r) },
-    Slot(R.string.scanner_rpm, "0C") { r, _ -> ScannerWords.rpm(r) },
-    Slot(R.string.engine_coolant, "05") { _, e -> EngineWords.coolant(e) },
-    Slot(R.string.engine_battery, "") { _, e -> EngineWords.battery(e) },
-    Slot(R.string.scanner_consumption, "5E 10") { r, _ -> ScannerWords.consumption(r) },
-    Slot(R.string.scanner_fuel, "2F") { r, _ -> ScannerWords.fuel(r) },
-    Slot(R.string.engine_load, "04") { _, e -> EngineWords.load(e) },
-    Slot(R.string.engine_intake, "0F") { _, e -> EngineWords.intake(e) },
+    Slot(R.string.scanner_speed, "0D", R.drawable.ic_vm_gauge_speed) { r, _ -> ScannerWords.speed(r) },
+    Slot(R.string.scanner_rpm, "0C", R.drawable.ic_vm_gauge_rpm) { r, _ -> ScannerWords.rpm(r) },
+    Slot(R.string.engine_coolant, "05", R.drawable.ic_vm_coolant) { _, e -> EngineWords.coolant(e) },
+    Slot(R.string.engine_battery, "", R.drawable.ic_vm_car_battery) { _, e -> EngineWords.battery(e) },
+    Slot(R.string.scanner_consumption, "5E 10", R.drawable.ic_vm_drop) { r, _ -> ScannerWords.consumption(r) },
+    Slot(R.string.scanner_fuel, "2F", R.drawable.ic_vm_tank) { r, _ -> ScannerWords.fuel(r) },
+    Slot(R.string.engine_load, "04", R.drawable.ic_vm_engine_block) { _, e -> EngineWords.load(e) },
+    Slot(R.string.engine_intake, "0F", R.drawable.ic_vm_air) { _, e -> EngineWords.intake(e) },
 )
 
 /** Remplaçants, dans l'ordre : huile, correction d'injection, catalyseur, calculateur, pression, air extérieur… */

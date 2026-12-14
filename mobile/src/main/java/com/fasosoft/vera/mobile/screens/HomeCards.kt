@@ -14,9 +14,10 @@ import com.fasosoft.vera.mobile.data.Urgency
 import com.fasosoft.vera.mobile.data.Words
 import com.fasosoft.vera.mobile.databinding.ItemDeadlineBinding
 import com.fasosoft.vera.mobile.databinding.ScreenHomeBinding
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tones
 
-/** Les cartes de l'accueil, remplies avec la copie de Vera. */
+/** Les cartes de l'accueil, remplies avec la copie de Vera ; une petite icône devant chaque titre (0.12). */
 internal object HomeCards {
     private const val DEADLINES = 3
     private const val PERCENT = 100.0
@@ -26,6 +27,12 @@ internal object HomeCards {
     private const val SOON_RANK = 30L
 
     fun fill(b: ScreenHomeBinding, copy: PhoneCopy, inflater: LayoutInflater) {
+        mapOf(
+            b.labelFuel to R.drawable.ic_vm_tank,
+            b.labelHealth to R.drawable.ic_vm_engine_block,
+            b.labelTrip to R.drawable.ic_vm_gauge_speed,
+            b.labelCodes to R.drawable.ic_vm_injector,
+        ).forEach { (label, icon) -> Icons.label(label, icon) }
         fuel(b, copy)
         health(b, copy)
         trip(b, copy)
@@ -89,7 +96,7 @@ internal object HomeCards {
         b.deadlinesEmpty.visibility = if (dues.isEmpty()) View.VISIBLE else View.GONE
         dues.forEach { due ->
             val row = ItemDeadlineBinding.inflate(inflater, b.deadlines, true)
-            row.deadlineIcon.setImageResource(if (due.paper) R.drawable.ic_vm_papers else R.drawable.ic_vm_maintenance)
+            row.deadlineIcon.setImageResource(IconChoice.deadline(due.name, due.paper))
             row.deadlineName.text = due.name
             row.deadlineValue.text = due.text
             val tone = when (due.urgency) {

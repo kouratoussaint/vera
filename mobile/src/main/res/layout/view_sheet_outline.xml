@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dev Vera Mobile 0.12 : bouton au trait d'une fenêtre, au-dessus du grand bouton (planche MobileEnregistrer) -->
+<Button xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_button_outline"
+    android:drawablePadding="8dp"
+    android:fontFamily="@font/inter_600"
+    android:gravity="center"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:textAllCaps="false"
+    android:textColor="@color/vm_text"
+    android:textSize="16sp" />

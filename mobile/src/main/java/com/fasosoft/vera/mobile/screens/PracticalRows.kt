@@ -45,7 +45,7 @@ internal object PracticalRows {
         val saved = BackupStore.latest(context)
         val value = saved?.let { Shown(Ages.moment(it.createdAt).substringBefore(" à"), pending = false) }
             ?: Shown(context.getString(R.string.backup_none_short), pending = false)
-        SettingRows.value(inflater, card, Setting(R.drawable.ic_vm_backup, R.string.settings_backup), value) {
+        SettingRows.value(inflater, card, Setting(R.drawable.ic_vm_file_backup, R.string.settings_backup), value) {
             BackupSheet.show(context, actions)
         }
         val drive = if (DriveAccount.linked(context)) R.string.drive_state_linked else R.string.drive_state_off
@@ -56,7 +56,7 @@ internal object PracticalRows {
         SettingRows.link(
             inflater,
             card,
-            Setting(R.drawable.ic_vm_engine, R.string.scanner_open, R.string.scanner_open_detail),
+            Setting(R.drawable.ic_vm_box_wifi, R.string.scanner_open, R.string.scanner_open_detail),
         ) {
             actions.play(Sound.TAP)
             context.startActivity(Intent(context, ScannerActivity::class.java))
@@ -64,7 +64,7 @@ internal object PracticalRows {
         SettingRows.link(
             inflater,
             card,
-            Setting(R.drawable.ic_vm_report, R.string.settings_report, R.string.settings_report_detail),
+            Setting(R.drawable.ic_vm_file_pdf, R.string.settings_report, R.string.settings_report_detail),
         ) {
             actions.play(Sound.TAP)
             actions.toast(context.getString(R.string.report_making))
@@ -72,7 +72,7 @@ internal object PracticalRows {
             Thread {
                 val file = runCatching { Sharing.report(context) }.getOrNull()
                 main.post {
-                    if (file != null) Sharing.share(context, file, "application/pdf") else actions.play(Sound.ERROR)
+                    if (file != null) ReportSheet.show(context, file, actions) else actions.play(Sound.ERROR)
                 }
             }.start()
         }

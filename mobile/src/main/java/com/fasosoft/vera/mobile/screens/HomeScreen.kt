@@ -9,6 +9,8 @@ import com.fasosoft.vera.core.sync.PhoneCopy
 import com.fasosoft.vera.core.sync.SyncRead
 import com.fasosoft.vera.mobile.EngineActivity
 import com.fasosoft.vera.mobile.R
+import com.fasosoft.vera.mobile.car.CarPhoto
+import com.fasosoft.vera.mobile.car.CarPrefs
 import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.databinding.ScreenHomeBinding
 import com.fasosoft.vera.mobile.motion.countUp
@@ -26,11 +28,14 @@ import java.time.LocalTime
  * Accueil (maquettes MobileAccueil et MobileAnime) avec la copie des données de Vera : compteur
  * qui défile, voiture qui entre puis flotte, cartes en cascade (carburant, santé, dernier trajet,
  * codes défaut), prochaines échéances ; bandeau « hors de portée » (maquette MobileHorsPortee) ;
- * pastille de l'en-tête qui synchronise, avec son icône (0.8).
+ * pastille de l'en-tête qui synchronise, avec son icône (0.8) ; voiture de « Ma voiture » et petites
+ * icônes des cartes (0.12).
  * Avant la première copie : l'écran d'attente.
  */
 internal object HomeScreen {
     private const val EVENING_HOUR = 18
+    private const val CAR_WIDTH_DP = 300
+    private const val PHOTO_HEIGHT_DP = 160
 
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
         val context = parent.context
@@ -41,7 +46,7 @@ internal object HomeScreen {
         PendingViews.banner(b.pending)
         hero(b, copy)
         HomeCards.fill(b, copy, inflater)
-        b.car.driveIn()
+        car(b, SyncRead.vehicle(copy)?.name, actions)
         listOf(b.cardFuel, b.cardHealth, b.cardTrip, b.cardCodes, b.cardDeadlines).forEachIndexed { i, card ->
             card.rise(i)
         }
@@ -79,6 +84,32 @@ internal object HomeScreen {
             Haptics.tap(sync)
             LinkActions.sync(actions)
         }
+    }
+
+    /**
+     * La voiture (0.12, planche MobileVoitureAccueil) : la photo de « Ma voiture » s'il y en a une,
+     * sinon la silhouette d'après le modèle, dans sa couleur. La toucher ouvre « Ma voiture ».
+     */
+    private fun car(b: ScreenHomeBinding, name: String?, actions: ScreenActions) {
+        val context = b.root.context
+        val prefs = CarPrefs(context)
+        val width = (CAR_WIDTH_DP * context.resources.displayMetrics.density).toInt()
+        val photo = if (prefs.hasPhoto()) CarPhoto.load(prefs.photo, width) else null
+        if (photo != null) {
+            b.car.layoutParams.height = (PHOTO_HEIGHT_DP * context.resources.displayMetrics.density).toInt()
+            b.car.photo(photo)
+            b.car.contentDescription = context.getString(R.string.car_home_photo)
+        } else {
+            val look = prefs.look(name)
+            b.car.car(look.shape, look.color)
+            b.car.contentDescription = context.getString(
+                R.string.car_home_drawing,
+                context.getString(look.shape.label).lowercase(),
+                context.getString(look.color.label).lowercase(),
+            )
+            b.car.driveIn()
+        }
+        b.car.setOnClickListener { CarSheet.show(context, actions) }
     }
 
     private fun hero(b: ScreenHomeBinding, copy: PhoneCopy) {

@@ -1,0 +1,17 @@
+# Dev Vera Mobile, Vera Mobile 0.12 (planche MobileVoitureAuto) : modèles reconnus dans le nom du
+# véhicule de Vera, pour choisir la silhouette de l'accueil. Une ligne par carrosserie :
+# carrosserie;mots du nom, séparés par des virgules (minuscules, sans accents ni tirets : « C-HR » → chr).
+# Les mots de la ligne « genre » (break, pick-up…) passent avant les modèles ; sinon le modèle le plus long gagne
+# (« corolla cross » avant « corolla »).
+genre-break;break,wagon,touring,sw,estate,variant,kombi,fielder
+genre-pickup;pickup,pick up,double cabine,simple cabine
+genre-suv;suv,4x4
+genre-monospace;monospace,minivan
+genre-utilitaire;fourgon,fourgonnette,minibus,van,camionnette
+berline;corolla,camry,avensis,allion,premio,mark x,crown,elantra,accent,sonata,azera,301,406,407,508,logan,symbol,civic,accord,city,sentra,sunny,almera,altima,bluebird,jetta,passat,cerato,optima,k5,lancer,galant,mazda 6,mazda6,classe c,classe e,serie 3,serie 5,a4,a6,mondeo,laguna,megane,c4,c5,octavia,superb,cruze,malibu
+citadine;yaris,vitz,aygo,passo,i10,i20,getz,picanto,rio,morning,206,207,208,107,108,clio,sandero,twingo,polo,golf,up,fiesta,ka,micra,march,note,swift,alto,celerio,jazz,fit,auris,308,corsa,spark,aveo,c3,mazda 2,mazda2,ibiza,fabia,500
+suv;rav4,land cruiser,prado,highlander,fortuner,rush,chr,corolla cross,venza,tucson,santa fe,creta,kona,ix35,sportage,sorento,seltos,3008,2008,5008,duster,koleos,captur,xtrail,qashqai,juke,pathfinder,patrol,crv,hrv,cx5,cx3,pajero,outlander,asx,tiguan,touareg,x1,x3,x5,q3,q5,q7,glc,gle,ml,range rover,discovery,defender,grand cherokee,cherokee,wrangler,ecosport,explorer,kuga,everest,vitara,jimny,terios,forester,outback,4runner,sequoia
+pickup;hilux,tacoma,tundra,navara,frontier,np300,hardbody,l200,triton,ranger,dmax,amarok,bt50,hilux revo,landtrek,gladiator
+break;avensis wagon,corolla touring,corolla fielder,308 sw,407 sw,passat variant,caldina,probox,succeed
+monospace;sienna,previa,alphard,estima,noah,voxy,wish,sharan,touran,odyssey,scenic,espace,picasso,zafira,carnival,sedona,grand c4,ertiga,innova,avanza
+utilitaire;hiace,sprinter,boxer,jumper,transit,ducato,master,trafic,vito,crafter,kangoo,berlingo,partner,h1,caddy,urvan,nv350,expert,jumpy,daily

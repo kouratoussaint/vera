@@ -19,6 +19,7 @@ import com.fasosoft.vera.mobile.screens.ScannerValues
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.GlowDrawable
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.PrimaryButton
 import com.fasosoft.vera.mobile.ui.Toaster
 
@@ -54,6 +55,9 @@ class ScannerActivity : VeraActivity() {
         }
         link = ScannerLink(this, binding, LinkTools(access, bluetooth, sounds::play))
         link.changed = { render(Scanner.status) }
+        Icons.lead(binding.allTitle, R.drawable.ic_vm_counters)
+        Icons.lead(binding.codesTitle, R.drawable.ic_vm_injector)
+        Icons.lead(binding.recordTitle, R.drawable.ic_vm_file_csv)
         live = ScannerLive(binding)
         records = ScannerRecords(this, binding, sounds::play) { toaster.show(it) }
         all = ScannerValues(this, binding, sounds::play) { toaster.show(it) }

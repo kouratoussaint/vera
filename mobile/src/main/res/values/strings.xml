@@ -298,13 +298,11 @@
     <string name="settings_report_detail">PDF fait sur le téléphone, à partager</string>
     <string name="backup_none_short">pas encore</string>
     <string name="backup_title">Sauvegarde de Vera</string>
-    <string name="backup_detail">Copie du %1$s · %2$s.\nElle reste chiffrée par le mot de passe de sauvegarde de Vera.</string>
     <string name="backup_note">Pour restaurer : « Rendre à Vera », puis touche la notification « Sauvegarde reçue du téléphone » sur l’autoradio. Vera demande le mot de passe.</string>
     <string name="backup_copy_now">Copier maintenant</string>
     <string name="backup_restore">Rendre à Vera</string>
     <string name="backup_sending">Envoi à Vera…</string>
     <string name="backup_received">Reçue par Vera</string>
-    <string name="backup_share">Partager le fichier</string>
     <string name="toast_backup_sent">Sauvegarde rendue à Vera</string>
     <string name="report_making">Rapport en préparation…</string>
     <string name="share_title">Partager</string>
@@ -417,9 +415,6 @@
     <string name="scanner_info_distance">Distance</string>
     <string name="scanner_info_l100">Consommation moyenne</string>
     <string name="scanner_info_max">Vitesse maxi</string>
-    <string name="scanner_info_points">Relevés</string>
-    <string name="scanner_info_file">Fichier</string>
-    <string name="scanner_record_share">Partager le fichier</string>
     <string name="scanner_record_delete">Supprimer</string>
     <string name="scanner_record_deleted">Enregistrement supprimé</string>
     <string name="scanner_footnote">Le boîtier ne parle qu’à un appareil à la fois : quand Vera l’utilise, le téléphone ne peut pas s’y relier. En roulant, laisse le téléphone dans son support ; l’enregistrement continue écran éteint.</string>
@@ -447,4 +442,53 @@
 
     <!-- Vera Mobile 0.11 -->
     <string name="scanner_record_auto_stopped">Enregistrement arrêté tout seul à %1$s : moteur coupé depuis une minute.</string>
+
+    <!-- Dev Vera Mobile, Vera Mobile 0.12 : enregistrer sur le téléphone (planche MobileEnregistrer) -->
+    <string name="save_on_phone">Enregistrer sur le téléphone</string>
+    <string name="save_done">Enregistré sur le téléphone</string>
+    <string name="save_failed">Le fichier n\'a pas pu être enregistré</string>
+    <string name="report_file_detail">PDF · %1$s</string>
+    <string name="report_info_vehicle">Véhicule</string>
+    <string name="report_info_odometer">Kilométrage</string>
+    <string name="backup_file_detail">Chiffrée · %1$s</string>
+    <string name="backup_info_made">Faite le</string>
+    <string name="scanner_record_title">Enregistrement du boîtier</string>
+    <string name="scanner_record_file_detail">CSV · %1$s relevés · %2$s</string>
+    <string name="scanner_info_start">Commencé</string>
+
+    <!-- Dev Vera Mobile, Vera Mobile 0.12 : Ma voiture (planches MobileMaVoiture et MobileVoitureAuto) -->
+    <string name="settings_car">Ma voiture</string>
+    <string name="car_title">Ma voiture</string>
+    <string name="car_auto">Automatique</string>
+    <string name="car_drawing">Dessin</string>
+    <string name="car_color_label">Couleur · %1$s</string>
+    <string name="car_photo_add">Mettre une photo de ma voiture</string>
+    <string name="car_photo_change">Changer la photo</string>
+    <string name="car_photo_remove">Enlever la photo</string>
+    <string name="car_photo_failed">La photo n\'a pas pu être lue</string>
+    <string name="car_note">La photo reste sur ce téléphone et remplace le dessin à l\'accueil. Le dessin suit le modèle de Vera ; tu peux le changer ici.</string>
+    <string name="car_reason_auto">%1$s, d\'après « %2$s »</string>
+    <string name="car_reason_unknown">%1$s par défaut : modèle non reconnu</string>
+    <string name="car_reason_chosen">%1$s, choisi ici</string>
+    <string name="car_reason_photo">Ta photo, à la place du dessin</string>
+    <string name="car_name_none">Véhicule de Vera</string>
+    <string name="car_saved">Ma voiture enregistrée</string>
+    <string name="car_photo_short">Photo</string>
+    <string name="car_home_drawing">Ta voiture : %1$s, %2$s. Toucher pour la changer</string>
+    <string name="car_home_photo">Photo de ta voiture. Toucher pour la changer</string>
+    <string name="car_shape_berline">Berline</string>
+    <string name="car_shape_citadine">Citadine</string>
+    <string name="car_shape_suv">SUV</string>
+    <string name="car_shape_pickup">Pick-up</string>
+    <string name="car_shape_break">Break</string>
+    <string name="car_shape_monospace">Monospace</string>
+    <string name="car_shape_utilitaire">Utilitaire</string>
+    <string name="car_color_blanc">Blanc</string>
+    <string name="car_color_argent">Argent</string>
+    <string name="car_color_gris">Gris</string>
+    <string name="car_color_noir">Noir</string>
+    <string name="car_color_bleu">Bleu</string>
+    <string name="car_color_rouge">Rouge</string>
+    <string name="car_color_beige">Beige</string>
+    <string name="car_color_vert">Vert</string>
 </resources>

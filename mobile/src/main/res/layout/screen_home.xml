@@ -84,13 +84,15 @@
                         android:textSize="12sp" />
                 </LinearLayout>
 
-                <ImageView
+                <com.fasosoft.vera.mobile.ui.CarView
                     android:id="@+id/car"
                     android:layout_width="300dp"
                     android:layout_height="104dp"
                     android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="2dp"
+                    android:clickable="true"
                     android:contentDescription="@string/car_description"
-                    android:src="@drawable/ill_car" />
+                    android:focusable="true" />
             </LinearLayout>
 
             <GridLayout
@@ -112,6 +114,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/labelFuel"
                         style="@style/VeraMobile.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -158,6 +161,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/labelHealth"
                         style="@style/VeraMobile.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -210,6 +214,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/labelTrip"
                         style="@style/VeraMobile.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -244,6 +249,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/labelCodes"
                         style="@style/VeraMobile.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -299,6 +305,7 @@
                     android:gravity="center_vertical">
 
                     <TextView
+                        android:id="@+id/labelDeadlines"
                         style="@style/VeraMobile.Label"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
