@@ -24,9 +24,31 @@ internal data class RecordingSummary(
  * ligne par relevé, point-virgule et virgule décimale pour s'ouvrir tel quel dans un tableur en
  * français. Aucune position. Pur, testé sans Android.
  */
+/**
+ * Une colonne habituelle du CSV (0.11) et les PID dont elle dépend (au moins un fourni par la
+ * voiture, en hexadécimal ; vide : toujours là, comme la batterie lue par le boîtier).
+ */
+internal enum class Column(val key: String, pids: String, val cell: (EngineReadings) -> String?) {
+    SPEED("vitesse_km_h", "0D", { it.speedKmh?.toString() }),
+    RPM("regime_tr_min", "0C", { it.rpm?.toString() }),
+    COOLANT("liquide_refroidissement_c", "05", { it.coolantC?.toString() }),
+    BATTERY("batterie_v", "", { r -> r.voltage?.let { RecordingCsv.decimal(it, 1) } }),
+    LOAD("charge_pct", "04", { it.loadPercent?.toString() }),
+    RATE("conso_l_h", "5E 10", { r -> r.fuelRateLh?.let { RecordingCsv.decimal(it, 2) } }),
+    L100("conso_l_100km", "5E 10", { r -> r.instantL100?.let { RecordingCsv.decimal(it, 1) } }),
+    FUEL("reservoir_pct", "2F", { it.fuelLevelPercent?.toString() }),
+    INTAKE("air_admission_c", "0F", { it.intakeC?.toString() }),
+    AMBIENT("air_exterieur_c", "46", { it.ambientC?.toString() }),
+    ;
+
+    val pids: Set<Int> = pids.split(' ').mapNotNull { it.toIntOrNull(COLUMN_HEX) }.toSet()
+}
+
+private const val COLUMN_HEX = 16
+
 internal object RecordingCsv {
-    const val HEADER = "date_heure;vitesse_km_h;regime_tr_min;liquide_refroidissement_c;batterie_v;charge_pct;" +
-        "conso_l_h;conso_l_100km;reservoir_pct;air_admission_c;air_exterieur_c"
+    /** L'en-tête complet, celui des fichiers d'avant 0.11. */
+    val HEADER = header(Column.entries)
 
     private val format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.ROOT)
     private const val SEP = ';'
@@ -35,29 +57,26 @@ internal object RecordingCsv {
     private const val MIN_DISTANCE_KM = 0.5
     private const val HUNDRED = 100.0
 
-    /** L'en-tête, avec les colonnes des valeurs en plus (0.10). */
-    fun header(extras: List<Pid> = emptyList()) = (listOf(HEADER) + extras.map { it.key }).joinToString(SEP.toString())
+    /** Les colonnes que la voiture peut remplir (toutes tant que sa liste n'est pas connue, 0.11). */
+    fun columns(supported: Set<Int>): List<Column> = Column.entries.filter { column ->
+        supported.isEmpty() || column.pids.isEmpty() || column.pids.any { it in supported }
+    }
+
+    /** L'en-tête : date, colonnes habituelles gardées, puis les valeurs en plus (0.10). */
+    fun header(columns: List<Column> = Column.entries, extras: List<Pid> = emptyList()) =
+        (listOf(DATE) + columns.map { it.key } + extras.map { it.key }).joinToString(SEP.toString())
 
     fun line(
         at: Long,
         r: EngineReadings,
+        columns: List<Column> = Column.entries,
         extras: List<Pair<Pid, Double?>> = emptyList(),
         zone: ZoneId = ZoneId.systemDefault(),
     ): String = (
-        listOf(
-            LocalDateTime.ofInstant(Instant.ofEpochMilli(at), zone).format(format),
-            r.speedKmh,
-            r.rpm,
-            r.coolantC,
-            r.voltage?.let { decimal(it, 1) },
-            r.loadPercent,
-            r.fuelRateLh?.let { decimal(it, 2) },
-            r.instantL100?.let { decimal(it, 1) },
-            r.fuelLevelPercent,
-            r.intakeC,
-            r.ambientC,
-        ) + extras.map { (pid, value) -> value?.let(pid::plain) }
-        ).joinToString(SEP.toString()) { it?.toString().orEmpty() }
+        listOf(LocalDateTime.ofInstant(Instant.ofEpochMilli(at), zone).format(format)) +
+            columns.map { it.cell(r) } +
+            extras.map { (pid, value) -> value?.let(pid::plain) }
+        ).joinToString(SEP.toString()) { it.orEmpty() }
 
     /** Résumé d'un fichier : la distance et l'essence sont intégrées relevé après relevé. */
     fun summary(lines: Sequence<String>, zone: ZoneId = ZoneId.systemDefault()): RecordingSummary {
@@ -67,7 +86,10 @@ internal object RecordingCsv {
         var maxSpeed: Int? = null
         var km = 0.0
         var liters = 0.0
-        lines.drop(1).mapNotNull { parse(it, zone) }.forEach { (at, speed, rate) ->
+        val all = lines.iterator()
+        val names = if (all.hasNext()) all.next().split(SEP) else emptyList()
+        val where = Where(names.indexOf(Column.SPEED.key), names.indexOf(Column.RATE.key))
+        all.asSequence().mapNotNull { parse(it, where, zone) }.forEach { (at, speed, rate) ->
             points++
             if (start == null) start = at
             val gap = previous?.let { (at - it).coerceIn(0L, MAX_GAP_MS) } ?: 0L
@@ -82,19 +104,24 @@ internal object RecordingCsv {
         return RecordingSummary(points, start, previous, maxSpeed, km, l100)
     }
 
+    /** Où sont la vitesse et le débit d'essence : lus dans l'en-tête, les colonnes varient (0.11). */
+    private class Where(val speed: Int, val rate: Int)
+
     /** Heure, vitesse et débit d'essence d'une ligne ; null si la ligne est illisible. */
-    private fun parse(line: String, zone: ZoneId): Triple<Long, Int?, Double?>? {
-        val cells = line.split(SEP).takeIf { it.size >= COLUMNS } ?: return null
+    private fun parse(line: String, where: Where, zone: ZoneId): Triple<Long, Int?, Double?>? {
+        val cells = line.split(SEP)
         return runCatching { LocalDateTime.parse(cells[0], format).atZone(zone).toInstant().toEpochMilli() }
             .getOrNull()
             ?.let { at ->
-                Triple(at, cells[COL_SPEED].toIntOrNull(), cells[COL_RATE].replace(',', '.').toDoubleOrNull())
+                Triple(
+                    at,
+                    cells.getOrNull(where.speed)?.toIntOrNull(),
+                    cells.getOrNull(where.rate)?.replace(',', '.')?.toDoubleOrNull(),
+                )
             }
     }
 
-    private fun decimal(value: Double, digits: Int) = String.format(Locale.FRANCE, "%.${digits}f", value)
+    fun decimal(value: Double, digits: Int) = String.format(Locale.FRANCE, "%.${digits}f", value)
 
-    private const val COLUMNS = 11
-    private const val COL_SPEED = 1
-    private const val COL_RATE = 6
+    private const val DATE = "date_heure"
 }

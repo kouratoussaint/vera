@@ -25,6 +25,12 @@ internal data class Pid(
     val offset: Double,
     val digits: Int,
     val group: PidGroup,
+    /** Plage de la jauge d'une tuile (0.11), si la valeur peut en remplacer une. */
+    val gauge: ClosedFloatingPointRange<Double>? = null,
+    /** Nom court pour une tuile (0.11) ; vide si la valeur ne sert pas de tuile. */
+    val tile: String = "",
+    /** Sous-titre de la tuile, « correction longue » pour « Injection ». */
+    val tileNote: String = "",
 ) {
     /** La valeur, ou null si la réponse est trop courte. */
     fun decode(bytes: List<Int>): Double? = bytes.takeIf { it.size >= size }
@@ -35,17 +41,29 @@ internal data class Pid(
     /** Pour l'écran : « 1 234 », « 12,5 », avec les décimales prévues. */
     fun format(value: Double): String = String.format(Locale.FRANCE, "%,.${digits}f", value)
 
+    /** Position dans la jauge de la tuile, de 0 à 1. */
+    fun fraction(value: Double): Double =
+        gauge?.let { ((value - it.start) / (it.endInclusive - it.start)).coerceIn(0.0, 1.0) } ?: 0.0
+
+    /** Compteur plein (255, 65 535…) : la vraie valeur peut être plus grande (« 255 ou plus », 0.11). */
+    fun saturated(value: Double): Boolean {
+        val top = (1L shl (BITS * size)) - 1
+        return group == PidGroup.COMPTEURS && value >= top * scale + offset - scale / 2
+    }
+
     /** Pour le CSV : « 1234 », « 12,5 », sans séparateur de milliers. */
     fun plain(value: Double): String = String.format(Locale.FRANCE, "%.${digits}f", value)
 
     private companion object {
         const val BYTE = 256L
+        const val BITS = 8
     }
 }
 
 /**
  * Toutes les valeurs que Vera Mobile sait décoder (Vera Mobile 0.10), lues depuis la table
- * `obd/pids_fr.csv` ; la voiture dit lesquelles elle fournit (masques 0100, 0120…). Pur.
+ * `obd/pids_fr.csv` (plage de jauge et nom de tuile en plus depuis 0.11) ; la voiture dit
+ * lesquelles elle fournit (masques 0100, 0120…). Pur.
  */
 internal object PidCatalog {
     val all: List<Pid> by lazy { parse(resource()) }
@@ -63,7 +81,7 @@ internal object PidCatalog {
         .toList()
 
     private fun row(line: String): Pid? {
-        val c = line.split(';').takeIf { it.size == COLUMNS }.orEmpty()
+        val c = line.split(';').takeIf { it.size in MIN_COLUMNS..COLUMNS }.orEmpty()
         val code = c.getOrNull(0)?.toIntOrNull(HEX)
         val size = c.getOrNull(SIZE)?.toIntOrNull()
         val scale = c.getOrNull(SCALE)?.let(::fraction)
@@ -75,7 +93,12 @@ internal object PidCatalog {
         return if (group == null || numbers.any { it == null }) {
             null
         } else {
-            Pid(code!!, c[1], c[2], c[UNIT], size!!, scale!!, offset!!, c[DIGITS].toIntOrNull() ?: 0, group)
+            Pid(
+                code!!, c[1], c[2], c[UNIT], size!!, scale!!, offset!!, c[DIGITS].toIntOrNull() ?: 0, group,
+                gauge = c.getOrNull(GAUGE)?.let(::range),
+                tile = c.getOrNull(TILE).orEmpty().substringBefore('|'),
+                tileNote = c.getOrNull(TILE).orEmpty().substringAfter('|', ""),
+            )
         }
     }
 
@@ -89,11 +112,20 @@ internal object PidCatalog {
         }
     }
 
+    /** « -25..25 » → plage ; vide ou illisible → null. */
+    private fun range(text: String): ClosedFloatingPointRange<Double>? {
+        val ends = text.split("..").mapNotNull { it.trim().toDoubleOrNull() }
+        return ends.takeIf { it.size == 2 && it[0] < it[1] }?.let { it[0]..it[1] }
+    }
+
     private fun resource(): String = checkNotNull(PidCatalog::class.java.getResourceAsStream("/obd/pids_fr.csv"))
         .bufferedReader(Charsets.UTF_8)
         .use { it.readText() }
 
-    private const val COLUMNS = 9
+    private const val MIN_COLUMNS = 9
+    private const val COLUMNS = 11
+    private const val GAUGE = 9
+    private const val TILE = 10
     private const val HEX = 16
     private const val UNIT = 3
     private const val SIZE = 4

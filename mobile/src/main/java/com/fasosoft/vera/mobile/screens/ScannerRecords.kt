@@ -56,6 +56,10 @@ internal class ScannerRecords(
                 ScannerWords.duration(System.currentTimeMillis() - run.startAt),
                 "${Words.thousands(run.points)} relevé${if (run.points > 1) "s" else ""}",
             )
+            status.autoStopAt != null -> context.getString(
+                R.string.scanner_record_auto_stopped,
+                Ages.clock(status.autoStopAt),
+            )
             status.connected -> context.getString(R.string.scanner_record_ready)
             else -> context.getString(R.string.scanner_record_idle)
         }

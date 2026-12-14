@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
+import com.fasosoft.vera.core.sync.EngineData
 import com.fasosoft.vera.feature.obd.DtcCatalog
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.mobile.R
@@ -15,6 +16,10 @@ import com.fasosoft.vera.mobile.data.Tone
 import com.fasosoft.vera.mobile.databinding.ActivityScannerBinding
 import com.fasosoft.vera.mobile.databinding.ItemMetricBinding
 import com.fasosoft.vera.mobile.scanner.CodeRead
+import com.fasosoft.vera.mobile.scanner.Pid
+import com.fasosoft.vera.mobile.scanner.PidCatalog
+import com.fasosoft.vera.mobile.scanner.Scanner
+import com.fasosoft.vera.mobile.scanner.ScannerPrefs
 import com.fasosoft.vera.mobile.scanner.ScannerState
 import com.fasosoft.vera.mobile.scanner.ScannerStatus
 import com.fasosoft.vera.mobile.scanner.ScannerWords
@@ -22,11 +27,13 @@ import com.fasosoft.vera.mobile.ui.Tones
 
 /**
  * Valeurs en direct et codes défaut de l'écran du boîtier (Vera Mobile 0.9). Les jauges suivent
- * sans animation (une valeur par seconde) ; les codes ne sont redessinés que s'ils changent.
+ * sans animation (une valeur par seconde) ; les codes ne sont redessinés que s'ils changent. Une
+ * tuile que la voiture ne remplit jamais cède sa place à une autre valeur qu'elle fournit (0.11).
  */
 internal class ScannerLive(private val b: ActivityScannerBinding) {
     private val catalog by lazy { DtcCatalog.loadFrench() }
     private var shownCodes: Any? = Unit
+    private val prefs = ScannerPrefs(b.root.context)
     private var lastRaw: EngineReadings? = null
     private var lastAt: Long? = null
     private var shown: EngineReadings? = null
@@ -40,16 +47,18 @@ internal class ScannerLive(private val b: ActivityScannerBinding) {
             else -> context.getString(R.string.scanner_not_read)
         }
         val engine = ScannerWords.engine(r)
-        listOf(
-            Triple(b.speed, R.string.scanner_speed, ScannerWords.speed(r)),
-            Triple(b.rpm, R.string.scanner_rpm, ScannerWords.rpm(r)),
-            Triple(b.coolant, R.string.engine_coolant, EngineWords.coolant(engine)),
-            Triple(b.battery, R.string.engine_battery, EngineWords.battery(engine)),
-            Triple(b.consumption, R.string.scanner_consumption, ScannerWords.consumption(r)),
-            Triple(b.fuel, R.string.scanner_fuel, ScannerWords.fuel(r)),
-            Triple(b.load, R.string.engine_load, EngineWords.load(engine)),
-            Triple(b.intake, R.string.engine_intake, EngineWords.intake(engine)),
-        ).forEach { (view, label, metric) -> metric(view, label, metric) }
+        val spares = spares(status.supported.ifEmpty { prefs.supported })
+        val tiles = spares.mapNotNull { it?.code }.toSet()
+        if (tiles != Scanner.tiles) Scanner.tiles = tiles
+        val views = listOf(b.speed, b.rpm, b.coolant, b.battery, b.consumption, b.fuel, b.load, b.intake)
+        SLOTS.indices.forEach { i ->
+            val spare = spares[i]
+            if (spare == null) {
+                metric(views[i], context.getString(SLOTS[i].label), SLOTS[i].metric(r, engine))
+            } else {
+                metric(views[i], spare.tile, spareMetric(spare, status.values[spare.code]))
+            }
+        }
         b.values.alpha = if (status.connected) 1f else DIMMED
         codes(status)
     }
@@ -68,8 +77,8 @@ internal class ScannerLive(private val b: ActivityScannerBinding) {
         return shown
     }
 
-    private fun metric(m: ItemMetricBinding, label: Int, metric: Metric) {
-        m.metricLabel.setText(label)
+    private fun metric(m: ItemMetricBinding, label: String, metric: Metric) {
+        m.metricLabel.text = label
         m.metricValue.text = metric.value
         m.metricUnit.text = metric.unit
         m.metricState.text = metric.state
@@ -141,4 +150,55 @@ internal class ScannerLive(private val b: ActivityScannerBinding) {
         const val STEPS = 100f
         const val DIMMED = 0.5f
     }
+}
+
+/** Une tuile du direct : son libellé, les PID qui la remplissent (vide : toujours, comme la batterie). */
+private class Slot(val label: Int, pids: String, val metric: (EngineReadings?, EngineData?) -> Metric) {
+    val pids: Set<Int> = pids.split(' ').mapNotNull { it.toIntOrNull(HEX) }.toSet()
+}
+
+private val SLOTS = listOf(
+    Slot(R.string.scanner_speed, "0D") { r, _ -> ScannerWords.speed(r) },
+    Slot(R.string.scanner_rpm, "0C") { r, _ -> ScannerWords.rpm(r) },
+    Slot(R.string.engine_coolant, "05") { _, e -> EngineWords.coolant(e) },
+    Slot(R.string.engine_battery, "") { _, e -> EngineWords.battery(e) },
+    Slot(R.string.scanner_consumption, "5E 10") { r, _ -> ScannerWords.consumption(r) },
+    Slot(R.string.scanner_fuel, "2F") { r, _ -> ScannerWords.fuel(r) },
+    Slot(R.string.engine_load, "04") { _, e -> EngineWords.load(e) },
+    Slot(R.string.engine_intake, "0F") { _, e -> EngineWords.intake(e) },
+)
+
+/** Remplaçants, dans l'ordre : huile, correction d'injection, catalyseur, calculateur, pression, air extérieur… */
+private const val SPARES = "5C 07 3C 42 33 46 11 0E"
+private const val HEX = 16
+
+/**
+ * Pour chaque tuile, la valeur qui la remplace si la voiture ne la remplit jamais (0.11) ; null
+ * sinon, ou tant que la liste de la voiture n'est pas connue. Sur la Corolla : le réservoir cède
+ * sa place à la correction d'injection.
+ */
+internal fun spares(supported: Set<Int>): List<Pid?> {
+    if (supported.isEmpty()) return SLOTS.map { null }
+    val free = SPARES.split(' ').mapNotNull { it.toIntOrNull(HEX) }
+        .filter { it in supported }
+        .mapNotNull { code -> PidCatalog.of(code)?.takeIf { it.tile.isNotEmpty() } }
+        .toMutableList()
+    return SLOTS.map { slot ->
+        if (slot.pids.isEmpty() || slot.pids.any { it in supported }) null else free.removeFirstOrNull()
+    }
+}
+
+/** Une valeur de « Toutes les valeurs » en tuile : valeur, unité, jauge ; « non lu » tant qu'elle manque. */
+internal fun spareMetric(pid: Pid, value: Double?): Metric = if (value == null) {
+    Metric("—", pid.unit, 0.0, "non lu", Tone.NEUTRAL)
+} else {
+    Metric(
+        pid.format(value),
+        pid.unit,
+        pid.fraction(value),
+        pid.tileNote.ifEmpty {
+            pid.group.title.lowercase()
+        },
+        Tone.ACCENT,
+    )
 }

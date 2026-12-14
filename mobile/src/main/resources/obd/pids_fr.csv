@@ -1,80 +1,81 @@
 # Valeurs OBD-II normalisées (mode 01) lues par Vera Mobile 0.10, en français.
 # valeur = brut × échelle + décalage ; brut = les N premiers octets de la réponse (A, ou A×256+B…).
-# code;cle_csv;nom;unite;octets;echelle;decalage;decimales;groupe
-04;charge_pct;Charge moteur;%;1;100/255;0;0;moteur
-05;liquide_c;Liquide de refroidissement;°C;1;1;-40;0;moteur
-06;correction_courte_r1_pct;Correction courte d’injection, rangée 1;%;1;100/128;-100;1;carburant
-07;correction_longue_r1_pct;Correction longue d’injection, rangée 1;%;1;100/128;-100;1;carburant
-08;correction_courte_r2_pct;Correction courte d’injection, rangée 2;%;1;100/128;-100;1;carburant
-09;correction_longue_r2_pct;Correction longue d’injection, rangée 2;%;1;100/128;-100;1;carburant
-0A;pression_essence_kpa;Pression d’essence;kPa;1;3;0;0;carburant
-0B;pression_admission_kpa;Pression d’admission;kPa;1;1;0;0;air
-0C;regime_tr_min;Régime;tr/min;2;1/4;0;0;moteur
-0D;vitesse_km_h;Vitesse;km/h;1;1;0;0;moteur
-0E;avance_allumage_deg;Avance à l’allumage;°;1;1/2;-64;1;moteur
-0F;air_admission_c;Air d’admission;°C;1;1;-40;0;air
-10;debit_air_g_s;Débit d’air;g/s;2;1/100;0;1;air
-11;papillon_pct;Papillon des gaz;%;1;100/255;0;0;air
-14;sonde_o2_r1s1_v;Sonde à oxygène 1, rangée 1;V;1;1/200;0;2;depollution
-15;sonde_o2_r1s2_v;Sonde à oxygène 2, rangée 1;V;1;1/200;0;2;depollution
-16;sonde_o2_r1s3_v;Sonde à oxygène 3, rangée 1;V;1;1/200;0;2;depollution
-17;sonde_o2_r1s4_v;Sonde à oxygène 4, rangée 1;V;1;1/200;0;2;depollution
-18;sonde_o2_r2s1_v;Sonde à oxygène 1, rangée 2;V;1;1/200;0;2;depollution
-19;sonde_o2_r2s2_v;Sonde à oxygène 2, rangée 2;V;1;1/200;0;2;depollution
-1A;sonde_o2_r2s3_v;Sonde à oxygène 3, rangée 2;V;1;1/200;0;2;depollution
-1B;sonde_o2_r2s4_v;Sonde à oxygène 4, rangée 2;V;1;1/200;0;2;depollution
-1F;moteur_depuis_s;Moteur en marche depuis;s;2;1;0;0;compteurs
-21;distance_voyant_km;Distance avec le voyant allumé;km;2;1;0;0;compteurs
-22;pression_rampe_relative_kpa;Pression de rampe (relative);kPa;2;0.079;0;0;carburant
-23;pression_rampe_kpa;Pression de rampe;kPa;2;10;0;0;carburant
-24;richesse_r1s1;Richesse mesurée, sonde 1 rangée 1;λ;2;2/65536;0;3;depollution
-25;richesse_r1s2;Richesse mesurée, sonde 2 rangée 1;λ;2;2/65536;0;3;depollution
-26;richesse_r1s3;Richesse mesurée, sonde 3 rangée 1;λ;2;2/65536;0;3;depollution
-27;richesse_r1s4;Richesse mesurée, sonde 4 rangée 1;λ;2;2/65536;0;3;depollution
-28;richesse_r2s1;Richesse mesurée, sonde 1 rangée 2;λ;2;2/65536;0;3;depollution
-29;richesse_r2s2;Richesse mesurée, sonde 2 rangée 2;λ;2;2/65536;0;3;depollution
-2A;richesse_r2s3;Richesse mesurée, sonde 3 rangée 2;λ;2;2/65536;0;3;depollution
-2B;richesse_r2s4;Richesse mesurée, sonde 4 rangée 2;λ;2;2/65536;0;3;depollution
-2C;egr_commandee_pct;Recirculation des gaz (EGR) commandée;%;1;100/255;0;0;depollution
-2D;egr_ecart_pct;Écart de la recirculation (EGR);%;1;100/128;-100;0;depollution
-2E;purge_canister_pct;Purge du canister commandée;%;1;100/255;0;0;depollution
-2F;reservoir_pct;Réservoir;%;1;100/255;0;0;carburant
-30;chauffes_depuis_effacement;Démarrages à chaud depuis l’effacement des codes;;1;1;0;0;compteurs
-31;distance_depuis_effacement_km;Distance depuis l’effacement des codes;km;2;1;0;0;compteurs
-33;pression_atmospherique_kpa;Pression atmosphérique;kPa;1;1;0;0;air
-34;richesse_courant_r1s1;Richesse (sonde à courant), sonde 1 rangée 1;λ;2;2/65536;0;3;depollution
-35;richesse_courant_r1s2;Richesse (sonde à courant), sonde 2 rangée 1;λ;2;2/65536;0;3;depollution
-36;richesse_courant_r1s3;Richesse (sonde à courant), sonde 3 rangée 1;λ;2;2/65536;0;3;depollution
-37;richesse_courant_r1s4;Richesse (sonde à courant), sonde 4 rangée 1;λ;2;2/65536;0;3;depollution
-38;richesse_courant_r2s1;Richesse (sonde à courant), sonde 1 rangée 2;λ;2;2/65536;0;3;depollution
-39;richesse_courant_r2s2;Richesse (sonde à courant), sonde 2 rangée 2;λ;2;2/65536;0;3;depollution
-3A;richesse_courant_r2s3;Richesse (sonde à courant), sonde 3 rangée 2;λ;2;2/65536;0;3;depollution
-3B;richesse_courant_r2s4;Richesse (sonde à courant), sonde 4 rangée 2;λ;2;2/65536;0;3;depollution
-3C;catalyseur_r1s1_c;Catalyseur, rangée 1 sonde 1;°C;2;1/10;-40;0;depollution
-3D;catalyseur_r2s1_c;Catalyseur, rangée 2 sonde 1;°C;2;1/10;-40;0;depollution
-3E;catalyseur_r1s2_c;Catalyseur, rangée 1 sonde 2;°C;2;1/10;-40;0;depollution
-3F;catalyseur_r2s2_c;Catalyseur, rangée 2 sonde 2;°C;2;1/10;-40;0;depollution
-42;tension_calculateur_v;Tension du calculateur;V;2;1/1000;0;2;moteur
-43;charge_absolue_pct;Charge absolue;%;2;100/255;0;0;moteur
-44;richesse_commandee;Richesse commandée;λ;2;2/65536;0;3;carburant
-45;papillon_relatif_pct;Papillon relatif;%;1;100/255;0;0;air
-46;air_exterieur_c;Air extérieur;°C;1;1;-40;0;air
-47;papillon_b_pct;Papillon, capteur B;%;1;100/255;0;0;air
-48;papillon_c_pct;Papillon, capteur C;%;1;100/255;0;0;air
-49;pedale_d_pct;Pédale d’accélérateur, capteur D;%;1;100/255;0;0;air
-4A;pedale_e_pct;Pédale d’accélérateur, capteur E;%;1;100/255;0;0;air
-4B;pedale_f_pct;Pédale d’accélérateur, capteur F;%;1;100/255;0;0;air
-4C;papillon_commande_pct;Papillon commandé;%;1;100/255;0;0;air
-4D;temps_voyant_min;Moteur tourné avec le voyant allumé;min;2;1;0;0;compteurs
-4E;temps_depuis_effacement_min;Temps depuis l’effacement des codes;min;2;1;0;0;compteurs
-52;ethanol_pct;Part d’éthanol;%;1;100/255;0;0;carburant
-59;pression_rampe_absolue_kpa;Pression de rampe (absolue);kPa;2;10;0;0;carburant
-5A;pedale_relative_pct;Pédale d’accélérateur relative;%;1;100/255;0;0;air
-5B;batterie_hybride_pct;Batterie hybride;%;1;100/255;0;0;moteur
-5C;huile_c;Huile moteur;°C;1;1;-40;0;moteur
-5D;calage_injection_deg;Calage de l’injection;°;2;1/128;-210;1;carburant
-5E;debit_essence_l_h;Débit d’essence;L/h;2;1/20;0;2;carburant
-61;couple_demande_pct;Couple demandé;%;1;1;-125;0;moteur
-62;couple_reel_pct;Couple réel;%;1;1;-125;0;moteur
-63;couple_reference_nm;Couple de référence;N·m;2;1;0;0;moteur
-A6;compteur_km;Compteur kilométrique;km;4;1/10;0;0;compteurs
+# jauge : plage « min..max » de la jauge d’une tuile ; tuile : « nom court|sous-titre », si la valeur peut remplacer une tuile absente (0.11).
+# code;cle_csv;nom;unite;octets;echelle;decalage;decimales;groupe;jauge;tuile
+04;charge_pct;Charge moteur;%;1;100/255;0;0;moteur;;
+05;liquide_c;Liquide de refroidissement;°C;1;1;-40;0;moteur;;
+06;correction_courte_r1_pct;Correction courte d’injection, rangée 1;%;1;100/128;-100;1;carburant;;
+07;correction_longue_r1_pct;Correction longue d’injection, rangée 1;%;1;100/128;-100;1;carburant;-25..25;Injection|correction longue
+08;correction_courte_r2_pct;Correction courte d’injection, rangée 2;%;1;100/128;-100;1;carburant;;
+09;correction_longue_r2_pct;Correction longue d’injection, rangée 2;%;1;100/128;-100;1;carburant;;
+0A;pression_essence_kpa;Pression d’essence;kPa;1;3;0;0;carburant;;
+0B;pression_admission_kpa;Pression d’admission;kPa;1;1;0;0;air;;
+0C;regime_tr_min;Régime;tr/min;2;1/4;0;0;moteur;;
+0D;vitesse_km_h;Vitesse;km/h;1;1;0;0;moteur;;
+0E;avance_allumage_deg;Avance à l’allumage;°;1;1/2;-64;1;moteur;-10..50;Avance|allumage
+0F;air_admission_c;Air d’admission;°C;1;1;-40;0;air;;
+10;debit_air_g_s;Débit d’air;g/s;2;1/100;0;1;air;;
+11;papillon_pct;Papillon des gaz;%;1;100/255;0;0;air;0..100;Papillon|ouverture
+14;sonde_o2_r1s1_v;Sonde à oxygène 1, rangée 1;V;1;1/200;0;2;depollution;;
+15;sonde_o2_r1s2_v;Sonde à oxygène 2, rangée 1;V;1;1/200;0;2;depollution;;
+16;sonde_o2_r1s3_v;Sonde à oxygène 3, rangée 1;V;1;1/200;0;2;depollution;;
+17;sonde_o2_r1s4_v;Sonde à oxygène 4, rangée 1;V;1;1/200;0;2;depollution;;
+18;sonde_o2_r2s1_v;Sonde à oxygène 1, rangée 2;V;1;1/200;0;2;depollution;;
+19;sonde_o2_r2s2_v;Sonde à oxygène 2, rangée 2;V;1;1/200;0;2;depollution;;
+1A;sonde_o2_r2s3_v;Sonde à oxygène 3, rangée 2;V;1;1/200;0;2;depollution;;
+1B;sonde_o2_r2s4_v;Sonde à oxygène 4, rangée 2;V;1;1/200;0;2;depollution;;
+1F;moteur_depuis_s;Moteur en marche depuis;s;2;1;0;0;compteurs;;
+21;distance_voyant_km;Distance avec le voyant allumé;km;2;1;0;0;compteurs;;
+22;pression_rampe_relative_kpa;Pression de rampe (relative);kPa;2;0.079;0;0;carburant;;
+23;pression_rampe_kpa;Pression de rampe;kPa;2;10;0;0;carburant;;
+24;richesse_r1s1;Richesse mesurée, sonde 1 rangée 1;λ;2;2/65536;0;3;depollution;;
+25;richesse_r1s2;Richesse mesurée, sonde 2 rangée 1;λ;2;2/65536;0;3;depollution;;
+26;richesse_r1s3;Richesse mesurée, sonde 3 rangée 1;λ;2;2/65536;0;3;depollution;;
+27;richesse_r1s4;Richesse mesurée, sonde 4 rangée 1;λ;2;2/65536;0;3;depollution;;
+28;richesse_r2s1;Richesse mesurée, sonde 1 rangée 2;λ;2;2/65536;0;3;depollution;;
+29;richesse_r2s2;Richesse mesurée, sonde 2 rangée 2;λ;2;2/65536;0;3;depollution;;
+2A;richesse_r2s3;Richesse mesurée, sonde 3 rangée 2;λ;2;2/65536;0;3;depollution;;
+2B;richesse_r2s4;Richesse mesurée, sonde 4 rangée 2;λ;2;2/65536;0;3;depollution;;
+2C;egr_commandee_pct;Recirculation des gaz (EGR) commandée;%;1;100/255;0;0;depollution;;
+2D;egr_ecart_pct;Écart de la recirculation (EGR);%;1;100/128;-100;0;depollution;;
+2E;purge_canister_pct;Purge du canister commandée;%;1;100/255;0;0;depollution;;
+2F;reservoir_pct;Réservoir;%;1;100/255;0;0;carburant;;
+30;chauffes_depuis_effacement;Démarrages à chaud depuis l’effacement des codes;;1;1;0;0;compteurs;;
+31;distance_depuis_effacement_km;Distance depuis l’effacement des codes;km;2;1;0;0;compteurs;;
+33;pression_atmospherique_kpa;Pression atmosphérique;kPa;1;1;0;0;air;60..110;Pression|atmosphérique
+34;richesse_courant_r1s1;Richesse (sonde à courant), sonde 1 rangée 1;λ;2;2/65536;0;3;depollution;;
+35;richesse_courant_r1s2;Richesse (sonde à courant), sonde 2 rangée 1;λ;2;2/65536;0;3;depollution;;
+36;richesse_courant_r1s3;Richesse (sonde à courant), sonde 3 rangée 1;λ;2;2/65536;0;3;depollution;;
+37;richesse_courant_r1s4;Richesse (sonde à courant), sonde 4 rangée 1;λ;2;2/65536;0;3;depollution;;
+38;richesse_courant_r2s1;Richesse (sonde à courant), sonde 1 rangée 2;λ;2;2/65536;0;3;depollution;;
+39;richesse_courant_r2s2;Richesse (sonde à courant), sonde 2 rangée 2;λ;2;2/65536;0;3;depollution;;
+3A;richesse_courant_r2s3;Richesse (sonde à courant), sonde 3 rangée 2;λ;2;2/65536;0;3;depollution;;
+3B;richesse_courant_r2s4;Richesse (sonde à courant), sonde 4 rangée 2;λ;2;2/65536;0;3;depollution;;
+3C;catalyseur_r1s1_c;Catalyseur, rangée 1 sonde 1;°C;2;1/10;-40;0;depollution;0..900;Catalyseur|température
+3D;catalyseur_r2s1_c;Catalyseur, rangée 2 sonde 1;°C;2;1/10;-40;0;depollution;;
+3E;catalyseur_r1s2_c;Catalyseur, rangée 1 sonde 2;°C;2;1/10;-40;0;depollution;;
+3F;catalyseur_r2s2_c;Catalyseur, rangée 2 sonde 2;°C;2;1/10;-40;0;depollution;;
+42;tension_calculateur_v;Tension du calculateur;V;2;1/1000;0;2;moteur;10..16;Calculateur|tension
+43;charge_absolue_pct;Charge absolue;%;2;100/255;0;0;moteur;;
+44;richesse_commandee;Richesse commandée;λ;2;2/65536;0;3;carburant;;
+45;papillon_relatif_pct;Papillon relatif;%;1;100/255;0;0;air;;
+46;air_exterieur_c;Air extérieur;°C;1;1;-40;0;air;-10..50;Air extérieur|température
+47;papillon_b_pct;Papillon, capteur B;%;1;100/255;0;0;air;;
+48;papillon_c_pct;Papillon, capteur C;%;1;100/255;0;0;air;;
+49;pedale_d_pct;Pédale d’accélérateur, capteur D;%;1;100/255;0;0;air;;
+4A;pedale_e_pct;Pédale d’accélérateur, capteur E;%;1;100/255;0;0;air;;
+4B;pedale_f_pct;Pédale d’accélérateur, capteur F;%;1;100/255;0;0;air;;
+4C;papillon_commande_pct;Papillon commandé;%;1;100/255;0;0;air;;
+4D;temps_voyant_min;Moteur tourné avec le voyant allumé;min;2;1;0;0;compteurs;;
+4E;temps_depuis_effacement_min;Temps depuis l’effacement des codes;min;2;1;0;0;compteurs;;
+52;ethanol_pct;Part d’éthanol;%;1;100/255;0;0;carburant;;
+59;pression_rampe_absolue_kpa;Pression de rampe (absolue);kPa;2;10;0;0;carburant;;
+5A;pedale_relative_pct;Pédale d’accélérateur relative;%;1;100/255;0;0;air;;
+5B;batterie_hybride_pct;Batterie hybride;%;1;100/255;0;0;moteur;;
+5C;huile_c;Huile moteur;°C;1;1;-40;0;moteur;0..130;Huile|température
+5D;calage_injection_deg;Calage de l’injection;°;2;1/128;-210;1;carburant;;
+5E;debit_essence_l_h;Débit d’essence;L/h;2;1/20;0;2;carburant;;
+61;couple_demande_pct;Couple demandé;%;1;1;-125;0;moteur;;
+62;couple_reel_pct;Couple réel;%;1;1;-125;0;moteur;;
+63;couple_reference_nm;Couple de référence;N·m;2;1;0;0;moteur;;
+A6;compteur_km;Compteur kilométrique;km;4;1/10;0;0;compteurs;;

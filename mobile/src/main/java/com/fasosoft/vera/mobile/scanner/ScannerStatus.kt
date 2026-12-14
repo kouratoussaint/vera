@@ -49,6 +49,8 @@ internal data class ScannerStatus(
     val values: Map<Int, Double> = emptyMap(),
     /** Les PID que la voiture dit fournir. */
     val supported: Set<Int> = emptySet(),
+    /** Heure où l'enregistrement s'est arrêté tout seul, moteur coupé depuis une minute (0.11). */
+    val autoStopAt: Long? = null,
 ) {
     val connected: Boolean get() = state == ScannerState.WAITING_CAR || state == ScannerState.LIVE
 }

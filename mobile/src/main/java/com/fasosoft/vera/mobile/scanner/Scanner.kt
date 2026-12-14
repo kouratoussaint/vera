@@ -48,6 +48,13 @@ internal object Scanner {
             work.browsing = value
         }
 
+    /** Les valeurs qui remplacent une tuile absente (0.11), lues au rythme lent. */
+    var tiles: Set<Int>
+        get() = work.tiles
+        set(value) {
+            work.tiles = value
+        }
+
     /** Les valeurs en plus à enregistrer (codes des PID), lues à chaque tour. */
     var recorded: Set<Int>
         get() = work.recorded
@@ -96,16 +103,18 @@ internal object Scanner {
 
     /** Commencer ou arrêter l'enregistrement des relevés. */
     fun record(context: Context, on: Boolean) {
+        val supported = status.supported
         if (on && work.run == null && status.connected) {
             val extras = PidCatalog.all.filter {
                 it.code in work.recorded &&
-                    (status.supported.isEmpty() || it.code in status.supported)
+                    (supported.isEmpty() || it.code in supported)
             }
-            work.run = RecordingStore.start(context, System.currentTimeMillis(), extras)
+            val layout = RunColumns(RecordingCsv.columns(supported), extras)
+            work.run = RecordingStore.start(context, System.currentTimeMillis(), layout)
         } else if (!on) {
             closeRun()
         }
-        publish(status)
+        publish(if (on) status.copy(autoStopAt = null) else status)
     }
 
     private fun session(context: Context, target: ScannerTarget) {
@@ -141,6 +150,7 @@ internal object Scanner {
         }
         val supported = client.supportedPids()
         val readable = PidCatalog.readable(supported)
+        val reader = LiveReader(tap, supported)
         tap.supported = supported
         tap.probe()
         post { it.copy(supported = supported) }
@@ -153,18 +163,21 @@ internal object Scanner {
                 val read = readCodes(client)
                 post { it.copy(codes = read ?: it.codes, readingCodes = false, codesFailed = read == null) }
             }
-            val readings = client.readings(supported)
+            reader.slowExtras = work.tiles
+            val readings = reader.read()
             cursor = readExtras(tap, readable, work.recorded, cursor, work.browsing)
             val now = System.currentTimeMillis()
             val values = tap.values
             val live = readings.rpm != null || readings.coolantC != null || readings.speedKmh != null
-            if (live && work.run?.append(now, readings, values) == false) closeRun()
+            val end = if (live) work.run?.write(now, readings, values) else null
+            if (end != null && end != RunEnd.KEEP) closeRun()
             post {
                 it.copy(
                     state = if (live) ScannerState.LIVE else ScannerState.WAITING_CAR,
                     readings = readings,
                     readAt = now,
                     values = values,
+                    autoStopAt = if (end == RunEnd.ENGINE_OFF) now else it.autoStopAt,
                 )
             }
             Thread.sleep((pollMs - (SystemClock.elapsedRealtime() - began)).coerceAtLeast(0L))
@@ -199,6 +212,8 @@ internal object Scanner {
         @Volatile var recorded: Set<Int> = emptySet()
 
         @Volatile var browsing = false
+
+        @Volatile var tiles: Set<Int> = emptySet()
     }
 
     private const val POLL_MS = 1_000L
