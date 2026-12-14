@@ -107,11 +107,12 @@ internal class ScannerValues(
         row.valueRecord.contentDescription = context.getString(label, pid.name)
     }
 
-    /** « 1 234 tr/min », « 0,998 λ », « 8,0° », « 12 min » ; « — » tant que rien n'est lu. */
+    /** « 1 234 tr/min », « 0,998 λ », « 8,0° », « 12 min », « 255 ou plus » ; « — » tant que rien n'est lu. */
     private fun text(pid: Pid?, value: Double?): String = when {
         pid == null || value == null -> "—"
         pid.unit == "s" -> ScannerWords.duration((value * MS).toLong())
         pid.unit == "°" -> "${pid.format(value)}°"
+        pid.saturated(value) -> "${pid.format(value)} ${pid.unit} ou plus".replace("  ", " ")
         else -> "${pid.format(value)} ${pid.unit}".trim()
     }
 

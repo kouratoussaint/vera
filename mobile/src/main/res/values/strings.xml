@@ -410,7 +410,7 @@
     <string name="scanner_record">Enregistrer les relevés</string>
     <string name="scanner_record_stop">Arrêter l’enregistrement</string>
     <string name="scanner_record_idle">Relie le boîtier pour enregistrer. Environ un relevé par seconde selon le boîtier, gardé sur ce téléphone en fichier CSV, sans aucune position.</string>
-    <string name="scanner_record_ready">Environ un relevé par seconde selon le boîtier : les 8 valeurs principales et celles marquées d’un point rouge dans « Toutes les valeurs ». Fichier CSV gardé sur ce téléphone, sans aucune position.</string>
+    <string name="scanner_record_ready">Environ un relevé par seconde selon le boîtier : les 8 valeurs principales et celles marquées d’un point rouge dans « Toutes les valeurs ». Fichier CSV gardé sur ce téléphone, sans aucune position. Il s’arrête tout seul une minute après l’arrêt du moteur.</string>
     <string name="scanner_record_running">En cours depuis %1$s · %2$s</string>
     <string name="scanner_record_none">Aucun enregistrement.</string>
     <string name="scanner_info_duration">Durée</string>
@@ -444,4 +444,7 @@
     <string name="scanner_all_unrecord">Ne plus enregistrer : %1$s</string>
     <string name="scanner_all_next">Compté au prochain enregistrement</string>
     <string name="scanner_all_last_car">Dernière voiture lue. Relie le boîtier pour les valeurs en direct.</string>
+
+    <!-- Vera Mobile 0.11 -->
+    <string name="scanner_record_auto_stopped">Enregistrement arrêté tout seul à %1$s : moteur coupé depuis une minute.</string>
 </resources>

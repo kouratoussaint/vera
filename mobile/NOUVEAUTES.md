@@ -2,6 +2,16 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.11.0 — Boîtier OBD : un relevé par seconde, tuiles et CSV adaptés à la voiture
+
+D'après le trajet du 14 décembre sur la Corolla (22 min, 5,2 km, 8,0 L/100) : un relevé toutes les 2,1 s, car le boîtier Wi-Fi met 0,27 s par question.
+
+- **Cadence** : ce qui change en une seconde (vitesse, régime, charge, débit d'essence ou d'air) est lu à chaque relevé ; ce qui bouge lentement (liquide, air d'admission, réservoir, air extérieur, batterie) une fois toutes les 5 lectures, la dernière valeur restant valable entre deux. 4 questions par relevé au lieu de 7 : environ un relevé par seconde avec ce boîtier.
+- **Tuiles adaptées** : une tuile que la voiture ne remplit jamais cède sa place à une valeur qu'elle fournit (huile, correction d'injection, catalyseur, tension du calculateur…). Sur la Corolla, « Réservoir » devient « Injection · correction longue ».
+- **CSV** : les colonnes que la voiture ne fournit pas (réservoir, air extérieur sur la Corolla) ne sont plus écrites. Les anciens fichiers restent lisibles.
+- **Compteur plein** : « 255 ou plus » pour un compteur au maximum (démarrages à chaud depuis l'effacement des codes, par exemple).
+- **Arrêt automatique** : l'enregistrement s'arrête tout seul une minute après l'arrêt du moteur, s'il a tourné pendant l'enregistrement (un essai commencé moteur arrêté continue). L'écran l'indique : « Enregistrement arrêté tout seul à … ».
+
 ## 0.10.1 — Boîtier OBD : cadence et valeurs perdues (premier essai sur la Corolla)
 
 D'après l'enregistrement du 13 décembre (5 minutes, contact mis, moteur arrêté, boîtier Wi-Fi) : un relevé toutes les 1,7 s au lieu d'une seconde, et 6 à 11 % de valeurs perdues (régime, charge, vitesse, liquide, consommation).

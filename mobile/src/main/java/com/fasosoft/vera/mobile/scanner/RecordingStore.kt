@@ -13,28 +13,67 @@ import java.util.Locale
 /** Un enregistrement gardé sur le téléphone, avec son résumé. */
 internal data class Recording(val file: File, val summary: RecordingSummary)
 
+/** Ce que devient l'enregistrement après un relevé. */
+internal enum class RunEnd {
+    /** On continue. */
+    KEEP,
+
+    /** Fichier plein (5 Mo). */
+    FULL,
+
+    /** Moteur coupé depuis une minute après avoir tourné (0.11). */
+    ENGINE_OFF,
+}
+
+/** Les colonnes d'un enregistrement : habituelles gardées (0.11) et valeurs en plus (0.10). */
+internal class RunColumns(val columns: List<Column> = Column.entries, val extras: List<Pid> = emptyList())
+
 /** L'enregistrement en cours : relevés écrits au fil de l'eau ; [points] et [startAt] pour l'écran. */
 internal class RecordingRun(
     val file: File,
     private val writer: Writer,
     val startAt: Long,
-    private val extras: List<Pid> = emptyList(),
+    private val layout: RunColumns = RunColumns(),
 ) {
     var points = 0
         private set
+    private var engineSeen = false
+    private var offSince: Long? = null
 
+    /** Écrit un relevé ; dit s'il faut s'arrêter (fichier plein, moteur coupé depuis une minute). */
     @Synchronized
-    fun append(at: Long, readings: EngineReadings, values: Map<Int, Double> = emptyMap()): Boolean {
-        if (file.length() > RecordingStore.MAX_BYTES) return false
-        writer.write(RecordingCsv.line(at, readings, extras.map { it to values[it.code] }))
+    fun write(at: Long, readings: EngineReadings, values: Map<Int, Double> = emptyMap()): RunEnd {
+        if (file.length() > RecordingStore.MAX_BYTES) return RunEnd.FULL
+        val extras = layout.extras.map { it to values[it.code] }
+        writer.write(RecordingCsv.line(at, readings, layout.columns, extras))
         writer.write("\n")
         writer.flush()
         points++
-        return true
+        return if (engineStopped(readings.rpm, at)) RunEnd.ENGINE_OFF else RunEnd.KEEP
     }
 
     @Synchronized
     fun close() = runCatching { writer.close() }
+
+    /**
+     * Le moteur a tourné pendant l'enregistrement, puis il est coupé depuis [ENGINE_OFF_MS]. Un
+     * enregistrement commencé moteur arrêté (essai contact mis) ne s'arrête pas tout seul.
+     */
+    private fun engineStopped(rpm: Int?, at: Long): Boolean {
+        when {
+            rpm == null -> Unit
+            rpm > 0 -> {
+                engineSeen = true
+                offSince = null
+            }
+            engineSeen && offSince == null -> offSince = at
+        }
+        return offSince?.let { at - it >= ENGINE_OFF_MS } ?: false
+    }
+
+    private companion object {
+        const val ENGINE_OFF_MS = 60_000L
+    }
 }
 
 /**
@@ -50,20 +89,20 @@ internal object RecordingStore {
 
     fun dir(context: Context) = File(context.filesDir, DIR).apply { mkdirs() }
 
-    /** Nouveau fichier ; [extras] : les valeurs en plus, une colonne chacune après les colonnes habituelles. */
-    fun start(context: Context, at: Long, extras: List<Pid> = emptyList()): RecordingRun {
+    /** Nouveau fichier avec ses colonnes : habituelles que la voiture remplit, puis valeurs en plus. */
+    fun start(context: Context, at: Long, layout: RunColumns = RunColumns()): RecordingRun {
         val stamp = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()).format(name)
         val file = File(dir(context), "obd-$stamp.csv")
         val writer = file.bufferedWriter()
         try {
-            writer.write(RecordingCsv.header(extras))
+            writer.write(RecordingCsv.header(layout.columns, layout.extras))
             writer.write("\n")
         } catch (error: IOException) {
             writer.close()
             throw error
         }
         trim(context)
-        return RecordingRun(file, writer, at, extras)
+        return RecordingRun(file, writer, at, layout)
     }
 
     /** Du plus récent au plus ancien ; un enregistrement sans relevé est effacé. */
