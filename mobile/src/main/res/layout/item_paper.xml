@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un papier et son échéance (maquette MobileSuiviOnglets) -->
+<!-- Un papier et son échéance (maquette MobileSuiviOnglets) ; icône selon le papier (Dev Vera Mobile 0.13) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -9,6 +9,7 @@
     android:orientation="horizontal">
 
     <ImageView
+        android:id="@+id/paperIcon"
         android:layout_width="42dp"
         android:layout_height="42dp"
         android:background="@drawable/bg_icon_round"

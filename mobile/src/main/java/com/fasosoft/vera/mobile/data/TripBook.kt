@@ -10,13 +10,20 @@ import java.time.format.DateTimeFormatter
 internal data class TripDay(val title: String, val trips: List<TripData>)
 
 /** Carte « Cette semaine » (maquette MobileTrajets). */
-internal data class TripWeek(val km: Double, val proKm: Double, val score: Double?)
+internal data class TripWeek(
+    val km: Double,
+    val proKm: Double,
+    val score: Double?,
+    val count: Int = 0,
+    val minutes: Int = 0,
+)
 
 /** Le carnet de trajets copié de Vera, jour par jour (maquette MobileTrajets). */
 internal object TripBook {
     private val HOUR = DateTimeFormatter.ofPattern("HH:mm")
     const val PRO = "PRO"
     const val PERSO = "PERSO"
+    private const val HOUR_MINUTES = 60
 
     /** Depuis lundi. */
     fun week(trips: List<TripData>, today: LocalDate): TripWeek {
@@ -30,6 +37,8 @@ internal object TripBook {
             km = week.sumOf { it.km },
             proKm = week.filter { it.purpose == PRO }.sumOf { it.km },
             score = scores.takeIf { it.isNotEmpty() }?.average(),
+            count = week.size,
+            minutes = week.sumOf { it.minutes },
         )
     }
 
@@ -42,6 +51,13 @@ internal object TripBook {
         .map { (date, list) -> TripDay(title(Words.date(date), today), list.sortedByDescending { it.start }) }
 
     /** « 18:12 → 18:36 · 24 min ». */
+    /** « 45 min », « 1 h 05 » (0.13). */
+    fun duration(minutes: Int): String = if (minutes < HOUR_MINUTES) {
+        "$minutes min"
+    } else {
+        "${minutes / HOUR_MINUTES} h ${"%02d".format(minutes % HOUR_MINUTES)}"
+    }
+
     fun times(trip: TripData): String {
         val start = runCatching { LocalTime.parse(trip.start) }.getOrNull()
         val end = start?.plusMinutes(trip.minutes.toLong())?.format(HOUR)

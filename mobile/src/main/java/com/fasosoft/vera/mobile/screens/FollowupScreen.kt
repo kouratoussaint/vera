@@ -25,6 +25,7 @@ import com.fasosoft.vera.mobile.motion.Easing
 import com.fasosoft.vera.mobile.motion.enterScreen
 import com.fasosoft.vera.mobile.motion.rise
 import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Tones
 import java.time.LocalDate
@@ -33,7 +34,8 @@ import java.time.LocalDate
  * Suivi (maquettes MobileSuivi et MobileSuiviOnglets) : trois onglets, Entretiens (jauges
  * d'usure ; touché, un entretien s'ouvre : [com.fasosoft.vera.mobile.TaskActivity]), Papiers
  * (pastilles d'échéance ; touché, sa date : [PaperSheet]), Contrôles de la semaine à cocher
- * ([ChecksPage]). Ce qui est saisi part vers Vera (lot M2, protocole 4).
+ * ([ChecksPage]). Ce qui est saisi part vers Vera (lot M2, protocole 4). Une icône par entretien,
+ * papier et contrôle, d'après son nom ([IconChoice], 0.13).
  */
 internal object FollowupScreen {
     private const val GAUGE_DELAY_MS = 200L
@@ -77,7 +79,7 @@ internal object FollowupScreen {
 
     private fun tasks(host: LinearLayout, inflater: LayoutInflater, copy: PhoneCopy, actions: ScreenActions) {
         val context = host.context
-        val card = card(host, inflater, R.string.follow_tasks)
+        val card = card(host, inflater, R.string.follow_tasks, R.drawable.ic_vm_maintenance)
         val tasks = SyncRead.tasks(copy).sortedWith(FollowView.taskOrder)
         val done = Pending.of(
             ChangeQueue.open(context),
@@ -90,6 +92,7 @@ internal object FollowupScreen {
             val row = ItemTaskBinding.inflate(inflater, card.cardRows, true)
             val task = tasks[i]
             row.taskName.text = line.name
+            row.taskIcon.setImageResource(IconChoice.task(task.name))
             row.taskValue.text = if (task.id in done) context.getString(R.string.task_done_pending) else line.text
             Tones.text(row.taskValue, if (task.id in done) Tone.WARNING else line.tone)
             row.root.setOnClickListener {
@@ -105,7 +108,7 @@ internal object FollowupScreen {
 
     private fun papers(host: LinearLayout, inflater: LayoutInflater, copy: PhoneCopy, actions: ScreenActions) {
         val context = host.context
-        val card = card(host, inflater, R.string.follow_papers)
+        val card = card(host, inflater, R.string.follow_papers, R.drawable.ic_vm_papers)
         val today = LocalDate.now()
         val papers = SyncRead.papers(copy).sortedBy { it.remainingDays ?: Long.MAX_VALUE }
         val pending = Pending.of(ChangeQueue.open(context), ChangeKinds.PAPER, PaperChange.serializer())
@@ -114,6 +117,7 @@ internal object FollowupScreen {
             val line = FollowView.paper(paper, today)
             val row = ItemPaperBinding.inflate(inflater, card.cardRows, true)
             row.paperName.text = line.name
+            row.paperIcon.setImageResource(IconChoice.paper(paper.name))
             row.paperDetail.text = line.detail
             val waiting = paper.id in pending
             row.paperBadge.text = if (waiting) context.getString(R.string.pending_state) else line.badge
@@ -125,6 +129,9 @@ internal object FollowupScreen {
         Rows.footnote(host, R.string.follow_papers_hint)
     }
 
-    private fun card(host: LinearLayout, inflater: LayoutInflater, title: Int): ViewListCardBinding =
-        ViewListCardBinding.inflate(inflater, host, true).also { it.cardTitle.setText(title) }
+    private fun card(host: LinearLayout, inflater: LayoutInflater, title: Int, icon: Int): ViewListCardBinding =
+        ViewListCardBinding.inflate(inflater, host, true).also {
+            it.cardTitle.setText(title)
+            Icons.lead(it.cardTitle, icon)
+        }
 }

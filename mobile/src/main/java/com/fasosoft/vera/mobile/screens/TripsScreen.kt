@@ -16,12 +16,14 @@ import com.fasosoft.vera.mobile.databinding.ItemTripBinding
 import com.fasosoft.vera.mobile.databinding.ScreenTripsBinding
 import com.fasosoft.vera.mobile.databinding.ViewListCardBinding
 import com.fasosoft.vera.mobile.motion.rise
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tab
 import java.time.LocalDate
 
 /**
- * Trajets (maquette MobileTrajets) : la semaine (kilomètres, part pro, note moyenne), puis le carnet
- * jour par jour, avec pro ou perso et la note de conduite. Les lieux ne sont copiés qu'avec l'accord
+ * Trajets (maquette MobileTrajets) : la semaine (kilomètres, nombre de trajets et temps au volant,
+ * note moyenne ; plus de part pro depuis Vera 0.77), puis le carnet jour par jour, avec la note de
+ * conduite (pro ou perso seulement sur une ancienne copie). Icônes (0.13). Les lieux ne sont copiés qu'avec l'accord
  * de Vera et du téléphone (Réglages › Lieux des trajets).
  */
 internal object TripsScreen {
@@ -37,12 +39,19 @@ internal object TripsScreen {
         val today = LocalDate.now()
         val week = TripBook.week(trips, today)
         b.weekKm.text = "${Words.thousands(Math.round(week.km))} km"
-        b.weekPro.text = context.getString(R.string.trips_pro, Words.thousands(Math.round(week.proKm)))
+        b.weekPro.text = context.resources.getQuantityString(
+            R.plurals.trips_week_count,
+            week.count,
+            week.count,
+            TripBook.duration(week.minutes),
+        )
+        Icons.lead(b.weekTitle, R.drawable.ic_vm_trips)
         b.weekScore.text = week.score?.let { "${Words.decimal(it)}/10" } ?: "—"
         b.weekCard.rise(0)
         TripBook.days(trips, today, DAYS_SHOWN).forEachIndexed { i, day ->
             val card = ViewListCardBinding.inflate(inflater, b.days, true)
             card.cardTitle.text = day.title
+            Icons.lead(card.cardTitle, R.drawable.ic_vm_clock)
             day.trips.forEach { trip(card, inflater, it) }
             card.root.rise(i + 1)
         }

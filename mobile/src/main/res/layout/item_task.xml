@@ -1,46 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un entretien et sa jauge d'usure (maquette MobileSuiviOnglets) -->
+<!-- Un entretien et sa jauge d'usure (maquette MobileSuiviOnglets) ; son icône devant (Dev Vera Mobile 0.13) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_row"
-    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
     android:paddingTop="11dp"
     android:paddingBottom="11dp">
 
+    <ImageView
+        android:id="@+id/taskIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_icon_round"
+        android:contentDescription="@null"
+        android:padding="9dp"
+        android:src="@drawable/ic_vm_maintenance"
+        android:tint="@color/vm_accent" />
+
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:baselineAligned="true">
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/taskName"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:fontFamily="@font/inter_600"
-            android:textColor="@color/vm_text"
-            android:textSize="15sp" />
+            android:baselineAligned="true">
 
-        <TextView
-            android:id="@+id/taskValue"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:fontFamily="@font/inter_600"
-            android:textSize="15sp" />
-    </LinearLayout>
+            <TextView
+                android:id="@+id/taskName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/inter_600"
+                android:textColor="@color/vm_text"
+                android:textSize="15sp" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="8dp"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/bg_track_thick">
+            <TextView
+                android:id="@+id/taskValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/inter_600"
+                android:textSize="15sp" />
+        </LinearLayout>
 
-        <View
-            android:id="@+id/taskGauge"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_gauge_plain" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_track_thick">
+
+            <View
+                android:id="@+id/taskGauge"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_gauge_plain" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

@@ -21,6 +21,7 @@ import com.fasosoft.vera.mobile.databinding.ViewListCardBinding
 import com.fasosoft.vera.mobile.motion.Feedback
 import com.fasosoft.vera.mobile.motion.rise
 import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tones
 import java.time.LocalDate
 
@@ -58,9 +59,11 @@ internal object ChecksPage {
         )
         val list = ViewListCardBinding.inflate(inflater, host, true)
         list.cardTitle.setText(R.string.checks_list)
+        Icons.lead(list.cardTitle, R.drawable.ic_vm_followup)
         WeekChecks.NAMES.forEach { name ->
             val row = ItemCheckToggleBinding.inflate(inflater, list.cardRows, true)
             row.checkName.text = name
+            row.checkIcon.setImageResource(IconChoice.task(name))
             val on = name in ticked
             row.checkBox.isActivated = on
             row.checkMark.visibility = if (on) View.VISIBLE else View.INVISIBLE

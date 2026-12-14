@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un plein (maquette MobileCarburant) -->
+<!-- Un plein (maquette MobileCarburant) ; icône ronde devant (Dev Vera Mobile 0.13) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="52dp"
+    android:layout_height="62dp"
     android:background="@drawable/bg_row"
     android:gravity="center_vertical"
     android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/fillIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_icon_round"
+        android:contentDescription="@null"
+        android:padding="9dp"
+        android:src="@drawable/ic_vm_fuel"
+        android:tint="@color/vm_accent" />
 
     <LinearLayout
         android:layout_width="0dp"

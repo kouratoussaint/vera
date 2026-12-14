@@ -22,6 +22,7 @@ import com.fasosoft.vera.mobile.databinding.ScreenFuelBinding
 import com.fasosoft.vera.mobile.databinding.ViewStatBinding
 import com.fasosoft.vera.mobile.motion.rise
 import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Tones
 import java.time.LocalDate
@@ -29,7 +30,8 @@ import java.time.LocalDate
 /**
  * Carburant (maquette MobileCarburant) : consommation moyenne, dépense du mois, prix moyen du
  * litre, courbe des 12 derniers pleins mesurés, puis la liste des pleins (ceux saisis ici « en
- * attente » en tête). « Ajouter un plein » ouvre [FuelEntryActivity] (lot M2).
+ * attente » en tête). « Ajouter un plein » ouvre [FuelEntryActivity] (lot M2). Icônes sur les
+ * chiffres, les titres et chaque plein (0.13).
  */
 internal object FuelScreen {
     private const val FILLS_SHOWN = 30
@@ -56,10 +58,15 @@ internal object FuelScreen {
         stat(b.statAverage, R.string.fuel_average, summary.average?.let(Words::decimal), R.string.fuel_unit_use)
         stat(b.statMonth, R.string.fuel_month, Words.thousands(summary.monthSpend), R.string.fuel_unit_money)
         stat(b.statPrice, R.string.fuel_price, summary.pricePerLiter?.let(Words::thousands), R.string.fuel_unit_price)
+        Icons.label(b.statAverage.statLabel, R.drawable.ic_vm_drop)
+        Icons.label(b.statMonth.statLabel, R.drawable.ic_vm_coins)
+        Icons.label(b.statPrice.statLabel, R.drawable.ic_vm_tank)
+        Icons.lead(b.curveTitle, R.drawable.ic_vm_gauge_speed)
         b.curveCard.visibility = if (summary.curve.size >= 2) View.VISIBLE else View.GONE
         b.curveTitle.text = context.getString(R.string.fuel_curve, summary.curve.size)
         b.curve.show(summary.curve)
         b.fills.cardTitle.setText(R.string.fuel_fills)
+        Icons.lead(b.fills.cardTitle, R.drawable.ic_vm_fuel)
         pending.forEach { (_, entry) ->
             val row =
                 fill(
@@ -68,6 +75,7 @@ internal object FuelScreen {
                     FillLine(FillData(0, entry.date, entry.km, entry.liters, entry.amount, entry.full), null),
                 )
             row.fillUse.setText(R.string.pending_state)
+            row.fillIcon.setImageResource(R.drawable.ic_vm_pending)
             Tones.text(row.fillUse, Tone.WARNING)
         }
         summary.lines.take(FILLS_SHOWN).forEach { fill(b, inflater, it) }
