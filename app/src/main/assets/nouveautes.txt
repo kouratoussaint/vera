@@ -1,3 +1,7 @@
+## 0.78.0 Modèle et couleur de chaque véhicule
+- Véhicules et conducteurs › « Modèle » : marque, modèle, année, carrosserie et couleur, facultatifs.
+- Vera Mobile dessine ta voiture d'après eux et peut les remplir depuis « Ma voiture », appliqués à l'arrêt.
+
 ## 0.77.0 Carnet de trajets plus clair
 - Touche un trajet : son détail (vitesse moyenne, carburant, note, tracé) s'affiche à gauche, sous la semaine et le mois.
 - « Voir sur Maps » montre le trajet dans Maps. Les jours se replient d'un appui ; « Tout replier » en haut de la liste.

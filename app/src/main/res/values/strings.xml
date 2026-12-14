@@ -624,6 +624,37 @@
     <string name="garage_choose">Toucher pour choisir</string>
     <string name="garage_vin">VIN %1$s</string>
     <string name="garage_no_vin">VIN pas encore lu</string>
+    <!-- v0.78 : marque, modèle, année, carrosserie et couleur d'un véhicule -->
+    <string name="look_button">Modèle</string>
+    <string name="look_title">%1$s : modèle et couleur</string>
+    <string name="look_make_hint">Marque</string>
+    <string name="look_model_hint">Modèle</string>
+    <string name="look_year_hint">Année</string>
+    <string name="look_body">Carrosserie</string>
+    <string name="look_color">Couleur</string>
+    <string name="look_body_auto">D’après le modèle</string>
+    <string name="look_color_none">Non précisée</string>
+    <string name="look_note">Facultatif. Vera Mobile dessine ta voiture d’après ces choix ; aucune image de constructeur.</string>
+    <string name="look_year_bad">Année non retenue : entre 1950 et %1$d.</string>
+    <string-array name="look_bodies">
+        <item>Berline</item>
+        <item>Citadine</item>
+        <item>SUV</item>
+        <item>Pick-up</item>
+        <item>Break</item>
+        <item>Monospace</item>
+        <item>Utilitaire</item>
+    </string-array>
+    <string-array name="look_colors">
+        <item>Blanc</item>
+        <item>Argent</item>
+        <item>Gris</item>
+        <item>Noir</item>
+        <item>Bleu</item>
+        <item>Rouge</item>
+        <item>Beige</item>
+        <item>Vert</item>
+    </string-array>
     <string name="garage_default_vehicle">Ma voiture</string>
     <string name="garage_vehicle_number">Voiture %1$d</string>
     <string name="garage_driver_number">Conducteur %1$d</string>

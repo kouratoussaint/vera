@@ -3,9 +3,21 @@ package com.fasosoft.vera.feature.followup
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Un véhicule du garage ; [vin] le reconnaît quand le boîtier OBD est branché. */
+/**
+ * Un véhicule du garage ; [vin] le reconnaît quand le boîtier OBD est branché. v0.78 : marque,
+ * modèle, année, carrosserie et couleur, facultatifs (vides pour un garage d'avant).
+ */
 @Serializable
-data class GarageVehicle(val id: Int, val name: String, val vin: String? = null)
+data class GarageVehicle(
+    val id: Int,
+    val name: String,
+    val vin: String? = null,
+    val make: String? = null,
+    val model: String? = null,
+    val year: Int? = null,
+    val body: String? = null,
+    val color: String? = null,
+)
 
 /** Un conducteur : son prénom (vide s'il ne l'a pas donné) et ses propres seuils de vitesse. */
 @Serializable

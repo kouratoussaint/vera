@@ -55,7 +55,11 @@ class GarageActivity : VeraActivity() {
         binding.addVehicle.visibility = if (garage.canAddVehicle) View.VISIBLE else View.GONE
         binding.addDriver.visibility = if (garage.canAddDriver) View.VISIBLE else View.GONE
         val vehicles = garage.vehicles.map { vehicle ->
-            val detail = vehicle.vin?.let { getString(R.string.garage_vin, it) } ?: getString(R.string.garage_no_vin)
+            // v0.78 : marque, modèle, année, carrosserie, couleur, puis le VIN
+            val vin = vehicle.vin?.let { getString(R.string.garage_vin, it) } ?: getString(R.string.garage_no_vin)
+            val detail = listOf(VehicleLookDialog.summary(this, vehicle), vin).filter {
+                it.isNotEmpty()
+            }.joinToString(" · ")
             GarageRow(vehicle.id, vehicle.name, detail, vehicle.id == garage.activeVehicleId, vehicle.name)
         }
         val drivers = garage.drivers.map { driver ->
@@ -80,6 +84,10 @@ class GarageActivity : VeraActivity() {
                 ask(title, row.name) { name ->
                     Garages.update { if (vehicle) it.renameVehicle(row.id, name) else it.renameDriver(row.id, name) }
                 }
+            }
+            item.details.visibility = if (vehicle) View.VISIBLE else View.GONE
+            item.details.setOnClickListener {
+                Garages.garage.value.vehicles.firstOrNull { it.id == row.id }?.let { VehicleLookDialog.show(this, it) }
             }
             item.remove.visibility = if (removable) View.VISIBLE else View.GONE
             item.remove.setOnClickListener { confirmRemove(row, vehicle) }

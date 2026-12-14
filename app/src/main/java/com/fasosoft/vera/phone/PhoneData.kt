@@ -84,6 +84,12 @@ internal object PhoneData {
             followUp.odometer.readingDate?.toString(),
             garage.vehicles.map { it.name },
             garage.drivers.map { it.firstName },
+            // v0.78 (demande 2) : marque, modèle, année, carrosserie et couleur du véhicule actif
+            garage.vehicle.make,
+            garage.vehicle.model,
+            garage.vehicle.year,
+            garage.vehicle.body,
+            garage.vehicle.color,
         )
     }
 

@@ -26,6 +26,14 @@ object SettingKeys {
     val ANNOUNCEMENTS = setOf("appels", "clim", "bilan", "controles", "pause")
     const val DRIVER_NAME = "driver.firstName"
     const val VEHICLE_NAME = "vehicle.name"
+
+    // v0.78 (demande 2) : du véhicule actif ; `null` efface
+    const val VEHICLE_MAKE = "vehicle.make"
+    const val VEHICLE_MODEL = "vehicle.model"
+    const val VEHICLE_YEAR = "vehicle.year"
+    const val VEHICLE_BODY = "vehicle.body"
+    const val VEHICLE_COLOR = "vehicle.color"
+    val VEHICLE_LOOK = setOf(VEHICLE_MAKE, VEHICLE_MODEL, VEHICLE_YEAR, VEHICLE_BODY, VEHICLE_COLOR)
     const val FREE_LAYOUT = "freeLayout"
 
     private const val MAX_TEXT = 40
@@ -35,6 +43,7 @@ object SettingKeys {
 
     fun allowed(key: String): Boolean = key in INTS ||
         key in TEXTS ||
+        key in VEHICLE_LOOK ||
         key == SPEED_ENABLED ||
         key == FREE_LAYOUT ||
         key.startsWith(SPEED_LIMIT) ||
@@ -44,6 +53,7 @@ object SettingKeys {
     fun valid(key: String, value: JsonElement): Boolean {
         val primitive = value as? JsonPrimitive
         return when {
+            key in VEHICLE_LOOK -> value is JsonNull || look(key, primitive)
             key == FREE_LAYOUT ->
                 value is JsonNull ||
                     primitive?.isString == true &&
@@ -54,6 +64,18 @@ object SettingKeys {
                     primitive.content.isNotBlank() &&
                     primitive.content.length <= MAX_TEXT
             else -> primitive?.isString == false && primitive.booleanOrNull != null
+        }
+    }
+
+    /** Marque et modèle : texte borné ; année : entier depuis 1950 (Vera borne à l'année prochaine) ; listes. */
+    private fun look(key: String, value: JsonPrimitive?): Boolean {
+        val text = value?.takeIf { it.isString }?.content
+        return when (key) {
+            VEHICLE_MAKE -> VehicleLook.text(text, VehicleLook.MAX_MAKE) != null
+            VEHICLE_MODEL -> VehicleLook.text(text, VehicleLook.MAX_MODEL) != null
+            VEHICLE_YEAR -> value?.isString == false && (value.intOrNull ?: 0) >= VehicleLook.MIN_YEAR
+            VEHICLE_BODY -> VehicleLook.body(text) != null
+            else -> VehicleLook.color(text) != null
         }
     }
 }

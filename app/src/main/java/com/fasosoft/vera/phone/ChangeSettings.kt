@@ -29,6 +29,7 @@ internal object ChangeSettings {
                 null
             }
             value == null -> ChangeStates.INVALID
+            key in SettingKeys.VEHICLE_LOOK -> VehicleLookChange.apply(key, value)
             key.startsWith(
                 SettingKeys.ANNOUNCE,
             ) -> announce(context, key.removePrefix(SettingKeys.ANNOUNCE), value.boolean)
