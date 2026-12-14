@@ -169,9 +169,14 @@ class ValeursTest {
     @Test
     fun `colonnes en plus dans le CSV`() {
         val extras = listOfNotNull(PidCatalog.of(0x11), PidCatalog.of(0x44))
-        assertTrue(RecordingCsv.header(extras).endsWith(";air_exterieur_c;papillon_pct;richesse_commandee"))
+        assertTrue(RecordingCsv.header(extras = extras).endsWith(";air_exterieur_c;papillon_pct;richesse_commandee"))
         val r = EngineReadings(coolantC = 83, rpm = 850, speedKmh = 0, voltage = 14.1)
-        val line = RecordingCsv.line(0L, r, listOf(extras[0] to 50.2, extras[1] to null), ZoneId.of("UTC"))
+        val line = RecordingCsv.line(
+            0L,
+            r,
+            extras = listOf(extras[0] to 50.2, extras[1] to null),
+            zone = ZoneId.of("UTC"),
+        )
         assertEquals("1970-01-01 00:00:00;0;850;83;14,1;;;;;;;50;", line)
     }
 }

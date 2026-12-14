@@ -108,7 +108,10 @@ class BoitierTest {
         assertEquals(50, saved.summary.maxSpeedKmh)
         val csv = saved.file.readLines()
         // Colonnes en plus : seulement les valeurs choisies que la voiture fournit (0x11 et 0x0E ici)
-        assertEquals(RecordingCsv.HEADER + ";avance_allumage_deg;papillon_pct", csv.first())
+        // 0.11 : sans les colonnes que ce faux boîtier ne fournit pas (débit, réservoir, air extérieur)
+        val header = "date_heure;vitesse_km_h;regime_tr_min;liquide_refroidissement_c;batterie_v;charge_pct;" +
+            "air_admission_c;avance_allumage_deg;papillon_pct"
+        assertEquals(header, csv.first())
         assertTrue(csv[1].endsWith(";8,0;50"))
         Scanner.recorded = emptySet()
 
