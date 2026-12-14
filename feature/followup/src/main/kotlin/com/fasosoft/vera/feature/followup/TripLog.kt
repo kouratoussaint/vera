@@ -17,17 +17,12 @@ data class TripEntry(
     val km: Double,
     val liters: Double? = null,
     val amount: Int? = null,
-    /** v0.29 : trajet professionnel ou personnel, null tant que le conducteur ne l'a pas dit. */
-    val purpose: TripPurpose? = null,
     /** v0.60 : note de conduite sur 10 (bilan de fin de trajet), null pour un trajet sans bilan. */
     val score: Int? = null,
 ) {
     /** Heure d'arrivée, à la minute. */
     val end: LocalTime get() = start.plusMinutes(minutes.toLong())
 }
-
-/** Motif d'un trajet (v0.29), pour le bilan des kilomètres professionnels. */
-enum class TripPurpose { PRO, PERSO }
 
 /** Tri du carnet (v0.29) : jours les plus récents, les plus anciens, ou les plus chargés. */
 enum class TripSort { RECENT, OLDEST, DISTANCE, DURATION, COST }
@@ -42,8 +37,6 @@ data class TripTotals(
     val minutes: Int,
     val liters: Double?,
     val amount: Int?,
-    /** v0.29 : kilomètres des trajets marqués professionnels. */
-    val proKm: Double = 0.0,
     /** v0.60 : note moyenne sur 10 des trajets notés, null s'il n'y en a aucun. */
     val score: Double? = null,
 ) {
@@ -82,7 +75,6 @@ object TripLog {
         minutes = trips.sumOf { it.minutes },
         liters = trips.mapNotNull { it.liters }.takeIf { it.isNotEmpty() }?.sum(),
         amount = trips.mapNotNull { it.amount }.takeIf { it.isNotEmpty() }?.sum(),
-        proKm = trips.filter { it.purpose == TripPurpose.PRO }.sumOf { it.km },
         score = trips.mapNotNull { it.score }.takeIf { it.isNotEmpty() }?.average(),
     )
 
@@ -136,7 +128,6 @@ private fun TripEntry.join(next: TripEntry) = copy(
     km = km + next.km,
     liters = sumOrNull(liters, next.liters),
     amount = if (amount == null && next.amount == null) null else (amount ?: 0) + (next.amount ?: 0),
-    purpose = purpose ?: next.purpose,
     // v0.60 : la sortie garde la moins bonne note de ses deux trajets
     score = listOfNotNull(score, next.score).minOrNull(),
 )

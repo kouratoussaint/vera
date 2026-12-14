@@ -151,7 +151,7 @@ Issues du Labo Vera (9 décembre 2026) et validées par le porteur du projet. To
 | F55 | Lecteur de l'autoradio FYT (com.syu.music) : titre, artiste, avancement et commandes dans le bloc musique, reçus comme le lanceur d'origine quand Vera est le lanceur par défaut | Local | Must | v0.32 |
 | F54 | Fond d'écran réglable (aucun, image du thème, photo du conducteur) et fonds de Carbone et d'Harmattan | Local | Could | v0.31 |
 | F53 | Bluetooth : envoi du rapport, du carnet et de la sauvegarde (repli sur la clé USB), réception d'une mise à jour ou d'une sauvegarde, envoi à la voix | Local | Should | v0.30 |
-| F52 | Carnet de trajets complet : tous les trajets dès 100 m, fin au contact coupé, regroupement par jour, tris, trajets pro ou perso, arrêts courts regroupés, graphique du mois | Local | Must | v0.29 |
+| F52 | Carnet de trajets complet : tous les trajets dès 100 m, fin au contact coupé, regroupement par jour, tris, ~~trajets pro ou perso~~ (retiré en v0.77, ADR 0047), arrêts courts regroupés, graphique du mois ; v0.77 : détail à gauche, jours repliables, Voir sur Maps | Local | Must | v0.29 |
 | F51 | Saisies à la voix : date d'une échéance, plein (litres, montant), entretien fait avec son kilométrage | Local | Should | v0.28 |
 | F50 | Fonctions de l'appli à la voix : échéances, prochain entretien d'une pièce, ouverture des écrans, réglages (jour, nuit, sons, voix, texte, mode conduite), bilans (autonomie, dernier trajet, trajets du jour, échéances du mois), aide de l'écran ouvert | Local | Must | v0.27 |
 | F49 | Fond d'écran d'Aurore : image de ciel (aurore la nuit, aube le jour) sous un fondu, blocs en verre fumé dense | Local | Could | v0.26 |

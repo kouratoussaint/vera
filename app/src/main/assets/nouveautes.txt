@@ -1,3 +1,8 @@
+## 0.77.0 Carnet de trajets plus clair
+- Touche un trajet : son détail (vitesse moyenne, carburant, note, tracé) s'affiche à gauche, sous la semaine et le mois.
+- « Voir sur Maps » montre le trajet dans Maps. Les jours se replient d'un appui ; « Tout replier » en haut de la liste.
+- Plus de trajets pro ou perso. Effacer un trajet se fait depuis son détail, avec « Annuler ».
+
 ## 0.76.0 Retours d'essai du 13 décembre
 - « Emmène-moi à… » lance directement le guidage dans Maps, au lieu de montrer le lieu sur la carte.
 - Vera ne relance plus sa voix quand le moteur oublie de signaler la fin d'une phrase : plus de silences après une commande.

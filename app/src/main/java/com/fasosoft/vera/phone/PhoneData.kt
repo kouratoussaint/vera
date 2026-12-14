@@ -96,7 +96,7 @@ internal object PhoneData {
         }
         return TripData(
             entry.id, entry.date.toString(), entry.start.format(HOUR), entry.minutes, entry.km, entry.liters,
-            entry.amount, entry.purpose?.name, entry.score, points,
+            entry.amount, null, entry.score, points, // v0.77 : plus de motif pro ou perso
         )
     }
 

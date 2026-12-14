@@ -38,7 +38,7 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
             AssistantReply(it, AssistantReply.Action.Share(command.argument.orEmpty()))
         } ?: AssistantReply(phrases.aideGenerale)
         Intent.REVIEW -> AssistantReply(reviews.review(command.argument, context))
-        Intent.DEADLINE_SET, Intent.FUEL_ADD, Intent.TRIP_PURPOSE -> entries.reply(command, context)
+        Intent.DEADLINE_SET, Intent.FUEL_ADD -> entries.reply(command, context)
         else -> if (command.argument ==
             HELP_HERE
         ) {
@@ -126,18 +126,7 @@ internal class Features(private val phrases: FeaturePhrases, private val greetin
 internal class FeatureEntries(private val phrases: FeaturePhrases, private val greetings: GreetingBuilder) {
     fun reply(command: Command, context: AssistantContext): AssistantReply = when (command.intent) {
         Intent.DEADLINE_SET -> deadline(command, context)
-        Intent.TRIP_PURPOSE -> purpose(command.argument, context)
         else -> fuel(command, context)
-    }
-
-    /** v0.29 : « ce trajet était pro » marque le dernier trajet du carnet. */
-    private fun purpose(argument: String?, context: AssistantContext): AssistantReply {
-        if (context.trips.isEmpty()) return AssistantReply(phrases.aucunTrajet)
-        val pro = argument == "pro"
-        return AssistantReply(
-            if (pro) phrases.trajetPro else phrases.trajetPerso,
-            AssistantReply.Action.SetTripPurpose(if (pro) "PRO" else "PERSO"),
-        )
     }
 
     private fun deadline(command: Command, context: AssistantContext): AssistantReply {
@@ -329,8 +318,6 @@ data class FeaturePhrases(
     val pleinMontant: String,
     val pleinLitresIncompris: String,
     val pleinSansCompteur: String,
-    val trajetPro: String,
-    val trajetPerso: String,
     val envois: Map<String, String>,
 ) {
     companion object {

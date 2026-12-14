@@ -384,6 +384,14 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.77 : carnet de trajets (détail à gauche, jours repliables, Voir sur Maps)
+        TrialCase(
+            "carnet-detail",
+            "v0.77",
+            "Détail d'un trajet et jours repliables dans le carnet",
+            "Toucher un trajet : détail à gauche, semaine et mois visibles ; toucher un jour le replie ; " +
+                "« Voir sur Maps » montre l'itinéraire",
+        ),
         // v0.76 : retours du rapport d'essai du 13 déc.
         TrialCase(
             "voix-sans-relance",

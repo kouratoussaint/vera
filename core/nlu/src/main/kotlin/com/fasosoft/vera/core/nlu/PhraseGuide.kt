@@ -15,7 +15,6 @@ object PhraseGuide {
             Intent.SPEED,
             Intent.PROFILE,
             Intent.TRIPS,
-            Intent.TRIP_PURPOSE,
             Intent.ECO,
             Intent.NAVIGATE,
         ),

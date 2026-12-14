@@ -188,7 +188,7 @@ internal fun canReport(): String {
 
 /** Carnet en CSV (séparateur « ; » pour un tableur français), du plus ancien au plus récent. */
 internal fun tripsCsv(trips: List<TripEntry>): String = buildString {
-    appendLine("date;depart;arrivee;duree_min;km;litres;montant_f;motif")
+    appendLine("date;depart;arrivee;duree_min;km;litres;montant_f;note")
     trips.sortedWith(compareBy<TripEntry> { it.date }.thenBy { it.start }).forEach { trip ->
         val km = String.format(java.util.Locale.FRENCH, "%.1f", trip.km)
         val liters = trip.liters?.let { String.format(java.util.Locale.FRENCH, "%.1f", it) }.orEmpty()
@@ -201,7 +201,7 @@ internal fun tripsCsv(trips: List<TripEntry>): String = buildString {
                 km,
                 liters,
                 trip.amount ?: "",
-                trip.purpose?.name?.lowercase() ?: "",
+                trip.score ?: "",
             )
                 .joinToString(";"),
         )

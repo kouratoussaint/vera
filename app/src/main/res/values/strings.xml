@@ -952,7 +952,6 @@
     <string name="trips_week">Cette semaine</string>
     <string name="trips_month">Ce mois-ci</string>
     <string name="trips_recent">Trajets par jour</string>
-    <string name="trips_hint">Tous les trajets dès 100 m. Appui : pro ou perso ; appui long : effacer.</string>
     <string name="trips_sort_recent">Récents</string>
     <string name="trips_sort_oldest">Anciens</string>
     <string name="trips_sort_distance">Distance</string>
@@ -960,9 +959,6 @@
     <string name="trips_sort_cost">Coût</string>
     <string name="trips_merge">Regrouper les arrêts courts</string>
     <string name="trips_day_detail">%1$s · %2$s km · %3$s</string>
-    <string name="trips_pro">PRO</string>
-    <string name="trips_perso">PERSO</string>
-    <string name="trips_month_pro">Dont %1$s km pro</string>
     <string name="wallpaper_title">Fond d\'écran de l\'accueil</string>
     <string name="wallpaper_off">Aucun</string>
     <string name="wallpaper_theme">Image du thème</string>
@@ -984,16 +980,36 @@
     <string name="inbox_backup_text">Touche pour la restaurer : %1$s</string>
     <string name="phone_backup_title">Sauvegarde reçue du téléphone</string>
     <string name="phone_backup_text">Touche pour la restaurer (mot de passe demandé) : %1$s</string>
-    <string name="trips_week_more">%1$s de route · carburant %2$s</string>
-    <string name="trips_chart">Kilomètres par jour ce mois-ci</string>
+    <string name="trips_chart_max">Km par jour ce mois-ci · max %1$d km</string>
+    <!-- v0.77 : détail d'un trajet, jours repliables, Voir sur Maps -->
+    <string name="trips_fold_all">Tout replier</string>
+    <string name="trips_unfold_all">Tout déplier</string>
+    <string name="trips_day_open_cd">%1$s, %2$s. Déplié : touche pour replier.</string>
+    <string name="trips_day_closed_cd">%1$s, %2$s. Replié : touche pour déplier.</string>
+    <string name="trips_detail_title">Trajet sélectionné</string>
+    <string name="trips_detail_close">Fermer</string>
+    <string name="trips_detail_empty">Touche un trajet</string>
+    <string name="trips_detail_empty_text">Son détail s\'affiche ici : distance, durée, vitesse moyenne, carburant, note et tracé.</string>
+    <string name="trips_detail_when">%1$s · %2$s</string>
+    <string name="trips_detail_speed">km/h moyenne</string>
+    <string name="trips_detail_minutes">min</string>
+    <string name="trips_detail_km">km</string>
+    <string name="trips_detail_fuel">Carburant %1$s</string>
+    <string name="trips_detail_per100">%1$s L/100</string>
+    <string name="trips_detail_cost">%1$d F</string>
+    <string name="trips_detail_score">note %1$d/10</string>
+    <string name="trips_detail_no_places">Aucune position gardée pour ce trajet (Réglages › Conduite › Positions des trajets).</string>
+    <string name="trips_detail_maps">Voir sur Maps</string>
+    <string name="trips_detail_delete">Effacer</string>
+    <string name="trips_detail_track_cd">Tracé du trajet. Touche pour ouvrir les lieux en grand.</string>
+    <string name="trips_maps_none">Aucune appli de cartes pour montrer ce trajet.</string>
+    <string name="trips_row_cd">%1$s, %2$s, %3$s</string>
     <string name="trips_span">%1$s – %2$s</string>
     <plurals name="trips_count_value">
         <item quantity="one">%d trajet</item>
         <item quantity="other">%d trajets</item>
     </plurals>
     <string name="trips_empty">Aucun trajet pour l\'instant. Le premier sera noté à la fin de ton prochain trajet.</string>
-    <string name="trips_count">Trajets</string>
-    <string name="trips_km">Kilomètres</string>
     <string name="trips_time">Temps de route</string>
     <string name="trips_fuel">Carburant</string>
     <string name="trips_when">%1$s · %2$s</string>
@@ -1003,7 +1019,6 @@
     <string name="trips_minutes">%1$d min</string>
     <string name="trips_hours">%1$d h %2$02d</string>
     <string name="trips_deleted">Trajet du %1$s, %2$s effacé.</string>
-    <string name="trips_month_cost">Carburant : %1$d F</string>
     <string-array name="trips_periods">
         <item>Ce mois-ci</item>
         <item>Le mois dernier</item>

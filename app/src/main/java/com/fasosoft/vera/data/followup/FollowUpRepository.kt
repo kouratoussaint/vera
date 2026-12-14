@@ -10,7 +10,6 @@ import com.fasosoft.vera.feature.followup.Odometer
 import com.fasosoft.vera.feature.followup.TrackPoint
 import com.fasosoft.vera.feature.followup.TripEntry
 import com.fasosoft.vera.feature.followup.TripLog
-import com.fasosoft.vera.feature.followup.TripPurpose
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.math.roundToInt
@@ -262,12 +261,6 @@ private fun FollowUpCatalog.defaultRow(taskId: String): TaskRow? = entretiens.fi
 
 private fun FollowUpCatalog.taskName(id: String) = entretiens.firstOrNull { it.id == id }?.nom ?: id
 
-/** v0.29 : trajet marqué professionnel, personnel, ou sans motif. */
-fun FollowUpRepository.setTripPurpose(id: Long, purpose: TripPurpose?) {
-    val tripDao = store.tripDao
-    scope.launch { tripDao.setPurpose(id, purpose?.name) }
-}
-
 /** Ligne de la base d'un trajet ; garde son identifiant (0 pour un nouveau). */
 internal fun TripEntry.toRow() = TripRow(
     id = id,
@@ -277,7 +270,7 @@ internal fun TripEntry.toRow() = TripRow(
     meters = (km * METERS_PER_KM).roundToInt(),
     liters = liters,
     amount = amount,
-    purpose = purpose?.name,
+    // v0.77 : plus de motif pro ou perso ; la colonne reste dans la base, vide pour les nouveaux trajets
     score = score,
 )
 
@@ -294,6 +287,5 @@ private fun TripRow.toEntry() = TripEntry(
     km = meters / METERS_PER_KM,
     liters = liters,
     amount = amount,
-    purpose = TripPurpose.entries.firstOrNull { it.name == purpose },
     score = score,
 )
