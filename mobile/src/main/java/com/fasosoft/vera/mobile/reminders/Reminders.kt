@@ -64,6 +64,7 @@ internal object Reminders {
         .setContentText(reminder.text)
         .setStyle(NotificationCompat.BigTextStyle().bigText(reminder.text))
         .setColor(ContextCompat.getColor(context, R.color.vm_accent))
+        .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         .setAutoCancel(true)
         .setContentIntent(open(context))
         .build()

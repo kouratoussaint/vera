@@ -11,8 +11,8 @@ import java.io.IOException
 
 /**
  * La copie des données de Vera sur le téléphone (protocole 3) : gardée dans un fichier privé de
- * l'appli, lisible hors ligne. Vera fait foi : la copie n'est remplacée que par une synchronisation.
- * [syncedAt] est l'heure du téléphone de la dernière synchronisation réussie.
+ * l'appli, chiffré depuis 0.15 ([CopyCipher]), lisible hors ligne. Vera fait foi : la copie n'est
+ * remplacée que par une synchronisation. [syncedAt] est l'heure du téléphone de la dernière synchronisation réussie.
  */
 internal object CopyStore {
     private const val FILE = "copie_vera.json"
@@ -38,7 +38,7 @@ internal object CopyStore {
         val file = AtomicFile(File(context.filesDir, FILE))
         val out = file.startWrite()
         try {
-            out.write(copy.save().toByteArray(Charsets.UTF_8))
+            out.write(CopyCipher.seal(context, copy.save().toByteArray(Charsets.UTF_8)))
             file.finishWrite(out)
         } catch (error: IOException) {
             file.failWrite(out)
@@ -52,6 +52,7 @@ internal object CopyStore {
     fun clear(context: Context) {
         AtomicFile(File(context.filesDir, FILE)).delete()
         prefs(context).edit { clear() }
+        CopyCipher.clear(context)
         cached = null
     }
 
@@ -62,7 +63,9 @@ internal object CopyStore {
     }
 
     private fun read(context: Context): String? = runCatching {
-        String(AtomicFile(File(context.filesDir, FILE)).readFully(), Charsets.UTF_8)
+        CopyCipher.open(context, AtomicFile(File(context.filesDir, FILE)).readFully())?.let {
+            String(it, Charsets.UTF_8)
+        }
     }.getOrNull()
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

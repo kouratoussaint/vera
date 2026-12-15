@@ -155,7 +155,7 @@ internal object DriveLinked {
                 Field.Companion.Kind.PASSWORD,
             )
         }
-        var remember = true
+        var remember = false
         if (!stored) {
             SettingRows.toggle(
                 LayoutInflater.from(context),
