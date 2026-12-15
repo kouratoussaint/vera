@@ -4,7 +4,7 @@ Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`ver
 
 ## 0.16.0 — Ma voiture d'après Vera
 
-Validé sur la planche 24 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut Vera 0.78 ou plus pour que Vera garde la voiture ; avec une Vera plus ancienne, tout reste sur le téléphone comme avant.
+Validé sur la planche 24 du canevas « Vera Mobile — maquettes » (15 déc.). **Il faut Vera 0.80 ou plus** : construit avec le `core:sync` de Vera 0.80, le téléphone parle le protocole 6 (demande 3), qu'une Vera 0.79 refuse ; mettre Vera à jour d'abord. Vera garde la voiture depuis 0.78 ; si une version plus ancienne a été vue, tout reste sur le téléphone comme avant.
 
 - **Ma voiture** : marque, modèle et année, en plus du dessin et de la couleur. Avec Vera 0.78 et plus, ils sont gardés par Vera : « Enregistrer » les lui envoie à la prochaine liaison, et Vera les applique voiture à l'arrêt. Un changement fait sur l'autoradio arrive sur le téléphone à la synchronisation suivante.
 - Le dessin « Automatique » suit la marque et le modèle de Vera, sinon le nom du véhicule, sinon c'est une berline. La carrosserie et la couleur gardées par Vera passent avant celles du téléphone ; si Vera n'en a pas encore, celles du téléphone lui sont envoyées au premier « Enregistrer ».
