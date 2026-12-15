@@ -1,6 +1,5 @@
 package com.fasosoft.vera.mobile.screens
 
-import android.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +7,7 @@ import androidx.core.content.ContextCompat
 import com.fasosoft.vera.core.sync.SyncProtocol
 import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.BuildConfig
+import com.fasosoft.vera.mobile.InfoActivity
 import com.fasosoft.vera.mobile.PairingStore
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.databinding.ScreenSettingsBinding
@@ -103,20 +103,24 @@ internal object SettingsScreen {
         }
     }
 
-    /** À propos : Licences ; puis « Oublier cette Vera » à part, en rouge (0.14). */
+    /** À propos : Aide, Confidentialité (0.18), Licences ; puis « Oublier cette Vera » à part, en rouge (0.14). */
     private fun about(inflater: LayoutInflater, b: ScreenSettingsBinding, actions: ScreenActions) {
         val context = b.root.context
+        SettingRows.link(inflater, b.cardAbout, Setting(R.drawable.ic_vm_help, R.string.help_setting)) {
+            actions.play(Sound.TAP)
+            InfoActivity.help(context)
+        }
+        val privacy = Setting(R.drawable.ic_vm_shield, R.string.privacy_title, R.string.privacy_setting_detail)
+        SettingRows.link(inflater, b.cardAbout, privacy) {
+            actions.play(Sound.TAP)
+            InfoActivity.privacy(context)
+        }
         SettingRows.link(inflater, b.cardAbout, Setting(R.drawable.ic_vm_papers, R.string.settings_licences)) {
-            actions.play(Sound.SHEET)
-            AlertDialog.Builder(context).setTitle(R.string.settings_licences).setMessage(R.string.licences_text)
-                .setPositiveButton(android.R.string.ok, null).show()
+            ForgetSheet.licences(context, actions::play)
         }
         val forget = Setting(R.drawable.ic_vm_trash, R.string.settings_forget, R.string.settings_forget_detail)
         val row = SettingRows.link(inflater, b.cardForget, forget) {
-            actions.play(Sound.SHEET)
-            AlertDialog.Builder(context).setTitle(R.string.forget_title).setMessage(R.string.forget_text)
-                .setPositiveButton(R.string.forget) { _, _ -> actions.forgetVera() }
-                .setNegativeButton(android.R.string.cancel, null).show()
+            ForgetSheet.show(context, actions::play, actions::forgetVera)
         }
         val red = ContextCompat.getColor(context, R.color.vm_danger_text)
         row.settingTitle.setTextColor(red)

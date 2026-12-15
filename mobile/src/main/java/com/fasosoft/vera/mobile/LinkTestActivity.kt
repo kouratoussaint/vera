@@ -1,12 +1,12 @@
 package com.fasosoft.vera.mobile
 
-import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.lifecycleScope
 import com.fasosoft.vera.core.sync.LinkStats
 import com.fasosoft.vera.mobile.databinding.ActivityLinkTestBinding
+import com.fasosoft.vera.mobile.screens.ForgetSheet
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -109,11 +109,6 @@ class LinkTestActivity : VeraActivity() {
     }
 
     private fun forget() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.forget_title)
-            .setMessage(R.string.forget_text)
-            .setPositiveButton(R.string.forget) { _, _ -> Forget.run(this) { binding.status.text = it } }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        ForgetSheet.show(this, {}) { Forget.run(this) { binding.status.text = it } }
     }
 }

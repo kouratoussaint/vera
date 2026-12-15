@@ -2,6 +2,17 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.18.0 — Bilans et confort
+
+Validé sur les planches 25 et 26 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut toujours Vera 0.80 ou plus.
+
+- **Bilan du mois** : une carte sur l'accueil (« Bilan de décembre » : km et trajets, L/100, dépense), qui s'ouvre aussi depuis « Ce mois-ci » dans Trajets. Distance, trajets, temps au volant, note, pleins, litres, dépense et consommation, comparés au mois d'avant (vert : mieux, ambre : plus cher), et les entretiens faits dans le mois. Les flèches changent de mois. Tout est calculé sur le téléphone.
+- **Exporter en CSV** : les trajets ou les pleins, du mois ou de tout le carnet, avec « Enregistrer sur le téléphone » et « Partager ». Séparateur « ; » et virgule décimale pour un tableur ; jamais de positions. Depuis le bilan ou Réglages › Sauvegarde et données.
+- **Tirer vers le bas** sur Accueil, Suivi, Carburant et Trajets synchronise (« Relâche pour synchroniser »).
+- **Aide et premiers pas** et **Confidentialité** dans Réglages › À propos : quatre étapes, les questions qui reviennent, et ce qui reste sur le téléphone, ce que voit Google Drive, ce qui passe entre le téléphone et Vera.
+- **Fenêtres de l'appli** à la place de celles d'Android : « Oublier cette Vera ? » (ce qui est effacé, ce qui reste, bouton rouge) et « Licences ».
+- **TalkBack** : les chiffres du bilan sont lus avec leur sens (« Distance : 612 kilomètres »), et un essai vérifie que chaque élément touchable des nouvelles fenêtres a un nom et une taille suffisante.
+
 ## 0.17.0 — « Oublier » aussi sur Vera
 
 Il faut Vera 0.80 ou plus (protocole 6, demande 3 livrée par Dev Vera Auto).
