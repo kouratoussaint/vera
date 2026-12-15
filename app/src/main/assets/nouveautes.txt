@@ -1,3 +1,7 @@
+## 0.81.0 Finitions des thèmes
+- Aurore et Horizon : la source de la musique s'affiche en entier (« BLUETOOTH ») au lieu d'être coupée.
+- Lagon : la ligne du trajet en cours tient sur deux lignes dans la barre du bas, sans être coupée.
+
 ## 0.80.0 Téléphone qui oublie Vera
 - « Oublier cette Vera » sur Vera Mobile retire aussi le téléphone de Vera : sa place se libère, ses changements en attente sont abandonnés.
 - « Retirer » dans Téléphones associés abandonne aussi les changements en attente de ce téléphone.
