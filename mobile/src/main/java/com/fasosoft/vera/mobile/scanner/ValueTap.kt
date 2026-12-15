@@ -51,6 +51,12 @@ internal class ValueTap(private val elm: Elm) {
 
     fun cycle() = read.clear()
 
+    /** Une valeur lue autrement qu'en mode 01 (réservoir Toyota, 0.21). */
+    fun put(code: Int, value: Double) {
+        latest[code] = value
+        read += code
+    }
+
     private fun decode(code: Int?, answer: String): Double? = code?.let(PidCatalog::of)?.let { pid ->
         ElmResponse.payload(answer, "41%02X".format(pid.code))?.let(pid::decode)
     }

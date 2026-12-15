@@ -108,7 +108,7 @@ internal object Scanner {
             val extras = PidCatalog.all.filter {
                 it.code in work.recorded &&
                     (supported.isEmpty() || it.code in supported)
-            }
+            } + listOfNotNull(ToyotaTank.PID.takeIf { ToyotaTank.CODE in supported })
             val layout = RunColumns(RecordingCsv.columns(supported), extras)
             work.run = RecordingStore.start(context, System.currentTimeMillis(), layout)
         } else if (!on) {
@@ -148,11 +148,13 @@ internal object Scanner {
             post { it.copy(state = ScannerState.WAITING_CAR) }
             Thread.sleep(WAIT_CAR_MS)
         }
-        val supported = client.supportedPids()
-        val readable = PidCatalog.readable(supported)
-        val reader = LiveReader(tap, supported)
-        tap.supported = supported
+        val obd = client.supportedPids()
+        val readable = PidCatalog.readable(obd)
+        tap.supported = obd
         tap.probe()
+        // 0.21 : le réservoir au tableau de bord des Toyota, essayé une fois ; gardé s'il répond
+        val supported = if (ToyotaTank.read(tap) != null) obd + ToyotaTank.CODE else obd
+        val reader = LiveReader(tap, supported)
         post { it.copy(supported = supported) }
         var cursor = 0
         while (!work.stop) {
