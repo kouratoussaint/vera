@@ -2,6 +2,16 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.15.0 — Sécurité
+
+Sans verrou de l'appli (écarté par le porteur le 15 déc.).
+
+- **Mot de passe de sauvegarde** : « Retenir le mot de passe » n'est plus coché par défaut quand on lit une sauvegarde sur Google Drive. On peut toujours le cocher.
+- **« Oublier cette Vera »** efface aussi Google Drive de ce téléphone : compte relié, mot de passe retenu et historique, en plus de la liaison, de la copie des données, des changements en attente et de la copie de la sauvegarde. Le texte de confirmation le dit. Réglages et l'essai de la liaison oublient de la même façon.
+- **Copie des données de Vera chiffrée** sur le téléphone (AES-256-GCM, clé gardée par le coffre d'Android). Une copie d'avant 0.15 se relit et se chiffre à la synchronisation suivante.
+- **Rappels** : le nom du papier en titre et sa date dans le texte, toujours, y compris le jour même (« Expire aujourd'hui, le 15 déc. ») ; visibles en entier sur l'écran verrouillé.
+- Demande 3 écrite pour Dev Vera Auto : que Vera retire de son côté un téléphone qu'on oublie.
+
 ## 0.14.0 — Carnet repliable, pleins par mois, réglages rangés, outils sur l'accueil
 
 Validé sur les planches 22 et 23 du canevas « Vera Mobile — maquettes » (15 déc.).

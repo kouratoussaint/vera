@@ -8,10 +8,7 @@ import android.os.SystemClock
 import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import com.fasosoft.vera.mobile.backup.BackupStore
-import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.changes.Plurals
-import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.databinding.ActivityMainBinding
 import com.fasosoft.vera.mobile.motion.Easing
 import com.fasosoft.vera.mobile.motion.enterScreen
@@ -158,10 +155,7 @@ class MainActivity :
     }
 
     override fun forgetVera() {
-        PairingStore.forget(this)
-        CopyStore.clear(this)
-        ChangeQueue.clear(this)
-        BackupStore.clear(this)
+        Forget.all(this)
         startActivity(Intent(this, PairingActivity::class.java))
         finish()
     }

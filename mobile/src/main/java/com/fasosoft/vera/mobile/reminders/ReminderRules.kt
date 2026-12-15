@@ -17,6 +17,7 @@ internal data class Reminder(val key: String, val title: String, val text: Strin
 /**
  * Rappels sur le téléphone (lot M3), à partir de la copie de Vera :
  * - papiers : 30 jours, 7 jours, la veille et le jour même de l'échéance, puis une fois expiré ;
+ *   le nom du papier en titre et sa date dans le texte, toujours (demande du porteur, 0.15) ;
  * - entretiens : quand Vera les dit proches, puis à faire (une fois chacun, jusqu'au prochain fait) ;
  * - contrôles de la semaine : samedi ou dimanche s'ils ne sont pas faits.
  * Une échéance manquée (téléphone éteint) n'envoie que le rappel le plus pressant.
@@ -39,7 +40,7 @@ internal object ReminderRules {
         return step?.let {
             val text = when {
                 left < 0 -> sentence("Expiré depuis le ${Words.dayMonth(due)}")
-                left == 0L -> "Expire aujourd’hui."
+                left == 0L -> sentence("Expire aujourd’hui, le ${Words.dayMonth(due)}")
                 left == 1L -> sentence("Expire demain, le ${Words.dayMonth(due)}")
                 else -> sentence("Expire dans ${Words.days(left)}, le ${Words.dayMonth(due)}")
             }
