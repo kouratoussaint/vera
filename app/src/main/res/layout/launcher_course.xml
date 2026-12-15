@@ -265,12 +265,13 @@
                     android:layout_width="330dp"
                     android:layout_height="42dp"
                     android:layout_marginStart="451dp"
-                    android:layout_marginTop="432dp"
+                    android:layout_marginTop="446dp"
                     android:orientation="horizontal"
                     android:tag="compact" />
 
+                <!-- v0.79 : plus large, « Alerte à 93 km/h » tient sur une ligne -->
                 <LinearLayout
-                    android:layout_width="180dp"
+                    android:layout_width="260dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="180dp"
                     android:layout_marginTop="494dp"
@@ -293,6 +294,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
+                        android:maxLines="1"
                         android:fontFamily="?attr/veraFontBody"
                         android:textColor="?attr/veraTextSecondary"
                         android:textSize="16sp" />
@@ -501,10 +503,10 @@
                                 android:layout_marginEnd="26dp"
                                 android:background="@drawable/bg_l_round_text"
                                 android:contentDescription="@string/launcher_media_pause"
-                                android:padding="16dp"
+                                android:padding="13dp"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/ic_m_pause"
-                                android:tint="?attr/veraOnAccent" />
+                                android:tint="?attr/veraBackground" />
 
                             <ImageButton
                                 android:id="@+id/launcherMediaNext"

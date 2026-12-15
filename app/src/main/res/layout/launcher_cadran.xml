@@ -246,8 +246,9 @@
                         android:textSize="17sp" />
                 </LinearLayout>
 
+                <!-- v0.79 : ligne de trajet bornée à l'intérieur du cadran (elle débordait sur l'arc) -->
                 <LinearLayout
-                    android:layout_width="440dp"
+                    android:layout_width="360dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="392dp"
@@ -256,7 +257,7 @@
 
                     <TextView
                         android:id="@+id/launcherTrip"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:drawableStart="@drawable/ic_m_route"
                         android:drawablePadding="10dp"

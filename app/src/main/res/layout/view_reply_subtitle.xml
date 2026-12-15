@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.79 : réponse de Vera écrite sur les autres écrans, le temps de la lire (ReplySubtitle) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/replySubtitle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:accessibilityLiveRegion="polite"
+    android:background="@drawable/bg_reply_subtitle"
+    android:elevation="12dp"
+    android:fontFamily="?attr/veraFontBody"
+    android:gravity="center"
+    android:lineSpacingExtra="3dp"
+    android:maxLines="3"
+    android:ellipsize="end"
+    android:maxWidth="980dp"
+    android:paddingStart="28dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="28dp"
+    android:paddingBottom="14dp"
+    android:textColor="?attr/veraText"
+    android:textSize="22sp" />

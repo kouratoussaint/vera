@@ -384,6 +384,20 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.79 : réponses écrites, voix plus forte que la musique, thèmes
+        TrialCase(
+            "voix-plus-forte",
+            "v0.79",
+            "Vera parle plus fort que la musique",
+            "Musique à 15, « Vera, quelle heure est-il » : le volume monte à 20 pendant la réponse puis revient à 15",
+        ),
+        TrialCase(
+            "reponses-ecrites",
+            "v0.79",
+            "Les réponses de Vera restent écrites",
+            "« Vera, ouvre le carnet » : la réponse s'écrit en bas du carnet le temps de la lire ; " +
+                "« c'est terminé » : la réponse reste avant que l'écran se ferme",
+        ),
         // v0.78 : marque, modèle, année, carrosserie et couleur du véhicule (demande 2 de Vera Mobile)
         TrialCase(
             "modele-vehicule",

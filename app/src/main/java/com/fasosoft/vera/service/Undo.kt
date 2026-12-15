@@ -103,6 +103,7 @@ object Undo {
 
     /** Volume de l'autoradio FYT, sinon volume média d'Android. */
     private fun volume(context: Context): Step? {
+        VoiceVolume.settle(context)
         val radio = Autoradio.current
         val unit = radio.value(Autoradio.SOUND, Syu.U_SOUND_VOL)
         val audio = context.getSystemService(AudioManager::class.java)

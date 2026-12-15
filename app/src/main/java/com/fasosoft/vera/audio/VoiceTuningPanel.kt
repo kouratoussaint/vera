@@ -7,6 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.VoiceTuning
+import com.fasosoft.vera.data.VeraPreferences
 import com.fasosoft.vera.databinding.ActivityAudioSettingsBinding
 import com.fasosoft.vera.service.VeraService
 import com.fasosoft.vera.service.VoiceTuningState
@@ -23,6 +24,14 @@ class VoiceTuningPanel(private val activity: AudioSettingsActivity, private val 
         binding.speechFaster.setOnClickListener { changeRate(VoiceTuning::faster) }
         binding.nightSoft.setOnClickListener { VoiceTuningState.update { it.copy(nightSoft = !it.nightSoft) } }
         binding.chooseVoice.setOnClickListener { chooseVoice() }
+        // v0.79 : voix plus forte que la musique (+5 crans pendant qu'elle parle)
+        val preferences = VeraPreferences(activity)
+        binding.voiceBoost.isActivated = preferences.voiceBoost
+        binding.voiceBoost.setOnClickListener {
+            preferences.voiceBoost = !preferences.voiceBoost
+            binding.voiceBoost.isActivated = preferences.voiceBoost
+            if (preferences.voiceBoost) VeraService.say(activity, activity.getString(R.string.voice_sample))
+        }
     }
 
     fun observe(owner: LifecycleOwner) {
