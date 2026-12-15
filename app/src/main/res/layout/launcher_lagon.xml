@@ -436,7 +436,8 @@
                 android:ellipsize="end"
                 android:fontFamily="?attr/veraFontBody"
                 android:gravity="center_vertical"
-                android:maxLines="1"
+                android:maxLines="2"
+                android:lineSpacingMultiplier="0.95"
                 android:textColor="?attr/veraText"
                 android:textSize="16sp" />
 
