@@ -16,6 +16,7 @@ import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.MainActivity
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.data.CopyStore
+import com.fasosoft.vera.mobile.data.FuelAlerts
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -33,9 +34,16 @@ internal object Reminders {
 
     fun run(context: Context) {
         val prefs = AppPrefs(context)
-        if (!prefs.reminders || !allowed(context)) return
+        if (!allowed(context)) return
         val copy = CopyStore.copy(context)
-        val all = ReminderRules.due(SyncRead.tasks(copy), SyncRead.papers(copy), SyncRead.checks(copy), LocalDate.now())
+        val today = LocalDate.now()
+        val due = if (prefs.reminders) {
+            ReminderRules.due(SyncRead.tasks(copy), SyncRead.papers(copy), SyncRead.checks(copy), today)
+        } else {
+            emptyList()
+        }
+        val fuel = FuelAlerts.of(SyncRead.fills(copy), today)?.takeIf { prefs.fuelAlert }?.let(ReminderRules::fuel)
+        val all = due + listOfNotNull(fuel)
         val fresh = ReminderRules.fresh(all, prefs.reminded)
         if (fresh.isEmpty()) return
         channel(context)
@@ -66,7 +74,7 @@ internal object Reminders {
         .setColor(ContextCompat.getColor(context, R.color.vm_accent))
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         .setAutoCancel(true)
-        .setContentIntent(open(context))
+        .setContentIntent(open(context, reminder.tab))
         .build()
 
     private fun channel(context: Context) {
@@ -80,11 +88,12 @@ internal object Reminders {
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    private fun open(context: Context): PendingIntent = PendingIntent.getActivity(
+    /** Ouvre l'appli sur l'onglet du rappel (Suivi, ou Carburant pour l'alerte de consommation). */
+    private fun open(context: Context, tab: com.fasosoft.vera.mobile.ui.Tab): PendingIntent = PendingIntent.getActivity(
         context,
-        0,
+        tab.ordinal,
         Intent(context, MainActivity::class.java)
-            .putExtra(MainActivity.EXTRA_TAB, com.fasosoft.vera.mobile.ui.Tab.FOLLOWUP.name)
+            .putExtra(MainActivity.EXTRA_TAB, tab.name)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )

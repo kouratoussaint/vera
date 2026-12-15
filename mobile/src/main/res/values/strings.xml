@@ -610,4 +610,24 @@
     <string name="forget_erased_items">la liaison et les changements en attente|la copie des données et de la sauvegarde|le lien avec Google Drive</string>
     <string name="forget_kept">Restent : la photo de ta voiture, les réglages de l’appli, les enregistrements du boîtier.</string>
     <string name="cancel">Annuler</string>
+
+    <!-- Dev Vera Mobile 0.19 : chercher dans les trajets, alerte de consommation (planche MobileRechercheHistorique) -->
+    <string name="search_hint">Chercher : 14 déc., lundi, 50 km, 18 h…</string>
+    <string name="search_clear">Effacer la recherche</string>
+    <string name="search_long">50 km et plus</string>
+    <string name="search_low">Note basse</string>
+    <string name="search_evening">Le soir</string>
+    <string name="search_month">Ce mois</string>
+    <string name="search_none">Aucun trajet trouvé</string>
+    <string name="search_where">sur tout le carnet</string>
+    <plurals name="search_found">
+        <item quantity="one">%1$d trajet trouvé</item>
+        <item quantity="other">%1$d trajets trouvés</item>
+    </plurals>
+    <string name="search_totals">%1$s · note %2$s</string>
+    <string name="fuel_alert_title">Consommation plus forte ce mois-ci</string>
+    <string name="fuel_alert_text">%1$s L/100 en %2$s, contre %3$s d’habitude (+%4$d %%).</string>
+    <string name="fuel_alert_hints">À regarder : pression des pneus, filtre à air, trajets courts ou bouchons, clim. Le boîtier OBD peut montrer la correction d’injection.</string>
+    <string name="settings_fuel_alert">Alerte de consommation</string>
+    <string name="settings_fuel_alert_detail">Si le L/100 du mois dépasse nettement l’habitude</string>
 </resources>

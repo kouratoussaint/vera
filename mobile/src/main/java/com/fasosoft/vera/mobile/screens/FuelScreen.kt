@@ -9,6 +9,7 @@ import com.fasosoft.vera.core.sync.ChangeKinds
 import com.fasosoft.vera.core.sync.FillData
 import com.fasosoft.vera.core.sync.FuelEntryChange
 import com.fasosoft.vera.core.sync.SyncRead
+import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.FoldPrefs
 import com.fasosoft.vera.mobile.FuelEntryActivity
 import com.fasosoft.vera.mobile.R
@@ -16,6 +17,7 @@ import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.changes.Pending
 import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.data.FillLine
+import com.fasosoft.vera.mobile.data.FuelAlerts
 import com.fasosoft.vera.mobile.data.FuelMonths
 import com.fasosoft.vera.mobile.data.FuelStats
 import com.fasosoft.vera.mobile.data.Tone
@@ -43,6 +45,8 @@ import java.util.Locale
  */
 internal object FuelScreen {
     private val MONTH_TITLE = DateTimeFormatter.ofPattern("LLLL yyyy", Locale.FRENCH)
+    private val MONTH = DateTimeFormatter.ofPattern("LLLL", Locale.FRENCH)
+    private const val ALERT_ICON_DP = 20
 
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
         val context = parent.context
@@ -62,6 +66,7 @@ internal object FuelScreen {
         PendingViews.banner(b.pending)
         b.header.headerTitle.setText(Tab.FUEL.label)
         LinkViews.header(b.header, actions)
+        alert(b, fills)
         val summary = FuelStats.summary(fills, LocalDate.now())
         stat(b.statAverage, R.string.fuel_average, summary.average?.let(Words::decimal), R.string.fuel_unit_use)
         stat(b.statMonth, R.string.fuel_month, Words.thousands(summary.monthSpend), R.string.fuel_unit_money)
@@ -89,6 +94,24 @@ internal object FuelScreen {
         months(b, inflater, summary.lines, actions)
         listOf(b.stats, b.curveCard, b.fills.root).forEachIndexed { i, card -> card.rise(i) }
         return b.root
+    }
+
+    /** Alerte de consommation (0.19), si le réglage est ouvert. */
+    private fun alert(b: ScreenFuelBinding, fills: List<FillData>) {
+        val context = b.root.context
+        val alert = FuelAlerts.of(fills, LocalDate.now())?.takeIf { AppPrefs(context).fuelAlert } ?: return
+        b.fuelAlert.visibility = View.VISIBLE
+        Icons.lead(b.fuelAlertTitle, R.drawable.ic_vm_fuel, ALERT_ICON_DP, R.color.vm_warning)
+        val text = context.getString(
+            R.string.fuel_alert_text,
+            Words.decimal(alert.now),
+            MONTH.format(alert.month),
+            Words.decimal(alert.usual),
+            alert.percent,
+        )
+        b.fuelAlertText.text = text
+        b.fuelAlert.contentDescription = "${context.getString(R.string.fuel_alert_title)}. $text " +
+            context.getString(R.string.fuel_alert_hints)
     }
 
     private fun stat(b: ViewStatBinding, label: Int, value: String?, unit: Int) {

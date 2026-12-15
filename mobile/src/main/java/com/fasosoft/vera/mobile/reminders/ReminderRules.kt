@@ -4,15 +4,18 @@ import com.fasosoft.vera.core.sync.ChecksData
 import com.fasosoft.vera.core.sync.PaperData
 import com.fasosoft.vera.core.sync.TaskData
 import com.fasosoft.vera.mobile.data.FollowView
+import com.fasosoft.vera.mobile.data.FuelAlert
+import com.fasosoft.vera.mobile.data.FuelAlerts
 import com.fasosoft.vera.mobile.data.Urgency
 import com.fasosoft.vera.mobile.data.WeekChecks
 import com.fasosoft.vera.mobile.data.Words
+import com.fasosoft.vera.mobile.ui.Tab
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 /** Un rappel à montrer ; [key] le rend unique (jamais montré deux fois). */
-internal data class Reminder(val key: String, val title: String, val text: String)
+internal data class Reminder(val key: String, val title: String, val text: String, val tab: Tab = Tab.FOLLOWUP)
 
 /**
  * Rappels sur le téléphone (lot M3), à partir de la copie de Vera :
@@ -23,6 +26,7 @@ internal data class Reminder(val key: String, val title: String, val text: Strin
  * Une échéance manquée (téléphone éteint) n'envoie que le rappel le plus pressant.
  */
 internal object ReminderRules {
+    private val MONTH = java.time.format.DateTimeFormatter.ofPattern("LLLL", java.util.Locale.FRENCH)
     private const val MONTH_BEFORE = 30L
     private const val WEEK_BEFORE = 7L
     private val PAPER_DAYS = listOf(MONTH_BEFORE, WEEK_BEFORE, 1L, 0L)
@@ -31,6 +35,15 @@ internal object ReminderRules {
         papers.mapNotNull { paper(it, today) } + tasks.mapNotNull(::task) + listOfNotNull(checks(checks, today))
 
     /** Les rappels pas encore envoyés. */
+    /** Alerte de consommation (0.19) : « 8,6 L/100 en décembre contre 7,1 d’habitude (+21 %). », vers Carburant. */
+    fun fuel(alert: FuelAlert): Reminder = Reminder(
+        FuelAlerts.key(alert),
+        "Consommation plus forte",
+        "${Words.decimal(alert.now)} L/100 en ${MONTH.format(alert.month)} contre ${Words.decimal(alert.usual)} " +
+            "d’habitude (+${alert.percent} %). Touche pour voir.",
+        Tab.FUEL,
+    )
+
     fun fresh(all: List<Reminder>, sent: Set<String>): List<Reminder> = all.filter { it.key !in sent }
 
     private fun paper(paper: PaperData, today: LocalDate): Reminder? {
