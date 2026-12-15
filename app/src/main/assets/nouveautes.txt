@@ -1,3 +1,7 @@
+## 0.80.0 Téléphone qui oublie Vera
+- « Oublier cette Vera » sur Vera Mobile retire aussi le téléphone de Vera : sa place se libère, ses changements en attente sont abandonnés.
+- « Retirer » dans Téléphones associés abandonne aussi les changements en attente de ce téléphone.
+
 ## 0.79.1 Voix plus forte sans barre de volume
 - Vera ne touche plus au volume de l'autoradio : seule sa voix est amplifiée, la barre de volume ne s'affiche plus quand elle parle.
 

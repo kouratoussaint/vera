@@ -35,6 +35,9 @@ object ChangeStates {
 
     /** Réglage hors de la liste blanche. */
     const val FORBIDDEN = "interdit"
+
+    /** v0.80 : le téléphone a été retiré de Vera avant que le changement ne s'applique. */
+    const val FORGOTTEN = "oublie"
 }
 
 /** Un plein ([ChangeKinds.FUEL_ENTRY]). */

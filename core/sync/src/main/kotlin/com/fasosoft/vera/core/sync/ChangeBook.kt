@@ -12,6 +12,8 @@ data class ChangeEntry(
     val state: String = ChangeStates.QUEUED,
     val reason: String? = null,
     val at: Long? = null,
+    /** v0.80 : association du téléphone qui l'a envoyé (vide pour les changements d'avant). */
+    val from: String? = null,
 ) {
     fun ack() = SyncMessage.Ack(listOf(change.id), state, reason, at)
 }
@@ -25,7 +27,7 @@ class ChangeBook {
     private val entries = linkedMapOf<String, ChangeEntry>()
 
     /** Reçu d'un téléphone : déjà connu → son état ; sinon vérifié, puis refusé ou mis en attente. */
-    fun receive(change: SyncMessage.Change, now: Long, today: LocalDate): SyncMessage.Ack {
+    fun receive(change: SyncMessage.Change, now: Long, today: LocalDate, from: String? = null): SyncMessage.Ack {
         entries[change.id]?.let { return it.ack() }
         val reason = if (change.id.isBlank() ||
             change.id.length > MAX_ID
@@ -35,9 +37,9 @@ class ChangeBook {
             ChangeCheck.validate(change, today)
         }
         val entry = if (reason == null) {
-            ChangeEntry(change, now)
+            ChangeEntry(change, now, from = from)
         } else {
-            ChangeEntry(change, now, ChangeStates.REJECTED, reason, now)
+            ChangeEntry(change, now, ChangeStates.REJECTED, reason, now, from)
         }
         entries[change.id] = entry
         trim()
@@ -64,6 +66,13 @@ class ChangeBook {
                 reason = reason,
                 at = at,
             )
+    }
+
+    /** v0.80 : téléphone retiré : ses changements en attente sont abandonnés ; renvoie leur nombre. */
+    fun abandon(from: String, at: Long): Int {
+        val dropped = entries.values.filter { it.state == ChangeStates.QUEUED && it.from == from }
+        dropped.forEach { settle(it.change.id, ChangeStates.FORGOTTEN, at) }
+        return dropped.size
     }
 
     fun ack(id: String): SyncMessage.Ack? = entries[id]?.ack()

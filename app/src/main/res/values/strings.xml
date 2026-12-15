@@ -1496,6 +1496,7 @@
     <string name="phones_remove_text">Ce téléphone ne pourra plus lire ni régler Vera. Pour le reprendre, il faudra l\'associer de nouveau.</string>
     <string name="phones_toast_paired">%1$s associé</string>
     <string name="phones_toast_removed">%1$s retiré</string>
+    <string name="phones_toast_forgotten">%1$s retiré à sa demande</string>
     <string name="phones_toast_moving">Association annulée : la voiture roule</string>
     <string name="phones_toast_declined">Association refusée</string>
     <string name="phones_toast_code">Codes différents : association refusée</string>

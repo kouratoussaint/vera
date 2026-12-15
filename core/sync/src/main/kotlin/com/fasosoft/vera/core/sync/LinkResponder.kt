@@ -2,7 +2,8 @@ package com.fasosoft.vera.core.sync
 
 /**
  * Ce que Vera sait répondre sur une liaison : compte rendu d'essai, données (protocole 3, [onPull]),
- * changements (protocole 4, [onChange]), sauvegarde (protocole 5, [onBackup] et [receiver]).
+ * changements (protocole 4, [onChange]), sauvegarde (protocole 5, [onBackup] et [receiver]),
+ * retrait de l'association demandé par le téléphone (protocole 6, [onForget]).
  */
 class LinkHandlers(
     val onReport: (String) -> Unit = {},
@@ -10,6 +11,7 @@ class LinkHandlers(
     val onChange: ((SyncMessage.Change) -> SyncMessage.Ack)? = null,
     val onBackup: ((SyncMessage.BackupPull) -> Sequence<SyncMessage>)? = null,
     val receiver: BackupReceiver? = null,
+    val onForget: (() -> Boolean)? = null,
 )
 
 /**
@@ -44,6 +46,7 @@ object LinkResponder {
                 is SyncMessage.Ping -> link.send(SyncMessage.Pong(message.seq, message.payload)).let { true }
                 is SyncMessage.Report -> handlers.onReport(message.text.take(MAX_REPORT)).let { true }
                 SyncMessage.Bye, null -> false
+                SyncMessage.Forget -> forget(link, handlers).let { false }
                 else -> answer(link, message, handlers).let { true }
             }
         }
@@ -66,6 +69,13 @@ object LinkResponder {
             else -> null
         }
         (replies ?: throw SyncException(SyncFailure.PROTOCOL)).forEach(link::send)
+    }
+
+    /** Protocole 6 : retire l'association, répond, puis la liaison se ferme. */
+    private fun forget(link: SecureLink, handlers: LinkHandlers) {
+        val forget = handlers.onForget.takeIf { link.protocol >= ForgetSync.VERSION_FORGET }
+            ?: throw SyncException(SyncFailure.PROTOCOL)
+        link.send(SyncMessage.Forgotten(forget()))
     }
 
     /** Message suivant, ou rien si le téléphone a fermé la liaison. */
