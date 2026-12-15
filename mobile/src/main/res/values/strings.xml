@@ -29,7 +29,10 @@
     <string name="twenty_verdict_ko">Critère du lot M0 pas atteint : %1$d liaisons sur 20.</string>
     <string name="share_subject">Essai de liaison Vera Mobile</string>
     <string name="forget_title">Oublier cette Vera ?</string>
-    <string name="forget_text">Le téléphone ne pourra plus se relier à Vera. Sont effacés de ce téléphone : la liaison, la copie des données de Vera, la copie de la sauvegarde et le lien avec Google Drive (avec le mot de passe retenu). Retire-le aussi de Vera (Téléphones associés), puis associe-le de nouveau avec un QR code.</string>
+    <string name="forget_text">Le téléphone ne pourra plus se relier à Vera. Si Vera est à portée, elle retire aussi ce téléphone de sa liste. Sont effacés de ce téléphone : la liaison, la copie des données de Vera, les changements en attente, la copie de la sauvegarde et le lien avec Google Drive (avec le mot de passe retenu). Pour revenir, associe-le de nouveau avec un QR code.</string>
+    <string name="forget_asking">Vera retire ce téléphone…</string>
+    <string name="forget_done_vera">Vera a retiré ce téléphone</string>
+    <string name="forget_done_phone">Retire-le aussi de Vera (Téléphones associés)</string>
     <string name="forget">Oublier</string>
     <string name="about_text">Vera Mobile servira à voir les données de Vera et à la régler depuis ce téléphone. Cette première version ne fait qu’essayer la liaison : directe en Bluetooth, chiffrée, sans internet ni serveur. Aucune donnée de ta voiture n’est encore échangée.\n\nPour l’essai : mets de la musique du téléphone sur l’autoradio en Bluetooth, lance l’« Essai de 20 liaisons » et écoute : la musique ne doit pas couper. Le résultat arrive aussi dans le journal de Vera.</string>
 
