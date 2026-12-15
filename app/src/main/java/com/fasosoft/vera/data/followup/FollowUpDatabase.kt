@@ -59,6 +59,10 @@ interface FollowUpDao {
     @Query("SELECT * FROM maintenance_log ORDER BY day DESC, id DESC LIMIT :limit")
     fun log(limit: Int): Flow<List<LogRow>>
 
+    /** v0.82 : tout le carnet d'entretien, du plus récent au plus ancien (historique vers le téléphone). */
+    @Query("SELECT * FROM maintenance_log ORDER BY day DESC, id DESC")
+    suspend fun allLog(): List<LogRow>
+
     @Query("SELECT * FROM maintenance_task WHERE id = :id")
     suspend fun task(id: String): TaskRow?
 

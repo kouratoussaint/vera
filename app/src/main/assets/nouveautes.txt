@@ -1,3 +1,6 @@
+## 0.82.0 Historique des entretiens vers le téléphone
+- Vera envoie à Vera Mobile toutes les fois où chaque entretien a été fait (20 dernières), pour son historique.
+
 ## 0.81.0 Finitions des thèmes
 - Aurore et Horizon : la source de la musique s'affiche en entier (« BLUETOOTH ») au lieu d'être coupée.
 - Lagon : la ligne du trajet en cours tient sur deux lignes dans la barre du bas, sans être coupée.

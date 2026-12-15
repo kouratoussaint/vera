@@ -16,6 +16,7 @@ import com.fasosoft.vera.core.sync.TripData
 import com.fasosoft.vera.core.sync.VehicleData
 import com.fasosoft.vera.core.sync.VeraData
 import com.fasosoft.vera.data.VeraPreferences
+import com.fasosoft.vera.data.followup.doneHistory
 import com.fasosoft.vera.data.followup.points
 import com.fasosoft.vera.device.CarCan
 import com.fasosoft.vera.feature.followup.FollowUp
@@ -42,6 +43,8 @@ internal object PhoneData {
         val preferences = VeraPreferences(context)
         val followUp = VeraState.followUp.snapshot.value?.followUp ?: FollowUp()
         val today = LocalDate.now()
+        // v0.82 (demande 4) : historique des entretiens faits, depuis le carnet du véhicule actif
+        val history = runBlocking { VeraState.followUp.doneHistory() }
         return VeraData(
             vehicle = vehicle(followUp),
             tasks = FollowUpPlanner.tasks(followUp, today).map { status ->
@@ -49,7 +52,7 @@ internal object PhoneData {
                 TaskData(
                     task.id, task.name, task.intervalKm, task.intervalMonths, task.lastKm, task.lastDate?.toString(),
                     task.dueKm, task.dueDate?.toString(), status.remainingKm, status.remainingDays,
-                    status.urgency.name, status.wear,
+                    status.urgency.name, status.wear, history[task.id].orEmpty(),
                 )
             },
             papers = FollowUpPlanner.deadlines(followUp, today).map {

@@ -384,6 +384,14 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.82 : demande 4 de Vera Mobile, historique des entretiens faits
+        TrialCase(
+            "historique-entretiens",
+            "v0.82",
+            "Historique des entretiens sur le téléphone",
+            "Vera Mobile (une fois son lot fait) › Suivi › un entretien fait plusieurs fois › Historique : " +
+                "toutes les dates et kilométrages notés sur Vera, du plus récent au plus ancien",
+        ),
         // v0.80 : demande 3 de Vera Mobile, le téléphone qui oublie Vera la fait retirer
         TrialCase(
             "telephone-oublie",
