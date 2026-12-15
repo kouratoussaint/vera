@@ -136,10 +136,10 @@
                                 android:layout_marginTop="6dp"
                                 android:fontFamily="?attr/veraFontBody"
                                 android:includeFontPadding="false"
-                                android:letterSpacing="0.27"
+                                android:letterSpacing="0.14"
                                 android:textAllCaps="true"
                                 android:textColor="?attr/veraTextSecondary"
-                                android:textSize="16sp" />
+                                android:textSize="15sp" />
                         </LinearLayout>
 
                         <!-- v0.49 : profil de route en un appui -->

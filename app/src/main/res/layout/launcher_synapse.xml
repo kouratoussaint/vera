@@ -208,9 +208,9 @@
                                     android:layout_marginTop="8dp"
                                     android:fontFamily="?attr/veraFontBody"
                                     android:textAllCaps="true"
-                                    android:letterSpacing="0.12"
+                                    android:letterSpacing="0.06"
                                     android:textColor="?attr/veraTextSecondary"
-                                    android:textSize="16sp" />
+                                    android:textSize="14sp" />
                             </LinearLayout>
                         </FrameLayout>
 

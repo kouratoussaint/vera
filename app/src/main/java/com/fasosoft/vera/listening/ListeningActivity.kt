@@ -34,6 +34,7 @@ import kotlinx.coroutines.launch
  */
 class ListeningActivity : VeraActivity() {
     override val showsDriving = false
+    override val showsReplySubtitle = false
     private lateinit var binding: ActivityListeningBinding
     private var sawSession = false
 
@@ -119,8 +120,8 @@ class ListeningActivity : VeraActivity() {
             ListeningState.Nothing -> showState(R.string.listening_nothing, retry = true)
             ListeningState.Error -> showState(R.string.listening_error, retry = true)
             ListeningState.NeedsMicrophone -> showState(R.string.listening_need_mic, retry = true)
-            // Conversation terminée (ou annulée) : l'écran n'a plus d'objet
-            ListeningState.Idle -> if (sawSession && !talking) finish()
+            // Conversation terminée (ou annulée) : l'écran se ferme, une fois la réponse lue (v0.79)
+            ListeningState.Idle -> if (sawSession && !talking) closeAfterReply(reply)
         }
     }
 
@@ -128,8 +129,21 @@ class ListeningActivity : VeraActivity() {
     private fun conversation(talking: Boolean, reply: String?) {
         binding.cancel.setText(if (talking) R.string.conversation_end else R.string.listening_cancel)
         binding.hint.setText(if (talking) R.string.conversation_hint else R.string.listening_hint)
-        binding.reply.visibility = if (talking && reply != null) View.VISIBLE else View.GONE
+        // v0.79 : la réponse reste écrite après la fin de la conversation
+        binding.reply.visibility = if (reply != null) View.VISIBLE else View.GONE
         binding.reply.text = reply?.let { getString(R.string.conversation_reply, it) }
+    }
+
+    /** v0.79 : l'écran reste le temps de lire la réponse, puis se ferme (sauf si une écoute repart). */
+    private fun closeAfterReply(reply: String?) {
+        if (reply == null) {
+            finish()
+            return
+        }
+        binding.root.postDelayed({
+            val idle = VeraState.listening.value == ListeningState.Idle
+            if (idle && !ConversationState.inProgress.value && !isFinishing) finish()
+        }, ConversationState.readMs(reply))
     }
 
     /** Un résultat ne ferme l'écran que hors conversation, et s'il vient de l'écoute affichée ici. */
