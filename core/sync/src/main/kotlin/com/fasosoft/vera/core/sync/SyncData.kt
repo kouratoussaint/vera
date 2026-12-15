@@ -41,7 +41,16 @@ data class TaskData(
     val remainingDays: Long? = null,
     val urgency: String = "UNKNOWN",
     val wear: Double? = null,
+    /**
+     * Vera 0.82 (demande 4) : les fois où l'entretien a été fait, de la plus récente à la plus
+     * ancienne, [DoneHistory.MAX] au plus ; vide pour une Vera plus ancienne.
+     */
+    val history: List<DoneData> = emptyList(),
 )
+
+/** Vera 0.82 (demande 4) : une fois où un entretien a été fait : date ISO et kilométrage s'il est connu. */
+@Serializable
+data class DoneData(val date: String, val km: Int? = null)
 
 /** Un papier (assurance, visite technique…) et son échéance. */
 @Serializable
