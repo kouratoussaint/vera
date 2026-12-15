@@ -168,7 +168,7 @@
     <string name="cd_speech_slower">Voix plus lente</string>
     <string name="cd_speech_faster">Voix plus rapide</string>
     <string name="night_soft">Plus doux la nuit (22 h à 6 h)</string>
-    <string name="voice_boost">Voix plus forte que la musique (+5 pendant qu’elle parle)</string>
+    <string name="voice_boost">Voix plus forte que la musique (sans toucher au volume)</string>
     <string name="announce_calls">Annoncer les appels entrants</string>
     <string name="announce_air">Annoncer les changements de la clim</string>
     <string name="voice_interrupt">Interrompre Vera à la voix (essai) : dis « stop » pendant qu\'elle parle</string>
@@ -1496,6 +1496,7 @@
     <string name="phones_remove_text">Ce téléphone ne pourra plus lire ni régler Vera. Pour le reprendre, il faudra l\'associer de nouveau.</string>
     <string name="phones_toast_paired">%1$s associé</string>
     <string name="phones_toast_removed">%1$s retiré</string>
+    <string name="phones_toast_forgotten">%1$s retiré à sa demande</string>
     <string name="phones_toast_moving">Association annulée : la voiture roule</string>
     <string name="phones_toast_declined">Association refusée</string>
     <string name="phones_toast_code">Codes différents : association refusée</string>

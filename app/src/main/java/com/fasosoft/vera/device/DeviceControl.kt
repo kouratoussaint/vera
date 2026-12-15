@@ -31,8 +31,6 @@ object DeviceControl {
 
     /** Son : par le service FYT s'il répond, sinon par le volume média d'Android. */
     private fun sound(context: Context, command: String, level: Int?): String? {
-        // v0.79 : si la voix a monté le volume, il revient d'abord
-        com.fasosoft.vera.service.VoiceVolume.settle(context)
         val current = Autoradio.current.value(Autoradio.SOUND, Syu.U_SOUND_VOL)
         val target = when (command) {
             "volume-plus" -> current?.plus(STEP)

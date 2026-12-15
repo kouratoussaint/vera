@@ -384,12 +384,21 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.80 : demande 3 de Vera Mobile, le téléphone qui oublie Vera la fait retirer
+        TrialCase(
+            "telephone-oublie",
+            "v0.80",
+            "Oublier Vera depuis le téléphone",
+            "Vera Mobile (une fois son lot fait) › Oublier cette Vera, près de l'autoradio : " +
+                "le téléphone disparaît de Téléphones associés (« retiré à sa demande ») et une place se libère",
+        ),
         // v0.79 : réponses écrites, voix plus forte que la musique, thèmes
         TrialCase(
             "voix-plus-forte",
-            "v0.79",
+            "v0.79.1",
             "Vera parle plus fort que la musique",
-            "Musique à 15, « Vera, quelle heure est-il » : le volume monte à 20 pendant la réponse puis revient à 15",
+            "Musique en marche, « Vera, quelle heure est-il » : la voix passe nettement au-dessus de la musique, " +
+                "sans barre de volume ; le volume ne change pas",
         ),
         TrialCase(
             "reponses-ecrites",

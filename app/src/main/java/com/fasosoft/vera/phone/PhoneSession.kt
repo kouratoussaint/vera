@@ -99,7 +99,7 @@ internal object PhoneSession {
             } else {
                 PairedPhones.seen(context, accepted.pairId, name)
             }
-            LinkResponder.serve(accepted.link, PhoneAnswers.handlers(context, ::report))
+            LinkResponder.serve(accepted.link, PhoneAnswers.handlers(context, accepted.pairId, name, ::report))
         } catch (error: SyncException) {
             PhoneLinkState.update { it.copy(refused = it.refused + 1) }
             DiagnosticLog.warn(Area.TELEPHONE, "Téléphone : liaison refusée (${reason(error.reason)})")

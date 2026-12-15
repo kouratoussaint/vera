@@ -119,6 +119,14 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     /** Volume de la phrase suivante (0 à 1), plus doux la nuit si demandé. */
     var volumeProvider: () -> Float = { 1f }
 
+    /** v0.79.1 : gain de la voix seule (millibels, 0 = aucun), sans toucher au volume de l'appareil. */
+    var gainProvider: () -> Int = { 0 }
+
+    /** v0.79.1 : prévenu une fois si l'appareil refuse d'amplifier la voix, pour le journal. */
+    var gainRefusedListener: (() -> Unit)? = null
+
+    private val gain = VoiceGain(audio)
+
     /** Vitesse de parole (0,9 à 1,2) ; vaut pour la phrase suivante. */
     var speechRate: Float = SPEECH_RATE
         set(value) {
@@ -184,7 +192,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         val params = Bundle().apply {
             putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, channel.stream)
             putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volumeProvider().coerceIn(0f, 1f))
+            gain.sessionFor(gainProvider())?.let { putInt(TextToSpeech.Engine.KEY_PARAM_SESSION_ID, it) }
         }
+        if (gain.takeRefusal()) gainRefusedListener?.invoke()
         val id = "${priority.name}-${System.nanoTime()}"
         if (queueMode == TextToSpeech.QUEUE_FLUSH) {
             outstanding.clear()
@@ -211,6 +221,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         engine?.shutdown()
         engine = null
         ready = false
+        gain.release()
     }
 
     private fun startEngine() {
