@@ -137,6 +137,7 @@
 
                                 <TextView
                                     android:id="@+id/launcherMediaSource"
+                                    android:tag="plain"
                                     style="@style/Vera.M.Caps"
                                     android:ellipsize="end"
                                     android:letterSpacing="0.14"
