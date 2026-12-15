@@ -7,10 +7,15 @@ import java.io.File
 /** Ce que l'accueil dessine : la silhouette, la couleur, et d'où vient la silhouette. */
 internal data class CarLook(val shape: CarShape, val color: CarColor, val guess: CarGuess?, val chosen: Boolean) {
     companion object {
-        /** Le choix à la main l'emporte, puis le modèle reconnu dans [name], puis la berline. */
-        fun of(name: String?, chosen: CarShape?, color: CarColor): CarLook {
-            val guess = CarModels.guess(name)
-            return CarLook(chosen ?: guess?.shape ?: CarShape.BERLINE, color, guess, chosen != null)
+        /**
+         * La carrosserie gardée par Vera (0.16), puis celle choisie sur ce téléphone, puis le modèle
+         * reconnu d'après la marque et le modèle de Vera, puis d'après le nom [name], puis la berline.
+         * Couleur : celle de Vera, sinon celle du téléphone.
+         */
+        fun of(name: String?, chosen: CarShape?, color: CarColor, vera: VeraCar = VeraCar()): CarLook {
+            val guess = CarModels.guess(vera.title) ?: CarModels.guess(name)
+            val shape = vera.body ?: chosen
+            return CarLook(shape ?: guess?.shape ?: CarShape.BERLINE, vera.color ?: color, guess, shape != null)
         }
     }
 }
@@ -37,8 +42,8 @@ internal class CarPrefs(context: Context) {
 
     fun hasPhoto(): Boolean = photo.isFile
 
-    /** Le dessin enregistré pour le véhicule [name]. */
-    fun look(name: String?): CarLook = CarLook.of(name, shape, color)
+    /** Le dessin du véhicule [name], d'après ce que Vera en garde ([vera]) et ce téléphone. */
+    fun look(name: String?, vera: VeraCar = VeraCar()): CarLook = CarLook.of(name, shape, color, vera)
 
     private companion object {
         const val FILE = "voiture"

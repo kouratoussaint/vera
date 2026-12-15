@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.StringRes
+import androidx.core.widget.doAfterTextChanged
 import com.fasosoft.vera.mobile.databinding.ItemFieldBinding
 import com.fasosoft.vera.mobile.motion.Feedback
 
@@ -25,6 +26,15 @@ internal class Field(private val b: ItemFieldBinding) {
         if (message != null) Feedback.shake(b.fieldBox)
     }
 
+    /** [action] à chaque lettre tapée (0.16 : aperçu de « Ma voiture »). */
+    fun onChange(action: () -> Unit) = b.fieldInput.doAfterTextChanged { action() }
+
+    /** Champ grisé, non modifiable (0.16 : Vera trop ancienne pour garder le modèle). */
+    fun lock() {
+        b.fieldInput.isEnabled = false
+        b.fieldBox.alpha = LOCKED_ALPHA
+    }
+
     fun clickOnly(open: () -> Unit) {
         b.fieldInput.isFocusable = false
         b.fieldInput.isCursorVisible = false
@@ -33,6 +43,8 @@ internal class Field(private val b: ItemFieldBinding) {
     }
 
     companion object {
+        private const val LOCKED_ALPHA = 0.5f
+
         /** Sortes de saisie. */
         enum class Kind(val input: Int) {
             WHOLE(InputType.TYPE_CLASS_NUMBER),

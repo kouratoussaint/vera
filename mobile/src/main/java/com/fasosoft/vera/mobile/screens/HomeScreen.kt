@@ -11,7 +11,9 @@ import com.fasosoft.vera.mobile.EngineActivity
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.car.CarPhoto
 import com.fasosoft.vera.mobile.car.CarPrefs
+import com.fasosoft.vera.mobile.car.VeraCar
 import com.fasosoft.vera.mobile.data.CopyStore
+import com.fasosoft.vera.mobile.data.VeraVersion
 import com.fasosoft.vera.mobile.databinding.ScreenHomeBinding
 import com.fasosoft.vera.mobile.motion.countUp
 import com.fasosoft.vera.mobile.motion.driveIn
@@ -37,6 +39,7 @@ internal object HomeScreen {
     private const val EVENING_HOUR = 18
     private const val CAR_WIDTH_DP = 300
     private const val PHOTO_HEIGHT_DP = 160
+    private const val PENDING_ICON_DP = 14
 
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
         val context = parent.context
@@ -91,11 +94,15 @@ internal object HomeScreen {
 
     /**
      * La voiture (0.12, planche MobileVoitureAccueil) : la photo de « Ma voiture » s'il y en a une,
-     * sinon la silhouette d'après le modèle, dans sa couleur. La toucher ouvre « Ma voiture ».
+     * sinon la silhouette d'après le modèle, dans sa couleur (gardés par Vera depuis 0.16 ; en attente :
+     * ligne ambre sous la voiture). La toucher ouvre « Ma voiture ».
      */
     private fun car(b: ScreenHomeBinding, name: String?, actions: ScreenActions) {
         val context = b.root.context
         val prefs = CarPrefs(context)
+        val vera = if (VeraVersion.keepsCar(context)) VeraCar.read(context) else VeraCar()
+        b.carPending.visibility = if (vera.pending) View.VISIBLE else View.GONE
+        if (vera.pending) Icons.lead(b.carPending, R.drawable.ic_vm_clock, PENDING_ICON_DP, R.color.vm_warning)
         val width = (CAR_WIDTH_DP * context.resources.displayMetrics.density).toInt()
         val photo = if (prefs.hasPhoto()) CarPhoto.load(prefs.photo, width) else null
         if (photo != null) {
@@ -103,7 +110,7 @@ internal object HomeScreen {
             b.car.photo(photo)
             b.car.contentDescription = context.getString(R.string.car_home_photo)
         } else {
-            val look = prefs.look(name)
+            val look = prefs.look(name, vera)
             b.car.car(look.shape, look.color)
             b.car.contentDescription = context.getString(
                 R.string.car_home_drawing,

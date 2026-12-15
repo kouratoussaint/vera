@@ -6,14 +6,17 @@ import com.fasosoft.vera.core.sync.SettingKeys
 import com.fasosoft.vera.core.sync.SyncRead
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.car.CarModels
+import com.fasosoft.vera.mobile.car.CarPrefs
+import com.fasosoft.vera.mobile.car.VeraCar
 import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.changes.Pending
 import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.data.VeraValues
+import com.fasosoft.vera.mobile.data.VeraVersion
 
 /**
  * Réglages de Vera depuis le téléphone (maquette MobileReglages, lot M2) : thème, seuils de vitesse,
- * annonces, prénom et véhicule. Une valeur en attente s'affiche en ambre jusqu'à ce que Vera
+ * annonces, prénom et véhicule, et Ma voiture depuis 0.16. Une valeur en attente s'affiche en ambre jusqu'à ce que Vera
  * l'applique (à l'arrêt). Liste blanche du protocole 4 seulement.
  */
 internal object VeraCard {
@@ -23,6 +26,7 @@ internal object VeraCard {
         val settings = SyncRead.settings(copy)
         if (settings == null) {
             Rows.note(card, R.string.vera_settings_waiting)
+            carRow(card, inflater, actions)
             return
         }
         val values = VeraValues(settings, Pending.settings(ChangeQueue.open(context)))
@@ -68,6 +72,29 @@ internal object VeraCard {
             Setting(R.drawable.ic_vm_person, R.string.vera_names),
             shown(names(driver.value, car.value), driver.pending || car.pending),
         ) { VeraSheets.names(context, driver.value, car.value, actions) }
+        carRow(card, inflater, actions)
+    }
+
+    /** Ma voiture (0.12, rangée ici en 0.16) : « Photo », ou « Corolla · Rouge » ; en ambre si en attente. */
+    private fun carRow(card: LinearLayout, inflater: LayoutInflater, actions: ScreenActions) {
+        val context = card.context
+        val prefs = CarPrefs(context)
+        val vera = if (VeraVersion.keepsCar(context)) VeraCar.read(context) else VeraCar()
+        val text = if (prefs.hasPhoto()) {
+            context.getString(R.string.car_photo_short)
+        } else {
+            val look = prefs.look(SyncRead.vehicle(CopyStore.copy(context))?.name, vera)
+            val model = look.guess?.shown ?: vera.model ?: context.getString(look.shape.label)
+            "$model · ${context.getString(look.color.label)}"
+        }
+        SettingRows.value(
+            inflater,
+            card,
+            Setting(R.drawable.ic_vm_car, R.string.settings_car),
+            shown(text, vera.pending),
+        ) {
+            CarSheet.show(context, actions)
+        }
     }
 
     private fun shown(text: String, pending: Boolean) = Shown(text, pending)

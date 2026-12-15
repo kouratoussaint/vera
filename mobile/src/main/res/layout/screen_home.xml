@@ -93,6 +93,20 @@
                     android:clickable="true"
                     android:contentDescription="@string/car_description"
                     android:focusable="true" />
+
+                <!-- 0.16 : modèle ou couleur changés sur le téléphone, pas encore appliqués par Vera -->
+                <TextView
+                    android:id="@+id/carPending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="6dp"
+                    android:drawablePadding="6dp"
+                    android:gravity="center_vertical"
+                    android:text="@string/car_pending"
+                    android:textColor="@color/vm_warning"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <GridLayout
