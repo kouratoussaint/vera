@@ -2,6 +2,14 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.20.0 — Widgets
+
+Validé sur la planche 28 du canevas « Vera Mobile — maquettes » (15 déc.).
+
+- **Deux widgets pour l'écran d'accueil du téléphone** (appui long sur l'écran d'accueil › Widgets › Vera Mobile) : le petit montre le kilométrage et l'échéance la plus pressante ; le large ajoute le carburant, la consommation moyenne et l'heure des données de Vera.
+- Ils lisent la copie du téléphone, sans liaison : mis à jour après chaque synchronisation (ou lecture sur Google Drive) et chaque matin. Échéance proche en ambre, dépassée en rouge, comme sur l'accueil. Les toucher ouvre l'appli.
+- Après « Oublier cette Vera », ils disent « Associe Vera dans l'appli ».
+
 ## 0.19.0 — Chercher dans les trajets, alerte de consommation
 
 Validé sur la planche 27 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut toujours Vera 0.80 ou plus.

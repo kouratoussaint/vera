@@ -6,6 +6,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
 import com.fasosoft.vera.core.sync.PhoneCopy
 import com.fasosoft.vera.core.sync.SyncSections
+import com.fasosoft.vera.mobile.widget.Widgets
 import java.io.File
 import java.io.IOException
 
@@ -46,6 +47,7 @@ internal object CopyStore {
         }
         prefs(context).edit { putLong(SYNCED, at) }
         cached = copy
+        Widgets.refresh(context)
     }
 
     /** Vera oubliée : la copie part avec elle. */
@@ -54,6 +56,7 @@ internal object CopyStore {
         prefs(context).edit { clear() }
         CopyCipher.clear(context)
         cached = null
+        Widgets.refresh(context)
     }
 
     @VisibleForTesting
