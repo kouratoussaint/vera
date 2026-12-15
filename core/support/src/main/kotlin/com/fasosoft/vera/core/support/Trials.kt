@@ -387,9 +387,10 @@ object Trials {
         // v0.79 : réponses écrites, voix plus forte que la musique, thèmes
         TrialCase(
             "voix-plus-forte",
-            "v0.79",
+            "v0.79.1",
             "Vera parle plus fort que la musique",
-            "Musique à 15, « Vera, quelle heure est-il » : le volume monte à 20 pendant la réponse puis revient à 15",
+            "Musique en marche, « Vera, quelle heure est-il » : la voix passe nettement au-dessus de la musique, " +
+                "sans barre de volume ; le volume ne change pas",
         ),
         TrialCase(
             "reponses-ecrites",

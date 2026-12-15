@@ -62,6 +62,19 @@ internal fun AndroidTtsSpeechOutput.connect(onSpeaking: (Boolean) -> Unit) {
     volumeProvider = { SoundPolicy.voiceVolume(LocalTime.now().hour, VoiceTuningState.current.value.nightSoft) }
 }
 
+/**
+ * v0.79.1 : voix plus forte que la musique par un gain sur la voix seule (environ 5 crans de
+ * l'autoradio), sans changer le volume : la barre de volume ne s'affiche plus quand Vera parle.
+ */
+internal fun AndroidTtsSpeechOutput.boostVoice(enabled: () -> Boolean) {
+    gainProvider = { if (enabled()) VOICE_GAIN_MB else 0 }
+    gainRefusedListener = {
+        DiagnosticLog.warn(Area.VOIX, "Voix : amplification refusée par l'appareil, voix au volume normal")
+    }
+}
+
+private const val VOICE_GAIN_MB = 800
+
 /** Vitesse de parole et voix choisies par le conducteur. */
 internal fun AndroidTtsSpeechOutput.tune(tuning: VoiceTuning) {
     speechRate = tuning.rate

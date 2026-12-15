@@ -106,11 +106,9 @@ class VeraService : Service() {
             onInterrupt = { voice.stop() },
         )
         // v0.16 : l'orbe bat à chaque mot ; voix plus douce la nuit si demandé
-        // v0.79 : voix 5 crans au-dessus du volume de lecture pendant qu'elle parle
-        tts.connect { speaking ->
-            voiceSession.onSpeakingChanged(speaking)
-            VoiceVolume.speaking(this, speaking)
-        }
+        tts.connect { speaking -> voiceSession.onSpeakingChanged(speaking) }
+        // v0.79.1 : voix plus forte que la musique, sans toucher au volume (pas de barre de volume)
+        tts.boostVoice { preferences.voiceBoost }
         cues = ListeningCues(this, sounds)
         scope.autoBackups(this, BACKUP_CHECK_MS)
         // v0.46 : une recherche de mise à jour par jour, seulement si internet est autorisé

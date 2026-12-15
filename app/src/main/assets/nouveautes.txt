@@ -1,6 +1,9 @@
+## 0.79.1 Voix plus forte sans barre de volume
+- Vera ne touche plus au volume de l'autoradio : seule sa voix est amplifiée, la barre de volume ne s'affiche plus quand elle parle.
+
 ## 0.79.0 Réponses écrites, voix plus forte, thèmes
 - Les réponses de Vera restent écrites le temps de les lire, aussi sur l'écran qu'elle vient d'ouvrir.
-- Vera parle 5 crans au-dessus du volume de la musique, puis le volume revient (Réglages › Voix).
+- Vera parle plus fort que la musique (Réglages › Voix).
 - Harmattan, Cadran, Course, Carbone et Synapse : éléments qui se chevauchaient remis en place.
 
 ## 0.78.0 Modèle et couleur de chaque véhicule
