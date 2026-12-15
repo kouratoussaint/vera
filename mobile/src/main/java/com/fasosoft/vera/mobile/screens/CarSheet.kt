@@ -11,6 +11,9 @@ import android.widget.TextView
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import com.fasosoft.vera.core.sync.ChangeKinds
+import com.fasosoft.vera.core.sync.SettingChange
+import com.fasosoft.vera.core.sync.SettingKeys
 import com.fasosoft.vera.core.sync.SyncRead
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.car.CarColor
@@ -18,7 +21,11 @@ import com.fasosoft.vera.mobile.car.CarLook
 import com.fasosoft.vera.mobile.car.CarPhoto
 import com.fasosoft.vera.mobile.car.CarPrefs
 import com.fasosoft.vera.mobile.car.CarShape
+import com.fasosoft.vera.mobile.car.VeraCar
+import com.fasosoft.vera.mobile.changes.ChangeWords
+import com.fasosoft.vera.mobile.changes.Changes
 import com.fasosoft.vera.mobile.data.CopyStore
+import com.fasosoft.vera.mobile.data.VeraVersion
 import com.fasosoft.vera.mobile.databinding.ViewCarBinding
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.ui.Icons
@@ -27,9 +34,10 @@ import com.fasosoft.vera.mobile.ui.Sheet
 import java.io.File
 
 /**
- * Dev Vera Mobile, Vera Mobile 0.12 (planche MobileMaVoiture) : Réglages › Cette appli › Ma voiture,
- * aussi en touchant la voiture de l'accueil. Aperçu, dessin automatique (d'après le nom du véhicule
- * de Vera) ou l'une des sept silhouettes, l'une des huit couleurs, ou une photo gardée sur le
+ * Dev Vera Mobile, Vera Mobile 0.12 (planche MobileMaVoiture) puis 0.16 (MobileVoitureVera) :
+ * Réglages › Vera › Ma voiture, aussi en touchant la voiture de l'accueil. Marque, modèle et année,
+ * dessin automatique ou l'une des sept silhouettes, l'une des huit couleurs : gardés par Vera 0.78 et
+ * plus (envoyés comme réglages, appliqués à l'arrêt), sinon sur le téléphone. La photo reste sur le
  * téléphone. Rien ne change avant « Enregistrer ».
  */
 internal class CarSheet private constructor(private val context: Context, private val actions: ScreenActions) {
@@ -37,8 +45,11 @@ internal class CarSheet private constructor(private val context: Context, privat
     private val name = SyncRead.vehicle(CopyStore.copy(context))?.name?.takeIf { it.isNotBlank() }
     private val sheet = Sheet(context, context.getString(R.string.car_title))
     private val b = ViewCarBinding.inflate(LayoutInflater.from(context), sheet.content, true)
-    private var shape: CarShape? = prefs.shape
-    private var color = prefs.color
+    private val keeps = VeraVersion.keepsCar(context)
+    private val vera = if (keeps) VeraCar.read(context) else VeraCar()
+    private var shape: CarShape? = vera.body ?: prefs.shape
+    private var color = vera.color ?: prefs.color
+    private val fields = CarModelFields(b.carModelRow, b.carYearRow, vera, keeps)
     private val pending = File(context.cacheDir, PENDING)
 
     /** Photo : null, celle déjà gardée ; sinon la nouvelle (dans le cache) ou false pour l'enlever. */
@@ -46,7 +57,9 @@ internal class CarSheet private constructor(private val context: Context, privat
 
     private fun open() {
         actions.play(Sound.SHEET)
-        b.carName.text = name ?: context.getString(R.string.car_name_none)
+        Icons.lead(b.carModelLabel, R.drawable.ic_vm_license)
+        b.carModelNote.setText(if (keeps) R.string.car_model_note else R.string.car_model_old)
+        fields.onChange { preview() }
         Icons.lead(b.carShapeLabel, R.drawable.ic_vm_car)
         Icons.lead(b.carColorLabel, R.drawable.ic_vm_paint)
         shapes()
@@ -115,7 +128,9 @@ internal class CarSheet private constructor(private val context: Context, privat
 
     /** Aperçu, explication et boutons de la photo d'après les choix en cours. */
     private fun preview() {
-        val look = CarLook.of(name, shape, color)
+        val typed = fields.draft()
+        b.carName.text = typed.full ?: name ?: context.getString(R.string.car_name_none)
+        val look = CarLook.of(name, shape, color, typed)
         val file = when (photo) {
             true -> pending
             false -> null
@@ -159,6 +174,7 @@ internal class CarSheet private constructor(private val context: Context, privat
     }
 
     private fun save() {
+        if (keeps && !send()) return
         prefs.shape = shape
         prefs.color = color
         when (photo) {
@@ -172,8 +188,31 @@ internal class CarSheet private constructor(private val context: Context, privat
         }
         sheet.dismiss()
         actions.play(Sound.SUCCESS)
-        actions.toast(context.getString(R.string.car_saved))
+        actions.toast(context.getString(if (keeps) R.string.toast_setting_sent else R.string.car_saved))
         actions.refresh()
+    }
+
+    /** Vera 0.78 et plus : chaque valeur changée part dans la file comme un réglage (`vehicle.*`). */
+    private fun send(): Boolean {
+        if (!fields.check()) {
+            actions.play(Sound.ERROR)
+            return false
+        }
+        val wanted = fields.draft().copy(body = shape, color = color)
+        val refused = wanted.changesFrom(vera).mapNotNull { (key, value) ->
+            Changes.submit(
+                context,
+                ChangeKinds.SETTING,
+                SettingChange(key, value),
+                SettingChange.serializer(),
+                context.getString(LABELS.getValue(key)),
+            )
+        }
+        if (refused.isNotEmpty()) {
+            actions.play(Sound.ERROR)
+            actions.toast(ChangeWords.reason(refused.first()))
+        }
+        return refused.isEmpty()
     }
 
     companion object {
@@ -183,6 +222,13 @@ internal class CarSheet private constructor(private val context: Context, privat
         private const val CHOSEN_RING = 3
         private const val ICON_DP = 20
         private const val MIN_WIDTH = 560
+        private val LABELS = mapOf(
+            SettingKeys.VEHICLE_MAKE to R.string.label_make,
+            SettingKeys.VEHICLE_MODEL to R.string.label_model,
+            SettingKeys.VEHICLE_YEAR to R.string.label_year,
+            SettingKeys.VEHICLE_BODY to R.string.label_body,
+            SettingKeys.VEHICLE_COLOR to R.string.label_color,
+        )
 
         fun show(context: Context, actions: ScreenActions) = CarSheet(context, actions).open()
     }

@@ -1,19 +1,15 @@
 package com.fasosoft.vera.mobile.screens
 
 import android.app.AlertDialog
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import com.fasosoft.vera.core.sync.SyncProtocol
-import com.fasosoft.vera.core.sync.SyncRead
 import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.BuildConfig
 import com.fasosoft.vera.mobile.PairingStore
 import com.fasosoft.vera.mobile.R
-import com.fasosoft.vera.mobile.car.CarPrefs
-import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.databinding.ScreenSettingsBinding
 import com.fasosoft.vera.mobile.motion.breathe
 import com.fasosoft.vera.mobile.motion.rise
@@ -72,18 +68,10 @@ internal object SettingsScreen {
         return b.root
     }
 
-    /** Cette appli : Ma voiture (0.12), Mode nuit, Rappels, Sons, Animations (rangés en 0.14). */
+    /** Cette appli : Mode nuit, Rappels, Sons, Animations (rangés en 0.14 ; Ma voiture passe dans Vera en 0.16). */
     private fun app(inflater: LayoutInflater, b: ScreenSettingsBinding, actions: ScreenActions) {
         val context = b.root.context
         val prefs = AppPrefs(context)
-        SettingRows.value(
-            inflater,
-            b.cardApp,
-            Setting(R.drawable.ic_vm_car, R.string.settings_car),
-            carShown(context),
-        ) {
-            CarSheet.show(context, actions)
-        }
         val night = Shown(context.getString(NightMode.short(prefs.night)), pending = false)
         SettingRows.value(inflater, b.cardApp, Setting(R.drawable.ic_vm_moon, R.string.settings_night), night) {
             NightSheet.show(context, actions)
@@ -113,18 +101,6 @@ internal object SettingsScreen {
             prefs.motion = it
             actions.toast(context.getString(if (it) R.string.toast_motion_on else R.string.toast_motion_off))
         }
-    }
-
-    /** Ma voiture (0.12) : « Photo », ou la silhouette et la couleur. */
-    private fun carShown(context: Context): Shown {
-        val prefs = CarPrefs(context)
-        val text = if (prefs.hasPhoto()) {
-            context.getString(R.string.car_photo_short)
-        } else {
-            val look = prefs.look(SyncRead.vehicle(CopyStore.copy(context))?.name)
-            "${context.getString(look.shape.label)} · ${context.getString(look.color.label)}"
-        }
-        return Shown(text, pending = false)
     }
 
     /** À propos : Licences ; puis « Oublier cette Vera » à part, en rouge (0.14). */

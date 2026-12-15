@@ -17,6 +17,7 @@ import com.fasosoft.vera.core.sync.SyncMessage
 import com.fasosoft.vera.mobile.BuildConfig
 import com.fasosoft.vera.mobile.VeraConnector
 import com.fasosoft.vera.mobile.backup.BackupRequest
+import com.fasosoft.vera.mobile.data.VeraVersion
 import java.io.IOException
 
 /** Une liaison ouverte avec Vera : la prise Bluetooth, le canal chiffré, et ce que Vera a dit en premier. */
@@ -72,6 +73,7 @@ internal class PairingSession(private val context: Context) {
      */
     fun sync(code: PairingCode, copy: PhoneCopy, ask: SyncAsk): SyncOutcome = try {
         val open = open(code)
+        VeraVersion.keep(context, open.welcome.veraVersion)
         try {
             // Protocole 4 : les changements d'abord (Vera les note ou les applique), puis la copie à jour
             val acks = ask.outgoing.map { ChangeSync.phone(open.link, it) }

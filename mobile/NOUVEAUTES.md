@@ -2,6 +2,17 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.16.0 — Ma voiture d'après Vera
+
+Validé sur la planche 24 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut Vera 0.78 ou plus pour que Vera garde la voiture ; avec une Vera plus ancienne, tout reste sur le téléphone comme avant.
+
+- **Ma voiture** : marque, modèle et année, en plus du dessin et de la couleur. Avec Vera 0.78 et plus, ils sont gardés par Vera : « Enregistrer » les lui envoie à la prochaine liaison, et Vera les applique voiture à l'arrêt. Un changement fait sur l'autoradio arrive sur le téléphone à la synchronisation suivante.
+- Le dessin « Automatique » suit la marque et le modèle de Vera, sinon le nom du véhicule, sinon c'est une berline. La carrosserie et la couleur gardées par Vera passent avant celles du téléphone ; si Vera n'en a pas encore, celles du téléphone lui sont envoyées au premier « Enregistrer ».
+- Tant que Vera n'a pas appliqué un changement, il s'affiche en ambre : sur la ligne « Ma voiture », sous la voiture de l'accueil (« Attend la voiture à l'arrêt ») et dans le bandeau des changements en attente.
+- **Réglages** : « Ma voiture » passe dans le groupe « Vera · réglages de l'autoradio » et affiche le modèle et la couleur (« Corolla · Blanc »).
+- La photo de la voiture reste sur le téléphone et passe toujours avant le dessin.
+- Le téléphone retient la version de Vera à chaque liaison ; « Oublier cette Vera » l'efface aussi.
+
 ## 0.15.0 — Sécurité
 
 Sans verrou de l'appli (écarté par le porteur le 15 déc.).
