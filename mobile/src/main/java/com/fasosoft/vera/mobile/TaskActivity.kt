@@ -10,7 +10,9 @@ import com.fasosoft.vera.core.sync.TaskData
 import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.changes.Pending
 import com.fasosoft.vera.mobile.data.CopyStore
+import com.fasosoft.vera.mobile.data.DoneLine
 import com.fasosoft.vera.mobile.data.FollowView
+import com.fasosoft.vera.mobile.data.TaskHistory
 import com.fasosoft.vera.mobile.data.Tone
 import com.fasosoft.vera.mobile.data.Words
 import com.fasosoft.vera.mobile.databinding.ActivityTaskBinding
@@ -24,6 +26,7 @@ import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.GlowDrawable
 import com.fasosoft.vera.mobile.ui.PrimaryButton
 import com.fasosoft.vera.mobile.ui.Tones
+import java.time.LocalDate
 import kotlin.math.roundToInt
 
 /**
@@ -136,14 +139,35 @@ class TaskActivity : VeraActivity() {
                 ),
             )
         }
-        if (task.lastDate != null || task.lastKm != null) {
+        // 0.22 : toutes les fois envoyées par Vera 0.82 (planche MobileRechercheHistorique), sinon la dernière
+        val lines = TaskHistory.lines(task)
+        val today = LocalDate.now()
+        lines.forEach { line ->
+            val gap = TaskHistory.gap(line).ifEmpty { getString(R.string.task_from_vera) }
             Rows.line(
                 rows,
                 layoutInflater,
-                Line(R.drawable.ic_vm_done, Tone.POSITIVE, TaskWords.last(task), getString(R.string.task_from_vera)),
+                Line(R.drawable.ic_vm_done, Tone.POSITIVE, TaskHistory.title(line, today), gap),
             )
         }
         if (rows.childCount == 0) Rows.note(rows, R.string.task_no_history)
+        summary(lines)
+    }
+
+    /** « Faite 4 fois · en moyenne tous les 9 600 km et 7 mois », dès deux fois connues. */
+    private fun summary(lines: List<DoneLine>) {
+        val (km, months) = TaskHistory.average(lines)
+        val every = listOfNotNull(
+            km?.let {
+                "${Words.thousands(it)} km"
+            },
+            months?.let { "$it mois" },
+        ).joinToString(" et ")
+        binding.history.cardTitle.text = if (lines.size < 2 || every.isEmpty()) {
+            getString(R.string.task_history)
+        } else {
+            getString(R.string.task_history_summary, lines.size, every)
+        }
     }
 
     companion object {

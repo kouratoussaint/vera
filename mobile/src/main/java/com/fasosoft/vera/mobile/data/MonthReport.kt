@@ -39,7 +39,8 @@ internal object MonthReports {
     fun of(month: LocalDate, trips: List<TripData>, fills: List<FillData>, tasks: List<TaskData>): MonthReport {
         val first = month.withDayOfMonth(1)
         val lines = FuelStats.lines(fills)
-        val done = tasks.mapNotNull { task -> Words.date(task.lastDate)?.let { DoneTask(task.name, it) } }
+        // 0.22 : toutes les fois du mois, d'après l'historique de Vera 0.82 (sinon la dernière fois)
+        val done = tasks.flatMap { task -> TaskHistory.dates(task).map { DoneTask(task.name, it) } }
             .filter { it.date.withDayOfMonth(1) == first }
             .sortedBy { it.date }
         return MonthReport(first, figures(first, trips, lines), figures(first.minusMonths(1), trips, lines), done)

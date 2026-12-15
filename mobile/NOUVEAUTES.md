@@ -2,6 +2,13 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.22.0 — Historique des entretiens
+
+Validé sur la planche 27 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut Vera 0.82 pour l'historique complet (demande 4) ; avec une Vera plus ancienne, seulement la dernière fois, comme avant.
+
+- **Suivi › un entretien** : l'historique montre chaque fois où il a été fait (date, kilométrage, avec l'année si ce n'est pas celle-ci), l'écart avec la fois d'avant (« 9 612 km et 5 mois après la précédente ») et, dès deux fois, la moyenne en titre (« faite 4 fois · en moyenne tous les 9 604 km et 6 mois »). Les « fait » encore en attente restent en tête, en ambre.
+- **Bilan du mois** : les entretiens faits viennent de l'historique, donc toutes les fois du mois, et plus seulement la dernière.
+
 ## 0.21.0 — Réservoir Toyota (essai)
 
 Validé sur la planche 28 du canevas « Vera Mobile — maquettes » (15 déc.).
