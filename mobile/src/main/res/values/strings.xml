@@ -640,4 +640,7 @@
     <string name="widget_no_due">Aucune échéance proche</string>
     <string name="widget_age_today">données de %1$s</string>
     <string name="widget_age_day">données du %1$s</string>
+
+    <!-- Dev Vera Mobile 0.22 : historique des entretiens (planche MobileRechercheHistorique) -->
+    <string name="task_history_summary">Historique · faite %1$d fois · en moyenne tous les %2$s</string>
 </resources>
