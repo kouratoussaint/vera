@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un trajet du carnet (maquette MobileTrajets) ; icône ronde devant (Dev Vera Mobile 0.13) -->
+<!-- Un trajet du carnet (maquette MobileTrajets) ; icône ronde devant (0.13) ; hauteur minimale, plus de pro ni perso (0.14) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="62dp"
+    android:layout_height="wrap_content"
+    android:minHeight="62dp"
     android:background="@drawable/bg_row"
     android:gravity="center_vertical"
     android:orientation="horizontal">
@@ -39,20 +40,6 @@
             android:textColor="@color/vm_text_secondary"
             android:textSize="13sp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tripPurpose"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:background="@drawable/bg_badge"
-        android:fontFamily="@font/inter_600"
-        android:paddingStart="10dp"
-        android:paddingTop="4dp"
-        android:paddingEnd="10dp"
-        android:paddingBottom="4dp"
-        android:textColor="@color/vm_badge_text"
-        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/tripScore"

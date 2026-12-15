@@ -4,16 +4,19 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import com.fasosoft.vera.core.sync.ChangeKinds
 import com.fasosoft.vera.core.sync.FillData
 import com.fasosoft.vera.core.sync.FuelEntryChange
 import com.fasosoft.vera.core.sync.SyncRead
+import com.fasosoft.vera.mobile.FoldPrefs
 import com.fasosoft.vera.mobile.FuelEntryActivity
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.changes.Pending
 import com.fasosoft.vera.mobile.data.CopyStore
 import com.fasosoft.vera.mobile.data.FillLine
+import com.fasosoft.vera.mobile.data.FuelMonths
 import com.fasosoft.vera.mobile.data.FuelStats
 import com.fasosoft.vera.mobile.data.Tone
 import com.fasosoft.vera.mobile.data.Words
@@ -22,19 +25,24 @@ import com.fasosoft.vera.mobile.databinding.ScreenFuelBinding
 import com.fasosoft.vera.mobile.databinding.ViewStatBinding
 import com.fasosoft.vera.mobile.motion.rise
 import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.ui.Fold
+import com.fasosoft.vera.mobile.ui.FoldRow
 import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Tones
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /**
  * Carburant (maquette MobileCarburant) : consommation moyenne, dépense du mois, prix moyen du
  * litre, courbe des 12 derniers pleins mesurés, puis la liste des pleins (ceux saisis ici « en
  * attente » en tête). « Ajouter un plein » ouvre [FuelEntryActivity] (lot M2). Icônes sur les
- * chiffres, les titres et chaque plein (0.13).
+ * chiffres, les titres et chaque plein (0.13). Tous les pleins, rangés par mois repliables, avec
+ * litres, dépense et consommation du mois (0.14, planche MobileTrajetsReplis).
  */
 internal object FuelScreen {
-    private const val FILLS_SHOWN = 30
+    private val MONTH_TITLE = DateTimeFormatter.ofPattern("LLLL yyyy", Locale.FRENCH)
 
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
         val context = parent.context
@@ -70,7 +78,7 @@ internal object FuelScreen {
         pending.forEach { (_, entry) ->
             val row =
                 fill(
-                    b,
+                    b.fills.cardRows,
                     inflater,
                     FillLine(FillData(0, entry.date, entry.km, entry.liters, entry.amount, entry.full), null),
                 )
@@ -78,7 +86,7 @@ internal object FuelScreen {
             row.fillIcon.setImageResource(R.drawable.ic_vm_pending)
             Tones.text(row.fillUse, Tone.WARNING)
         }
-        summary.lines.take(FILLS_SHOWN).forEach { fill(b, inflater, it) }
+        months(b, inflater, summary.lines, actions)
         listOf(b.stats, b.curveCard, b.fills.root).forEachIndexed { i, card -> card.rise(i) }
         return b.root
     }
@@ -89,8 +97,25 @@ internal object FuelScreen {
         b.statUnit.setText(unit)
     }
 
-    private fun fill(b: ScreenFuelBinding, inflater: LayoutInflater, line: FillLine): ItemFillBinding {
-        val row = ItemFillBinding.inflate(inflater, b.fills.cardRows, true)
+    /** Tous les pleins, rangés par mois repliables (0.14) ; le mois en cours ouvert la première fois. */
+    private fun months(b: ScreenFuelBinding, inflater: LayoutInflater, lines: List<FillLine>, actions: ScreenActions) {
+        val prefs = FoldPrefs(b.root.context)
+        val current = "m:${LocalDate.now().withDayOfMonth(1)}"
+        val fold = Fold(inflater, prefs.opened(FoldPrefs.FILLS) ?: setOf(current)) {
+            actions.play(Sound.TAP)
+            prefs.open(FoldPrefs.FILLS, it)
+        }
+        FuelMonths.of(lines).forEach { month ->
+            val title = month.start?.let { MONTH_TITLE.format(it).replaceFirstChar { c -> c.uppercase() } } ?: "—"
+            val value = if (month.amount > 0) "${Words.thousands(month.amount)} F" else ""
+            fold.add(b.fills.cardRows, FoldRow(month.key, 0, title, FuelMonths.summary(month), value)) { body ->
+                month.lines.forEach { fill(body, inflater, it) }
+            }
+        }
+    }
+
+    private fun fill(host: LinearLayout, inflater: LayoutInflater, line: FillLine): ItemFillBinding {
+        val row = ItemFillBinding.inflate(inflater, host, true)
         val fill = line.fill
         val liters = if (fill.liters % 1.0 == 0.0) fill.liters.toInt().toString() else Words.decimal(fill.liters)
         row.fillMain.text =

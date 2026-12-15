@@ -289,6 +289,24 @@
                 </LinearLayout>
             </GridLayout>
 
+            <!-- Dev Vera Mobile 0.14 : rangée « Outils » (planche MobileReglagesRanges) -->
+            <TextView
+                android:id="@+id/labelTools"
+                style="@style/VeraMobile.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="14dp"
+                android:text="@string/settings_tools" />
+
+            <LinearLayout
+                android:id="@+id/toolsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal" />
+
             <LinearLayout
                 android:id="@+id/cardDeadlines"
                 style="@style/VeraMobile.Card"

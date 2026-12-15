@@ -6,7 +6,7 @@
     <string name="label_results">Résultats</string>
     <string name="label_about">À savoir</string>
     <string name="status_none">Pas encore associée</string>
-    <string name="status_none_detail">Sur l\'autoradio : Réglages › Diagnostic › Téléphones associés › « Associer un téléphone », puis touche « Associer à Vera » ici et vise le QR code.</string>
+    <string name="status_none_detail">Sur l’autoradio : Réglages › Diagnostic › Téléphones associés › « Associer un téléphone », puis touche « Associer à Vera » ici et vise le QR code.</string>
     <string name="status_paired">Associée à « %1$s »</string>
     <string name="status_paired_detail">Autoradio : %1$s. Garde le Bluetooth activé ; le téléphone peut rester relié pour les appels et la musique.</string>
     <string name="status_by_name">recherché par son nom « %1$s »</string>
@@ -17,7 +17,7 @@
     <string name="action_share">Partager le résultat</string>
     <string name="action_forget">Oublier cette Vera</string>
     <string name="scan_prompt">Vise le QR code affiché par Vera</string>
-    <string name="permissions_needed">Vera Mobile a besoin du Bluetooth (« Appareils à proximité ») pour joindre l\'autoradio.</string>
+    <string name="permissions_needed">Vera Mobile a besoin du Bluetooth (« Appareils à proximité ») pour joindre l’autoradio.</string>
     <string name="running_once">Liaison en cours…</string>
     <string name="running_twenty">Essai en cours : %1$d / %2$d</string>
     <string name="once_ok">Liaison réussie en %1$s s par le canal %2$s · aller-retour %3$d ms · %4$d ko/s · Vera %5$s%6$s</string>
@@ -31,7 +31,7 @@
     <string name="forget_title">Oublier cette Vera ?</string>
     <string name="forget_text">Le téléphone ne pourra plus se relier à Vera. Retire-le aussi de Vera (Téléphones associés), puis associe-le de nouveau avec un QR code.</string>
     <string name="forget">Oublier</string>
-    <string name="about_text">Vera Mobile servira à voir les données de Vera et à la régler depuis ce téléphone. Cette première version ne fait qu\'essayer la liaison : directe en Bluetooth, chiffrée, sans internet ni serveur. Aucune donnée de ta voiture n\'est encore échangée.\n\nPour l\'essai : mets de la musique du téléphone sur l\'autoradio en Bluetooth, lance l\'« Essai de 20 liaisons » et écoute : la musique ne doit pas couper. Le résultat arrive aussi dans le journal de Vera.</string>
+    <string name="about_text">Vera Mobile servira à voir les données de Vera et à la régler depuis ce téléphone. Cette première version ne fait qu’essayer la liaison : directe en Bluetooth, chiffrée, sans internet ni serveur. Aucune donnée de ta voiture n’est encore échangée.\n\nPour l’essai : mets de la musique du téléphone sur l’autoradio en Bluetooth, lance l’« Essai de 20 liaisons » et écoute : la musique ne doit pas couper. Le résultat arrive aussi dans le journal de Vera.</string>
 
     <!-- Vera Mobile 0.2 : interface d'après les maquettes, en données d'exemple -->
     <string name="tab_home">Accueil</string>
@@ -172,15 +172,16 @@
     <string name="fuel_unit_price">F en moyenne</string>
     <string name="fuel_curve">Consommation · %1$d derniers pleins</string>
     <string name="fuel_fills">Pleins</string>
-    <string name="trips_week">Cette semaine</string>
+    <string name="trips_month">Ce mois-ci</string>
+    <string name="trips_by_month">Par mois</string>
+    <string name="trips_by_week">Par semaine</string>
+    <string name="trips_by_day">Par jour</string>
     <string name="trips_score">note moyenne</string>
     <!-- Dev Vera Mobile 0.13 : plus de part pro depuis Vera 0.77 ; nombre de trajets et temps au volant -->
     <plurals name="trips_week_count">
         <item quantity="one">%1$d trajet · %2$s</item>
         <item quantity="other">%1$d trajets · %2$s</item>
     </plurals>
-    <string name="trips_pro_tag">Pro</string>
-    <string name="trips_perso_tag">Perso</string>
     <string name="trips_places_off">Lieux des trajets non copiés sur ce téléphone (Réglages)</string>
     <string name="trips_places_on">Lieux des trajets copiés quand Vera l’autorise aussi</string>
     <string name="engine_title">Moteur et clim</string>
@@ -271,7 +272,7 @@
     <string name="toast_checks_sent">Contrôles de la semaine faits</string>
     <string name="rejected_title">Refusés par Vera</string>
     <string name="rejected_clear">Effacer ces refus</string>
-    <string name="settings_vera">Vera</string>
+    <string name="settings_vera">Vera · réglages de l’autoradio</string>
     <string name="vera_settings_waiting">Les réglages de Vera arriveront avec la prochaine synchronisation.</string>
     <string name="vera_settings_note">Appliqué par Vera à l’arrêt, après la prochaine liaison.</string>
     <string name="vera_theme">Thème de Vera</string>
@@ -292,15 +293,28 @@
     <string name="toast_setting_sent">Réglage envoyé à Vera</string>
 
     <!-- Vera Mobile 0.6 : pratique (lot M3, protocole 5) -->
-    <string name="settings_practical">Pratique</string>
+    <string name="settings_practical">Sauvegarde et données</string>
+    <!-- Dev Vera Mobile 0.14 : réglages rangés (planche MobileReglagesRanges) -->
+    <string name="settings_tools">Outils</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_backup_auto_on">Copie automatique chaque jour, chiffrée</string>
+    <string name="settings_backup_auto_off">Copie automatique désactivée</string>
+    <string name="backup_auto">Copie automatique</string>
+    <string name="backup_auto_detail">Une fois par jour à la liaison, toujours chiffrée</string>
+    <string name="tools_scanner">Boîtier</string>
+    <string name="tools_engine">Moteur</string>
+    <string name="tools_report">Rapport</string>
+    <string name="tools_backup">Sauvegarde</string>
+    <string name="tools_scanner_on">relié</string>
+    <string name="tools_scanner_wifi">Wi-Fi</string>
+    <string name="tools_scanner_bt">Bluetooth</string>
+    <string name="tools_report_detail">PDF</string>
     <string name="settings_reminders">Rappels sur ce téléphone</string>
     <string name="settings_reminders_detail">Papiers, entretiens, contrôles de la semaine</string>
-    <string name="settings_backup_copy">Copie de la sauvegarde</string>
-    <string name="settings_backup_copy_detail">Une fois par jour, toujours chiffrée</string>
     <string name="settings_backup">Sauvegarde de Vera</string>
     <string name="settings_report">Rapport pour le garagiste</string>
-    <string name="settings_report_detail">PDF fait sur le téléphone, à partager</string>
-    <string name="backup_none_short">pas encore</string>
+    <string name="settings_report_detail">PDF à enregistrer ou partager</string>
+    <string name="backup_none_short">Pas encore</string>
     <string name="backup_title">Sauvegarde de Vera</string>
     <string name="backup_note">Pour restaurer : « Rendre à Vera », puis touche la notification « Sauvegarde reçue du téléphone » sur l’autoradio. Vera demande le mot de passe.</string>
     <string name="backup_copy_now">Copier maintenant</string>
@@ -315,9 +329,9 @@
     <string name="engine_code_serious">%1$s · à faire vérifier sans attendre</string>
 
     <!-- Vera Mobile 0.7 : lecture à distance par Google Drive (lot M4) -->
-    <string name="settings_drive">Google Drive (à distance)</string>
-    <string name="drive_state_linked">relié</string>
-    <string name="drive_state_off">non relié</string>
+    <string name="settings_drive">Google Drive</string>
+    <string name="drive_state_linked">Relié</string>
+    <string name="drive_state_off">Non relié</string>
     <string name="drive_title">Google Drive</string>
     <string name="drive_unconfigured">Google Drive n’est pas configuré dans cette version de Vera Mobile.</string>
     <string name="drive_close">Fermer</string>
@@ -425,8 +439,8 @@
     <string name="scanner_channel">Boîtier OBD</string>
     <string name="scanner_notification_title">Boîtier OBD relié</string>
     <string name="scanner_notification_text">Lecture de la voiture en cours. Touche pour l’ouvrir.</string>
-    <string name="scanner_open">Boîtier OBD (lecture directe)</string>
-    <string name="scanner_open_detail">Le téléphone lit la voiture lui-même, en Wi-Fi ou en Bluetooth</string>
+    <string name="scanner_open">Boîtier OBD</string>
+    <string name="scanner_open_detail">Lecture directe, en Wi-Fi ou en Bluetooth</string>
     <string name="engine_scanner">Lire le boîtier directement</string>
 
     <!-- Vera Mobile 0.10 : toutes les valeurs fournies par la voiture -->

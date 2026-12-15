@@ -2,6 +2,17 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.14.0 — Carnet repliable, pleins par mois, réglages rangés, outils sur l'accueil
+
+Validé sur les planches 22 et 23 du canevas « Vera Mobile — maquettes » (15 déc.).
+
+- **Trajets** : tout le carnet, et plus seulement les 14 derniers jours. Il se replie par mois, par semaine ou par jour (boutons en haut). Chaque partie repliée garde ses totaux : trajets, temps au volant, note, kilomètres. Le mois, la semaine et le jour en cours sont ouverts la première fois ; ensuite, le niveau choisi et ce qui est ouvert sont gardés. Une partie n'est préparée qu'à son ouverture, pour rester fluide avec des milliers de trajets.
+- La carte du haut résume **ce mois-ci** (km, nombre de trajets, temps au volant, note) ; plus de pastilles Pro ni Perso (Vera ne les donne plus depuis la 0.77).
+- **Carburant** : tous les pleins, rangés par mois repliables, avec litres, dépense et consommation du mois.
+- **Réglages rangés** en six groupes : Liaison (avec l'essai de la liaison), Outils (boîtier OBD, moteur et clim, rapport), Vera (réglages de l'autoradio), Sauvegarde et données (sauvegarde, Google Drive, lieux des trajets), Cette appli, À propos. « Oublier cette Vera » est à part, en rouge, en bas. Une icône différente par ligne. La copie automatique de la sauvegarde se règle dans la fenêtre de la sauvegarde. « Prénom et véhicule » affiche aussi le modèle (« Awa · Corolla »).
+- **Accueil** : rangée « Outils » avec Boîtier, Moteur, Rapport et Sauvegarde, chacun avec un mot utile (liaison du boîtier, température du liquide, date de la dernière copie).
+- Lignes de pleins et de trajets à hauteur minimale (grands caractères du téléphone) ; apostrophes typographiques partout.
+
 ## 0.13.0 — Icônes dans Suivi, Carburant et Trajets
 
 - **Suivi** : chaque entretien a son icône d'après son nom (vidange, freins, courroie, filtre à air, pneus, batterie, bougies, clim…), comme chaque papier (assurance, visite technique, permis, carte grise) et chaque contrôle de la semaine (pneus, huile, refroidissement, lave-glace, feux). Les échéances de l'accueil prennent les mêmes icônes.
