@@ -39,6 +39,11 @@ internal class AppPrefs(context: Context) {
         get() = prefs.getBoolean(REMINDERS, true)
         set(value) = prefs.edit { putBoolean(REMINDERS, value) }
 
+    /** Alerte de consommation (0.19) : carte dans Carburant et notification, une fois par mois. */
+    var fuelAlert: Boolean
+        get() = prefs.getBoolean(FUEL_ALERT, true)
+        set(value) = prefs.edit { putBoolean(FUEL_ALERT, value) }
+
     /** Rappels déjà envoyés (clé de chaque rappel), pour ne jamais les répéter. */
     var reminded: Set<String>
         get() = prefs.getStringSet(REMINDED, emptySet()).orEmpty().toSet()
@@ -59,6 +64,7 @@ internal class AppPrefs(context: Context) {
         const val BACKUP = "copie_sauvegarde"
         const val REMINDERS = "rappels"
         const val REMINDED = "rappels_envoyes"
+        const val FUEL_ALERT = "alerte_conso"
         const val NIGHT = "mode_nuit"
     }
 }

@@ -82,6 +82,12 @@ internal object SettingsScreen {
             prefs.reminders = it
             if (it) actions.askNotifications()
         }
+        val alert = Setting(R.drawable.ic_vm_fuel, R.string.settings_fuel_alert, R.string.settings_fuel_alert_detail)
+        SettingRows.toggle(inflater, b.cardApp, alert, prefs.fuelAlert) {
+            actions.play(Sound.TAP)
+            prefs.fuelAlert = it
+            if (it) actions.askNotifications()
+        }
         SettingRows.toggle(
             inflater,
             b.cardApp,

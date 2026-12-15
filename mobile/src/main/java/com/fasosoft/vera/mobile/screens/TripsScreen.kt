@@ -50,6 +50,7 @@ internal object TripsScreen {
             carnet(b, inflater, trips, today, actions)
         }
         carnet(b, inflater, trips, today, actions)
+        TripSearchView(b, inflater, trips, actions).attach()
         b.placesNote.setText(if (AppPrefs(context).places) R.string.trips_places_on else R.string.trips_places_off)
         listOf(b.weekCard, b.levels, b.carnet).forEachIndexed { i, view -> view.rise(i) }
         return b.root
@@ -115,7 +116,7 @@ internal object TripsScreen {
         }
     }
 
-    private fun trip(host: LinearLayout, inflater: LayoutInflater, trip: TripData, depth: Int) {
+    fun trip(host: LinearLayout, inflater: LayoutInflater, trip: TripData, depth: Int) {
         val row = ItemTripBinding.inflate(inflater, host, true)
         val density = host.resources.displayMetrics.density
         row.root.setPaddingRelative((depth * INDENT_DP * density).toInt(), 0, 0, 0)

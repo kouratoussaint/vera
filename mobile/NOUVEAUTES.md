@@ -2,6 +2,14 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.19.0 — Chercher dans les trajets, alerte de consommation
+
+Validé sur la planche 27 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut toujours Vera 0.80 ou plus.
+
+- **Chercher dans les trajets** : un champ en haut de Trajets. Un jour (« 14 déc. », « 14/12 », « lundi », « novembre 2026 »), une heure de départ (« 18 h »), une distance (« 50 km » : 50 km et plus), dans n'importe quel ordre ; et les pastilles « 50 km et plus », « Note basse » (6 ou moins), « Le soir » (après 19 h), « Ce mois ». Les trajets trouvés, rangés par jour, avec leur total (km, temps au volant, note) ; tout effacé, le carnet revient.
+- **Alerte de consommation** : dès deux pleins mesurés dans le mois, si la consommation dépasse de 15 % celle des trois mois d'avant, une carte ambre en haut de Carburant (avec des pistes à regarder, jamais un diagnostic) et une notification une fois par mois, qui ouvre Carburant.
+- Réglages › Cette appli › « Alerte de consommation » pour la couper.
+
 ## 0.18.0 — Bilans et confort
 
 Validé sur les planches 25 et 26 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut toujours Vera 0.80 ou plus.
