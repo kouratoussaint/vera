@@ -21,6 +21,7 @@ import com.fasosoft.vera.mobile.pairing.LinkState
 import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.ui.Formats
 import com.fasosoft.vera.mobile.ui.Haptics
+import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tab
 import java.time.LocalTime
 
@@ -29,7 +30,7 @@ import java.time.LocalTime
  * qui défile, voiture qui entre puis flotte, cartes en cascade (carburant, santé, dernier trajet,
  * codes défaut), prochaines échéances ; bandeau « hors de portée » (maquette MobileHorsPortee) ;
  * pastille de l'en-tête qui synchronise, avec son icône (0.8) ; voiture de « Ma voiture » et petites
- * icônes des cartes (0.12).
+ * icônes des cartes (0.12) ; rangée « Outils » (0.14).
  * Avant la première copie : l'écran d'attente.
  */
 internal object HomeScreen {
@@ -46,6 +47,8 @@ internal object HomeScreen {
         PendingViews.banner(b.pending)
         hero(b, copy)
         HomeCards.fill(b, copy, inflater)
+        HomeTools.fill(b.toolsRow, copy, actions)
+        Icons.lead(b.labelTools, R.drawable.ic_vm_maintenance)
         car(b, SyncRead.vehicle(copy)?.name, actions)
         listOf(b.cardFuel, b.cardHealth, b.cardTrip, b.cardCodes, b.cardDeadlines).forEachIndexed { i, card ->
             card.rise(i)

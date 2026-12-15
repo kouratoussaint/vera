@@ -4,6 +4,7 @@ import android.content.Context
 import android.widget.Button
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import com.fasosoft.vera.mobile.AppPrefs
 import com.fasosoft.vera.mobile.R
 import com.fasosoft.vera.mobile.backup.BackupStore
 import com.fasosoft.vera.mobile.backup.BackupWords
@@ -17,7 +18,7 @@ import com.fasosoft.vera.mobile.ui.Sheet
  * La copie de la sauvegarde de Vera (lot M3, protocole 5) : sa date et sa taille ; « Rendre à Vera »
  * l'envoie à l'autoradio, qui la propose ensuite en notification (Vera ne restaure jamais seule) ;
  * « Enregistrer sur le téléphone » ou « Partager » pour la garder ailleurs (0.12). Le fichier reste
- * chiffré par le mot de passe de Vera.
+ * chiffré par le mot de passe de Vera. L'interrupteur « Copie automatique » est ici depuis 0.14.
  */
 internal object BackupSheet {
     private const val TEXT_SP = 15f
@@ -52,6 +53,13 @@ internal object BackupSheet {
             sheet.content,
             true,
         ).noteText.setText(R.string.backup_note)
+        val prefs = AppPrefs(context)
+        val auto = Setting(R.drawable.ic_vm_sync, R.string.backup_auto, R.string.backup_auto_detail)
+        SettingRows.toggle(android.view.LayoutInflater.from(context), sheet.content, auto, prefs.backup) {
+            actions.play(Sound.TAP)
+            prefs.backup = it
+            actions.refresh()
+        }
         if (file == null) {
             sheet.save.idle(R.drawable.ic_vm_sync, R.string.backup_copy_now) {
                 actions.play(Sound.TAP)

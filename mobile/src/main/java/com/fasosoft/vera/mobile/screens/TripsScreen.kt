@@ -1,34 +1,37 @@
 package com.fasosoft.vera.mobile.screens
 
-import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.ColorRes
+import android.widget.LinearLayout
 import com.fasosoft.vera.core.sync.SyncRead
 import com.fasosoft.vera.core.sync.TripData
 import com.fasosoft.vera.mobile.AppPrefs
+import com.fasosoft.vera.mobile.FoldPrefs
 import com.fasosoft.vera.mobile.R
+import com.fasosoft.vera.mobile.data.Carnet
 import com.fasosoft.vera.mobile.data.CopyStore
+import com.fasosoft.vera.mobile.data.Level
 import com.fasosoft.vera.mobile.data.TripBook
 import com.fasosoft.vera.mobile.data.Words
 import com.fasosoft.vera.mobile.databinding.ItemTripBinding
 import com.fasosoft.vera.mobile.databinding.ScreenTripsBinding
-import com.fasosoft.vera.mobile.databinding.ViewListCardBinding
 import com.fasosoft.vera.mobile.motion.rise
+import com.fasosoft.vera.mobile.sound.Sound
+import com.fasosoft.vera.mobile.ui.Fold
+import com.fasosoft.vera.mobile.ui.FoldRow
 import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tab
 import java.time.LocalDate
 
 /**
- * Trajets (maquette MobileTrajets) : la semaine (kilomètres, nombre de trajets et temps au volant,
- * note moyenne ; plus de part pro depuis Vera 0.77), puis le carnet jour par jour, avec la note de
- * conduite (pro ou perso seulement sur une ancienne copie). Icônes (0.13). Les lieux ne sont copiés qu'avec l'accord
- * de Vera et du téléphone (Réglages › Lieux des trajets).
+ * Trajets (maquette MobileTrajets) : le mois en cours (kilomètres, nombre de trajets, temps au
+ * volant, note moyenne), puis tout le carnet, repliable par mois, par semaine ou par jour (Dev Vera
+ * Mobile 0.14, planche MobileTrajetsReplis). Chaque partie repliée garde ses totaux ; le niveau
+ * choisi et les parties ouvertes sont gardés ([FoldPrefs]). Plus de pro ni perso depuis Vera 0.77.
+ * Les lieux ne sont copiés qu'avec l'accord de Vera et du téléphone (Réglages › Lieux des trajets).
  */
 internal object TripsScreen {
-    private const val DAYS_SHOWN = 14
-
     fun create(inflater: LayoutInflater, parent: ViewGroup, actions: ScreenActions): View {
         val context = parent.context
         val trips = SyncRead.trips(CopyStore.copy(context))
@@ -37,43 +40,86 @@ internal object TripsScreen {
         b.header.headerTitle.setText(Tab.TRIPS.label)
         LinkViews.header(b.header, actions)
         val today = LocalDate.now()
-        val week = TripBook.week(trips, today)
-        b.weekKm.text = "${Words.thousands(Math.round(week.km))} km"
-        b.weekPro.text = context.resources.getQuantityString(
-            R.plurals.trips_week_count,
-            week.count,
-            week.count,
-            TripBook.duration(week.minutes),
-        )
-        Icons.lead(b.weekTitle, R.drawable.ic_vm_trips)
-        b.weekScore.text = week.score?.let { "${Words.decimal(it)}/10" } ?: "—"
-        b.weekCard.rise(0)
-        TripBook.days(trips, today, DAYS_SHOWN).forEachIndexed { i, day ->
-            val card = ViewListCardBinding.inflate(inflater, b.days, true)
-            card.cardTitle.text = day.title
-            Icons.lead(card.cardTitle, R.drawable.ic_vm_clock)
-            day.trips.forEach { trip(card, inflater, it) }
-            card.root.rise(i + 1)
+        month(b, trips, today)
+        val prefs = FoldPrefs(context)
+        val names = listOf(R.string.trips_by_month, R.string.trips_by_week, R.string.trips_by_day)
+        b.levels.setItems(names.map(context::getString), prefs.level.ordinal)
+        b.levels.onSelect = { index ->
+            actions.play(Sound.NAV)
+            prefs.level = Level.entries[index]
+            carnet(b, inflater, trips, today, actions)
         }
+        carnet(b, inflater, trips, today, actions)
         b.placesNote.setText(if (AppPrefs(context).places) R.string.trips_places_on else R.string.trips_places_off)
+        listOf(b.weekCard, b.levels, b.carnet).forEachIndexed { i, view -> view.rise(i) }
         return b.root
     }
 
-    private fun trip(card: ViewListCardBinding, inflater: LayoutInflater, trip: TripData) {
-        val row = ItemTripBinding.inflate(inflater, card.cardRows, true)
+    /** Carte « Ce mois-ci ». */
+    private fun month(b: ScreenTripsBinding, trips: List<TripData>, today: LocalDate) {
+        val context = b.root.context
+        val month = Carnet.months(trips).firstOrNull { it.start == today.withDayOfMonth(1) }
+        b.weekKm.text = "${Words.thousands(Math.round(month?.km ?: 0.0))} km"
+        val count = month?.trips?.size ?: 0
+        b.weekPro.text = context.resources.getQuantityString(
+            R.plurals.trips_week_count,
+            count,
+            count,
+            TripBook.duration(month?.minutes ?: 0),
+        )
+        b.weekScore.text = month?.score?.let { "${Words.decimal(it)}/10" } ?: "—"
+        Icons.lead(b.weekTitle, R.drawable.ic_vm_trips)
+    }
+
+    /** Le carnet au niveau choisi ; mois › semaines › jours › trajets, chaque partie créée à l'ouverture. */
+    private fun carnet(
+        b: ScreenTripsBinding,
+        inflater: LayoutInflater,
+        trips: List<TripData>,
+        today: LocalDate,
+        actions: ScreenActions,
+    ) {
+        val prefs = FoldPrefs(b.root.context)
+        val fold = Fold(inflater, prefs.opened(FoldPrefs.TRIPS) ?: Carnet.opened(today)) {
+            actions.play(Sound.TAP)
+            prefs.open(FoldPrefs.TRIPS, it)
+        }
+        b.carnet.removeAllViews()
+        val levels = Level.entries.drop(prefs.level.ordinal)
+        parts(Part(fold, inflater, today), b.carnet, trips, levels, depth = 0)
+    }
+
+    /** Ce qu'il faut pour remplir une partie : le pliage, l'inflater et le jour. */
+    private class Part(val fold: Fold, val inflater: LayoutInflater, val today: LocalDate)
+
+    private fun parts(part: Part, host: LinearLayout, trips: List<TripData>, levels: List<Level>, depth: Int) {
+        val level = levels.firstOrNull() ?: return
+        Carnet.of(level, trips).forEach { group ->
+            val row = FoldRow(
+                group.key,
+                depth,
+                Carnet.title(group, part.today),
+                Carnet.summary(group, withScore = level != Level.DAY),
+                Carnet.km(group),
+            )
+            part.fold.add(host, row) { body ->
+                if (level == Level.DAY) {
+                    group.trips.forEach { trip(body, part.inflater, it, depth + 1) }
+                } else {
+                    parts(part, body, group.trips, levels.drop(1), depth + 1)
+                }
+            }
+        }
+    }
+
+    private fun trip(host: LinearLayout, inflater: LayoutInflater, trip: TripData, depth: Int) {
+        val row = ItemTripBinding.inflate(inflater, host, true)
+        val density = host.resources.displayMetrics.density
+        row.root.setPaddingRelative((depth * INDENT_DP * density).toInt(), 0, 0, 0)
         row.tripKm.text = "${Words.decimal(trip.km)} km"
         row.tripTimes.text = TripBook.times(trip)
-        when (trip.purpose) {
-            TripBook.PRO -> purpose(row, R.string.trips_pro_tag, R.color.vm_badge_pro)
-            TripBook.PERSO -> purpose(row, R.string.trips_perso_tag, R.color.vm_badge_perso)
-            else -> row.tripPurpose.visibility = View.GONE
-        }
         row.tripScore.text = trip.score?.toString() ?: ""
     }
 
-    /** Pastille pro (cyan clair) ou perso (violet clair), texte sombre, comme la maquette. */
-    private fun purpose(row: ItemTripBinding, label: Int, @ColorRes color: Int) {
-        row.tripPurpose.setText(label)
-        row.tripPurpose.backgroundTintList = ColorStateList.valueOf(row.root.context.getColor(color))
-    }
+    private const val INDENT_DP = 12
 }

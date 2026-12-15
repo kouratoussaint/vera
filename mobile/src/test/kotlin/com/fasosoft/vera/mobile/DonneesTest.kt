@@ -5,6 +5,7 @@ import com.fasosoft.vera.core.sync.FillData
 import com.fasosoft.vera.core.sync.PaperData
 import com.fasosoft.vera.core.sync.TaskData
 import com.fasosoft.vera.core.sync.TripData
+import com.fasosoft.vera.mobile.data.Carnet
 import com.fasosoft.vera.mobile.data.FollowView
 import com.fasosoft.vera.mobile.data.FuelStats
 import com.fasosoft.vera.mobile.data.Health
@@ -108,14 +109,14 @@ class DonneesTest {
             TripData(3, "2026-12-11", "17:55", 45, 26.3, purpose = "PRO", score = 7),
             TripData(4, "2026-12-05", "12:10", 12, 4.8),
         )
-        val days = TripBook.days(trips, today, limit = 10)
-        assertEquals(listOf("Aujourd’hui", "Hier", "Samedi 5 déc."), days.map { it.title })
+        val days = Carnet.days(trips)
+        assertEquals(listOf("Aujourd’hui", "Hier", "Samedi 5 déc."), days.map { Carnet.title(it, today) })
         assertEquals(1L, days[0].trips.first().id)
         assertEquals("18:12 → 18:36 · 24 min", TripBook.times(trips[0]))
-        val week = TripBook.week(trips, today)
+        val week = Carnet.weeks(trips).first()
         assertEquals(56.8, week.km, 0.001)
-        assertEquals(38.4, week.proKm, 0.001)
         assertEquals(8.0, week.score!!, 0.001)
+        assertEquals("3 trajets · 1 h 34 · note 8,0", Carnet.summary(week, withScore = true))
     }
 
     @Test

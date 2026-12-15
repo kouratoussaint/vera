@@ -5,6 +5,7 @@ import android.widget.LinearLayout
 import com.fasosoft.vera.core.sync.SettingKeys
 import com.fasosoft.vera.core.sync.SyncRead
 import com.fasosoft.vera.mobile.R
+import com.fasosoft.vera.mobile.car.CarModels
 import com.fasosoft.vera.mobile.changes.ChangeQueue
 import com.fasosoft.vera.mobile.changes.Pending
 import com.fasosoft.vera.mobile.data.CopyStore
@@ -46,7 +47,7 @@ internal object VeraCard {
         SettingRows.value(
             inflater,
             card,
-            Setting(R.drawable.ic_vm_bell, R.string.vera_announces),
+            Setting(R.drawable.ic_vm_speech, R.string.vera_announces),
             shown(
                 context.getString(
                     R.string.vera_announces_count,
@@ -64,10 +65,18 @@ internal object VeraCard {
         SettingRows.value(
             inflater,
             card,
-            Setting(R.drawable.ic_vm_vehicle, R.string.vera_names),
-            shown(driver.value, driver.pending || car.pending),
+            Setting(R.drawable.ic_vm_person, R.string.vera_names),
+            shown(names(driver.value, car.value), driver.pending || car.pending),
         ) { VeraSheets.names(context, driver.value, car.value, actions) }
     }
 
     private fun shown(text: String, pending: Boolean) = Shown(text, pending)
+
+    /** « Awa · Corolla » : le prénom et le modèle reconnu (sinon le début du nom du véhicule), 0.14. */
+    fun names(driver: String, car: String): String {
+        val model = CarModels.guess(car)?.shown ?: car.substringBefore(" ·").take(CAR_CHARS)
+        return listOf(driver, model).filter { it.isNotBlank() }.joinToString(" · ")
+    }
+
+    private const val CAR_CHARS = 16
 }
