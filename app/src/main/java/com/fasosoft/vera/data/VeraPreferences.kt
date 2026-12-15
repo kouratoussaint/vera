@@ -226,6 +226,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_BREAK_REMINDER, true)
         set(value) = prefs.edit { putBoolean(KEY_BREAK_REMINDER, value) }
 
+    /** v0.79 : Vera parle 5 crans au-dessus du volume de lecture en cours, actif par défaut. */
+    var voiceBoost: Boolean
+        get() = prefs.getBoolean(KEY_VOICE_BOOST, true)
+        set(value) = prefs.edit { putBoolean(KEY_VOICE_BOOST, value) }
+
     /** v0.73 : rappel quand un téléphone est associé mais le Bluetooth coupé, actif par défaut. */
     var bluetoothReminder: Boolean
         get() = prefs.getBoolean(KEY_BLUETOOTH_REMINDER, true)
@@ -303,6 +308,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_FREE_LAYOUT = "free_layout"
         private const val KEY_PHONE_PLACES = "phone_places"
         private const val KEY_BLUETOOTH_REMINDER = "bluetooth_rappel"
+        private const val KEY_VOICE_BOOST = "voix_plus_forte"
         private const val KEY_BLUETOOTH_REMINDED = "bluetooth_rappele"
         private const val KEY_CHECKS_REMINDER = "checks_reminder"
         private const val KEY_BREAK_REMINDER = "break_reminder"

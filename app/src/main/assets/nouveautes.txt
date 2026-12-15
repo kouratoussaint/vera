@@ -1,3 +1,8 @@
+## 0.79.0 Réponses écrites, voix plus forte, thèmes
+- Les réponses de Vera restent écrites le temps de les lire, aussi sur l'écran qu'elle vient d'ouvrir.
+- Vera parle 5 crans au-dessus du volume de la musique, puis le volume revient (Réglages › Voix).
+- Harmattan, Cadran, Course, Carbone et Synapse : éléments qui se chevauchaient remis en place.
+
 ## 0.78.0 Modèle et couleur de chaque véhicule
 - Véhicules et conducteurs › « Modèle » : marque, modèle, année, carrosserie et couleur, facultatifs.
 - Vera Mobile dessine ta voiture d'après eux et peut les remplir depuis « Ma voiture », appliqués à l'arrêt.
