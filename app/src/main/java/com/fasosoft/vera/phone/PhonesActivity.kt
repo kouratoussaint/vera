@@ -75,6 +75,13 @@ class PhonesActivity : VeraActivity() {
                 launch { PhonePairing.ask.collect { it?.let(::onAsk) } }
                 launch { PhonePairing.ended.collect(::onEnd) }
                 launch { PhoneChanges.updates.collect { renderReceived() } }
+                // v0.80 : téléphone retiré à sa demande (« Oublier cette Vera »)
+                launch {
+                    PhoneForget.byPhone.collect { name ->
+                        renderList()
+                        toast.show(getString(R.string.phones_toast_forgotten, name))
+                    }
+                }
             }
         }
         renderList()
@@ -244,9 +251,9 @@ class PhonesActivity : VeraActivity() {
         sounds.play(VeraSound.SHEET, duckMusic = false)
         binding.removeConfirm.setOnClickListener {
             binding.scrim.visibility = View.GONE
-            PairedPhones.remove(this, phone.pairId)
+            // v0.80 : ses changements en attente sont aussi abandonnés
+            PhoneForget.remove(this, phone.pairId)
             PhoneLinks.drop(phone.pairId)
-            if (!PairedPhones.any(this)) PhoneServer.stop()
             DiagnosticLog.info(Area.TELEPHONE, "Téléphone : association retirée par le conducteur")
             renderList()
             toast.show(getString(R.string.phones_toast_removed, phone.name))

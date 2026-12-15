@@ -163,6 +163,16 @@ sealed class SyncMessage {
     data class Ack(val ids: List<String>, val state: String, val reason: String? = null, val at: Long? = null) :
         SyncMessage()
 
+    /** Protocole 6 : le téléphone oublie cette Vera, elle retire son association puis ferme la liaison. */
+    @Serializable
+    @SerialName("forget")
+    data object Forget : SyncMessage()
+
+    /** Protocole 6 : réponse à [Forget] ; [ok] vrai si l'association est retirée. */
+    @Serializable
+    @SerialName("forgotten")
+    data class Forgotten(val ok: Boolean) : SyncMessage()
+
     /** Mesure de l'aller-retour et du débit : Vera renvoie [payload] tel quel dans un [Pong]. */
     @Serializable
     @SerialName("ping")

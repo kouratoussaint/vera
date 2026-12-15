@@ -38,13 +38,14 @@ object PhoneChanges {
     val updates: StateFlow<Int> = revision.asStateFlow()
 
     /** Côté liaison : enregistre [change], l'applique tout de suite à l'arrêt, et renvoie son état. */
-    fun receive(context: Context, change: SyncMessage.Change): SyncMessage.Ack = synchronized(lock) {
-        val registry = book(context)
-        val ack = registry.receive(change, System.currentTimeMillis(), LocalDate.now())
-        save(context, registry)
-        if (stopped()) applyPending(context)
-        registry.ack(change.id) ?: ack
-    }
+    fun receive(context: Context, change: SyncMessage.Change, from: String? = null): SyncMessage.Ack =
+        synchronized(lock) {
+            val registry = book(context)
+            val ack = registry.receive(change, System.currentTimeMillis(), LocalDate.now(), from)
+            save(context, registry)
+            if (stopped()) applyPending(context)
+            registry.ack(change.id) ?: ack
+        }
 
     /** Applique les changements en attente, dans l'ordre où le téléphone les a faits. */
     fun applyPending(context: Context) = synchronized(lock) {
@@ -69,6 +70,14 @@ object PhoneChanges {
             )
         }
         save(context, registry)
+    }
+
+    /** v0.80 : téléphone retiré : ses changements en attente sont abandonnés ; renvoie leur nombre. */
+    fun abandon(context: Context, pairId: String): Int = synchronized(lock) {
+        val registry = book(context)
+        val dropped = registry.abandon(pairId, System.currentTimeMillis())
+        if (dropped > 0) save(context, registry)
+        dropped
     }
 
     /** Les derniers reçus, du plus récent au plus ancien. */

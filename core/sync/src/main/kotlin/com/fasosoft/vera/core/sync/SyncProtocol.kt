@@ -7,8 +7,8 @@ package com.fasosoft.vera.core.sync
  * Protocole 3 (ADR 0043) : données de Vera copiées sur le téléphone ([SyncMessage.Pull]).
  */
 object SyncProtocol {
-    /** Version du protocole parlée par cette version de `core:sync` (5 : sauvegarde, ADR 0045). */
-    const val VERSION = 5
+    /** Version du protocole parlée par cette version de `core:sync` (6 : `forget`, ADR 0048). */
+    const val VERSION = 6
 
     /**
      * Plus ancienne version acceptée par Vera : un téléphone au protocole 2 se relie toujours (sans

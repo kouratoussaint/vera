@@ -51,5 +51,6 @@ Chaque décision importante tient sur une fiche : contexte, décision, conséque
 | [0045](0045-vera-mobile-sauvegarde.md) | Vera Mobile : sauvegarde chiffrée copiée sur le téléphone (protocole 5) | Acceptée |
 | [0046](0046-copie-telephone-dans-la-sauvegarde.md) | Copie pour le téléphone dans chaque sauvegarde (lot M4 de Vera Mobile) | Acceptée |
 | [0047](0047-carnet-detail-et-maps.md) | Carnet de trajets : détail à gauche, jours repliables, Voir sur Maps, plus de pro ni perso | Acceptée |
+| [0048](0048-vera-mobile-oublier.md) | Le téléphone qui oublie Vera retire son association (protocole 6) | Acceptée |
 
 Nouvelle fiche : copier [0000-modele.md](0000-modele.md) avec le numéro suivant.
