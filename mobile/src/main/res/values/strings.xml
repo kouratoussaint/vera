@@ -630,4 +630,14 @@
     <string name="fuel_alert_hints">À regarder : pression des pneus, filtre à air, trajets courts ou bouchons, clim. Le boîtier OBD peut montrer la correction d’injection.</string>
     <string name="settings_fuel_alert">Alerte de consommation</string>
     <string name="settings_fuel_alert_detail">Si le L/100 du mois dépasse nettement l’habitude</string>
+
+    <!-- Dev Vera Mobile 0.20 : widgets (planche MobileWidgetReservoir) -->
+    <string name="widget_small_detail">Kilométrage et prochaine échéance</string>
+    <string name="widget_wide_detail">Kilométrage, carburant, consommation et prochaine échéance</string>
+    <string name="widget_fuel">carburant</string>
+    <string name="widget_per100">L/100</string>
+    <string name="widget_empty">Associe Vera dans l’appli</string>
+    <string name="widget_no_due">Aucune échéance proche</string>
+    <string name="widget_age_today">données de %1$s</string>
+    <string name="widget_age_day">données du %1$s</string>
 </resources>

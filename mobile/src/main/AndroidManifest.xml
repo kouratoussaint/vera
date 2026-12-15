@@ -110,6 +110,30 @@
             android:name=".TaskActivity"
             android:exported="false" />
 
+        <!-- Widgets de l'écran d'accueil (0.20), dessinés par l'appli depuis sa copie -->
+        <receiver
+            android:name=".widget.SmallWidget"
+            android:exported="false"
+            android:label="@string/widget_small_detail">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_small_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.WideWidget"
+            android:exported="false"
+            android:label="@string/widget_wide_detail">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_wide_info" />
+        </receiver>
+
         <receiver
             android:name=".reminders.ReminderReceiver"
             android:exported="false">
