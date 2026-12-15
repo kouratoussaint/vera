@@ -21,6 +21,11 @@ internal class PrimaryButton(private val b: ViewPrimaryButtonBinding) {
         b.buttonRoot.setOnClickListener { click() }
     }
 
+    /** En rouge, pour ce qui efface (« Oublier cette Vera », 0.18). */
+    fun danger() {
+        b.buttonRoot.setBackgroundResource(R.drawable.bg_button_danger)
+    }
+
     fun busy(@StringRes label: Int) {
         b.buttonRoot.isEnabled = false
         b.buttonWait.visibility = View.VISIBLE

@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
+import android.widget.ScrollView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import com.fasosoft.vera.mobile.changes.Plurals
@@ -19,6 +20,7 @@ import com.fasosoft.vera.mobile.reminders.Reminders
 import com.fasosoft.vera.mobile.screens.FollowupScreen
 import com.fasosoft.vera.mobile.screens.FuelScreen
 import com.fasosoft.vera.mobile.screens.HomeScreen
+import com.fasosoft.vera.mobile.screens.LinkActions
 import com.fasosoft.vera.mobile.screens.ScreenActions
 import com.fasosoft.vera.mobile.screens.SettingsScreen
 import com.fasosoft.vera.mobile.screens.TripsScreen
@@ -26,6 +28,7 @@ import com.fasosoft.vera.mobile.sound.Sound
 import com.fasosoft.vera.mobile.sound.SoundPlayer
 import com.fasosoft.vera.mobile.ui.GlowDrawable
 import com.fasosoft.vera.mobile.ui.Haptics
+import com.fasosoft.vera.mobile.ui.PullToSync
 import com.fasosoft.vera.mobile.ui.Tab
 import com.fasosoft.vera.mobile.ui.Toaster
 
@@ -167,6 +170,12 @@ class MainActivity :
             Tab.SETTINGS -> SettingsScreen.create(layoutInflater, binding.screen, this)
         }
         binding.screen.addView(view)
+        // 0.18 : tirer vers le bas synchronise (pas sur Réglages, qui a son bouton)
+        if (tab != Tab.SETTINGS &&
+            view is ScrollView
+        ) {
+            PullToSync.attach(view, binding.screen) { LinkActions.sync(this) }
+        }
         if (direction != 0) view.enterScreen(direction)
     }
 

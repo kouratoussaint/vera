@@ -50,6 +50,7 @@ internal object HomeScreen {
         PendingViews.banner(b.pending)
         hero(b, copy)
         HomeCards.fill(b, copy, inflater)
+        HomeBilan.fill(b.bilan, copy, actions)
         HomeTools.fill(b.toolsRow, copy, actions)
         Icons.lead(b.labelTools, R.drawable.ic_vm_maintenance)
         car(b, SyncRead.vehicle(copy)?.name, actions)

@@ -68,6 +68,8 @@ internal object PracticalRows {
         SettingRows.value(inflater, card, Setting(R.drawable.ic_vm_cloud, R.string.settings_drive), driveShown) {
             DriveSheet.show(context, actions)
         }
+        val export = Setting(R.drawable.ic_vm_file_csv, R.string.export_title, R.string.export_setting_detail)
+        SettingRows.link(inflater, card, export) { ExportSheet.show(context, actions) }
         SettingRows.toggle(
             inflater,
             card,

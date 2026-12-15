@@ -109,6 +109,14 @@
                     android:visibility="gone" />
             </LinearLayout>
 
+            <!-- 0.18 : bilan du mois (planche MobileBilanExport), s'ouvre en fenêtre -->
+            <include
+                android:id="@+id/bilan"
+                layout="@layout/view_home_bilan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" />
+
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

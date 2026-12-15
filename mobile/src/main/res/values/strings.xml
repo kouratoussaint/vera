@@ -49,6 +49,7 @@
     <string name="greeting_evening">Bonsoir</string>
     <string name="home_vehicle">%1$s · %2$s</string>
     <string name="unit_km">km</string>
+    <string name="unit_km_value">%1$s km</string>
     <string name="unit_miles">%1$s mi</string>
     <string name="home_fuel">Carburant</string>
     <string name="home_health">Santé</string>
@@ -526,4 +527,87 @@
     <string name="car_color_rouge">Rouge</string>
     <string name="car_color_beige">Beige</string>
     <string name="car_color_vert">Vert</string>
+
+    <!-- Dev Vera Mobile 0.18 : bilan du mois, export CSV (planche MobileBilanExport) -->
+    <string name="bilan_title">Bilan du mois</string>
+    <string name="bilan_home_title">Bilan de %1$s</string>
+    <string name="bilan_home_spoken">Bilan de %1$s : %2$s kilomètres, %3$s, %4$s litres aux cent, %5$s francs CFA. Ouvrir le bilan</string>
+    <string name="bilan_prev">Mois précédent</string>
+    <string name="bilan_next">Mois suivant</string>
+    <string name="bilan_drive">Conduite · comparé à %1$s</string>
+    <string name="bilan_fuel">Carburant</string>
+    <string name="bilan_tasks">Entretien</string>
+    <string name="bilan_no_tasks">Aucun entretien noté ce mois-ci.</string>
+    <string name="bilan_task_done">%1$s · %2$s</string>
+    <string name="bilan_vs">%1$s par rapport au mois d’avant</string>
+    <string name="stat_km">Distance</string>
+    <string name="stat_km_spoken">Distance : %1$s kilomètres</string>
+    <string name="stat_trips">Trajets</string>
+    <string name="stat_time">Au volant</string>
+    <string name="stat_score">Note moyenne</string>
+    <string name="stat_score_spoken">Note moyenne : %1$s sur 10</string>
+    <string name="stat_fills">Pleins</string>
+    <string name="stat_liters">Litres</string>
+    <string name="stat_liters_spoken">Litres : %1$s</string>
+    <string name="stat_amount">Dépense</string>
+    <string name="stat_amount_spoken">Dépense : %1$s francs CFA</string>
+    <string name="stat_per100">Consommation</string>
+    <string name="stat_per100_spoken">Consommation : %1$s litres aux cent kilomètres</string>
+    <string name="export_title">Exporter en CSV</string>
+    <string name="export_detail">CSV · %1$s · %2$s</string>
+    <string name="export_what">Quoi</string>
+    <string name="export_when">Période</string>
+    <string name="export_trips">Trajets</string>
+    <string name="export_fills">Pleins</string>
+    <string name="export_all">Tout le carnet</string>
+    <string name="export_note">Séparateur « ; » et virgule décimale : le fichier s’ouvre tel quel dans un tableur. Jamais de positions.</string>
+    <string name="export_setting_detail">Trajets ou pleins, pour un tableur</string>
+    <plurals name="export_trips_count">
+        <item quantity="one">%1$d trajet</item>
+        <item quantity="other">%1$d trajets</item>
+    </plurals>
+    <plurals name="export_fills_count">
+        <item quantity="one">%1$d plein</item>
+        <item quantity="other">%1$d pleins</item>
+    </plurals>
+    <string name="pull_to_sync">Relâche pour synchroniser</string>
+    <string name="pull_to_sync_more">Tire pour synchroniser</string>
+
+    <!-- Dev Vera Mobile 0.18 : aide, confidentialité, fenêtres (planche MobileAideConfidentialite) -->
+    <string name="help_title">Aide</string>
+    <string name="help_setting">Aide et premiers pas</string>
+    <string name="help_steps">Premiers pas</string>
+    <string name="help_step1_title">Associer Vera</string>
+    <string name="help_step1">Sur l’autoradio : Téléphones associés › Associer un téléphone, puis scanne le QR code.</string>
+    <string name="help_step2_title">Synchroniser</string>
+    <string name="help_step2">Près de la voiture, touche la pastille en haut ou tire l’écran vers le bas.</string>
+    <string name="help_step3_title">Saisir un plein</string>
+    <string name="help_step3">Il part à la prochaine liaison ; Vera l’applique voiture à l’arrêt.</string>
+    <string name="help_step4_title">Recevoir les rappels</string>
+    <string name="help_step4">Papiers, entretiens et contrôles, même loin de la voiture.</string>
+    <string name="help_questions">Questions</string>
+    <string name="help_q1">Pourquoi « en attente » ?</string>
+    <string name="help_a1">Vera fait foi : ce que tu changes ici part à la prochaine liaison et s’applique voiture à l’arrêt. En attendant, c’est en ambre.</string>
+    <string name="help_q2">Vera hors de portée</string>
+    <string name="help_a2">Le Bluetooth porte une dizaine de mètres. Les données restent lisibles ; elles se mettent à jour à la prochaine liaison.</string>
+    <string name="help_q3">Changer de téléphone</string>
+    <string name="help_a3">Sur le nouveau, associe-le avec un nouveau QR code ; sur l’ancien, « Oublier cette Vera ».</string>
+    <string name="help_q4">Le boîtier OBD ne répond pas</string>
+    <string name="help_a4">Il ne parle qu’à un appareil à la fois : quand le téléphone le lit, Vera ne le lit pas.</string>
+    <string name="privacy_title">Confidentialité</string>
+    <string name="privacy_setting_detail">Ce qui reste sur le téléphone, ce que voit Google Drive</string>
+    <string name="privacy_phone">Sur ce téléphone seulement</string>
+    <string name="privacy_phone_items">La copie des données de Vera, chiffrée|La photo de ta voiture|Les enregistrements du boîtier OBD|Le mot de passe de sauvegarde, s’il est retenu (chiffré)</string>
+    <string name="privacy_drive">Ton Google Drive, s’il est relié</string>
+    <string name="privacy_drive_items">Le téléphone lit la sauvegarde chiffrée que Vera y dépose|Il n’y écrit rien</string>
+    <string name="privacy_link">Entre le téléphone et Vera</string>
+    <string name="privacy_link_items">Bluetooth direct et chiffré, sans internet ni serveur|Positions des trajets seulement si tu l’autorises ici et sur Vera</string>
+    <string name="privacy_never">Jamais</string>
+    <string name="privacy_never_items">Aucun serveur de Fasosoft, aucune publicité, aucun suivi|« Oublier cette Vera » efface tout ce qui vient de Vera</string>
+    <string name="info_back">Retour aux réglages</string>
+    <string name="forget_lead">Le téléphone ne pourra plus se relier à Vera. Si elle est à portée, Vera le retire aussi de sa liste.</string>
+    <string name="forget_erased">Effacé de ce téléphone</string>
+    <string name="forget_erased_items">la liaison et les changements en attente|la copie des données et de la sauvegarde|le lien avec Google Drive</string>
+    <string name="forget_kept">Restent : la photo de ta voiture, les réglages de l’appli, les enregistrements du boîtier.</string>
+    <string name="cancel">Annuler</string>
 </resources>

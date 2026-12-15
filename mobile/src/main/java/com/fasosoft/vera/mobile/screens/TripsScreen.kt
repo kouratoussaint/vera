@@ -40,7 +40,7 @@ internal object TripsScreen {
         b.header.headerTitle.setText(Tab.TRIPS.label)
         LinkViews.header(b.header, actions)
         val today = LocalDate.now()
-        month(b, trips, today)
+        month(b, trips, today, actions)
         val prefs = FoldPrefs(context)
         val names = listOf(R.string.trips_by_month, R.string.trips_by_week, R.string.trips_by_day)
         b.levels.setItems(names.map(context::getString), prefs.level.ordinal)
@@ -56,7 +56,7 @@ internal object TripsScreen {
     }
 
     /** Carte « Ce mois-ci ». */
-    private fun month(b: ScreenTripsBinding, trips: List<TripData>, today: LocalDate) {
+    private fun month(b: ScreenTripsBinding, trips: List<TripData>, today: LocalDate, actions: ScreenActions) {
         val context = b.root.context
         val month = Carnet.months(trips).firstOrNull { it.start == today.withDayOfMonth(1) }
         b.weekKm.text = "${Words.thousands(Math.round(month?.km ?: 0.0))} km"
@@ -69,6 +69,9 @@ internal object TripsScreen {
         )
         b.weekScore.text = month?.score?.let { "${Words.decimal(it)}/10" } ?: "—"
         Icons.lead(b.weekTitle, R.drawable.ic_vm_trips)
+        // 0.18 : « Ce mois-ci » ouvre le bilan du mois
+        b.weekCard.isClickable = true
+        b.weekCard.setOnClickListener { BilanSheet.show(context, actions) }
     }
 
     /** Le carnet au niveau choisi ; mois › semaines › jours › trajets, chaque partie créée à l'ouverture. */

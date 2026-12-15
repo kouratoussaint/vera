@@ -53,6 +53,11 @@ internal class Sheet(context: Context, title: String) {
         return button
     }
 
+    /** Sans grand bouton (Bilan du mois, Aide : 0.18). */
+    fun noSave() {
+        b.sheetSave.root.visibility = View.GONE
+    }
+
     fun noSecondary() {
         b.sheetSecondary.visibility = View.GONE
     }

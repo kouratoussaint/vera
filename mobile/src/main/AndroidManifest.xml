@@ -80,6 +80,11 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:exported="false" />
 
+        <!-- Aide et Confidentialité (0.18), ouvertes depuis Réglages › À propos -->
+        <activity
+            android:name=".InfoActivity"
+            android:exported="false" />
+
         <!-- Moteur et clim (lot M1), ouvert depuis la carte « Codes défaut » de l'accueil -->
         <activity
             android:name=".EngineActivity"
