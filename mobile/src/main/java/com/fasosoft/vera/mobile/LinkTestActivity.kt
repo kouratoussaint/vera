@@ -112,15 +112,7 @@ class LinkTestActivity : VeraActivity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.forget_title)
             .setMessage(R.string.forget_text)
-            .setPositiveButton(R.string.forget) { _, _ ->
-                Forget.all(this)
-                startActivity(
-                    Intent(this, PairingActivity::class.java).addFlags(
-                        Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK,
-                    ),
-                )
-                finish()
-            }
+            .setPositiveButton(R.string.forget) { _, _ -> Forget.run(this) { binding.status.text = it } }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }

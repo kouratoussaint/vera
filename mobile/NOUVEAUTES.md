@@ -2,6 +2,14 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.17.0 — « Oublier » aussi sur Vera
+
+Il faut Vera 0.80 ou plus (protocole 6, demande 3 livrée par Dev Vera Auto).
+
+- **« Oublier cette Vera »** : si Vera est à portée, le téléphone se relie un instant et lui demande de le retirer de sa liste, comme « Retirer » dans Téléphones associés (place libérée, changements en attente abandonnés). Puis il efface tout comme avant, que Vera ait répondu ou non.
+- Message à l'arrivée sur l'association : « Vera a retiré ce téléphone », ou « Retire-le aussi de Vera (Téléphones associés) » si elle n'a pas pu répondre (hors de portée, Bluetooth désactivé…).
+- Même chose depuis l'essai de la liaison. Le texte de confirmation le dit.
+
 ## 0.16.0 — Ma voiture d'après Vera
 
 Validé sur la planche 24 du canevas « Vera Mobile — maquettes » (15 déc.). **Il faut Vera 0.80 ou plus** : construit avec le `core:sync` de Vera 0.80, le téléphone parle le protocole 6 (demande 3), qu'une Vera 0.79 refuse ; mettre Vera à jour d'abord. Vera garde la voiture depuis 0.78 ; si une version plus ancienne a été vue, tout reste sur le téléphone comme avant.

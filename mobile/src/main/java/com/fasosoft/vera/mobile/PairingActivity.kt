@@ -54,6 +54,10 @@ class PairingActivity : VeraActivity() {
         toaster = Toaster(binding.toast.root, binding.toast.toastText)
         pages = PairingPages(binding.page, sounds, toaster)
         pages.pair(::scan)
+        if (savedInstanceState == null && intent.hasExtra(EXTRA_FORGOTTEN)) {
+            val removed = intent.getBooleanExtra(EXTRA_FORGOTTEN, false)
+            toaster.show(getString(if (removed) R.string.forget_done_vera else R.string.forget_done_phone))
+        }
         onBackPressedDispatcher.addCallback(
             this,
             object : OnBackPressedCallback(true) {
@@ -168,10 +172,13 @@ class PairingActivity : VeraActivity() {
         pages.failed(problem, rescan = ::scan, later = { pages.pair(::scan) })
     }
 
-    private companion object {
-        const val MILLIS = 1000L
+    companion object {
+        private const val MILLIS = 1000L
 
         /** Vera attend le conducteur 2 minutes au plus ; au-delà, une liaison muette est coupée. */
-        const val WATCHDOG_MS = 150_000L
+        private const val WATCHDOG_MS = 150_000L
+
+        /** 0.17 : venue de « Oublier cette Vera » ; vrai si Vera a retiré ce téléphone. */
+        const val EXTRA_FORGOTTEN = "oubliee"
     }
 }

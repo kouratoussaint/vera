@@ -8,6 +8,7 @@ import com.fasosoft.vera.core.sync.BackupDownload
 import com.fasosoft.vera.core.sync.BackupSync
 import com.fasosoft.vera.core.sync.ChangeSync
 import com.fasosoft.vera.core.sync.DataSync
+import com.fasosoft.vera.core.sync.ForgetSync
 import com.fasosoft.vera.core.sync.Handshake
 import com.fasosoft.vera.core.sync.PairingCode
 import com.fasosoft.vera.core.sync.PairingFlow
@@ -85,6 +86,19 @@ internal class PairingSession(private val context: Context) {
         }
     } catch (error: IOException) {
         SyncOutcome(Problem.of(error), changed = false)
+    }
+
+    /**
+     * Protocole 6 (Vera 0.80, demande 3) : demande à Vera de retirer ce téléphone ; vrai si elle l'a
+     * fait. Vera ferme la liaison après sa réponse, d'où une fin sans « bye » obligatoire.
+     */
+    fun forget(code: PairingCode): Boolean {
+        val open = open(code)
+        return try {
+            ForgetSync.phone(open.link)
+        } finally {
+            runCatching { open.close() }
+        }
     }
 
     /** Rend une sauvegarde à Vera (protocole 5) ; Vera répond par `backupStored`. */

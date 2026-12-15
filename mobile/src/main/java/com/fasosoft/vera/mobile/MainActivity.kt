@@ -154,11 +154,7 @@ class MainActivity :
         notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    override fun forgetVera() {
-        Forget.all(this)
-        startActivity(Intent(this, PairingActivity::class.java))
-        finish()
-    }
+    override fun forgetVera() = Forget.run(this, ::toast)
 
     private fun show(tab: Tab, direction: Int) {
         link.clear()
