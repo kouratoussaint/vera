@@ -2,6 +2,13 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.21.0 — Réservoir Toyota (essai)
+
+Validé sur la planche 28 du canevas « Vera Mobile — maquettes » (15 déc.).
+
+- **Boîtier OBD** : le téléphone demande aussi le niveau du réservoir au tableau de bord, comme on le fait sur les Toyota (la Corolla ne le donne pas en standard). Essayé une fois à la liaison ; si la voiture répond, la tuile « Réservoir » revient (en litres, « Toyota ») à la place de la correction d'injection, la valeur est relue environ une fois par minute et ajoutée au CSV (`reservoir_toyota_l`). Si elle ne répond pas, rien ne change.
+- C'est un essai : litres = valeur ÷ 2, d'après une Toyota récente. À confirmer en comparant avec la jauge de la Corolla (un CSV suffit).
+
 ## 0.20.0 — Widgets
 
 Validé sur la planche 28 du canevas « Vera Mobile — maquettes » (15 déc.).
