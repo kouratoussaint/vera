@@ -2,6 +2,12 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.22.1 — Liste des valeurs du boîtier redemandée
+
+D'après l'enregistrement du 16 déc. (9 h 03 – 9 h 16, 4,3 km) : la réponse de la voiture à la liste des valeurs qu'elle fournit s'était perdue à la liaison, et le téléphone n'a lu que la vitesse, le régime, le liquide et la batterie pendant tout le trajet (charge, consommation et air d'admission vides, réservoir Toyota jamais essayé).
+
+- La liste est demandée jusqu'à trois fois à la liaison, puis, si elle manque encore, toutes les quinze lectures, et tout reprend dès qu'elle arrive (valeurs, tuiles, réservoir Toyota).
+
 ## 0.22.0 — Historique des entretiens
 
 Validé sur la planche 27 du canevas « Vera Mobile — maquettes » (15 déc.). Il faut Vera 0.82 pour l'historique complet (demande 4) ; avec une Vera plus ancienne, seulement la dernière fois, comme avant.
