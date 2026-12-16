@@ -108,7 +108,7 @@ internal object Scanner {
             val extras = PidCatalog.all.filter {
                 it.code in work.recorded &&
                     (supported.isEmpty() || it.code in supported)
-            } + listOfNotNull(ToyotaTank.PID.takeIf { ToyotaTank.CODE in supported })
+            }
             val layout = RunColumns(RecordingCsv.columns(supported), extras)
             work.run = RecordingStore.start(context, System.currentTimeMillis(), layout)
         } else if (!on) {
@@ -237,7 +237,7 @@ private fun readCodes(client: ObdClient): CodeRead? {
  * La liste des valeurs que la voiture fournit (« 0100 »…), Vera Mobile 0.22.1. Essayée trois fois à la
  * liaison : une réponse perdue la laissait vide pour toute la liaison (trajet du 16 déc. : seuls
  * vitesse, régime, liquide et batterie lus). Encore vide, elle est redemandée toutes les
- * [RETRY_EVERY] lectures. Une fois connue : « une seule réponse » et le réservoir Toyota (0.21).
+ * [RETRY_EVERY] lectures. Une fois connue : « une seule réponse ».
  */
 private class CarList(private val client: ObdClient, private val tap: ValueTap) {
     var supported: Set<Int> = emptySet()
@@ -251,7 +251,7 @@ private class CarList(private val client: ObdClient, private val tap: ValueTap) 
         if (obd.isNotEmpty()) {
             tap.supported = obd
             tap.probe()
-            supported = if (ToyotaTank.read(tap) != null) obd + ToyotaTank.CODE else obd
+            supported = obd
         }
         return obd.isNotEmpty()
     }

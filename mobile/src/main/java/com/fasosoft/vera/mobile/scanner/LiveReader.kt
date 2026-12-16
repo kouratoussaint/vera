@@ -15,7 +15,6 @@ import com.fasosoft.vera.feature.obd.litersPerHourFromMaf
 internal class LiveReader(private val tap: ValueTap, private val supported: Set<Int>) {
     private var turn = 0
     private var voltage: Double? = null
-    private var slowRounds = 1
 
     /** PID lus au rythme lent en plus (tuiles qui remplacent une valeur absente). */
     var slowExtras: Set<Int> = emptySet()
@@ -26,11 +25,8 @@ internal class LiveReader(private val tap: ValueTap, private val supported: Set<
         FAST.filter(::has).forEach { tap.ask(it) }
         if (!has(FUEL_RATE) && has(MAF)) tap.ask(MAF)
         if (slow) {
-            (SLOW + slowExtras).filter { has(it) && it <= LAST_PID }.forEach { tap.ask(it) }
+            (SLOW + slowExtras).filter(::has).forEach { tap.ask(it) }
             ElmResponse.voltage(tap.send("ATRV"))?.let { voltage = it }
-            // 0.21 : réservoir Toyota (déjà lu à la liaison), puis une fois tous les TANK_EVERY relevés lents
-            if (ToyotaTank.CODE in supported && slowRounds % TANK_EVERY == 0) ToyotaTank.read(tap)
-            slowRounds++
         }
         val v = tap.values
         val fresh = tap.fresh
@@ -53,8 +49,6 @@ internal class LiveReader(private val tap: ValueTap, private val supported: Set<
 
     private companion object {
         const val SLOW_EVERY = 5
-        const val TANK_EVERY = 6
-        const val LAST_PID = 0xFF
         const val LOAD = 0x04
         const val COOLANT = 0x05
         const val RPM = 0x0C

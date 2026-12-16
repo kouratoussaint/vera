@@ -2,6 +2,10 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.22.2 — Sans le réservoir Toyota
+
+- L'essai du réservoir lu au tableau de bord des Toyota (0.21) est retiré : la Corolla 2014 n'y a pas répondu (enregistrement du 16 déc., 12 h 15), et le porteur l'a abandonné. Le téléphone ne lui envoie plus ces demandes ; la tuile reste « Injection · correction longue » sur la Corolla, comme avant 0.21.
+
 ## 0.22.1 — Liste des valeurs du boîtier redemandée
 
 D'après l'enregistrement du 16 déc. (9 h 03 – 9 h 16, 4,3 km) : la réponse de la voiture à la liste des valeurs qu'elle fournit s'était perdue à la liaison, et le téléphone n'a lu que la vitesse, le régime, le liquide et la batterie pendant tout le trajet (charge, consommation et air d'admission vides, réservoir Toyota jamais essayé).
