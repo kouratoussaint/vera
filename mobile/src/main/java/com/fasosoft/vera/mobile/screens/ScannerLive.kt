@@ -23,7 +23,6 @@ import com.fasosoft.vera.mobile.scanner.ScannerPrefs
 import com.fasosoft.vera.mobile.scanner.ScannerState
 import com.fasosoft.vera.mobile.scanner.ScannerStatus
 import com.fasosoft.vera.mobile.scanner.ScannerWords
-import com.fasosoft.vera.mobile.scanner.ToyotaTank
 import com.fasosoft.vera.mobile.ui.Icons
 import com.fasosoft.vera.mobile.ui.Tones
 
@@ -61,8 +60,7 @@ internal class ScannerLive(private val b: ActivityScannerBinding) {
                 Icons.label(views[i].metricLabel, SLOTS[i].icon)
             } else {
                 metric(views[i], spare.tile, spareMetric(spare, status.values[spare.code]))
-                (IconChoice.pid(spare.code) ?: R.drawable.ic_vm_tank.takeIf { spare.code == ToyotaTank.CODE })
-                    ?.let { Icons.label(views[i].metricLabel, it) }
+                IconChoice.pid(spare.code)?.let { Icons.label(views[i].metricLabel, it) }
                     ?: Icons.lead(views[i].metricLabel, null)
             }
         }
@@ -178,12 +176,11 @@ private val SLOTS = listOf(
 /** Remplaçants, dans l'ordre : huile, correction d'injection, catalyseur, calculateur, pression, air extérieur… */
 private const val SPARES = "5C 07 3C 42 33 46 11 0E"
 private const val HEX = 16
-private const val FUEL_LEVEL = 0x2F
 
 /**
  * Pour chaque tuile, la valeur qui la remplace si la voiture ne la remplit jamais (0.11) ; null
  * sinon, ou tant que la liste de la voiture n'est pas connue. Sur la Corolla : le réservoir cède
- * sa place à la correction d'injection, sauf si le tableau de bord Toyota le donne (0.21).
+ * sa place à la correction d'injection.
  */
 internal fun spares(supported: Set<Int>): List<Pid?> {
     if (supported.isEmpty()) return SLOTS.map { null }
@@ -194,8 +191,6 @@ internal fun spares(supported: Set<Int>): List<Pid?> {
     return SLOTS.map { slot ->
         when {
             slot.pids.isEmpty() || slot.pids.any { it in supported } -> null
-            // 0.21 : le réservoir lu au tableau de bord des Toyota reprend la tuile du réservoir
-            FUEL_LEVEL in slot.pids && ToyotaTank.CODE in supported -> ToyotaTank.PID
             else -> free.removeFirstOrNull()
         }
     }
