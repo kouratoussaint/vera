@@ -148,17 +148,20 @@ internal object Scanner {
             post { it.copy(state = ScannerState.WAITING_CAR) }
             Thread.sleep(WAIT_CAR_MS)
         }
-        val obd = client.supportedPids()
-        val readable = PidCatalog.readable(obd)
-        tap.supported = obd
-        tap.probe()
-        // 0.21 : le réservoir au tableau de bord des Toyota, essayé une fois ; gardé s'il répond
-        val supported = if (ToyotaTank.read(tap) != null) obd + ToyotaTank.CODE else obd
-        val reader = LiveReader(tap, supported)
-        post { it.copy(supported = supported) }
+        val list = CarList(client, tap)
+        list.check(first = true)
+        var readable = PidCatalog.readable(list.supported)
+        var reader = LiveReader(tap, list.supported)
+        post { it.copy(supported = list.supported) }
         var cursor = 0
         while (!work.stop) {
             val began = SystemClock.elapsedRealtime()
+            // 0.22.1 : liste perdue à la liaison (trajet du 16 déc.) : redemandée de temps en temps
+            if (list.check()) {
+                readable = PidCatalog.readable(list.supported)
+                reader = LiveReader(tap, list.supported)
+                post { it.copy(supported = list.supported) }
+            }
             tap.cycle()
             if (work.codesWanted) {
                 work.codesWanted = false
@@ -228,4 +231,39 @@ private fun readCodes(client: ObdClient): CodeRead? {
     val pending = client.pendingCodes().orEmpty()
     val mil = client.status()?.milOn ?: false
     return CodeRead(stored, pending - stored.toSet(), mil, System.currentTimeMillis())
+}
+
+/**
+ * La liste des valeurs que la voiture fournit (« 0100 »…), Vera Mobile 0.22.1. Essayée trois fois à la
+ * liaison : une réponse perdue la laissait vide pour toute la liaison (trajet du 16 déc. : seuls
+ * vitesse, régime, liquide et batterie lus). Encore vide, elle est redemandée toutes les
+ * [RETRY_EVERY] lectures. Une fois connue : « une seule réponse » et le réservoir Toyota (0.21).
+ */
+private class CarList(private val client: ObdClient, private val tap: ValueTap) {
+    var supported: Set<Int> = emptySet()
+        private set
+    private var turn = 0
+
+    /** Vrai si la liste vient d'arriver. */
+    fun check(first: Boolean = false): Boolean {
+        val due = supported.isEmpty() && (first || ++turn % RETRY_EVERY == 0)
+        val obd = if (due) ask() else emptySet()
+        if (obd.isNotEmpty()) {
+            tap.supported = obd
+            tap.probe()
+            supported = if (ToyotaTank.read(tap) != null) obd + ToyotaTank.CODE else obd
+        }
+        return obd.isNotEmpty()
+    }
+
+    private fun ask(): Set<Int> {
+        var obd = emptySet<Int>()
+        repeat(LIST_TRIES) { if (obd.isEmpty()) obd = client.supportedPids() }
+        return obd
+    }
+
+    private companion object {
+        const val LIST_TRIES = 3
+        const val RETRY_EVERY = 15
+    }
 }

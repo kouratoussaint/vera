@@ -78,6 +78,26 @@ class BoitierTest {
         Scanner.opener = opener
     }
 
+    /** 0.22.1 : la première réponse à « 0100 » perdue (trajet du 16 déc.) ; la liste est redemandée. */
+    @Test
+    fun `liste des valeurs redemandee si la reponse se perd`() {
+        val elm = object : Elm {
+            val inner = FakeElm()
+            var asked = 0
+
+            // La première « 0100 » sert à reconnaître la voiture ; les deux suivantes se perdent
+            override fun send(command: String): String =
+                if (command == "0100" && ++asked in 2..3) "NO DATA\r\r>" else inner.send(command)
+
+            override fun close() = Unit
+        }
+        Scanner.opener = { _, _ -> elm }
+        Scanner.connect(app, wifi)
+        until { Scanner.status.supported.isNotEmpty() }
+        assertTrue(0x0D in Scanner.status.supported)
+        assertEquals(4, elm.asked)
+    }
+
     @Test
     fun `lecture en direct, codes et enregistrement`() {
         val elm = FakeElm()
