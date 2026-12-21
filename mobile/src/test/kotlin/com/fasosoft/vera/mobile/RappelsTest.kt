@@ -84,7 +84,7 @@ class RappelsTest {
         assertTrue(text.any { it.startsWith("P0171 : ") && it.length > "P0171 : ".length })
         assertTrue(text.contains("Voyant moteur allumé."))
         assertTrue(text.any { it.startsWith("Vidange : ") })
-        assertTrue(text.any { it.startsWith("Consommation moyenne : ") })
+        assertTrue(text.any { it.startsWith("Consommation entre les pleins : ") })
         assertTrue(report.footer.contains("sans internet"))
     }
 }

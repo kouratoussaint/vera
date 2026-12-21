@@ -10,6 +10,9 @@ import java.io.OutputStream
 /**
  * Met le rapport en page A4, noir sur blanc, avec les outils d'Android (comme `ReportPdf` de Vera,
  * F29) : les lignes trop longues passent à la ligne, les pages s'ajoutent seules.
+ *
+ * Dev Vera Mobile, 0.22.3 : le texte est dessiné [SCALE] fois plus grand puis réduit, sans calage au
+ * pixel ; à 10,5 points, l'écart entre les lettres était arrondi au point près (« renseign er »).
  */
 internal class ReportPdf(private val report: PhoneReport) {
     private val document = PdfDocument()
@@ -41,7 +44,10 @@ internal class ReportPdf(private val report: PhoneReport) {
         wrap(value, paint).forEach { line ->
             val canvas = room(lineHeight)
             y += lineHeight
-            canvas.drawText(line, MARGIN, y, paint)
+            canvas.save()
+            canvas.scale(1 / SCALE, 1 / SCALE)
+            canvas.drawText(line, MARGIN * SCALE, y * SCALE, paint)
+            canvas.restore()
         }
     }
 
@@ -64,7 +70,7 @@ internal class ReportPdf(private val report: PhoneReport) {
         var line = ""
         value.split(' ').forEach { word ->
             val candidate = if (line.isEmpty()) word else "$line $word"
-            if (paint.measureText(candidate) <= width || line.isEmpty()) {
+            if (paint.measureText(candidate) / SCALE <= width || line.isEmpty()) {
                 line = candidate
             } else {
                 lines += line
@@ -87,9 +93,15 @@ internal class ReportPdf(private val report: PhoneReport) {
         const val LINE_SPACING = 1.4f
         const val SECTION_GAP = 10f
 
-        fun paint(size: Float, bold: Boolean) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        /** Agrandissement du dessin du texte, pour placer les lettres au quart de point près. */
+        const val SCALE = 4f
+
+        fun paint(size: Float, bold: Boolean) = Paint(
+            Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG,
+        ).apply {
             color = Color.BLACK
-            textSize = size
+            textSize = size * SCALE
+            hinting = Paint.HINTING_OFF
             typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         }
     }
