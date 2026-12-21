@@ -1,6 +1,5 @@
 package com.fasosoft.vera.support
 
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -16,14 +15,12 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.fasosoft.vera.R
 import com.fasosoft.vera.core.support.DiagnosticEntry
 import com.fasosoft.vera.core.support.DiagnosticFormat
-import com.fasosoft.vera.core.support.DiagnosticReport
 import com.fasosoft.vera.core.support.Level
 import com.fasosoft.vera.databinding.ActivityDiagnosticBinding
 import com.fasosoft.vera.trials.TrialsActivity
 import com.fasosoft.vera.ui.DockView
 import com.fasosoft.vera.ui.VeraActivity
 import com.fasosoft.vera.ui.themeColor
-import java.io.File
 import java.io.IOException
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +45,7 @@ class DiagnosticActivity : VeraActivity() {
         binding.dock.bind(this, DockView.Destination.SETTINGS)
         binding.info.text = DiagnosticInfo.collect(this).joinToString("\n") { (key, value) -> "$key : $value" }
         binding.save.setOnClickListener { save() }
-        binding.share.setOnClickListener { share() }
+        binding.share.setOnClickListener { share(this, ShareKind.DIAGNOSTIC) }
         binding.trials.setOnClickListener { startActivity(Intent(this, TrialsActivity::class.java)) }
         binding.trialReport.setOnClickListener { chooseAndShare(this, ShareKind.TRIAL) }
         binding.keepMissed.isActivated = UnderstandingRecord.keepMissed(this)
@@ -97,33 +94,16 @@ class DiagnosticActivity : VeraActivity() {
         binding.log.text = text
     }
 
-    private fun report(): String =
-        DiagnosticReport.build(DiagnosticInfo.collect(this), DiagnosticLog.entries.value, DiagnosticInfo.secrets(this))
+    private fun report(): String = diagnosticReport(this)
 
     private fun fileName() = "vera-diagnostic-${LocalDate.now()}.md"
 
-    /** Fenêtre « Enregistrer sous » d'Android ; à défaut, dossier de Vera sur le stockage de l'appareil. */
+    /**
+     * Fenêtre « Enregistrer sous » d'Android ; v0.82.1 : sans elle (autoradio), le rapport part en
+     * fichier par Bluetooth, ou sur la clé faute de Bluetooth, au lieu d'un simple message.
+     */
     private fun save() {
-        try {
-            if (!saveReport.tryLaunch(fileName())) {
-                Toast.makeText(this, R.string.share_no_picker, Toast.LENGTH_LONG).show()
-            }
-        } catch (_: ActivityNotFoundException) {
-            val folder = getExternalFilesDir(null) ?: filesDir
-            val file = File(folder, fileName())
-            lifecycleScope.launch {
-                val written = withContext(Dispatchers.IO) { runCatching { file.writeText(report()) }.isSuccess }
-                val message = if (written) {
-                    getString(
-                        R.string.diagnostic_saved_at,
-                        file.path,
-                    )
-                } else {
-                    getString(R.string.diagnostic_save_failed)
-                }
-                Toast.makeText(this@DiagnosticActivity, message, Toast.LENGTH_LONG).show()
-            }
-        }
+        if (!saveReport.tryLaunch(fileName())) share(this, ShareKind.DIAGNOSTIC)
     }
 
     private fun writeReport(uri: Uri) {
@@ -137,15 +117,6 @@ class DiagnosticActivity : VeraActivity() {
             }
             val message = if (written) R.string.diagnostic_saved else R.string.diagnostic_save_failed
             Toast.makeText(this@DiagnosticActivity, message, Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private fun share() {
-        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report())
-        try {
-            startActivity(Intent.createChooser(send, getString(R.string.diagnostic_share)))
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, R.string.diagnostic_no_share, Toast.LENGTH_LONG).show()
         }
     }
 

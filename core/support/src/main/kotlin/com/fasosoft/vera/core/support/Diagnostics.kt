@@ -89,13 +89,28 @@ object Redactor {
     private const val MIN_SECRET = 2
 }
 
-/** Garde le journal dans une taille raisonnable : les [max] lignes les plus récentes. */
+/**
+ * Garde le journal dans une taille raisonnable : les [max] lignes les plus récentes.
+ *
+ * v0.82.1 (rapport d'essai du 21 déc. : 2 plantages comptés, aucune pile d'appels dans le journal) :
+ * les [CRASHES_KEPT] derniers plantages sont gardés même quand leurs lignes sont plus anciennes.
+ */
 object LogLimits {
     const val KEEP = 1_000
     const val REWRITE_AT = 1_200
     const val REPORT = 300
+    const val CRASHES_KEPT = 5
 
-    fun trimmed(entries: List<DiagnosticEntry>, max: Int = KEEP): List<DiagnosticEntry> = entries.takeLast(max)
+    /** Début du message d'un plantage, écrit par le gestionnaire de plantage de l'appli. */
+    const val CRASH_PREFIX = "Plantage"
+
+    fun isCrash(entry: DiagnosticEntry): Boolean = entry.level == Level.ERROR && entry.message.startsWith(CRASH_PREFIX)
+
+    fun trimmed(entries: List<DiagnosticEntry>, max: Int = KEEP): List<DiagnosticEntry> {
+        if (entries.size <= max) return entries
+        val older = entries.dropLast(max).filter(::isCrash).takeLast(CRASHES_KEPT)
+        return older + entries.takeLast(max)
+    }
 }
 
 /**
@@ -122,6 +137,16 @@ object DiagnosticReport {
                     "${entries.size} ligne(s) au total.",
             )
             appendLine()
+            // v0.82.1 : plantages plus anciens que les dernières lignes, pile d'appels comprise
+            val crashes = entries.dropLast(recent.size).filter(LogLimits::isCrash).takeLast(LogLimits.CRASHES_KEPT)
+            if (crashes.isNotEmpty()) {
+                appendLine("### Derniers plantages")
+                appendLine()
+                appendLine("```text")
+                crashes.forEach { appendLine(DiagnosticFormat.format(it)) }
+                appendLine("```")
+                appendLine()
+            }
             appendLine("### ${recent.size} dernières lignes")
             appendLine()
             appendLine("```text")

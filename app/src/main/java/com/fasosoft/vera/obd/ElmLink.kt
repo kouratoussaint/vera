@@ -99,14 +99,15 @@ class ElmLink private constructor(
          * Ouvre la liaison Wi-Fi avec la première adresse qui répond. La connexion passe par le
          * réseau Wi-Fi même s'il n'a pas internet (sinon un téléphone la tenterait en données mobiles).
          */
-        fun connectWifi(context: Context, candidates: List<WifiAddress>): ElmLink {
+        /** [log] faux : nouvel essai d'une série déjà notée au journal (v0.82.1). */
+        fun connectWifi(context: Context, candidates: List<WifiAddress>, log: Boolean = true): ElmLink {
             val network = wifiNetwork(context)
             candidates.forEach { address ->
                 val socket = network?.socketFactory?.createSocket() ?: Socket()
                 try {
                     socket.connect(InetSocketAddress(address.host, address.port), WIFI_CONNECT_MS)
                     socket.soTimeout = SLOW_TIMEOUT_MS.toInt()
-                    DiagnosticLog.info(Area.OBD, "Boîtier Wi-Fi trouvé à $address")
+                    if (log) DiagnosticLog.info(Area.OBD, "Boîtier Wi-Fi trouvé à $address")
                     return ElmLink(socket.getInputStream(), socket.getOutputStream(), socket)
                 } catch (_: IOException) {
                     socket.close()
