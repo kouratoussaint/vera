@@ -450,9 +450,7 @@
     <string name="diagnostic_clear">Effacer</string>
     <string name="diagnostic_cleared">Journal effacé</string>
     <string name="diagnostic_saved">Rapport enregistré</string>
-    <string name="diagnostic_saved_at">Rapport enregistré dans %1$s</string>
     <string name="diagnostic_save_failed">Impossible d\'enregistrer le rapport</string>
-    <string name="diagnostic_no_share">Aucune appli pour partager sur cet appareil : enregistre plutôt le rapport.</string>
     <string name="update_title">Mise à jour</string>
     <string name="update_installed">Vera %1$s · FasoSoft</string>
     <string name="update_steps">1. Sur un ordinateur, télécharge le fichier vera-vX.Y.Z.apk depuis github.com/kouratoussaint/vera/releases.\n2. Copie-le à la racine d\'une clé USB ou d\'une carte SD.\n3. Branche la clé sur l\'autoradio et choisis le fichier ici.</string>

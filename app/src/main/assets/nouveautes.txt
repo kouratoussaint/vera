@@ -1,3 +1,9 @@
+## 0.82.1 Retours d'essai du 21 décembre
+- Au réveil de l'autoradio, Vera ne perd plus sa première phrase : si le moteur de voix a été arrêté pendant la veille, elle le relance et redit la phrase.
+- Journal de diagnostic plus lisible moteur coupé : une seule ligne quand la voiture ne répond pas, puis une au retour de la voiture.
+- Les derniers plantages restent dans le journal et dans le rapport, avec leur détail.
+- Diagnostic › Enregistrer ou Partager : le journal part en fichier texte par Bluetooth (ou sur la clé).
+
 ## 0.82.0 Historique des entretiens vers le téléphone
 - Vera envoie à Vera Mobile toutes les fois où chaque entretien a été fait (20 dernières), pour son historique.
 

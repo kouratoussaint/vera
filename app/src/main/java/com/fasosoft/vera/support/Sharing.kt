@@ -43,6 +43,12 @@ enum class ShareKind(val formats: List<ShareFormat>) {
 
     /** v0.48 : relevé du boîtier CAN, en PDF ou en texte. */
     CAN(listOf(ShareFormat.PDF, ShareFormat.TEXT)),
+
+    /**
+     * v0.82.1 : journal de diagnostic, en fichier texte. Envoyé en texte brut, il arrivait sur le
+     * téléphone en page web, les nombres transformés en numéros de téléphone.
+     */
+    DIAGNOSTIC(listOf(ShareFormat.TEXT)),
 }
 
 /** Format d'un fichier envoyé (v0.48) ; le premier format d'un envoi est celui par défaut. */
@@ -117,20 +123,20 @@ object Sharing {
                 val report = GarageReportBuilder.french().build(reportInput())
                 file.outputStream().use { ReportPdf(report).write(it) }
             }
-            ShareKind.TRIPS -> {
-                val trips = period.keep(VeraState.followUp.trips.value, today)
-                val file = File(dir, "carnet-$vehicle-${period.month(today) ?: today}.${format.extension}")
-                if (format == ShareFormat.CSV) {
-                    file.also { it.writeText(tripsCsv(trips)) }
-                } else {
-                    document(file, TripsText.markdown(trips, name, periodLabel(period, today)), "Carnet de trajets")
-                }
-            }
+            ShareKind.TRIPS -> tripsFile(
+                File(dir, "carnet-$vehicle-${period.month(today) ?: today}.${format.extension}"),
+                name,
+                period,
+                today,
+            )
             ShareKind.TRIAL -> document(
                 File(dir, "essai-vera-$today.${format.extension}"),
                 trialReport(context),
                 "Rapport d'essai",
             )
+            ShareKind.DIAGNOSTIC -> File(dir, "vera-diagnostic-$today.${format.extension}").also {
+                it.writeText(diagnosticReport(context))
+            }
             ShareKind.CAN -> document(
                 File(dir, "can-vera-$today.${format.extension}"),
                 canReport(),
@@ -139,6 +145,16 @@ object Sharing {
             ShareKind.BACKUP -> File(dir, BackupFiles.name(today)).takeIf { file ->
                 file.outputStream().use { Backups.toStream(context, it, "Bluetooth") } == BackupResult.DONE
             }
+        }
+    }
+
+    /** Carnet de [period], en tableur ou en PDF selon l'extension de [file]. */
+    private fun tripsFile(file: File, vehicle: String, period: TripPeriod, today: LocalDate): File {
+        val trips = period.keep(VeraState.followUp.trips.value, today)
+        return if (file.extension == ShareFormat.CSV.extension) {
+            file.also { it.writeText(tripsCsv(trips)) }
+        } else {
+            document(file, TripsText.markdown(trips, vehicle, periodLabel(period, today)), "Carnet de trajets")
         }
     }
 
@@ -164,11 +180,15 @@ object Sharing {
  * Rapport d'essai (v0.40) : le journal de diagnostic (appareil, stabilité, dernières lignes, sans
  * nom ni numéro) suivi des 30 essais et de leur résultat.
  */
-internal fun trialReport(context: Context): String = DiagnosticReport.build(
+internal fun trialReport(context: Context): String =
+    diagnosticReport(context) + "\n" + Trials.report(TrialStore.results(context))
+
+/** Journal de diagnostic nettoyé (appareil, stabilité, plantages, dernières lignes). */
+internal fun diagnosticReport(context: Context): String = DiagnosticReport.build(
     DiagnosticInfo.collect(context),
     DiagnosticLog.entries.value,
     DiagnosticInfo.secrets(context),
-) + "\n" + Trials.report(TrialStore.results(context))
+)
 
 /** v0.48 : relevé du boîtier CAN (dernières valeurs et changements récents), pour le PDF ou le texte. */
 internal fun canReport(): String {

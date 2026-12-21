@@ -71,4 +71,25 @@ class DiagnosticsTest {
         assertTrue(report.contains("MICRO ligne 400"))
         assertEquals(1_000, LogLimits.trimmed((1..1_500).map { entries[0] }).size)
     }
+
+    /** v0.82.1 : les plantages anciens restent dans le journal et dans le rapport. */
+    @Test
+    fun `old crashes survive trimming and are listed in the report`() {
+        val stack = "java.lang.IllegalStateException\n\tat a.b(C.kt:1)"
+        val crash = DiagnosticEntry(t0, Level.ERROR, Area.APP, "Plantage (main) : $stack")
+        val error = DiagnosticEntry(t0, Level.ERROR, Area.VOIX, "Aucun moteur de synthèse vocale")
+        val noise = (1..1_500).map { DiagnosticEntry(t0.plusSeconds(it.toLong()), Level.WARN, Area.OBD, "bruit $it") }
+        val trimmed = LogLimits.trimmed(listOf(crash, error) + noise)
+        assertEquals(1_001, trimmed.size)
+        assertEquals(crash, trimmed.first())
+        assertEquals(trimmed, LogLimits.trimmed(trimmed))
+        val many = (1..8).map { crash.copy(time = t0.plusMillis(it.toLong())) }
+        assertEquals(LogLimits.KEEP + LogLimits.CRASHES_KEPT, LogLimits.trimmed(many + noise).size)
+
+        val report = DiagnosticReport.build(emptyList(), trimmed)
+        assertTrue(report.contains("### Derniers plantages"))
+        assertTrue(report.contains("a.b(C.kt:1)"))
+        assertTrue(report.indexOf("Derniers plantages") < report.indexOf("dernières lignes"))
+        assertFalse(DiagnosticReport.build(emptyList(), noise).contains("Derniers plantages"))
+    }
 }

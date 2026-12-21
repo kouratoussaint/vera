@@ -384,6 +384,28 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v0.82.1 : retours du rapport d'essai du 21 déc.
+        TrialCase(
+            "voix-apres-veille",
+            "v0.82.1",
+            "Vera parle dès le réveil de l'autoradio",
+            "Couper le contact une heure, puis démarrer : l'accueil est dit ; au journal, " +
+                "pas de « phrase sans fin » (au plus « moteur de synthèse déconnecté, relancé »)",
+        ),
+        TrialCase(
+            "journal-obd-calme",
+            "v0.82.1",
+            "Journal lisible moteur coupé",
+            "Autoradio allumé moteur coupé 5 minutes, puis démarrer : une seule ligne « la voiture ne répond pas », " +
+                "puis « La voiture répond de nouveau, après N essai(s) »",
+        ),
+        TrialCase(
+            "journal-en-fichier",
+            "v0.82.1",
+            "Journal de diagnostic reçu en fichier",
+            "Réglages › Diagnostic › Enregistrer (ou Partager) : un fichier vera-diagnostic-….txt arrive " +
+                "sur le téléphone par Bluetooth, lisible, sans numéros de téléphone ajoutés",
+        ),
         // v0.82 : demande 4 de Vera Mobile, historique des entretiens faits
         TrialCase(
             "historique-entretiens",

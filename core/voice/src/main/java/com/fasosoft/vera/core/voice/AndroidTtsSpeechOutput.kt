@@ -45,6 +45,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     /** Phrases restées sans fin signalée, de suite ; au bout de deux, le moteur est relancé (v0.40). */
     private var stalls = 0
 
+    /** Refus de suite du moteur (v0.82.1). */
+    private var refusals = 0
+
     /** v0.76 : phrases dont le moteur a signalé le début. */
     private val started = mutableSetOf<String>()
 
@@ -78,14 +81,12 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         finishAll()
         if (stalls >= STALLS_BEFORE_RESTART) {
             stalls = 0
-            engine?.shutdown()
-            engine = null
-            ready = false
-            attempts = 0
-            publish(VoiceStatus.STARTING)
-            startEngine()
+            retryOrGiveUp(restart = true)
         }
     }
+
+    /** v0.82.1 : prévenu quand le moteur refuse une phrase (nombre de refus de suite), pour le journal. */
+    var refusedListener: ((Int) -> Unit)? = null
 
     /** Prévenu quand une phrase ne finit pas (nombre de phrases bloquées de suite), pour le journal. */
     var stallListener: ((Int) -> Unit)? = null
@@ -144,7 +145,10 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     private val progressListener = object : UtteranceProgressListener() {
         override fun onStart(utteranceId: String?) {
-            if (utteranceId != null) mainHandler.post { started += utteranceId }
+            mainHandler.post {
+                refusals = 0
+                if (utteranceId != null) started += utteranceId
+            }
         }
 
         override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) {
@@ -202,10 +206,28 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         }
         outstanding += id
         extended = false
-        tts.speak(text, queueMode, params, id)
-        mainHandler.removeCallbacks(silenceWatchdog)
-        mainHandler.postDelayed(silenceWatchdog, WATCHDOG_BASE_MS + text.length * WATCHDOG_PER_CHAR_MS)
-        speakingListener?.invoke(true)
+        // v0.82.1 (rapport d'essai du 21 déc. : phrase sans fin à chaque réveil de l'autoradio). Cause
+        // probable : pendant la veille, Android arrête le service du moteur de synthèse ; `speak` refuse
+        // alors la phrase sur-le-champ, sans aucun signal, et le chien de garde la comptait comme bloquée.
+        // Le refus est maintenant vu tout de suite : le moteur est relancé et la phrase, jamais dite,
+        // repart une fois qu'il est prêt. Au-delà de [MAX_REFUSALS] refus de suite, elle est abandonnée.
+        // Les autres phrases sans fin restent traitées par le chien de garde.
+        if (tts.speak(text, queueMode, params, id) == TextToSpeech.SUCCESS) {
+            mainHandler.removeCallbacks(silenceWatchdog)
+            mainHandler.postDelayed(silenceWatchdog, WATCHDOG_BASE_MS + text.length * WATCHDOG_PER_CHAR_MS)
+            speakingListener?.invoke(true)
+        } else {
+            outstanding -= id
+            refusals++
+            refusedListener?.invoke(refusals)
+            finishAll()
+            if (refusals > MAX_REFUSALS) {
+                refusals = 0
+            } else {
+                retryOrGiveUp(restart = true)
+                speak(text, priority) // moteur pas encore prêt : la phrase attend le nouveau
+            }
+        }
     }
 
     override fun stop() {
@@ -245,7 +267,8 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         tts.setOnUtteranceProgressListener(progressListener)
         ready = true
         publish(VoiceStatus.READY)
-        while (pending.isNotEmpty()) {
+        // v0.82.1 : arrêt si une phrase refusée a relancé le moteur (les suivantes attendent le nouveau)
+        while (pending.isNotEmpty() && ready) {
             val (text, priority) = pending.removeFirst()
             speak(text, priority)
         }
@@ -276,10 +299,16 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         return best != null && tts.setVoice(best) == TextToSpeech.SUCCESS
     }
 
-    private fun retryOrGiveUp() {
+    /** Nouvel essai de démarrage du moteur ; [restart] : moteur relancé tout de suite, compteur remis à zéro. */
+    private fun retryOrGiveUp(restart: Boolean = false) {
         engine?.shutdown()
         engine = null
-        if (attempts < MAX_ATTEMPTS) {
+        ready = false
+        if (restart) {
+            attempts = 0
+            publish(VoiceStatus.STARTING)
+            startEngine()
+        } else if (attempts < MAX_ATTEMPTS) {
             // v0.24 : nouvel essai rapide d'abord (1 s, 2 s, 3 s…), le moteur se lance souvent tard au démarrage
             mainHandler.postDelayed({ startEngine() }, RETRY_DELAY_MS * attempts)
         } else {
@@ -294,6 +323,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
 
     private fun onUtteranceFinished(utteranceId: String?) {
         stalls = 0
+        refusals = 0
         if (utteranceId?.startsWith(SpeechOutput.Priority.URGENT.name) == true) urgentInProgress = false
         if (utteranceId != null) outstanding -= utteranceId
         if (outstanding.isEmpty()) finishAll()
@@ -312,6 +342,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     private companion object {
         const val WATCHDOG_BASE_MS = 4_000L
         const val STALLS_BEFORE_RESTART = 2
+        const val MAX_REFUSALS = 2
         const val WATCHDOG_PER_CHAR_MS = 120L
         const val MAX_ATTEMPTS = 6
         const val RETRY_DELAY_MS = 1_000L

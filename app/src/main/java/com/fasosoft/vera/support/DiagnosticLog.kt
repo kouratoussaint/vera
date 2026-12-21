@@ -99,7 +99,7 @@ object DiagnosticLog {
                     Instant.now(),
                     Level.ERROR,
                     Area.APP,
-                    "Plantage (${thread.name}) : ${error.stackTraceToString()}",
+                    "${LogLimits.CRASH_PREFIX} (${thread.name}) : ${error.stackTraceToString()}",
                 )
             try {
                 file?.appendText(DiagnosticFormat.format(entry) + "\n")
