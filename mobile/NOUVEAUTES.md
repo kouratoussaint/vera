@@ -2,6 +2,16 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.22.3 — Rapport plus net
+
+D'après le rapport pour le garagiste du 21 déc. (Corolla, 201 250 km) :
+
+- Les lettres du PDF sont régulièrement espacées : à la petite taille du texte, leur place était arrondie au point près (« renseign er », « refroidissemen t »), et un PDF copié perdait ses espaces.
+- Les entretiens jamais notés tiennent sur une ligne, « Pas encore notés : vidange, filtre à air… », au lieu de « fait jamais noté ; prochain à renseigner » répété pour chacun.
+- Un entretien noté se lit « Vidange : dernière fois le 10 sept. 2026, à 144 560 km ; à refaire dans 1 240 km », suivi des fois d'avant tirées de l'historique de Vera 0.82 (trois au plus).
+- Les papiers et les pleins portent l'année : « Assurance : expire le 24 juil. 2027, dans 7 mois », « Plein du 14 déc. 2026 ».
+- La consommation mesurée par Vera sur les trajets s'ajoute à celle calculée entre deux pleins, quand Vera l'a enregistrée.
+
 ## 0.22.2 — Sans le réservoir Toyota
 
 - L'essai du réservoir lu au tableau de bord des Toyota (0.21) est retiré : la Corolla 2014 n'y a pas répondu (enregistrement du 16 déc., 12 h 15), et le porteur l'a abandonné. Le téléphone ne lui envoie plus ces demandes ; la tuile reste « Injection · correction longue » sur la Corolla, comme avant 0.21.
