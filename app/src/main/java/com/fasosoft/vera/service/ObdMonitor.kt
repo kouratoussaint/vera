@@ -28,6 +28,9 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+private const val OBD_RETRY_MS = 30_000L
+private const val OBD_MILLIS = 1_000L
+
 /** Boîtier choisi : Bluetooth (adresse de l'appareil associé) ou Wi-Fi (adresses à essayer). */
 sealed interface ObdTarget {
     data class Bluetooth(val address: String) : ObdTarget
@@ -98,18 +101,27 @@ class ObdMonitor(
     /** Litres consommés depuis le dernier bilan de trajet, mesurés par l'OBD (F26). */
     fun takeTripLiters(): Double? = watch.takeLiters()
 
+    /**
+     * v0.82.1 (rapport d'essai du 21 déc. : 365 avertissements, presque tous des nouveaux essais
+     * moteur coupé, qui chassaient du journal les lignes utiles) : dans une série d'essais sans
+     * réponse, seul le premier est noté ; l'état reste « sans voiture » ou « injoignable » entre deux
+     * essais, et le retour de la voiture est noté avec le nombre d'essais.
+     */
     private suspend fun run(target: ObdTarget) {
+        var failures = 0
         while (scope.isActive) {
-            VeraState.updateObd { ObdUiState(ObdStatus.CONNECTING) }
+            val quiet = failures > 0
+            if (!quiet) VeraState.updateObd { ObdUiState(ObdStatus.CONNECTING) }
             val link = runCatching {
                 when (target) {
                     is ObdTarget.Bluetooth -> ElmLink.connectBluetooth(appContext, target.address)
-                    is ObdTarget.Wifi -> ElmLink.connectWifi(appContext, target.candidates)
+                    is ObdTarget.Wifi -> ElmLink.connectWifi(appContext, target.candidates, log = !quiet)
                 }
             }.getOrNull()
+            var answered = false
             if (link != null) {
                 try {
-                    session(ObdClient(link::send))
+                    session(ObdClient(link::send), failures) { answered = true }
                 } catch (error: IOException) {
                     // Liaison perdue : on réessaie plus loin
                     DiagnosticLog.warn(Area.OBD, "Liaison perdue : ${error.message}")
@@ -118,16 +130,21 @@ class ObdMonitor(
                     watch.pause()
                 }
             }
+            failures = if (answered) 0 else failures + 1
             VeraState.updateObd { ObdUiState(if (link == null) ObdStatus.UNREACHABLE else ObdStatus.NO_CAR) }
             delay(RETRY_MS)
         }
     }
 
-    private suspend fun session(client: ObdClient) {
-        if (!client.initialize()) {
-            DiagnosticLog.warn(Area.OBD, "Boîtier connecté, la voiture ne répond pas à 0100")
-            return
-        }
+    /**
+     * Relevés tant que la voiture répond ; [failures] : essais sans réponse juste avant celui-ci ;
+     * [onAnswered] : la voiture a répondu à 0100.
+     */
+    private suspend fun session(client: ObdClient, failures: Int, onAnswered: () -> Unit) {
+        val answered = client.initialize()
+        logAnswer(answered, failures)
+        if (!answered) return
+        onAnswered()
         VeraState.updateObd { ObdUiState(ObdStatus.CONNECTED) }
         known = VehicleRecognizer.recognize(client, appContext) { say(it, SpeechOutput.Priority.NORMAL) }
         // Premier branchement : la fiche du véhicule se remplit toute seule (F15)
@@ -212,8 +229,21 @@ class ObdMonitor(
     private companion object {
         const val POLL_MS = 5_000L
         const val CODES_EVERY_MS = 5 * 60_000L
-        const val RETRY_MS = 30_000L
+        const val RETRY_MS = OBD_RETRY_MS
         const val MAX_SILENT_POLLS = 3
         const val PID_ODOMETER = 0xA6
+    }
+}
+
+/** v0.82.1 : premier essai sans réponse et retour de la voiture, une ligne chacun au journal. */
+private fun logAnswer(answered: Boolean, failures: Int) {
+    when {
+        answered && failures > 0 ->
+            DiagnosticLog.info(Area.OBD, "La voiture répond de nouveau, après $failures essai(s)")
+        !answered && failures == 0 -> DiagnosticLog.warn(
+            Area.OBD,
+            "Boîtier connecté, la voiture ne répond pas à 0100 (moteur coupé ?) ; " +
+                "nouvel essai toutes les ${OBD_RETRY_MS / OBD_MILLIS} s, noté au retour de la voiture",
+        )
     }
 }

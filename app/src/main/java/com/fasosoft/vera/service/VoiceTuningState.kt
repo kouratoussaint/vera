@@ -56,6 +56,17 @@ internal fun AndroidTtsSpeechOutput.connect(onSpeaking: (Boolean) -> Unit) {
             "Voix : phrase sans fin signalée ($stalls de suite)" + if (stalls >= 2) ", moteur relancé" else "",
         )
     }
+    // v0.82.1 : moteur arrêté par Android (souvent pendant la veille) : relancé, la phrase repart
+    refusedListener = { refusals ->
+        DiagnosticLog.warn(
+            Area.VOIX,
+            if (refusals > 2) {
+                "Voix : phrase refusée $refusals fois de suite par le moteur, abandonnée"
+            } else {
+                "Voix : moteur de synthèse déconnecté, relancé ; la phrase sera dite"
+            },
+        )
+    }
     // v0.76 : phrase commencée dont la fin n'est pas signalée : la parole est libérée, sans relance
     endMissedListener =
         { DiagnosticLog.info(Area.VOIX, "Voix : fin de phrase non signalée, parole libérée sans relance") }
