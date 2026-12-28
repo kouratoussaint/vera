@@ -1,3 +1,7 @@
+## 1.0.0 Première version stable
+- Vera passe en 1.0 : 15 jours sans plantage sur l'autoradio et les 89 essais validés.
+- Même fonctionnement que la 0.82.1, qui a passé ces essais : aucune fonction changée.
+
 ## 0.82.1 Retours d'essai du 21 décembre
 - Au réveil de l'autoradio, Vera ne perd plus sa première phrase : si le moteur de voix a été arrêté pendant la veille, elle le relance et redit la phrase.
 - Journal de diagnostic plus lisible moteur coupé : une seule ligne quand la voiture ne répond pas, puis une au retour de la voiture.
