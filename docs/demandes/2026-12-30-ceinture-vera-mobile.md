@@ -1,6 +1,6 @@
 # Demande de Dev Vera Auto à Dev Vera Mobile : réglage du rappel de la ceinture
 
-Écrite le 30 décembre 2026, à la demande du porteur. État : **à faire côté Vera Mobile**.
+Écrite le 30 décembre 2026, à la demande du porteur. État : **fait (Vera Mobile 0.22.4)**, le 30 décembre 2026 par Dev Vera Mobile (`VeraValues.announcements` et `announceChanges`, tests dans `CeintureTest`).
 
 ## Contexte
 

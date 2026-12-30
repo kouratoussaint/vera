@@ -81,8 +81,9 @@ internal object VeraSheets {
 
     fun announces(context: Context, values: VeraValues, actions: ScreenActions) {
         val sheet = open(context, R.string.vera_announces, actions)
-        val chosen = VeraValues.ANNOUNCEMENTS.associate { it.first to values.announce(it.first).value }.toMutableMap()
-        VeraValues.ANNOUNCEMENTS.forEach { (key, name) ->
+        val shown = values.announcements()
+        val chosen = shown.associate { it.first to values.announce(it.first).value }.toMutableMap()
+        shown.forEach { (key, name) ->
             val row = SettingRows.toggle(
                 LayoutInflater.from(context),
                 sheet.content,
@@ -95,12 +96,8 @@ internal object VeraSheets {
             row.settingTitle.text = name
         }
         save(sheet, actions) {
-            VeraValues.ANNOUNCEMENTS.filter { chosen[it.first] != values.announce(it.first).value }.map { (key, name) ->
-                Asked(
-                    SettingKeys.ANNOUNCE + key,
-                    JsonPrimitive(chosen.getValue(key)),
-                    context.getString(R.string.label_announce, name),
-                )
+            values.announceChanges(chosen).map { (key, value, name) ->
+                Asked(key, value, context.getString(R.string.label_announce, name))
             }
         }
     }
