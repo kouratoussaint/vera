@@ -384,6 +384,34 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v1.1.0 : demandes du porteur du 30 déc. et rapport d'essai du 28 déc.
+        TrialCase(
+            "ceinture-au-demarrage",
+            "v1.1.0",
+            "Rappel de la ceinture au démarrage",
+            "Contact coupé plus de 10 minutes, puis démarrer : après la salutation, Vera rappelle d'attacher " +
+                "sa ceinture ; Réglages › Annonces de Vera permet de couper ce rappel",
+        ),
+        TrialCase(
+            "conso-en-roulant",
+            "v1.1.0",
+            "Consommation raisonnable en roulant",
+            "Moteur › Consommation pendant un trajet en ville : plus de valeurs à plusieurs centaines de L/100 ; " +
+                "sous 20 km/h, la valeur est en L/h ; « quelle est ma consommation » le dit aussi",
+        ),
+        TrialCase(
+            "voix-sans-fausse-alerte",
+            "v1.1.0",
+            "Pas de « phrase sans fin » après le réveil",
+            "Après un réveil de l'autoradio, le journal montre « moteur de synthèse déconnecté, relancé » " +
+                "puis « Voix prête », sans « phrase sans fin » juste après",
+        ),
+        TrialCase(
+            "emmene-moi",
+            "v1.1.0",
+            "« Emmène-moi à Ouaga » compris",
+            "Dire « Vera, emmène-moi à Ouaga » plusieurs fois : le guidage se lance à chaque fois",
+        ),
         // v0.82.1 : retours du rapport d'essai du 21 déc.
         TrialCase(
             "voix-apres-veille",

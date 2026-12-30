@@ -37,6 +37,9 @@ class EngineInfo(private val phrases: Map<String, String>, private val engine: O
                 engine.battery(r.voltage, r.rpm, true),
                 engine.codes(obd.codes, obd.milOn),
             ).joinToString(" ")
+            // v1.1.0 : trop lent pour une valeur aux 100 km, le débit en litres par heure
+            topic == "instantanee" && r.instantL100 == null && r.fuelRateLh != null ->
+                phrase("instantaneeHeure", "%.1f".format(Locale.FRENCH, r.fuelRateLh))
             reading != null -> reading.value(r)?.let { phrase(reading.known, it) } ?: phrase(reading.unknown)
             else -> fuel(r.fuelLevelPercent, tankLiters)
         }

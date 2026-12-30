@@ -18,8 +18,11 @@ class GreetingBuilder(private val phrases: GreetingPhrases, locale: Locale = Loc
     /** Titre court pour l'écran : « Bonsoir Awa ». */
     fun title(name: String, now: LocalDateTime): String = fill(phrases.titre, name, now)
 
-    /** Phrase complète dite à voix haute au démarrage. */
-    fun spoken(name: String, now: LocalDateTime): String = fill(phrases.modele, name, now)
+    /** Phrase complète dite à voix haute au démarrage ; [seatbelt] : suivie du rappel de la ceinture (v1.1.0). */
+    fun spoken(name: String, now: LocalDateTime, seatbelt: Boolean = false): String {
+        val greeting = fill(phrases.modele, name, now)
+        return if (seatbelt && phrases.ceinture.isNotBlank()) "$greeting ${phrases.ceinture}" else greeting
+    }
 
     /** Date en toutes lettres : « mercredi 9 décembre », « lundi 1er juin ». */
     fun dateWords(date: LocalDate): String {

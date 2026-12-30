@@ -15,6 +15,8 @@ data class GreetingPhrases(
     val conseils: Map<DayPeriod, String>,
     val heures: HourWords,
     val premierDuMois: String,
+    /** v1.1.0 : rappel de la ceinture, dit juste après la salutation du démarrage. */
+    val ceinture: String = "",
 ) {
     init {
         DayPeriod.entries.forEach { period ->

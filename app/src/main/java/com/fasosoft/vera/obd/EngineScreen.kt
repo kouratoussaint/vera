@@ -123,8 +123,11 @@ class EngineScreen(private val root: View, private val catalog: DtcCatalog) {
 
     /** Consommation, air d'admission, réservoir, air extérieur. */
     private fun otherView(sensor: Sensor, r: EngineReadings, ui: EngineUi): SensorView? = when (sensor) {
+        // v1.1.0 : sous 20 km/h, les litres par heure plutôt qu'une valeur aux 100 km démesurée
         Sensor.CONSUMPTION -> r.instantL100?.let {
             SensorView(sensor, Formats.decimal(it), R.string.unit_l100, R.attr.veraAccent, averageNote(ui))
+        } ?: r.fuelRateLh?.let {
+            SensorView(sensor, Formats.decimal(it), R.string.unit_lh, R.attr.veraAccent, averageNote(ui))
         }
         Sensor.INTAKE -> r.intakeC?.let {
             val note = if (it >= HOT_AIR_C) R.string.note_hot_air else R.string.note_normal

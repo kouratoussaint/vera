@@ -226,6 +226,11 @@ class VeraPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_BREAK_REMINDER, true)
         set(value) = prefs.edit { putBoolean(KEY_BREAK_REMINDER, value) }
 
+    /** v1.1.0 : rappel de la ceinture après la salutation du démarrage, actif par défaut. */
+    var seatbeltReminder: Boolean
+        get() = prefs.getBoolean(KEY_SEATBELT_REMINDER, true)
+        set(value) = prefs.edit { putBoolean(KEY_SEATBELT_REMINDER, value) }
+
     /** v0.79 : Vera parle 5 crans au-dessus du volume de lecture en cours, actif par défaut. */
     var voiceBoost: Boolean
         get() = prefs.getBoolean(KEY_VOICE_BOOST, true)
@@ -312,6 +317,7 @@ class VeraPreferences(context: Context) {
         private const val KEY_BLUETOOTH_REMINDED = "bluetooth_rappele"
         private const val KEY_CHECKS_REMINDER = "checks_reminder"
         private const val KEY_BREAK_REMINDER = "break_reminder"
+        private const val KEY_SEATBELT_REMINDER = "seatbelt_reminder"
         private const val KEY_CHECKS_REMINDED = "checks_reminded"
         private const val KEY_CHECKS_PROBLEMS = "checks_problems"
         private const val KEY_TRIP_PLACES = "trip_places"

@@ -5,6 +5,7 @@ import android.os.SystemClock
 import com.fasosoft.vera.core.support.Area
 import com.fasosoft.vera.core.voice.SpeechOutput
 import com.fasosoft.vera.data.followup.setOdometer
+import com.fasosoft.vera.feature.obd.ConsumptionWindow
 import com.fasosoft.vera.feature.obd.EngineReadings
 import com.fasosoft.vera.feature.obd.EngineWatch
 import com.fasosoft.vera.feature.obd.ObdClient
@@ -19,6 +20,8 @@ import com.fasosoft.vera.vehicle.VehicleRecognizer
 import com.fasosoft.vera.vehicle.VehicleState
 import java.io.IOException
 import java.time.LocalDate
+import java.util.Locale
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -58,6 +61,7 @@ class ObdMonitor(
     private val appContext = context.applicationContext
     private val requests = Channel<Request>(Channel.UNLIMITED)
     private val watch = EngineWatch()
+    private val consumption = ConsumptionWindow()
     private val announced = mutableSetOf<String>()
     private var job: Job? = null
     private var current: ObdTarget? = null
@@ -128,6 +132,7 @@ class ObdMonitor(
                 } finally {
                     link.close()
                     watch.pause()
+                    consumption.reset()
                 }
             }
             failures = if (answered) 0 else failures + 1
@@ -157,7 +162,7 @@ class ObdMonitor(
         var lastCodesAt = SystemClock.elapsedRealtime()
         var silentPolls = 0
         while (scope.isActive && silentPolls < MAX_SILENT_POLLS) {
-            val readings = client.readings(supported)
+            val readings = client.readings(supported).windowedBy(consumption, SystemClock.elapsedRealtime())
             silentPolls = if (readings.coolantC == null && readings.rpm == null) silentPolls + 1 else 0
             VeraState.updateObd { it.withReadings(readings) }
             withContext(Dispatchers.Main) { onReadings(readings) }
@@ -247,3 +252,23 @@ private fun logAnswer(answered: Boolean, failures: Int) {
         )
     }
 }
+
+/**
+ * v1.1.0 : consommation aux 100 km lissée sur les dernières secondes ([ConsumptionWindow]). Au
+ * journal, une ligne par liaison quand le calcul d'avant aurait dépassé 100 L/100, avec le débit
+ * et la vitesse du moment, pour comparer avec ce que voit le conducteur.
+ */
+private fun EngineReadings.windowedBy(window: ConsumptionWindow, nowMs: Long): EngineReadings {
+    val raw = rawL100
+    if (raw != null && raw > PEAK_L100 && !window.peakNoted) {
+        window.peakNoted = true
+        DiagnosticLog.info(
+            Area.OBD,
+            "Consommation : l'ancien calcul aurait affiché ${raw.roundToInt()} L/100 " +
+                "(${"%.1f".format(Locale.FRENCH, fuelRateLh)} L/h à $speedKmh km/h) ; affichage lissé sur 30 s",
+        )
+    }
+    return copy(windowL100 = window.add(fuelRateLh, speedKmh, nowMs), windowed = true)
+}
+
+private const val PEAK_L100 = 100.0
