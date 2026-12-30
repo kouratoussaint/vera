@@ -155,6 +155,8 @@ internal object PhoneData {
                 speed.reminderSeconds,
             ),
             mapOf(
+                // v1.1.2 : rappel de la ceinture, réglable depuis Vera Mobile
+                "ceinture" to preferences.seatbeltReminder,
                 "appels" to preferences.announceCalls,
                 "clim" to preferences.announceAir,
                 "bilan" to preferences.tripReportAuto,

@@ -73,6 +73,7 @@ internal object ChangeSettings {
             "clim" -> preferences.announceAir = on
             "bilan" -> preferences.tripReportAuto = on
             "controles" -> preferences.checksReminder = on
+            "ceinture" -> preferences.seatbeltReminder = on
             else -> preferences.breakReminder = on
         }
         return null
