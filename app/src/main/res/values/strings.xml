@@ -173,7 +173,7 @@
     <string name="announce_calls">Annoncer les appels entrants</string>
     <string name="announce_air">Annoncer les changements de la clim</string>
     <string name="voice_interrupt">Interrompre Vera à la voix (essai) : dis « stop » pendant qu\'elle parle</string>
-    <string name="diagnostic_keep_missed">Garder les 20 dernières phrases non comprises (sur l\'autoradio seulement)</string>
+    <string name="diagnostic_keep_missed">Garder les 20 dernières phrases non comprises (mises dans le journal de diagnostic)</string>
     <string name="diagnostic_missed_title">Dernières phrases non comprises :</string>
     <string name="diagnostic_missed_none">Aucune phrase non comprise gardée pour l\'instant.</string>
     <string name="hush">Arrête de parler</string>
@@ -1167,7 +1167,7 @@
     <string name="data_kept_settings">Réglages</string>
     <string name="data_kept_settings_value">Thème, son, voix, écran d\'accueil, raccourcis</string>
     <string name="data_kept_log">Journal de diagnostic</string>
-    <string name="data_kept_log_value">Dernières lignes de fonctionnement, sans nom ni numéro ; compteurs de démarrages, de plantages et de compréhension</string>
+    <string name="data_kept_log_value">Dernières lignes de fonctionnement, sans nom ni numéro ; compteurs de démarrages, de plantages et de compréhension ; sur option, les 20 dernières phrases non comprises</string>
     <string name="data_kept_backup">Sauvegarde</string>
     <string name="data_kept_backup_on">Chiffrée chaque jour sur la clé USB ou la carte SD ; ton mot de passe n\'est gardé nulle part</string>
     <string name="data_kept_backup_off">Arrêtée</string>

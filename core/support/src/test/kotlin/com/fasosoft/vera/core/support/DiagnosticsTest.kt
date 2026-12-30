@@ -92,4 +92,26 @@ class DiagnosticsTest {
         assertTrue(report.indexOf("Derniers plantages") < report.indexOf("dernières lignes"))
         assertFalse(DiagnosticReport.build(emptyList(), noise).contains("Derniers plantages"))
     }
+
+    /** v1.1.1 : phrases non comprises dans le rapport, sur option, numéros masqués. */
+    @Test
+    fun `missed phrases are listed in the report when kept`() {
+        val kept = DiagnosticReport.build(
+            emptyList(),
+            emptyList(),
+            missed = MissedPhrases(kept = true, phrases = listOf("mon diminue mois", "appelle le 70 12 34 56")),
+        )
+        assertTrue(kept.contains("### Phrases non comprises"))
+        assertTrue(kept.contains("2 dernière(s), la plus récente en premier"))
+        assertTrue(kept.contains("- « mon diminue mois »"))
+        assertTrue(kept.contains("- « appelle le [numéro masqué] »"))
+        assertFalse(kept.contains("70 12"))
+        assertTrue(kept.indexOf("Phrases non comprises") < kept.indexOf("dernières lignes"))
+
+        val off = DiagnosticReport.build(emptyList(), emptyList(), missed = MissedPhrases(kept = false))
+        assertTrue(off.contains("désactivée (Réglages › Diagnostic)"))
+        val none = DiagnosticReport.build(emptyList(), emptyList(), missed = MissedPhrases(kept = true))
+        assertTrue(none.contains("Aucune phrase non comprise gardée"))
+        assertFalse(DiagnosticReport.build(emptyList(), emptyList()).contains("Phrases non comprises"))
+    }
 }

@@ -122,6 +122,7 @@ object DiagnosticReport {
         info: List<Pair<String, String>>,
         entries: List<DiagnosticEntry>,
         secrets: List<String> = emptyList(),
+        missed: MissedPhrases? = null,
     ): String {
         val recent = entries.takeLast(LogLimits.REPORT)
         val counts = Level.entries.associateWith { level -> entries.count { it.level == level } }
@@ -137,6 +138,7 @@ object DiagnosticReport {
                     "${entries.size} ligne(s) au total.",
             )
             appendLine()
+            missed?.let { appendMissed(it) }
             // v0.82.1 : plantages plus anciens que les dernières lignes, pile d'appels comprise
             val crashes = entries.dropLast(recent.size).filter(LogLimits::isCrash).takeLast(LogLimits.CRASHES_KEPT)
             if (crashes.isNotEmpty()) {
@@ -155,4 +157,30 @@ object DiagnosticReport {
         }
         return Redactor.clean(text, secrets)
     }
+
+    /** Suite d'au moins 6 chiffres (un numéro de téléphone dicté), masquée dans les phrases. */
+    private val spokenNumber = Regex("""\d(?:[ .-]?\d){5,}""")
+
+    /** v1.1.1 : phrases non comprises gardées sur option, pour ajouter les tournures qui manquent. */
+    private fun StringBuilder.appendMissed(missed: MissedPhrases) {
+        appendLine("### Phrases non comprises")
+        appendLine()
+        when {
+            !missed.kept -> appendLine(
+                "Option « Garder les 20 dernières phrases non comprises » désactivée (Réglages › Diagnostic).",
+            )
+            missed.phrases.isEmpty() -> appendLine("Aucune phrase non comprise gardée pour l'instant.")
+            else -> {
+                appendLine("${missed.phrases.size} dernière(s), la plus récente en premier :")
+                appendLine()
+                missed.phrases.forEach {
+                    appendLine("- « ${it.replace("\n", " ").replace(spokenNumber, "[numéro masqué]")} »")
+                }
+            }
+        }
+        appendLine()
+    }
 }
+
+/** v1.1.1 : phrases non comprises pour le rapport ; [kept] faux quand l'option est désactivée. */
+data class MissedPhrases(val kept: Boolean, val phrases: List<String> = emptyList())

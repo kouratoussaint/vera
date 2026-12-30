@@ -1,3 +1,7 @@
+## 1.1.1 Phrases non comprises dans le journal
+- Le journal de diagnostic et le rapport d'essai listent les 20 dernières phrases non comprises, si l'option est activée dans Réglages › Diagnostic.
+- Les numéros dictés y sont masqués. L'option reste désactivée par défaut.
+
 ## 1.1.0 Ceinture et consommation
 - Après la salutation du démarrage, Vera rappelle d'attacher sa ceinture (à couper dans Réglages › Annonces de Vera).
 - Consommation en roulant lissée sur 30 secondes : plus de centaines de litres aux 100 en démarrant. Sous 20 km/h, elle est en litres par heure.

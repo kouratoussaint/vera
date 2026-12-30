@@ -384,6 +384,14 @@ object Trials {
             "Sauvegarde sur le téléphone",
             "Vera Mobile copie la sauvegarde ; la rendre à Vera : notification, puis restauration avec le mot de passe",
         ),
+        // v1.1.1 : demande du porteur du 30 déc.
+        TrialCase(
+            "phrases-dans-le-journal",
+            "v1.1.1",
+            "Phrases non comprises dans le journal",
+            "Réglages › Diagnostic : activer « Garder les 20 dernières phrases non comprises », dire une phrase " +
+                "que Vera ne comprend pas, puis Partager : le fichier reçu a la section « Phrases non comprises »",
+        ),
         // v1.1.0 : demandes du porteur du 30 déc. et rapport d'essai du 28 déc.
         TrialCase(
             "ceinture-au-demarrage",
