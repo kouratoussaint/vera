@@ -5,7 +5,8 @@ import kotlin.math.roundToInt
 /**
  * Mesure de la compréhension (v0.42) : combien de phrases Vera a comprises, sans jamais garder ce
  * qui a été dit. Sur option, les [KEPT] dernières phrases non comprises restent sur l'autoradio
- * ([recent]), pour voir quelles tournures ajouter ; elles ne sont ni envoyées ni sauvegardées.
+ * ([recent]), pour voir quelles tournures ajouter ; elles ne sont pas sauvegardées. v1.1.1, à la
+ * demande du porteur (30 déc.) : elles vont aussi dans le journal de diagnostic et le rapport d'essai.
  */
 data class Understanding(val heard: Int = 0, val missed: Int = 0, val recent: List<String> = emptyList()) {
     /** Pourcentage de phrases comprises, ou null avant la première phrase. */

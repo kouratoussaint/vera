@@ -183,11 +183,12 @@ object Sharing {
 internal fun trialReport(context: Context): String =
     diagnosticReport(context) + "\n" + Trials.report(TrialStore.results(context))
 
-/** Journal de diagnostic nettoyé (appareil, stabilité, plantages, dernières lignes). */
+/** Journal de diagnostic nettoyé (appareil, stabilité, phrases non comprises, plantages, dernières lignes). */
 internal fun diagnosticReport(context: Context): String = DiagnosticReport.build(
     DiagnosticInfo.collect(context),
     DiagnosticLog.entries.value,
     DiagnosticInfo.secrets(context),
+    UnderstandingRecord.missedForReport(context),
 )
 
 /** v0.48 : relevé du boîtier CAN (dernières valeurs et changements récents), pour le PDF ou le texte. */

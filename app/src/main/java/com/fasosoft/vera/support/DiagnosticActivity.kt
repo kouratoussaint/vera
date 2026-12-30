@@ -64,7 +64,7 @@ class DiagnosticActivity : VeraActivity() {
         }
     }
 
-    /** v0.42 : les dernières phrases non comprises, à l'écran seulement. */
+    /** v0.42 : les dernières phrases non comprises, à l'écran ; v1.1.1 : aussi dans le journal envoyé. */
     private fun showMissed() {
         val recent = UnderstandingRecord.current(this).recent.takeIf { UnderstandingRecord.keepMissed(this) }
         binding.missed.visibility = if (recent == null) View.GONE else View.VISIBLE

@@ -2,12 +2,14 @@ package com.fasosoft.vera.support
 
 import android.content.Context
 import androidx.core.content.edit
+import com.fasosoft.vera.core.support.MissedPhrases
 import com.fasosoft.vera.core.support.Understanding
 
 /**
  * Compréhension mesurée sur l'autoradio (v0.42), dans des préférences à part : deux compteurs et,
  * seulement si le conducteur l'a demandé, les 20 dernières phrases non comprises. Ces phrases ne
- * vont ni dans le journal, ni dans les rapports, ni dans la sauvegarde.
+ * vont pas dans la sauvegarde. v1.1.1 (demande du porteur du 30 déc.) : elles vont dans le journal
+ * de diagnostic et le rapport d'essai ([missedForReport]).
  */
 object UnderstandingRecord {
     /** Fichier de préférences, laissé hors des sauvegardes. */
@@ -37,6 +39,13 @@ object UnderstandingRecord {
             putInt(KEY_MISSED, next.missed)
             putString(KEY_RECENT, next.recent.joinToString(SEPARATOR) { it.replace(SEPARATOR, " ") })
         }
+    }
+
+    /** Phrases non comprises pour le journal de diagnostic (v1.1.1), ou l'option désactivée. */
+    fun missedForReport(context: Context): MissedPhrases = if (keepMissed(context)) {
+        MissedPhrases(kept = true, phrases = current(context).recent)
+    } else {
+        MissedPhrases(kept = false)
     }
 
     /** Option « garder les 20 dernières phrases non comprises », désactivée par défaut. */

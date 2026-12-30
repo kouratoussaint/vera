@@ -124,7 +124,7 @@
                                 android:text="@string/diagnostic_trial_report" />
                         </LinearLayout>
 
-                        <!-- v0.42 : phrases non comprises, gardées sur l'autoradio seulement, sur option -->
+                        <!-- v0.42 : phrases non comprises, gardées sur option ; v1.1.1 : aussi dans le journal envoyé -->
                         <Button
                             android:id="@+id/keepMissed"
                             style="@style/Widget.Vera.Button"
