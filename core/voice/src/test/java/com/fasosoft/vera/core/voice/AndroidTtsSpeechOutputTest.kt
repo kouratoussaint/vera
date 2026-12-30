@@ -98,9 +98,28 @@ class AndroidTtsSpeechOutputTest {
         assertTrue(stalls.isEmpty())
     }
 
+    /** v1.1.0 : la première phrase d'un moteur neuf a [AndroidTtsSpeechOutput.FRESH_ENGINE_MS] de plus. */
+    private fun firstPhraseSaid() {
+        output.speak("Prêt", SpeechOutput.Priority.NORMAL)
+        idle(Duration.ofMillis(100))
+        speaking.clear()
+    }
+
+    @Test
+    fun `la premiere phrase d'un moteur neuf a plus de temps`() {
+        ready()
+        stuck()
+        output.speak("Bonjour", SpeechOutput.Priority.NORMAL)
+        idle(Duration.ofSeconds(10))
+        assertTrue(stalls.isEmpty())
+        idle(Duration.ofSeconds(20))
+        assertEquals(listOf(1), stalls)
+    }
+
     @Test
     fun `une phrase sans fin libère la parole après le délai de garde`() {
         ready()
+        firstPhraseSaid()
         stuck()
         output.speak("Bonjour", SpeechOutput.Priority.NORMAL)
         idle(Duration.ofSeconds(2))
@@ -129,6 +148,7 @@ class AndroidTtsSpeechOutputTest {
     @Test
     fun `une phrase commencée sans fin signalée libère la parole sans relancer le moteur`() {
         ready()
+        firstPhraseSaid()
         startsOnly()
         var missed = 0
         output.endMissedListener = { missed++ }
@@ -146,6 +166,7 @@ class AndroidTtsSpeechOutputTest {
     @Test
     fun `deux phrases sans fin de suite relancent le moteur`() {
         ready()
+        firstPhraseSaid()
         stuck()
         val first = engine
         output.speak("Bonjour", SpeechOutput.Priority.NORMAL)

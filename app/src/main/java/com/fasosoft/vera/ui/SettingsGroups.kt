@@ -110,6 +110,7 @@ class AnnouncementsActivity : SettingsGroupActivity() {
         return SettingsColumns(
             R.string.group_announce_spoken,
             listOf(
+                toggle(R.string.announce_seatbelt, p.seatbeltReminder, { p.seatbeltReminder = it }, ::render),
                 toggle(R.string.announce_calls, p.announceCalls, { p.announceCalls = it }, ::render),
                 toggle(R.string.announce_air, p.announceAir, { p.announceAir = it }, ::render),
                 toggle(R.string.trip_report_auto, p.tripReportAuto, { p.tripReportAuto = it }, ::render),

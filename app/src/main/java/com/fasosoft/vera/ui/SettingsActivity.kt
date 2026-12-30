@@ -100,7 +100,15 @@ class SettingsActivity : VeraActivity() {
 
     private fun announceValue(): String {
         val p = preferences
-        val all = listOf(p.announceCalls, p.announceAir, p.tripReportAuto, p.checksReminder, p.breakReminder)
+        val all = listOf(
+            p.seatbeltReminder,
+            p.announceCalls,
+            p.announceAir,
+            p.tripReportAuto,
+            p.checksReminder,
+            p.breakReminder,
+            p.bluetoothReminder,
+        )
         return getString(R.string.settings_value_announce, all.count { it }, all.size)
     }
 

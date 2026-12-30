@@ -56,4 +56,17 @@ class GreetingBuilderTest {
             text,
         )
     }
+
+    /** v1.1.0 : rappel de la ceinture juste après la salutation, sur option. */
+    @Test
+    fun `rappel de la ceinture apres la salutation`() {
+        val text = builder.spoken("Awa", at(2, 40), seatbelt = true)
+        assertEquals(
+            "Bonsoir Awa. Nous sommes mercredi 9 décembre, il est 2 heures 40. " +
+                "Il est tard. Roule doucement et reste bien vigilant. " +
+                "Avant de partir, attache ta ceinture, et vérifie que tout le monde a bouclé la sienne.",
+            text,
+        )
+        assertEquals(builder.spoken("Awa", at(2, 40)), builder.spoken("Awa", at(2, 40), seatbelt = false))
+    }
 }

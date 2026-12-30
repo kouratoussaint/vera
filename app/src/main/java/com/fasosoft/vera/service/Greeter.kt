@@ -22,8 +22,9 @@ import kotlinx.coroutines.launch
 
 /**
  * Salutation et rappels (v0.41, sortis de [VeraService]) : F01 à F03 au démarrage et au réveil de
- * l'écran, selon [GreetingPolicy] ; puis les rappels d'entretien et d'échéances du jour (F08, F09)
- * et, à la première salutation du jour, le score de santé du véhicule (F22).
+ * l'écran, selon [GreetingPolicy], suivis du rappel de la ceinture (v1.1.0, sur option) ; puis les
+ * rappels d'entretien et d'échéances du jour (F08, F09) et, à la première salutation du jour, le
+ * score de santé du véhicule (F22).
  */
 class Greeter(
     private val context: Context,
@@ -46,7 +47,7 @@ class Greeter(
     fun greet() {
         preferences.lastGreeting = Instant.now()
         val now = LocalDateTime.now()
-        voice.speak(greetings.spoken(Garages.firstName, now))
+        voice.speak(greetings.spoken(Garages.firstName, now, seatbelt = preferences.seatbeltReminder))
         scope.launch { remind(now) }
     }
 

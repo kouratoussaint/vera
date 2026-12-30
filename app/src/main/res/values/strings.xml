@@ -106,6 +106,7 @@
     <string name="group_online_update">Mise à jour</string>
     <string name="group_about_help">Aide</string>
     <string name="group_about_app">L\'appli</string>
+    <string name="announce_seatbelt">Rappeler d\'attacher la ceinture au démarrage, après la salutation</string>
     <string name="announce_checks">Rappeler les contrôles avant départ, chaque semaine</string>
     <string name="announce_break">Proposer une pause après 2 h de route</string>
     <string name="announce_bluetooth">Proposer d\'allumer le Bluetooth quand un téléphone est associé</string>
@@ -833,6 +834,7 @@
     <string name="sensor_ambient">AIR EXTÉRIEUR</string>
     <string name="unit_percent">%</string>
     <string name="unit_l100">L/100</string>
+    <string name="unit_lh">L/h</string>
     <string name="note_idle">Ralenti</string>
     <string name="note_normal">Normal</string>
     <string name="note_high_rpm">Régime élevé</string>

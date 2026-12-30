@@ -29,9 +29,19 @@ data class EngineReadings(
     val ambientC: Int? = null,
     /** Température de l'air d'admission (PID 01 0F). */
     val intakeC: Int? = null,
+    /** v1.1.0 : consommation des dernières secondes ([ConsumptionWindow]), quand [windowed]. */
+    val windowL100: Double? = null,
+    val windowed: Boolean = false,
 ) {
-    /** Litres aux 100 km à cet instant, quand la voiture roule. */
+    /**
+     * Litres aux 100 km en roulant : ceux des dernières secondes une fois lissés ([windowed]) ;
+     * sinon le relevé seul, à partir de [ConsumptionWindow.MIN_KMH] seulement (v1.1.0).
+     */
     val instantL100: Double?
+        get() = if (windowed) windowL100 else rawL100?.takeIf { (speedKmh ?: 0) >= ConsumptionWindow.MIN_KMH }
+
+    /** Débit du moment divisé par la vitesse du moment, dès 5 km/h : très haut en démarrant. */
+    val rawL100: Double?
         get() = fuelRateLh?.let { rate -> speedKmh?.takeIf { it >= MIN_MOVING_KMH }?.let { rate / it * HUNDRED } }
 
     private companion object {

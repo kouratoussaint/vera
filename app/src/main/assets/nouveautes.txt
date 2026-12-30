@@ -1,3 +1,9 @@
+## 1.1.0 Ceinture et consommation
+- Après la salutation du démarrage, Vera rappelle d'attacher sa ceinture (à couper dans Réglages › Annonces de Vera).
+- Consommation en roulant lissée sur 30 secondes : plus de centaines de litres aux 100 en démarrant. Sous 20 km/h, elle est en litres par heure.
+- Au réveil de l'autoradio, la première phrase a plus de temps : plus de fausse « phrase sans fin » au journal.
+- « Emmène-moi à… » est mieux compris quand il est mal entendu.
+
 ## 1.0.0 Première version stable
 - Vera passe en 1.0 : 15 jours sans plantage sur l'autoradio et les 89 essais validés.
 - Même fonctionnement que la 0.82.1, qui a passé ces essais : aucune fonction changée.

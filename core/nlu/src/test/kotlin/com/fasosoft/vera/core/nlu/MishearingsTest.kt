@@ -30,4 +30,13 @@ class MishearingsTest {
         assertEquals("monte la voix", Mishearings.fix("monte la voix"))
         assertEquals("un support de téléphone", Mishearings.fix("un support de téléphone"))
     }
+
+    /** v1.1.0 : « emmène-moi à Ouaga » entendu « à le mois ouaga » (rapport du 28 déc.). */
+    @Test
+    fun `take me to heard as a le mois`() {
+        assertEquals("emmène-moi à ouaga", Mishearings.fix("à le mois ouaga"))
+        assertEquals("emmène-moi à ouaga", Mishearings.fix("à le mois à ouaga"))
+        assertEquals(Intent.NAVIGATE, matcher.match("à le mois ouaga").intent)
+        assertEquals("tu vas à le mois prochain", Mishearings.fix("tu vas à le mois prochain"))
+    }
 }

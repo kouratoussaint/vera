@@ -51,6 +51,7 @@
     "charge": "Le moteur travaille à {n} % de sa charge.",
     "chargeInconnue": "La voiture ne donne pas la charge du moteur.",
     "instantanee": "En ce moment, tu consommes {n} litres aux cent.",
+    "instantaneeHeure": "Tu roules trop doucement pour une consommation aux cent ; en ce moment, le moteur consomme {n} litres par heure.",
     "instantaneeInconnue": "Je ne peux la calculer qu'en roulant, et si la voiture donne son débit de carburant."
   }
 }

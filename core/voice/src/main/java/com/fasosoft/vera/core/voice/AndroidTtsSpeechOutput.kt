@@ -45,6 +45,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
     /** Phrases restées sans fin signalée, de suite ; au bout de deux, le moteur est relancé (v0.40). */
     private var stalls = 0
 
+    /** v1.1.0 : temps de plus pour la première phrase d'un moteur neuf, qui démarre lentement. */
+    private var grace = 0L
+
     /** Refus de suite du moteur (v0.82.1). */
     private var refusals = 0
 
@@ -214,7 +217,9 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         // Les autres phrases sans fin restent traitées par le chien de garde.
         if (tts.speak(text, queueMode, params, id) == TextToSpeech.SUCCESS) {
             mainHandler.removeCallbacks(silenceWatchdog)
-            mainHandler.postDelayed(silenceWatchdog, WATCHDOG_BASE_MS + text.length * WATCHDOG_PER_CHAR_MS)
+            // v1.1.0 (rapport du 28 déc.) : la première phrase d'un moteur neuf démarre lentement
+            mainHandler.postDelayed(silenceWatchdog, WATCHDOG_BASE_MS + text.length * WATCHDOG_PER_CHAR_MS + grace)
+            grace = 0L
             speakingListener?.invoke(true)
         } else {
             outstanding -= id
@@ -266,6 +271,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         tts.setSpeechRate(speechRate)
         tts.setOnUtteranceProgressListener(progressListener)
         ready = true
+        grace = FRESH_ENGINE_MS
         publish(VoiceStatus.READY)
         // v0.82.1 : arrêt si une phrase refusée a relancé le moteur (les suivantes attendent le nouveau)
         while (pending.isNotEmpty() && ready) {
@@ -343,6 +349,7 @@ class AndroidTtsSpeechOutput(context: Context, private val onStatus: (VoiceStatu
         const val WATCHDOG_BASE_MS = 4_000L
         const val STALLS_BEFORE_RESTART = 2
         const val MAX_REFUSALS = 2
+        const val FRESH_ENGINE_MS = 20_000L
         const val WATCHDOG_PER_CHAR_MS = 120L
         const val MAX_ATTEMPTS = 6
         const val RETRY_DELAY_MS = 1_000L
