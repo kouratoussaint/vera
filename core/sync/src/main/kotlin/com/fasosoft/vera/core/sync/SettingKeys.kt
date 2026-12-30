@@ -21,9 +21,13 @@ object SettingKeys {
     /** Seuil d'un profil : `speed.limit.<id du profil>`. */
     const val SPEED_LIMIT = "speed.limit."
 
-    /** Annonce : `announce.appels`, `announce.clim`, `announce.bilan`, `announce.controles`, `announce.pause`. */
+    /**
+     * Annonce : `announce.appels`, `announce.clim`, `announce.bilan`, `announce.controles`, `announce.pause` ;
+     * v1.1.2 : `announce.ceinture` (rappel de la ceinture au démarrage). Une Vera plus ancienne refuse
+     * cette clé : le téléphone ne la montre que si Vera l'envoie dans ses réglages.
+     */
     const val ANNOUNCE = "announce."
-    val ANNOUNCEMENTS = setOf("appels", "clim", "bilan", "controles", "pause")
+    val ANNOUNCEMENTS = setOf("ceinture", "appels", "clim", "bilan", "controles", "pause")
     const val DRIVER_NAME = "driver.firstName"
     const val VEHICLE_NAME = "vehicle.name"
 

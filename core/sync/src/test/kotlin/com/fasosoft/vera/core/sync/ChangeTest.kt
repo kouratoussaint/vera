@@ -40,6 +40,12 @@ class ChangeTest {
         assertNull(ChangeCheck.validate(setting(SettingKeys.THEME, JsonPrimitive("LAGON")), today))
         assertNull(ChangeCheck.validate(setting("speed.limit.ville", JsonPrimitive(50)), today))
         assertNull(ChangeCheck.validate(setting("announce.clim", JsonPrimitive(true)), today))
+        // v1.1.2 : rappel de la ceinture
+        assertNull(ChangeCheck.validate(setting("announce.ceinture", JsonPrimitive(false)), today))
+        assertEquals(
+            ChangeStates.INVALID,
+            ChangeCheck.validate(setting("announce.ceinture", JsonPrimitive("non")), today),
+        )
         assertNull(ChangeCheck.validate(setting(SettingKeys.FREE_LAYOUT, JsonNull), today))
         assertEquals(
             ChangeStates.INVALID,

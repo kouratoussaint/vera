@@ -1,3 +1,6 @@
+## 1.1.2 Ceinture réglable depuis le téléphone
+- Le rappel de la ceinture se règle aussi depuis Vera Mobile, dès que le téléphone aura sa mise à jour.
+
 ## 1.1.1 Phrases non comprises dans le journal
 - Le journal de diagnostic et le rapport d'essai listent les 20 dernières phrases non comprises, si l'option est activée dans Réglages › Diagnostic.
 - Les numéros dictés y sont masqués. L'option reste désactivée par défaut.
