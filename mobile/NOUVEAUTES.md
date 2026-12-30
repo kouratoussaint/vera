@@ -2,6 +2,14 @@
 
 Vera Mobile, l'appli du téléphone compagnon de Vera, a sa propre version (`vera.mobile.versionName` dans `gradle.properties`). Les nouveautés de Vera (l'appli de l'autoradio) sont dans `app/src/main/assets/nouveautes.txt`.
 
+## 0.22.4 — Ceinture au démarrage
+
+Demande de Dev Vera Auto du 30 déc. 2026 (`docs/demandes/2026-12-30-ceinture-vera-mobile.md`) :
+
+- Le rappel de la ceinture, que Vera dit juste après la salutation du démarrage, se règle dans Vera › Annonces : nouvelle ligne « Ceinture au démarrage », en tête, comme sur l'autoradio.
+- La ligne n'apparaît que si Vera l'envoie (Vera 1.1.2 et après) ; une Vera plus ancienne ne connaît pas ce réglage et le refuserait.
+- Le changement part sous la forme `announce.ceinture`, et Vera l'applique à l'arrêt, comme les autres annonces.
+
 ## 0.22.3 — Rapport plus net
 
 D'après le rapport pour le garagiste du 21 déc. (Corolla, 201 250 km) :

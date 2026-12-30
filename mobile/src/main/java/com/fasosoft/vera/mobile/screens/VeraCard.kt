@@ -47,7 +47,7 @@ internal object VeraCard {
             Setting(R.drawable.ic_vm_speed, R.string.vera_speed),
             shown(limits.joinToString(" · ") { it.value.toString() }, limits.any { it.pending }),
         ) { VeraSheets.speed(context, settings.speed, values, actions) }.also { it.settingTitle.text = names }
-        val announces = VeraValues.ANNOUNCEMENTS.map { values.announce(it.first) }
+        val announces = values.announcements().map { values.announce(it.first) }
         SettingRows.value(
             inflater,
             card,
